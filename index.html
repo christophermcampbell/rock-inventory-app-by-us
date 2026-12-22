@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rock Inventory App by Us</title>
-<meta name="claude:search" content="A phone-friendly rock, mineral and fossil collection tracker. Add several photos of one find (dry, wet, close-up, beside a coin), have Claude give its top three guesses with how sure it is and a home test that tells them apart, then save it with count, stage, color, where and when it was found, storage spot and notes. Matching specimens merge into one row with a running count, possible duplicates are flagged for a one-tap merge, and the whole collection exports as a CSV. Each specimen also gets a care and shaping guide looked up online: cleaning, rotary-tool steps and bits, what to tumble it with, videos and photos of similar specimens. Like a rockhound's field notebook or a specimen catalog app.">
+<meta name="claude:search" content="A phone-friendly rock, mineral and fossil collection tracker. Add several photos of one find (dry, wet, close-up, beside a coin), have Claude give its top three guesses with how sure it is and a home test that tells them apart, walk through luster, magnet, streak and hardness tests to update the guess, then save it with count, stage, color, where and when it was found, storage spot and notes. Matching specimens merge into one row with a running count, possible duplicates are flagged for a one-tap merge, and the whole collection exports as a CSV. Each specimen also gets a care and shaping guide looked up online: cleaning, rotary-tool steps and bits, what to tumble it with, videos and photos of similar specimens. Like a rockhound's field notebook or a specimen catalog app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -124,6 +124,13 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .guess button{margin-top:10px;width:100%}
 .idbox .sub2{font-size:14px;color:var(--mute)}
 .idbox .thead{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:18px}
+.walk .opts{display:grid;gap:8px;margin-top:12px}
+.walk .opts button{text-align:left;min-height:48px;padding:8px 14px;line-height:1.3}
+.walk .opts button[aria-pressed=true]{border:2px solid var(--acc);font-weight:700}
+.walk ol{margin:8px 0 0;padding-left:22px;font-size:15px}.walk li{margin:4px 0}
+.walk .care{background:light-dark(#fff1e4,#3a2310);border-radius:10px;padding:8px 12px}
+.walk dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:15px}.walk dt{color:var(--mute)}.walk dd{margin:0}
+.walk input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px;margin-top:8px}
 .test ul{margin:6px 0 0;padding-left:20px;font-size:15px}.test li{margin:4px 0}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .alts button{min-height:34px;font-size:13px;border-radius:999px}
@@ -175,6 +182,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
     <div class="msg" id="idMsg"></div>
     <div class="idbox hidden" id="idbox"></div>
+    <div class="idbox" id="walk"></div>
     <div class="guide hidden" id="guide"></div>
 
     <div class="grid" style="margin-top:12px">
@@ -288,7 +296,7 @@ function openSheet(r){
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
-  drawGuide(r);
+  drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;drawWalk();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
   $('save').disabled=false;
 }
@@ -367,7 +375,8 @@ async function identify(){
   try{
     const cur=edit,used=pickForId(),images=await Promise.all(used.map(smallBlob));
     const ctx=readForm();
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind)),{images,modelTier:'default'}));
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:'default'}));
+    if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
     if(v.guesses.length)edit.ids=v;
     showId(v);
@@ -376,11 +385,11 @@ async function identify(){
     $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
   }finally{$('idBtn').disabled=false}
 }
-function idPrompt(ctx,what,kinds){
+function idPrompt(ctx,what,kinds,extra=''){
   const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin for scale'};
   const views=(kinds||[]).some(k=>label[k])?`\nThe photos, in order: ${kinds.map((k,i)=>`${i+1} = ${label[k]||'unlabeled'}`).join('; ')}. The collector chose these labels, so if a photo plainly shows something else, trust the photo. Combine the evidence: use dry for true luster and surface, wet for color, banding and translucency (ignore shine that is only water), close-up for grain, crystals, cleavage or fossil structure, and the coin for size.`:'';
   return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
-Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".${views}
+Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".${views}${extra}
 Reply with JSON only, exactly this shape:
 {"guesses":[{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 sentence: visible features that fit, and anything that doesn't","hardness":"Mohs hardness or range, or empty","tumbling":"1 sentence: does it tumble/polish well and any care tips"}],"tests":[{"do":"1-2 sentences: how to do the test at home","results":[{"name":"guess name, spelled exactly as above","expect":"what you would see if it is this one"}]}],"count":number of separate pieces clearly visible (not reflections),"color":"short color description","size":"approximate longest side in inches and mm, only if a coin is visible for scale, else empty"}
 Size: identify the coin if you can (US quarter 24 mm, nickel 21 mm, dime 18 mm, penny 19 mm across). If you can't tell which coin it is, leave size empty.
@@ -395,14 +404,15 @@ function cleanIds(v){
   g=g.filter((x,i)=>g.findIndex(y=>norm(y.name)===norm(x.name))===i).sort((a,b)=>b.sure-a.sure).slice(0,3);
   const sum=g.reduce((a,x)=>a+x.sure,0);if(sum>100)g.forEach(x=>x.sure=Math.floor(x.sure*100/sum));
   const tests=(Array.isArray(o.tests)?o.tests:[]).filter(t=>t&&str(t.do,400)).slice(0,2).map(t=>({do:str(t.do,400),results:(Array.isArray(t.results)?t.results:[]).filter(r=>r&&str(r.name,120)&&str(r.expect,300)).slice(0,3).map(r=>({name:str(r.name,120),expect:str(r.expect,300)}))}));
-  return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:str(o.size,80),note:str(o.note,300)};
+  return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:str(o.size,80),note:str(o.note,300),changed:str(o.changed,600),tested:!!o.tested,prev:(Array.isArray(o.prev)?o.prev:[]).filter(x=>x&&str(x.name,120)).slice(0,3).map(x=>({name:str(x.name,120),sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0))}))};
 }
 function showId(v,saved){
   const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');
   if(!v.guesses.length){box.append(el('h4',null,'Not sure'),el('p',null,v.note||'Claude couldn’t match this to a rock, mineral or fossil. Try a closer photo in daylight.'));return}
-  box.append(el('h4',null,saved?'Claude’s top guesses from the photo':'Top guesses'));
+  box.append(el('h4',null,v.tested?'Top guesses after your tests':saved?'Claude’s top guesses from the photo':'Top guesses'));
+  if(v.changed)box.append(el('p',null,v.changed));
   v.guesses.forEach((g,i)=>{
-    const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`));
+    const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`+(v.prev.length?(p=>p?(p.sure===g.sure?' (same)':` (was ${p.sure}%)`):' (new)')(v.prev.find(x=>norm(x.name)===norm(g.name))):'')));
     const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top,bar);
     if(g.why)d.append(el('p',null,g.why));
     const extra=[g.hardness&&'Hardness '+g.hardness+'.',g.tumbling].filter(Boolean).join(' ');if(extra)d.append(el('p','sub2',extra));
@@ -411,11 +421,12 @@ function showId(v,saved){
   if(v.size)box.append(el('p',null,`Size: about ${v.size.replace(/^(about|approx\.?|approximately|~)\s*/i,'')}, judged from the coin.`));
   const rest=100-v.guesses.reduce((a,g)=>a+g.sure,0);
   if(rest>=5)box.append(el('p','sub2',`About ${rest}% chance it’s something else.`));
+  const gone=v.prev.filter(p=>!v.guesses.some(g=>norm(g.name)===norm(p.name)));if(gone.length)box.append(el('p','sub2','No longer in the top three: '+gone.map(p=>p.name).join(', ')+'.'));
   if(v.tests.length){
-    box.append(el('h4','thead',v.tests.length>1?'Tests that tell them apart':'Test that tells them apart'));
+    box.append(el('h4','thead',v.tested?'What would settle it':v.tests.length>1?'Tests that tell them apart':'Test that tells them apart'));
     v.tests.forEach(t=>{const d=el('div','test');d.append(el('p',null,t.do));const ul=el('ul');t.results.forEach(r=>{const li=el('li');li.append(el('b',null,r.name+': '),document.createTextNode(r.expect));ul.append(li)});d.append(ul);box.append(d)});
   }
-  box.append(el('p','sub2','The percentages are Claude’s estimates from a photo. Trust the test over the number.'));
+  box.append(el('p','sub2','The percentages are Claude’s estimates, not measurements. Trust the tests over the number.'));
   if(!saved&&(!$('fName').value.trim()||$('fName').value===edit.auto)){applyId(v,v.guesses[0],true);edit.auto=v.guesses[0].name}
 }
 function applyId(v,g,quiet){
@@ -423,6 +434,59 @@ function applyId(v,g,quiet){
   if(v.color&&!$('fColor').value.trim())$('fColor').value=v.color;
   if(!edit?.id&&v.count>1&&$('fCount').value==='1')$('fCount').value=v.count;
   if(!quiet)$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;
+}
+
+// ---------- walk through the tests ----------
+const TESTS=[
+ {k:'luster',n:'Luster',need:'Just your eyes and a lamp',how:['Dry the rock completely. Water makes everything look glassy.','Find a fresh, clean surface, not a weathered or dirty one.','Tilt it under a lamp and watch how the light bounces off.'],
+  opts:['Metallic, like metal','Glassy, like a window','Waxy, like a candle','Pearly, like the inside of a shell','Silky, with a moving sheen','Greasy or resin-like','Dull or earthy, no shine']},
+ {k:'magnet',n:'Magnet',need:'A strong fridge magnet and some thread',how:['Hang the magnet from the thread so it swings freely.','Bring the rock slowly toward it without touching.','Watch for a swing or a pull. The thread shows weak pulls you would miss by hand.'],
+  opts:['Strong pull, it sticks','Weak pull, it only swings','No pull at all']},
+ {k:'streak',n:'Streak',scratch:true,need:'An unglazed tile (the rough back of a ceramic tile works)',how:['Pick a hidden edge of the rock.','Press firmly and drag it across the tile in one short line.','Look at the color of the powder line, not the color of the rock.','No line, and the tile itself is scratched? The rock is harder than the tile.'],
+  opts:['White or colorless','No streak, it scratched the tile','Black or greenish black','Gray','Red-brown','Yellow-brown','Green','Blue','Another color']},
+ {k:'hardness',n:'Hardness',scratch:true,need:'Your fingernail, a copper penny, a steel knife or nail, and a glass jar',how:['Use a hidden spot. Start soft and stop at the first thing that scratches it: fingernail, then penny, then knife.','Wipe the mark with a damp finger. If it wipes off, it was only metal rubbing onto the rock and does not count.','If the knife does not scratch it, set the glass flat on a table and press an edge of the rock across it. Never hold the glass in your hand.'],
+  opts:['Fingernail scratches it (2.5 or less)','Penny scratches it, fingernail doesn’t (about 3)','Knife scratches it, penny doesn’t (about 3.5 to 5)','Close call with knife or glass (about 5.5)','Knife can’t scratch it, and it scratches glass (6 or more)']}
+];
+const testText=t=>TESTS.filter(x=>t?.[x.k]).map(x=>`${x.n}: ${t[x.k]}`).concat(t?.other?['Also noticed: '+t.other]:[]);
+function cleanTests(t){const o={};for(const k of[...TESTS.map(x=>x.k),'other']){const x=str(t?.[k],200);if(x)o[k]=x}return o}
+let wStep=-1; // -1 summary, 0..3 a test
+function drawWalk(){
+  const box=$('walk');box.className='idbox walk';box.innerHTML='';const t=edit.tests,done=TESTS.filter(x=>t[x.k]).length;
+  const btn=(txt,cls,fn)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b};
+  if(wStep>=0){
+    const x=TESTS[wStep];
+    box.append(el('p','sub2',`Test ${wStep+1} of ${TESTS.length}`),el('h4',null,x.n),el('p',null,'You need: '+x.need+'.'));
+    if(x.scratch)box.append(el('p','care',($('fType').value==='Fossil'?'This one is marked as a fossil, so skip this test. ':'')+'This leaves a mark. Skip it for fossils, arrowheads, polished pieces and nice crystal faces.'));
+    const ol=el('ol');x.how.forEach(h=>ol.append(el('li',null,h)));box.append(ol,el('p',null,'What did you see?'));
+    const o=el('div','opts');x.opts.forEach(v=>{const b=btn(v,'',()=>{t[x.k]=v;next()});b.setAttribute('aria-pressed',t[x.k]===v);o.append(b)});box.append(o);
+    const a=el('div','acts');a.append(btn('Back','',()=>{wStep--;drawWalk()}),btn('Skip this one','',()=>{delete t[x.k];next()}));box.append(a);
+    return;
+  }
+  function next(){wStep=wStep+1<TESTS.length?wStep+1:-1;drawWalk();$('walk').scrollIntoView({block:'start'})}
+  box.append(el('h4',null,'Home tests'));
+  if(!done&&!t.other)box.append(el('p',null,'Luster, magnet, streak and hardness, one step at a time. Then Claude updates its guess. The gentle ones come first.'));
+  else{const dl=el('dl');TESTS.forEach(x=>dl.append(el('dt',null,x.n),el('dd',null,t[x.k]||'Not tested')));box.append(dl)}
+  if(done){const l=el('label','sub2','Anything else you noticed? (optional)');const i=el('input');i.id='wOther';i.maxLength=200;i.placeholder='Glows with a flashlight, feels heavy…';i.value=t.other||'';l.htmlFor='wOther';i.addEventListener('input',()=>{const v=i.value.trim();if(v)t.other=v;else delete t.other});box.append(l,i)}
+  const a=el('div','acts');a.append(btn(done?'Redo tests':'Start the tests',done?'':'pri',()=>{wStep=0;drawWalk();$('walk').scrollIntoView({block:'start'})}));
+  if(done&&sample){const u=btn('Update the guess','pri',()=>updateGuess());u.id='wUpd';a.append(u)}
+  box.append(a);const m=el('div','msg');m.id='wMsg';m.setAttribute('role','status');box.append(m);
+}
+async function updateGuess(){
+  const cur=edit,u=$('wUpd'),say=x=>{const m=$('wMsg');if(m)m.textContent=x};u.disabled=true;say('Claude is weighing your test results…');
+  try{
+    const used=canImg?pickForId():[],images=await Promise.all(used.map(smallBlob)),ctx=readForm(),before=cur.ids?.guesses||[];
+    const extra=`\nThis is a SECOND look, after the collector ran home tests.
+${ctx.name?`Current name in her collection (may be wrong): "${ctx.name}".\n`:''}${before.length?`Earlier guesses: ${before.map(g=>`${g.name} ${g.sure}%`).join('; ')}.`:'There are no earlier guesses.'}
+Test results: ${testText(cur.tests).join('; ')}. Tests not listed were not done, so draw nothing from them.
+${images.length?'':'No photos are attached: go by the name, notes and test results, keep "sure" modest, and do not return empty guesses.\n'}Weigh the results against known properties of each candidate. Drop or replace guesses that the tests rule out, and raise or lower "sure" honestly. Beginners can misread a test (metal rubbed onto a hard rock looks like a scratch; coatings and weathering change streak and luster), so if a result conflicts with the photos or another result, say which test to repeat. In "tests" suggest only what would still separate the remaining guesses, not tests already done. Add one more key to the JSON: "changed":"1-3 plain sentences: which results moved the guess and how, or why it stayed the same".`;
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:'default'}));
+    if(edit!==cur)return;
+    if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
+    v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;
+    cur.ids=v;showId(v);say('');$('idbox').scrollIntoView({block:'start'});
+    const top=v.guesses[0].name;$('idMsg').textContent=$('fName').value===top?'Guess updated. Tap Save to keep it.':`Top guess is now ${top}. Tap “Use this ID” if you agree, then Save.`;
+  }catch(err){if(edit===cur)say(err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude was not allowed to help here.':'Couldn’t update the guess. Your results are still here, so try again.')}
+  finally{u.disabled=false}
 }
 
 // ---------- save ----------
@@ -462,12 +526,13 @@ async function doSave(o,mergeInto){
       const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],photoKinds:{...kindsOf(m),...photoKinds},updated:Date.now()};
       for(const k of['color','where','date','stored'])if(!m[k]&&o[k])upd[k]=o[k];
       if(!m.ids&&edit.ids)upd.ids=edit.ids;
+      if(!m.testResults&&testText(edit.tests).length)upd.testResults=edit.tests;
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
       await db.doc('rocks/'+m.id).update(upd);
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;
+      const keep={};if(old)for(const k of['guide','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
       await db.doc('rocks/'+id).set({...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()});
       const renamed=old&&norm(old.name)!==norm(o.name);
       if(!old||!old.guide||renamed)queueGuide({...o,id});
@@ -653,6 +718,7 @@ async function mergeGroup(g,keepId){
   if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
   if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
   if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
+  if(!keep.testResults){const x=others.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
   const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
   await db.doc('rocks/'+keep.id).update(upd);
   for(const r of others)await db.doc('rocks/'+r.id).delete();
@@ -680,11 +746,11 @@ $('expCopy').addEventListener('click',async()=>{
 // ---------- keep an unsaved form across page updates ----------
 let restore=null;
 const hot=window.claude?.hot;
-try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null}:{})}catch{}
+try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null,tests:edit.tests}:{})}catch{}
 function applyRestore(){
   if(!restore)return;const d=restore;
   if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else openSheet(null);
-  fill(d.f||{});if(d.ids){edit.ids=cleanIds(d.ids);showId(edit.ids,true)}restore=null;
+  fill(d.f||{});if(d.tests){edit.tests=cleanTests(d.tests);drawWalk()}if(d.ids){edit.ids=cleanIds(d.ids);showId(edit.ids,true)}restore=null;
 }
 try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 
