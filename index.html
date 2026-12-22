@@ -150,6 +150,9 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .guide h4{margin:14px 0 4px;font-size:16px;font-weight:700}
 .guide ul{margin:4px 0 0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
 .guide .sub{font-size:13px;color:var(--mute)}
+.guide p.ft{margin:2px 0 0;font-size:16px}
+.guide p.why{margin:4px 0 0;font-size:14px;border-left:3px solid var(--acc);padding-left:9px}
+.guide h4 .verdict{white-space:nowrap}
 .verdict{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .v-Yes{background:var(--ok)}.v-Careful{background:var(--yel)}.v-No{background:light-dark(#fbd9d6,#5a2320)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -183,6 +186,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="msg" id="idMsg"></div>
     <div class="idbox hidden" id="idbox"></div>
     <div class="idbox" id="walk"></div>
+    <div class="guide hidden" id="fcard"></div>
     <div class="guide hidden" id="guide"></div>
 
     <div class="grid" style="margin-top:12px">
@@ -296,7 +300,7 @@ function openSheet(r){
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
-  drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;drawWalk();
+  drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;drawWalk();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
   $('save').disabled=false;
 }
@@ -532,9 +536,10 @@ async function doSave(o,mergeInto){
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
+      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
       await db.doc('rocks/'+id).set({...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()});
       const renamed=old&&norm(old.name)!==norm(o.name);
+      if(!old||!old.facts||renamed)queueFacts({...o,id,ids:keep.ids});
       if(!old||!old.guide||renamed)queueGuide({...o,id});
     }
     closeSheet();
@@ -578,7 +583,7 @@ $('multiFile').addEventListener('change',async e=>{
       }else{
         const id=uid();
         await db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),created:Date.now(),updated:Date.now()});
-        if(name!=='Not sure')queueGuide({id,name,type,notes});
+        if(name!=='Not sure'){queueFacts({id,name,type,notes,color:v.color,where:DEFAULT_WHERE,ids:v});queueGuide({id,name,type,notes})}
         d.textContent=`Photo ${i+1}: ${name} × ${count}.${say?` Guesses: ${say}. Open it for the test.`:''}`;
       }
       added++;
@@ -666,6 +671,55 @@ function queueGuide(r,manual){
   });
 }
 
+// ---------- fact card ----------
+const FACT_ROWS=[['made','What it’s made of'],['forms','How it forms'],['found','Where it’s usually found'],['age','How old it is'],['critter','What it was in life']];
+function drawFacts(r){
+  const box=$('fcard');box.innerHTML='';
+  if(!r){box.classList.add('hidden');return}
+  box.classList.remove('hidden');const f=r.facts;
+  box.append(el('h3',null,'Fact card'));
+  if(!f)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then Claude can fill in the card.':'No fact card yet. Tap the button below and Claude will look it up.'));
+  else{
+    if(f.forName&&norm(f.forName)!==norm(r.name))box.append(el('p','why',`This card was written for “${f.forName}”. Tap the button below to redo it for the new name.`));
+    if(f.idu){const h=el('h4',null,'What it is');h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','why',f.idu))}
+    for(const[k,t]of FACT_ROWS){const x=f[k];if(!x?.t)continue;const h=el('h4',null,t);if(x.u)h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','ft',x.t));if(x.u)box.append(el('p','why',x.u))}
+    if(f.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(f.sources));box.append(d)}
+    box.append(el('p','sub',`Filled in ${f.updated||''}${f.by?' · '+f.by:''}`));
+  }
+  if(sample&&r.name!=='Not sure'){const b=el('button',null,f?'Look the facts up again':'Fill in the fact card');b.type='button';b.id='fBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is looking it up…';queueFacts(r)});box.append(b)}
+}
+function factPrompt(r){
+  const g=(r.ids?.guesses||[]).map(x=>`${x.name} ${x.sure}%`).join(', ');const t=testText(cleanTests(r.testResults));
+  return `You are a careful geologist and paleontologist writing a fact card for a hobby rockhound.
+Fact card for: "${r.name}" (type: ${r.type||'unknown'}). Color: "${String(r.color||'').slice(0,200)}". Where she got it: "${String(r.where||'').slice(0,200)}". Her notes: "${String(r.notes||'').slice(0,500)}".${g?` Photo guesses: ${g}.`:''}${t.length?` Home tests: ${[].concat(t).join('; ')}.`:''}
+Search the web for reliable sources (museums, geological surveys, universities) before answering.
+Reply with JSON only, exactly this shape:
+{"idu":"if the identification itself is uncertain, one sentence saying so, else empty","made":{"t":"what it is made of","u":""},"forms":{"t":"how it forms","u":""},"found":{"t":"where this kind is usually found","u":""},"age":{"t":"","u":""},"critter":{"t":"","u":""},"sources":[{"t":"page title","u":"https://..."}]}
+Rules: "t" is one to three short, plain sentences. "u" is empty when the fact is well established for this specimen; otherwise it is one short sentence saying what you are unsure about and why. Anything that depends on an uncertain identification, or that you could not find a source for, must have "u". Fill in "age" and "critter" only for fossils (for petrified wood, say what kind of plant it was); leave their "t" empty for rocks and minerals. A stone from a gem-mining bucket was brought in from elsewhere, so its real source and exact age are unknown: say so in "u" for a fossil's age. Never invent a URL; only list pages from your search results.`;
+}
+function cleanFacts(v,name){
+  if(!v||typeof v!=='object')throw new Error('empty');
+  const c=x=>{const t=String(x?.t||'').trim().slice(0,600);return t?{t,u:String(x?.u||'').trim().slice(0,300)}:null};
+  const f={forName:name,idu:String(v.idu||'').trim().slice(0,300)};
+  for(const[k]of FACT_ROWS){const x=c(v[k]);if(x)f[k]=x}
+  if(!f.made&&!f.forms&&!f.found)throw new Error('empty');
+  f.sources=(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u)}));
+  f.updated=today();f.by=canSearch&&f.sources.length?'Claude, from web search':'Claude, general knowledge (no web source)';
+  return f;
+}
+function queueFacts(r){
+  if(!sample||!db||!r.name||r.name==='Not sure')return;
+  gChain=gChain.then(async()=>{
+    toast(`Filling in the fact card for ${r.name}…`);
+    const show=f=>{if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id)||r;drawFacts(f?{...cur,facts:f}:cur)}};
+    try{
+      const f=cleanFacts(await sample.json(factPrompt(r),{modelTier:'default',webSearch:canSearch}),r.name);
+      await db.doc('rocks/'+r.id).update({facts:f});
+      toast(`Fact card added for ${r.name}.`,4000);show(f);
+    }catch(err){toast(err?.code==='rate_limited'?'Claude is busy. Try the fact card again in a minute.':`Couldn’t fill in the fact card for ${r.name}. Open it and tap the button to retry.`,6000);show()}
+  });
+}
+
 // ---------- duplicates: find and merge ----------
 const HEDGE=new Set(['likely','possible','possibly','probably','maybe','pale','the','a','an','raw','piece','pieces','specimen','specimens','chunk','chunks','small','large','big','little']);
 function kindKey(name){
@@ -716,6 +770,7 @@ async function mergeGroup(g,keepId){
   upd.notes=[...new Set(notes)].join('\n');
   for(const k of['color','where','date','stored'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
   if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
+  if(!keep.facts){const fa=others.find(r=>r.facts)?.facts;if(fa)upd.facts=fa}
   if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
   if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
   if(!keep.testResults){const x=others.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
