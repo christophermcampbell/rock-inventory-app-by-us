@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rock Inventory App by Us</title>
+<meta name="claude:search" content="A phone-friendly rock, mineral and fossil collection tracker. Snap or pick photos of a specimen, have Claude identify it, then save it with count, stage, color, where and when it was found, storage spot and notes. Matching specimens merge into one row with a running count, possible duplicates are flagged for a one-tap merge, and the whole collection exports as a CSV. Each specimen also gets a care and shaping guide looked up online: cleaning, rotary-tool steps and bits, what to tumble it with, videos and photos of similar specimens. Like a rockhound's field notebook or a specimen catalog app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141118);--ink:light-dark(#1c1820,#f1edf5);--mute:light-dark(#6b6472,#a79fb0);--band:light-dark(#3b2557,#2a1a40);--band-ink:#f6f0ff;--acc:#e07a2e;--acc-ink:#1c1208;--card:light-dark(#f6f3f8,#1f1a26);--line:light-dark(#e4dee9,#2f2838);--rock:light-dark(#e6e3e8,#3a3640);--min:light-dark(#e7dcf7,#3e2d5c);--fos:light-dark(#fbe2cc,#5a3418);--ok:light-dark(#d9f0de,#1f4529);--blue:light-dark(#dce8fb,#1f3456);--yel:light-dark(#fbf0c9,#4d4116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--band-ink);padding:calc(20px + env(safe-area-inset-top)) 0 22px}
+header h1{font-size:34px;line-height:1.05;font-weight:800;margin:0 0 4px}
+header p{margin:0;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:rgba(255,255,255,.09);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;opacity:.8}
+.add{width:100%;min-height:56px;font-size:18px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label.multi{position:relative;display:grid;place-items:center;border-radius:12px;border:2px solid rgba(255,255,255,.5);font-weight:700;cursor:pointer;text-align:center;padding:4px}
+label.multi:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+label.multi input{position:absolute;opacity:0;width:1px;height:1px}
+.hint{font-size:13px;margin-top:8px!important}
+.batch{margin-top:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font-size:14px}
+.batch div{padding:3px 0;overflow-wrap:anywhere}
+</style>
+<header>
+  <div class="wrap">
+    <h1>My rock collection</h1>
+    <p>Snap a photo, let Claude identify it, keep count.</p>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">–</b><span>Total pieces</span></div>
+      <div class="stat"><b id="sKinds">–</b><span>Kinds</span></div>
+      <div class="stat"><b id="sFossil">–</b><span>Fossils</span></div>
+    </div>
+    <div class="addrow">
+      <button class="pri add" id="addBtn">＋ Add a rock</button>
+      <label class="add multi" id="multiLabel">📷 Add many photos<input type="file" id="multiFile" accept="image/*" multiple></label>
+    </div>
+    <p class="hint">“Add many” makes one entry per photo. Claude identifies each and counts the pieces.</p>
+    <div id="batch" class="batch hidden"></div>
+    <a class="showcase" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a>
+  </div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+#q{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;border-radius:999px;padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.bar button{min-height:36px;font-size:14px}
+</style>
+<div class="tools">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search name, color, place, notes…" aria-label="Search">
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<style>
+#list{display:grid;gap:10px;padding-bottom:40px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px;border:1px solid var(--line)}
+.thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--rock);display:grid;place-items:center;color:var(--mute);font-size:26px;border:0;padding:0;min-height:0}
+.item h3{margin:0;font-size:17px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--rock)}
+.pill.Mineral{background:var(--min)}.pill.Fossil{background:var(--fos)}
+.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
+.cnt{display:grid;justify-items:center;gap:2px}
+.cnt b{font-size:22px;font-weight:800;line-height:1}
+.cnt div{display:flex;gap:4px}
+.cnt button{width:40px;min-height:40px;padding:0;font-size:20px;border-radius:10px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+</style>
+<main class="wrap">
+  <div class="bar"><span id="shown">Loading your collection…</span><button type="button" id="csvBtn" class="pri hidden">Export my collection</button></div>
+  <button type="button" class="dupBtn hidden" id="dupBtn"></button>
+  <div id="list"></div>
+  <div class="empty hidden" id="empty">No rocks match yet. Tap <b>Add a rock</b> to start.</div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,6,16,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:24px;margin:0 0 12px;font-weight:800}
+.photos{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.ph{position:relative;flex:none}
+.ph img{width:110px;height:110px;object-fit:cover;border-radius:14px;display:block}
+.ph button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;border:0}
+label.btn{position:relative;flex:none;width:110px;height:110px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:14px;color:var(--mute);cursor:pointer;padding:8px}
+label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.idbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.idbox h4{margin:0;font-size:20px}
+.idbox p{margin:6px 0 0;font-size:15px}
+.alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alts button{min-height:34px;font-size:13px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+.f label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px}
+.f textarea{min-height:80px;resize:vertical}
+.step{display:flex;gap:6px}.step input{text-align:center}.step button{flex:none;width:44px;padding:0;font-size:20px}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.acts button{flex:1}
+.warn{background:light-dark(#fff1e4,#3a2310);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:12px}
+.warn .acts{margin-top:10px}
+.msg{font-size:14px;color:var(--mute);margin-top:8px}
+.danger{color:light-dark(#b3261e,#ff8a80)}
+.guide{margin:14px 0 4px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
+.guide h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.guide h4{margin:14px 0 4px;font-size:16px;font-weight:700}
+.guide ul{margin:4px 0 0;padding-left:20px}.guide li{margin:3px 0;font-size:15px}
+.guide .sub{font-size:13px;color:var(--mute)}
+.verdict{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.v-Yes{background:var(--ok)}.v-Careful{background:var(--yel)}.v-No{background:light-dark(#fbd9d6,#5a2320)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--ok)}
+.tags.no span{background:light-dark(#fbd9d6,#5a2320)}
+.links{display:grid;gap:6px;margin-top:6px}
+.links a{display:block;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;text-decoration:none;font-size:15px}
+.links a b{display:block}.links a span{font-size:13px;color:var(--mute)}
+.guide details{margin-top:10px}.guide summary{cursor:pointer;font-weight:700;min-height:32px}
+#gBtn{width:100%;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
+.dupBtn{width:100%;margin-bottom:10px;background:light-dark(#fff1e4,#3a2310);border-color:var(--acc);font-weight:700;text-align:left}
+.dgroup{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;background:var(--card)}
+.dopt{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-radius:12px;cursor:pointer}
+.dopt input{width:22px;height:22px;accent-color:var(--acc)}
+.dopt img,.dopt .ph0{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center}
+.dopt b{display:block;overflow-wrap:anywhere}.dopt span{font-size:13px;color:var(--mute)}
+.dgroup .acts{margin-top:8px}
+.showcase{display:inline-block;margin-top:10px;color:var(--band-ink);font-size:14px}
+</style>
+<div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <form class="sheet" id="form" novalidate>
+    <h2 id="sheetTitle">Add a rock</h2>
+    <p class="msg" style="margin-top:-6px">Photos here should all show the same rock or the same kind of rock.</p>
+    <div class="photos" id="photos">
+      <label class="btn" id="photoLabel">📷<br>Take or add photos<input type="file" id="file" accept="image/*" multiple></label>
+    </div>
+    <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
+    <div class="msg" id="idMsg"></div>
+    <div class="idbox hidden" id="idbox"></div>
+    <div class="guide hidden" id="guide"></div>
+
+    <div class="grid" style="margin-top:12px">
+      <div class="f full"><label for="fName">Rock / mineral / fossil</label><input id="fName" autocomplete="off" placeholder="e.g. Banded agate"></div>
+      <div class="f"><label for="fType">Type</label><select id="fType"><option>Rock</option><option>Mineral / crystal</option><option>Fossil</option></select></div>
+      <div class="f"><label for="fCount">Count</label><div class="step"><button type="button" id="minus" aria-label="Fewer">−</button><input id="fCount" type="number" inputmode="numeric" min="1" value="1"><button type="button" id="plus" aria-label="More">＋</button></div></div>
+      <div class="f"><label for="fStage">Stage</label><select id="fStage"><option>Raw</option><option>In tumbler</option><option>Sanded / shaped</option><option>Polished</option></select></div>
+      <div class="f"><label for="fColor">Color</label><input id="fColor" autocomplete="off"></div>
+      <div class="f"><label for="fWhere">Where found</label><input id="fWhere" autocomplete="off"></div>
+      <div class="f"><label for="fDate">Date found</label><input id="fDate" type="date"></div>
+      <div class="f full"><label for="fStored">Stored in</label><input id="fStored" autocomplete="off" placeholder="Box, drawer, shelf…"></div>
+      <div class="f full"><label for="fNotes">Notes</label><textarea id="fNotes"></textarea></div>
+    </div>
+
+    <div class="warn hidden" id="merge"></div>
+    <div class="acts">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="pri" id="save">Save</button>
+    </div>
+    <div class="acts hidden" id="delRow"><button type="button" class="danger" id="del">Delete this rock</button></div>
+    <div class="warn hidden" id="delConfirm">This removes the rock and its photos from your collection.<div class="acts"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Yes, delete</button></div></div>
+    <div class="msg" id="saveMsg"></div>
+  </form>
+</div>
+<div class="ov hidden" id="dupOv" role="dialog" aria-modal="true" aria-labelledby="dupTitle">
+  <div class="sheet">
+    <h2 id="dupTitle">Possible duplicates</h2>
+    <p class="msg" style="margin-top:-6px">Pick which entry's name and details to keep. Merging adds the counts together, keeps every photo and note, and removes the other entry.</p>
+    <div id="dupList"></div>
+    <div class="acts"><button type="button" id="dupClose">Done</button></div>
+  </div>
+</div>
+<div class="ov hidden" id="expOv" role="dialog" aria-modal="true" aria-labelledby="expTitle">
+  <div class="sheet">
+    <h2 id="expTitle">Export my collection</h2>
+    <p class="msg" style="margin-top:-6px">File downloads aren’t available in this view. Copy the text below, paste it into a text file and save it as <b>rock-inventory.csv</b>. It opens in Excel, Numbers or Google Sheets.</p>
+    <div class="f"><label for="expText">Your collection as CSV</label><textarea id="expText" readonly style="min-height:220px"></textarea></div>
+    <div class="msg" id="expMsg" role="status"></div>
+    <div class="acts"><button type="button" id="expClose">Done</button><button type="button" class="pri" id="expCopy">Copy all</button></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEFAULT_WHERE='Salted mine (gem-mining bucket)';
+const TYPES=['Rock','Mineral / crystal','Fossil'];
+const STAGES=['Raw','In tumbler','Sanded / shaped','Polished'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+
+let db=null,assets=null,sample=null,downloads=null,canImg=false;
+let rocks=[],filter='All',query='';
+let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
+let pendingMerge=null;
+
+// ---------- list ----------
+const chips=$('chips');
+chips.innerHTML=['All',...TYPES,...STAGES].map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('q').addEventListener('input',e=>{query=norm(e.target.value);render()});
+
+function photoUrl(p){return p.url||('/_blob/'+p.id)}
+function render(){
+  const tot=rocks.reduce((a,r)=>a+(+r.count||0),0);
+  $('sTotal').textContent=tot;
+  $('sKinds').textContent=new Set(rocks.map(r=>norm(r.name))).size;
+  $('sFossil').textContent=rocks.filter(r=>r.type==='Fossil').reduce((a,r)=>a+(+r.count||0),0);
+  let rs=rocks.filter(r=>filter==='All'||r.type===filter||r.stage===filter);
+  if(query)rs=rs.filter(r=>norm([r.name,r.color,r.where,r.stored,r.notes,r.type,r.stage].join(' ')).includes(query));
+  rs.sort((a,b)=>norm(a.name).localeCompare(norm(b.name)));
+  $('shown').textContent=rs.length+(rs.length===1?' entry':' entries')+(filter!=='All'||query?' shown':'');
+  if(db)drawDupBtn();
+  $('empty').classList.toggle('hidden',rs.length>0);
+  $('list').innerHTML=rs.map(r=>{
+    const p=(r.photos||[])[0];
+    const img=p?`<img class="thumb" src="${esc('/_blob/'+p)}" alt="">`:`<span class="thumb">🪨</span>`;
+    const meta=[r.color,r.where,r.stored&&('in '+r.stored)].filter(Boolean).join(' · ');
+    return `<div class="item" data-id="${esc(r.id)}">
+      <button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button>
+      <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
+        <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span></div></div>
+      <div class="cnt"><b>${esc(r.count||0)}</b><div><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div></div>
+    </div>`}).join('');
+}
+$('list').addEventListener('click',async e=>{
+  const it=e.target.closest('.item');if(!it)return;
+  const r=rocks.find(x=>x.id===it.dataset.id);if(!r)return;
+  const d=e.target.closest('[data-d]');
+  if(d){const n=Math.max(0,(+r.count||0)+(+d.dataset.d));r.count=n;render();
+    try{await db.doc('rocks/'+r.id).update({count:n,updated:Date.now()})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
+    return}
+  if(e.target.closest('[data-open]'))openSheet(r);
+});
+
+// ---------- sheet ----------
+const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',notes:'fNotes'};
+function fill(o){for(const k in F)$(F[k]).value=o[k]??''}
+function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);return o}
+function openSheet(r){
+  edit={id:r?r.id:null,photos:(r?.photos||[]).map(id=>({id}))};
+  $('sheetTitle').textContent=r?'Edit rock':'Add a rock';
+  fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
+  $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
+  $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
+  $('delRow').classList.toggle('hidden',!r);
+  drawGuide(r);
+  drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
+  $('save').disabled=false;
+}
+function closeSheet(){
+  edit?.photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url));
+  edit=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
+}
+$('addBtn').addEventListener('click',()=>openSheet(null));
+$('cancel').addEventListener('click',closeSheet);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
+$('minus').addEventListener('click',()=>{$('fCount').value=Math.max(1,(parseInt($('fCount').value)||1)-1)});
+$('plus').addEventListener('click',()=>{$('fCount').value=(parseInt($('fCount').value)||0)+1});
+
+function drawPhotos(){
+  const box=$('photos'),lab=$('photoLabel');
+  box.querySelectorAll('.ph').forEach(n=>n.remove());
+  edit.photos.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='ph';
+    const im=document.createElement('img');im.src=photoUrl(p);im.alt='Rock photo '+(i+1);
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove photo '+(i+1));
+    b.addEventListener('click',()=>{const[x]=edit.photos.splice(i,1);x.url&&URL.revokeObjectURL(x.url);drawPhotos()});
+    d.append(im,b);box.insertBefore(d,lab);
+  });
+  $('photoLabel').classList.toggle('hidden',!assets&&!canImg);
+}
+function shrink(file,max,q){
+  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');
+      c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/jpeg',q)};
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u});
+}
+$('file').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  for(const f of files){
+    try{const blob=await shrink(f,1600,.85),small=await shrink(f,1024,.8);edit.photos.push({blob,small,url:URL.createObjectURL(blob)})}
+    catch{$('idMsg').textContent='One photo could not be read. Try a JPEG or PNG.'}
+  }
+  drawPhotos();
+  if(files.length&&!$('fName').value.trim()&&sample&&canImg)identify();
+});
+
+// ---------- identify ----------
+$('idBtn').addEventListener('click',identify);
+async function smallBlob(p){if(p.small)return p.small;const r=await fetch(photoUrl(p));return shrink(await r.blob(),1024,.8)}
+async function identify(){
+  if(!sample||!canImg){$('idMsg').textContent='Photo identification is not available here.';return}
+  if(!edit.photos.length){$('idMsg').textContent='Add a photo first, then tap Identify.';$('file').click();return}
+  $('idBtn').disabled=true;$('idMsg').textContent='Claude is looking at your rock…';$('idbox').classList.add('hidden');
+  try{
+    const images=await Promise.all(edit.photos.slice(0,3).map(smallBlob));
+    const ctx=readForm();
+    const v=await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen'),{images,modelTier:'default'});
+    showId(v||{});
+    $('idMsg').textContent='';
+  }catch(err){
+    $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
+  }finally{$('idBtn').disabled=false}
+}
+function idPrompt(ctx,what){
+  return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
+Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".
+Reply with JSON only, exactly this shape:
+{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","count":number of separate pieces of this kind clearly visible (not reflections),"confidence":"high" or "medium" or "low","color":"short color description","why":"1-2 sentences on the visible features that point to this ID","alternatives":["up to 3 other likely IDs"],"hardness":"Mohs hardness or range, or empty","tumbling":"one sentence: does it tumble/polish well and any care tips","check":"one sentence: an easy at-home test to confirm the ID"}
+If the photo does not show a rock, mineral or fossil, use name "Not sure" and explain in why.`;
+}
+function showId(v){
+  const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');
+  const h=document.createElement('h4');h.textContent=(v.name||'Not sure')+(v.confidence?` · ${v.confidence} confidence`:'');box.append(h);
+  for(const[k,l]of[['why',''],['hardness','Hardness: '],['tumbling','Tumbling: '],['check','Check it: ']]){if(!v[k])continue;const p=document.createElement('p');p.textContent=l+v[k];box.append(p)}
+  const row=document.createElement('div');row.className='alts';
+  const use=document.createElement('button');use.type='button';use.className='pri';use.textContent='Use this ID';
+  use.addEventListener('click',()=>applyId(v,v.name));row.append(use);
+  (Array.isArray(v.alternatives)?v.alternatives:[]).slice(0,3).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent='Or: '+a;b.addEventListener('click',()=>applyId(v,a));row.append(b)});
+  box.append(row);
+  if(!$('fName').value.trim()&&v.name&&v.name!=='Not sure')applyId(v,v.name,true);
+}
+function applyId(v,name,quiet){
+  $('fName').value=name||'';
+  if(TYPES.includes(v.type))$('fType').value=v.type;
+  if(v.color&&!$('fColor').value.trim())$('fColor').value=v.color;
+  const n=parseInt(v.count);if(!edit?.id&&n>1&&$('fCount').value==='1')$('fCount').value=n;
+  if(!quiet)$('idMsg').textContent='Filled in from Claude’s ID. Change anything you like.';
+}
+
+// ---------- save ----------
+async function uploadNew(){
+  const ids=[];
+  for(const p of edit.photos){
+    if(p.id){ids.push(p.id);continue}
+    if(!assets)throw new Error('no-assets');
+    const r=await assets.upload(p.blob);p.id=r.id;ids.push(r.id);
+  }
+  return ids;
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const o=readForm();
+  if(!o.name){$('saveMsg').textContent='Give it a name (or tap Identify with Claude).';$('fName').focus();return}
+  if(!db){$('saveMsg').textContent='Saving is not available right now.';return}
+  if(!edit.id&&!pendingMerge){
+    const m=rocks.find(r=>sameKind(r.name,o.name)&&r.stage===o.stage)||rocks.find(r=>sameKind(r.name,o.name));
+    if(m){pendingMerge=m;const w=$('merge');w.innerHTML='';w.classList.remove('hidden');
+      const t=document.createElement('div');t.textContent=`This looks like ${m.name} (${m.stage||'Raw'}) × ${m.count}, which you already have. Add these ${o.count} to it so it shows ${(+m.count||0)+o.count}?`;
+      const a=document.createElement('div');a.className='acts';
+      const y=document.createElement('button');y.type='button';y.className='pri';y.textContent='Add to it';y.addEventListener('click',()=>doSave(o,m));
+      const n=document.createElement('button');n.type='button';n.textContent='Keep separate';n.addEventListener('click',()=>doSave(o,null));
+      a.append(n,y);w.append(t,a);w.scrollIntoView({block:'nearest'});return}
+  }
+  doSave(o,null);
+});
+async function doSave(o,mergeInto){
+  $('save').disabled=true;$('saveMsg').textContent='Saving…';
+  try{
+    const photos=await uploadNew();
+    if(mergeInto){
+      const m=mergeInto;
+      const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],updated:Date.now()};
+      for(const k of['color','where','date','stored'])if(!m[k]&&o[k])upd[k]=o[k];
+      if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
+      await db.doc('rocks/'+m.id).update(upd);
+    }else{
+      const id=edit.id||uid();
+      const old=rocks.find(r=>r.id===id);
+      const keep={};if(old)for(const k of['guide','sheet','notDup'])if(old[k]!=null)keep[k]=old[k];
+      await db.doc('rocks/'+id).set({...o,...keep,id,photos,created:old?.created||Date.now(),updated:Date.now()});
+      const renamed=old&&norm(old.name)!==norm(o.name);
+      if(!old||!old.guide||renamed)queueGuide({...o,id});
+    }
+    closeSheet();
+  }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Check your connection and try again.';$('save').disabled=false}
+}
+$('del').addEventListener('click',()=>{$('delConfirm').classList.remove('hidden');$('delConfirm').scrollIntoView({block:'nearest'})});
+$('delNo').addEventListener('click',()=>$('delConfirm').classList.add('hidden'));
+$('delYes').addEventListener('click',async()=>{
+  const id=edit?.id;if(!id)return;const r=rocks.find(x=>x.id===id);
+  try{await db.doc('rocks/'+id).delete();
+    if(assets)for(const p of(r?.photos||[])){try{Promise.resolve(assets.delete(p)).catch(()=>{})}catch{}}
+    closeSheet()}catch{$('saveMsg').textContent='Could not delete. Try again.'}
+});
+
+// ---------- add many: one entry per photo ----------
+let busy=false;
+$('multiFile').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  if(!files.length||busy)return;
+  const box=$('batch');box.classList.remove('hidden');box.textContent='';
+  const line=t=>{const d=document.createElement('div');d.textContent=t;box.append(d);return d};
+  if(!db||!assets||!sample||!canImg){line('Adding many needs Claude and photo storage, which aren’t available here.');return}
+  busy=true;$('multiLabel').style.opacity=.5;
+  let added=0;
+  for(let i=0;i<files.length;i++){
+    const d=line(`Photo ${i+1} of ${files.length}: looking…`);
+    try{
+      const blob=await shrink(files[i],1600,.85),small=await shrink(files[i],1024,.8);
+      const v=await sample.json(idPrompt({},'one kind of rock, mineral or fossil, possibly several pieces of it'),{images:[small],modelTier:'default'})||{};
+      const name=String(v.name||'Not sure').slice(0,120);
+      const type=TYPES.includes(v.type)?v.type:'Rock';
+      const count=Math.max(1,Math.min(999,parseInt(v.count)||1));
+      const up=await assets.upload(blob);
+      const notes=[v.why,v.tumbling].filter(Boolean).join(' ').slice(0,600);
+      const m=rocks.find(r=>norm(r.name)===norm(name)&&(r.stage||'Raw')==='Raw');
+      if(m&&name!=='Not sure'){
+        await db.doc('rocks/'+m.id).update({count:(+m.count||0)+count,photos:[...(m.photos||[]),up.id],updated:Date.now()});
+        d.textContent=`Photo ${i+1}: ${name} — added ${count} to your existing ${m.name}.`;
+      }else{
+        const id=uid();
+        await db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:String(v.color||'').slice(0,120),where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],created:Date.now(),updated:Date.now()});
+        if(name!=='Not sure')queueGuide({id,name,type,notes});
+        d.textContent=`Photo ${i+1}: ${name} × ${count}${v.confidence?` (${v.confidence} confidence)`:''}.`;
+      }
+      added++;
+    }catch(err){d.textContent=`Photo ${i+1}: couldn’t add it${err?.code==='rate_limited'?' (Claude is busy, try again in a minute)':''}.`}
+  }
+  line(`Done: ${added} of ${files.length} added. Tap any rock to check the name and count.`);
+  busy=false;$('multiLabel').style.opacity='';
+});
+
+// ---------- care & shaping guide ----------
+const ROTARY_KIT=['Shaping: 1/8" shank diamond burrs (ball, cylinder, flame), about 80–150 grit; a diamond cutoff wheel for trimming',
+ 'Smoothing: finer diamond burrs (about 400 grit), sanding drums or discs worked up to 1000+ grit',
+ 'Pre-polish: rubber or silicone polishing bits with diamond or silicon carbide, coarse to fine',
+ 'Polish: felt wheel with cerium oxide (quartz, agate, jasper, petrified wood) or another polishing compound',
+ 'Always keep the stone wet (drip, spray or dip), use a light touch and low to medium speed: pressing hard burns out diamond bits',
+ 'Wear safety glasses and a dust mask: rock dust from quartz-family stones is silica',
+ 'Diamond bits are for stone, glass and ceramic; keep them off metal'];
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const simLinks=q=>q?[{t:'Photos on Wikimedia Commons',u:'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search='+encodeURIComponent(q)},{t:'Google Images',u:'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)}]:[];
+let canSearch=false;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function list(arr){const ul=el('ul');(arr||[]).forEach(t=>ul.append(el('li',null,t)));return ul}
+function linkList(arr){const d=el('div','links');(arr||[]).forEach(x=>{const u=safeUrl(x.u);if(!u)return;const a=el('a');a.href=u;a.target='_blank';a.rel='noopener';a.append(el('b',null,x.t||u));if(x.n)a.append(el('span',null,x.n));d.append(a)});return d}
+function drawGuide(r){
+  const box=$('guide');box.innerHTML='';
+  if(!r){box.classList.add('hidden');return}
+  box.classList.remove('hidden');
+  const g=r.guide;
+  box.append(el('h3',null,'Care & shaping guide'));
+  if(!g){box.append(el('p','sub','No guide yet. Tap the button below and Claude will look it up online.'))}
+  else{
+    box.append(el('p','sub',`Looked up ${g.updated||''}${g.by?' · '+g.by:''}`));
+    const sec=(t,arr)=>{if(arr&&arr.length){box.append(el('h4',null,t),list(arr))}};
+    sec('Care and storage',g.care);sec('Cleaning',g.cleaning);sec('Avoid',g.avoid);
+    if(g.rotary){const h=el('h4',null,'Shaping and polishing with your rotary tool');const v=el('span','verdict v-'+(['Yes','Careful','No'].includes(g.rotary.verdict)?g.rotary.verdict:'Careful'),g.rotary.verdict==='Yes'?'Good to go':g.rotary.verdict==='No'?'Not recommended':'Careful');h.append(v);box.append(h,list(g.rotary.steps));
+      if(g.rotary.bits?.length){box.append(el('h4',null,'Best bits for this one'),list(g.rotary.bits))}}
+    const h=el('h4',null,'Tumbling');if(g.tumbleVerdict)h.append(el('span','verdict v-'+(/never|don|wait/i.test(g.tumbleVerdict)?'No':/only|care/i.test(g.tumbleVerdict)?'Careful':'Yes'),g.tumbleVerdict));box.append(h);
+    if(g.tumbleWith?.length){box.append(el('div','sub','Tumble with:'));const t=el('div','tags');g.tumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
+    if(g.dontTumbleWith?.length){box.append(el('div','sub','Keep out of the barrel with:'));const t=el('div','tags no');g.dontTumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
+    if(g.tumbleNote)box.append(el('p','sub',g.tumbleNote));
+    if(g.videos?.length){box.append(el('h4',null,'Videos'),linkList(g.videos))}
+    const sim=g.similar?.length?g.similar:simLinks(g.similarQuery||r.name);
+    box.append(el('h4',null,'Photos of others like yours'),linkList(sim));
+    if(g.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(g.sources));box.append(d)}
+  }
+  const kit=el('details');kit.append(el('summary',null,'Rotary tool kit for stones (general)'),list(ROTARY_KIT));box.append(kit);
+  if(sample){const b=el('button',null,g?'Look it up again online':'Look up the care guide online');b.type='button';b.id='gBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is searching the web…';queueGuide(r,true)});box.append(b)}
+}
+function guidePrompt(r){
+  const mine=[...new Set(rocks.map(x=>x.name).filter(Boolean))].slice(0,80).join('; ');
+  return `You are a careful expert in rocks, minerals, fossils and lapidary work, helping a hobby rockhound. Her favorite way to shape and polish is a rotary tool (Dremel); she also has a rotary tumbler.
+Specimen: "${r.name}" (type: ${r.type||'unknown'}). Her notes: "${String(r.notes||'').slice(0,500)}".
+Her collection includes: ${mine}.
+Search the web for current, reliable advice (museums, geological surveys, established lapidary and fossil-collecting sources) and for real YouTube videos showing how to clean this kind of specimen and how to shape or polish this material with a rotary tool.
+Reply with JSON only, exactly this shape:
+{"care":["storage and display advice"],"cleaning":["step-by-step safe cleaning, especially for fossils"],"avoid":["things that damage it"],"rotary":{"verdict":"Yes" or "Careful" or "No","steps":["detailed rotary-tool steps: speed, water, grit progression"],"bits":["best specific rotary bits for this material"]},"tumbleVerdict":"short phrase","tumbleWith":["stones of similar hardness that can share a barrel, preferring ones from her collection"],"dontTumbleWith":["stones that must not share a barrel with it"],"tumbleNote":"one sentence","videos":[{"t":"video title","u":"https://www.youtube.com/watch?v=...","n":"what it shows"}],"similarQuery":"3-6 search words for photos of this kind of specimen","sources":[{"t":"page title","u":"https://..."}]}
+Rules: plain, friendly language, short sentences. For fossils, artifacts or anything whose value is in its natural surface, say No to rotary work on the specimen itself and say why. Only give video and source URLs that appeared in your search results; give 2 to 4 videos if you found them, otherwise an empty list. Never invent a URL.`;
+}
+let gChain=Promise.resolve();
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.classList.add('hidden'),ms)}
+function queueGuide(r,manual){
+  if(!sample||!db)return;
+  gChain=gChain.then(async()=>{
+    toast(`Looking up care and shaping tips for ${r.name}…`);
+    try{
+      const v=await sample.json(guidePrompt(r),{modelTier:'default',webSearch:canSearch});
+      if(!v||typeof v!=='object')throw new Error('empty');
+      const arr=(a,n)=>(Array.isArray(a)?a:[]).map(x=>String(x).slice(0,400)).slice(0,n||12);
+      const links=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>safeUrl(x?.u)).slice(0,n).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u),n:String(x.n||'').slice(0,200)}));
+      const vid=links(v.videos,4).filter(x=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(x.u));
+      const ro=v.rotary||{};
+      const g={care:arr(v.care),cleaning:arr(v.cleaning),avoid:arr(v.avoid),
+        rotary:{verdict:['Yes','Careful','No'].includes(ro.verdict)?ro.verdict:'Careful',steps:arr(ro.steps),bits:arr(ro.bits)},
+        tumbleVerdict:String(v.tumbleVerdict||'').slice(0,60),tumbleWith:arr(v.tumbleWith,15),dontTumbleWith:arr(v.dontTumbleWith,15),tumbleNote:String(v.tumbleNote||'').slice(0,300),
+        videos:vid,similarQuery:String(v.similarQuery||r.name).slice(0,80),sources:links(v.sources,8),
+        updated:today(),by:canSearch?'Claude, from web search':'Claude (no web search available here)'};
+      g.similar=simLinks(g.similarQuery);
+      await db.doc('rocks/'+r.id).update({guide:g});
+      toast(`Care guide added for ${r.name}.`,4000);
+      if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id);drawGuide({...(cur||r),guide:g})}
+    }catch(err){
+      toast(err?.code==='rate_limited'?'Claude is busy. Try the guide again in a minute.':`Couldn’t look up the guide for ${r.name}. Open it and tap the button to retry.`,6000);
+      if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id);if(cur)drawGuide(cur)}
+    }
+  });
+}
+
+// ---------- duplicates: find and merge ----------
+const HEDGE=new Set(['likely','possible','possibly','probably','maybe','pale','the','a','an','raw','piece','pieces','specimen','specimens','chunk','chunks','small','large','big','little']);
+function kindKey(name){
+  return String(name||'').toLowerCase().replace(/[’']s\b/g,'s').replace(/\([^)]*\)/g,' ').replace(/[^a-z]+/g,' ').split(' ')
+    .filter(w=>w&&!HEDGE.has(w)).map(w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w).join(' ').trim();
+}
+function bigrams(s){const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a}
+function dice(a,b){if(a===b)return 1;const A=bigrams(a),B=bigrams(b);if(!A.length||!B.length)return 0;const m=new Map();A.forEach(x=>m.set(x,(m.get(x)||0)+1));let n=0;B.forEach(x=>{const c=m.get(x);if(c){n++;m.set(x,c-1)}});return 2*n/(A.length+B.length)}
+function sameKind(a,b){const x=kindKey(a),y=kindKey(b);if(!x||!y)return norm(a)===norm(b);return x===y||(Math.min(x.length,y.length)>=5&&dice(x,y)>=0.85)}
+function dupGroups(){
+  const parent=new Map(rocks.map(r=>[r.id,r.id]));const find=i=>{while(parent.get(i)!==i)i=parent.get(i);return i};
+  for(let i=0;i<rocks.length;i++)for(let j=i+1;j<rocks.length;j++){const a=rocks[i],b=rocks[j];
+    if((a.notDup||[]).includes(b.id)||(b.notDup||[]).includes(a.id))continue;
+    if(sameKind(a.name,b.name))parent.set(find(b.id),find(a.id))}
+  const g=new Map();rocks.forEach(r=>{const k=find(r.id);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+  return [...g.values()].filter(x=>x.length>1);
+}
+function drawDupBtn(){const n=dupGroups().length;const b=$('dupBtn');b.classList.toggle('hidden',!n);b.textContent=n?`⚠︎ ${n} possible duplicate${n>1?'s':''} found. Tap to review and merge.`:''}
+$('dupBtn').addEventListener('click',()=>{drawDupList();$('dupOv').classList.remove('hidden');document.body.style.overflow='hidden'});
+$('dupClose').addEventListener('click',()=>{$('dupOv').classList.add('hidden');document.body.style.overflow=''});
+$('dupOv').addEventListener('click',e=>{if(e.target===$('dupOv'))$('dupClose').click()});
+function drawDupList(){
+  const box=$('dupList');box.innerHTML='';const groups=dupGroups();
+  if(!groups.length){box.append(el('p','msg','No possible duplicates left.'));return}
+  groups.forEach((g,gi)=>{
+    const d=el('div','dgroup');
+    g.forEach((r,i)=>{const lab=el('label','dopt');const rb=document.createElement('input');rb.type='radio';rb.name='keep'+gi;rb.value=r.id;rb.checked=i===0;
+      const p=(r.photos||[])[0];let im;if(p){im=el('img');im.src='/_blob/'+p;im.alt=''}else im=el('span','ph0','🪨');
+      const t=el('div');t.append(el('b',null,r.name||'Unnamed'),el('span',null,`${r.type||'Rock'} · ${r.stage||'Raw'} · × ${r.count||0} · ${(r.photos||[]).length} photo${(r.photos||[]).length===1?'':'s'}`));
+      if(r.notes)t.append(el('span',null,' · '+String(r.notes).slice(0,90)+(String(r.notes).length>90?'…':'')));
+      lab.append(rb,im,t);d.append(lab)});
+    const total=g.reduce((a,r)=>a+(+r.count||0),0);
+    const msg=el('div','msg');const acts=el('div','acts');
+    const no=el('button',null,'Not duplicates');no.type='button';
+    const yes=el('button','pri',`Merge into one (× ${total})`);yes.type='button';
+    yes.addEventListener('click',async()=>{const keepId=d.querySelector('input:checked')?.value;yes.disabled=no.disabled=true;msg.textContent='Merging…';
+      try{await mergeGroup(g,keepId);toast('Merged.',3000);drawDupList()}catch{msg.textContent='Could not merge. Check your connection and try again.';yes.disabled=no.disabled=false}});
+    no.addEventListener('click',async()=>{yes.disabled=no.disabled=true;
+      try{await Promise.all(g.map(r=>db.doc('rocks/'+r.id).update({notDup:[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]})));g.map(x=>rocks.find(r=>r.id===x.id)).filter(Boolean).forEach(r=>{r.notDup=[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]});render();drawDupList()}
+      catch{msg.textContent='Could not save that. Try again.';yes.disabled=no.disabled=false}});
+    acts.append(no,yes);d.append(acts,msg);box.append(d);
+  });
+}
+async function mergeGroup(g,keepId){
+  const keep=g.find(r=>r.id===keepId)||g[0];const others=g.filter(r=>r!==keep);
+  const upd={count:g.reduce((a,r)=>a+(+r.count||0),0),photos:[...new Set([...(keep.photos||[]),...others.flatMap(r=>r.photos||[])])],updated:Date.now()};
+  const notes=[keep.notes,...others.map(r=>r.notes?(norm(r.name)!==norm(keep.name)?`From “${r.name}”: ${r.notes}`:r.notes):'')].filter(Boolean);
+  upd.notes=[...new Set(notes)].join('\n');
+  for(const k of['color','where','date','stored'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
+  if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
+  if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
+  const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
+  await db.doc('rocks/'+keep.id).update(upd);
+  for(const r of others)await db.doc('rocks/'+r.id).delete();
+  Object.assign(keep,upd);rocks=rocks.filter(r=>!others.includes(r));render();
+}
+
+// ---------- export ----------
+$('csvBtn').addEventListener('click',async()=>{
+  const cols=['name','type','count','stage','color','where','date','stored','notes'];
+  const head=['Rock / mineral','Type','Count','Stage','Color','Where found','Date found','Stored in','Notes'];
+  const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const csv=[head.map(q).join(','),...rocks.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
+  if(!downloads){showExport(csv);return}
+  try{await downloads.save({filename:'rock-inventory.csv',data:csv})}catch(err){if(err?.code!=='declined')showExport(csv)}
+});
+function showExport(csv){$('expText').value=csv;$('expMsg').textContent='';$('expOv').classList.remove('hidden');document.body.style.overflow='hidden'}
+$('expClose').addEventListener('click',()=>{$('expOv').classList.add('hidden');document.body.style.overflow=''});
+$('expOv').addEventListener('click',e=>{if(e.target===$('expOv'))$('expClose').click()});
+$('expCopy').addEventListener('click',async()=>{
+  const t=$('expText');t.focus();t.select();let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+  $('expMsg').textContent=ok?'Copied.':'Couldn’t copy automatically. The text is selected, so copy it by hand.';
+});
+
+// ---------- keep an unsaved form across page updates ----------
+let restore=null;
+const hot=window.claude?.hot;
+try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm()}:{})}catch{}
+function applyRestore(){
+  if(!restore)return;const d=restore;
+  if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else openSheet(null);
+  fill(d.f||{});restore=null;
+}
+try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
+
+// ---------- boot ----------
+render();
+const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… your collection will appear in a moment.'},10000);
+(async()=>{
+  const use=window.claude?.use;if(!use){$('shown').textContent='Open this page in Claude to use your collection.';return}
+  [db,assets,sample,downloads]=await Promise.all(['db','assets','sample','downloads'].map(n=>use(n).catch(()=>null)));
+  if(sample){try{const l=await sample.limits();canImg=!!l.images;canSearch=!!l.webSearch}catch{}}
+  $('idBtn').classList.toggle('hidden',!(sample&&canImg));
+  if(!db){clearTimeout(timer);$('shown').textContent='Sign in to Claude to see your collection.';return}
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+    ()=>{clearTimeout(timer);$('shown').textContent='Could not load your collection. Reopen the page to try again.'});
+})();
+}
+</script>
+</body>
+</html>
