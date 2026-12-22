@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rock Inventory App by Us</title>
-<meta name="claude:search" content="A phone-friendly rock, mineral and fossil collection tracker. Snap or pick photos of a specimen, have Claude identify it, then save it with count, stage, color, where and when it was found, storage spot and notes. Matching specimens merge into one row with a running count, possible duplicates are flagged for a one-tap merge, and the whole collection exports as a CSV. Each specimen also gets a care and shaping guide looked up online: cleaning, rotary-tool steps and bits, what to tumble it with, videos and photos of similar specimens. Like a rockhound's field notebook or a specimen catalog app.">
+<meta name="claude:search" content="A phone-friendly rock, mineral and fossil collection tracker. Snap or pick photos of a specimen, have Claude give its top three guesses with how sure it is and a home test that tells them apart, then save it with count, stage, color, where and when it was found, storage spot and notes. Matching specimens merge into one row with a running count, possible duplicates are flagged for a one-tap merge, and the whole collection exports as a CSV. Each specimen also gets a care and shaping guide looked up online: cleaning, rotary-tool steps and bits, what to tumble it with, videos and photos of similar specimens. Like a rockhound's field notebook or a specimen catalog app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +111,13 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .idbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
 .idbox h4{margin:0;font-size:20px}
 .idbox p{margin:6px 0 0;font-size:15px}
+.guess{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+.gtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:17px}.gtop span{flex:none;font-weight:700;font-size:15px}.gtop b{overflow-wrap:anywhere}
+.gbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;background:var(--acc)}
+.guess button{margin-top:10px;width:100%}
+.idbox .sub2{font-size:14px;color:var(--mute)}
+.idbox .thead{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:18px}
+.test ul{margin:6px 0 0;padding-left:20px;font-size:15px}.test li{margin:4px 0}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .alts button{min-height:34px;font-size:13px;border-radius:999px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -266,6 +273,7 @@ function openSheet(r){
   $('sheetTitle').textContent=r?'Edit rock':'Add a rock';
   fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
   $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
+  if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
   drawGuide(r);
@@ -321,8 +329,10 @@ async function identify(){
   try{
     const images=await Promise.all(edit.photos.slice(0,3).map(smallBlob));
     const ctx=readForm();
-    const v=await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen'),{images,modelTier:'default'});
-    showId(v||{});
+    const cur=edit,v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen'),{images,modelTier:'default'}));
+    if(edit!==cur)return;
+    if(v.guesses.length)edit.ids=v;
+    showId(v);
     $('idMsg').textContent='';
   }catch(err){
     $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
@@ -332,26 +342,45 @@ function idPrompt(ctx,what){
   return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
 Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".
 Reply with JSON only, exactly this shape:
-{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","count":number of separate pieces of this kind clearly visible (not reflections),"confidence":"high" or "medium" or "low","color":"short color description","why":"1-2 sentences on the visible features that point to this ID","alternatives":["up to 3 other likely IDs"],"hardness":"Mohs hardness or range, or empty","tumbling":"one sentence: does it tumble/polish well and any care tips","check":"one sentence: an easy at-home test to confirm the ID"}
-If the photo does not show a rock, mineral or fossil, use name "Not sure" and explain in why.`;
+{"guesses":[{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 sentence: visible features that fit, and anything that doesn't","hardness":"Mohs hardness or range, or empty","tumbling":"1 sentence: does it tumble/polish well and any care tips"}],"tests":[{"do":"1-2 sentences: how to do the test at home","results":[{"name":"guess name, spelled exactly as above","expect":"what you would see if it is this one"}]}],"count":number of separate pieces clearly visible (not reflections),"color":"short color description"}
+Guesses: give exactly 3 different, realistic IDs, most likely first. "sure" is your honest chance that this guess is right from the photo alone; the three may add up to less than 100 when it could be something else. Do not inflate: look-alikes, blur, glare, wet or polished surfaces and dyed or man-made material should lower it.
+Tests: give 1 test, or 2 if one can't separate all three, chosen because the three guesses would give DIFFERENT results. Each test lists a result for every guess. If two guesses would look the same, say so plainly. Use household items (steel knife, glass, unglazed tile, magnet, kitchen scale and water, flashlight, magnifier). Put gentle tests first. For fossils, artifacts and crystals prefer looking, weighing or light over scratching; any scratch or vinegar test goes on a small hidden spot. Never suggest tasting, heating, burning, strong acids, or making dry dust.
+If the photo does not show a rock, mineral or fossil, return {"guesses":[],"tests":[],"note":"what you see instead"}.`;
 }
-function showId(v){
+const str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).trim().slice(0,n):'';
+function cleanIds(v){
+  const o=v&&typeof v==='object'?v:{};
+  let g=(Array.isArray(o.guesses)?o.guesses:[]).filter(x=>x&&str(x.name,120)).map(x=>({name:str(x.name,120),type:TYPES.includes(x.type)?x.type:'Rock',sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0)),why:str(x.why,400),hardness:str(x.hardness,40),tumbling:str(x.tumbling,300)}));
+  g=g.filter((x,i)=>g.findIndex(y=>norm(y.name)===norm(x.name))===i).sort((a,b)=>b.sure-a.sure).slice(0,3);
+  const sum=g.reduce((a,x)=>a+x.sure,0);if(sum>100)g.forEach(x=>x.sure=Math.floor(x.sure*100/sum));
+  const tests=(Array.isArray(o.tests)?o.tests:[]).filter(t=>t&&str(t.do,400)).slice(0,2).map(t=>({do:str(t.do,400),results:(Array.isArray(t.results)?t.results:[]).filter(r=>r&&str(r.name,120)&&str(r.expect,300)).slice(0,3).map(r=>({name:str(r.name,120),expect:str(r.expect,300)}))}));
+  return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),note:str(o.note,300)};
+}
+function showId(v,saved){
   const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');
-  const h=document.createElement('h4');h.textContent=(v.name||'Not sure')+(v.confidence?` · ${v.confidence} confidence`:'');box.append(h);
-  for(const[k,l]of[['why',''],['hardness','Hardness: '],['tumbling','Tumbling: '],['check','Check it: ']]){if(!v[k])continue;const p=document.createElement('p');p.textContent=l+v[k];box.append(p)}
-  const row=document.createElement('div');row.className='alts';
-  const use=document.createElement('button');use.type='button';use.className='pri';use.textContent='Use this ID';
-  use.addEventListener('click',()=>applyId(v,v.name));row.append(use);
-  (Array.isArray(v.alternatives)?v.alternatives:[]).slice(0,3).forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent='Or: '+a;b.addEventListener('click',()=>applyId(v,a));row.append(b)});
-  box.append(row);
-  if(!$('fName').value.trim()&&v.name&&v.name!=='Not sure')applyId(v,v.name,true);
+  if(!v.guesses.length){box.append(el('h4',null,'Not sure'),el('p',null,v.note||'Claude couldn’t match this to a rock, mineral or fossil. Try a closer photo in daylight.'));return}
+  box.append(el('h4',null,saved?'Claude’s top guesses from the photo':'Top guesses'));
+  v.guesses.forEach((g,i)=>{
+    const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`));
+    const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top,bar);
+    if(g.why)d.append(el('p',null,g.why));
+    const extra=[g.hardness&&'Hardness '+g.hardness+'.',g.tumbling].filter(Boolean).join(' ');if(extra)d.append(el('p','sub2',extra));
+    const b=el('button',i?'':'pri',i?'It’s this one':'Use this ID');b.type='button';b.setAttribute('aria-label','Use '+g.name);b.addEventListener('click',()=>applyId(v,g));d.append(b);box.append(d);
+  });
+  const rest=100-v.guesses.reduce((a,g)=>a+g.sure,0);
+  if(rest>=5)box.append(el('p','sub2',`About ${rest}% chance it’s something else.`));
+  if(v.tests.length){
+    box.append(el('h4','thead',v.tests.length>1?'Tests that tell them apart':'Test that tells them apart'));
+    v.tests.forEach(t=>{const d=el('div','test');d.append(el('p',null,t.do));const ul=el('ul');t.results.forEach(r=>{const li=el('li');li.append(el('b',null,r.name+': '),document.createTextNode(r.expect));ul.append(li)});d.append(ul);box.append(d)});
+  }
+  box.append(el('p','sub2','The percentages are Claude’s estimates from a photo. Trust the test over the number.'));
+  if(!saved&&!$('fName').value.trim())applyId(v,v.guesses[0],true);
 }
-function applyId(v,name,quiet){
-  $('fName').value=name||'';
-  if(TYPES.includes(v.type))$('fType').value=v.type;
+function applyId(v,g,quiet){
+  $('fName').value=g.name;$('fType').value=g.type;
   if(v.color&&!$('fColor').value.trim())$('fColor').value=v.color;
-  const n=parseInt(v.count);if(!edit?.id&&n>1&&$('fCount').value==='1')$('fCount').value=n;
-  if(!quiet)$('idMsg').textContent='Filled in from Claude’s ID. Change anything you like.';
+  if(!edit?.id&&v.count>1&&$('fCount').value==='1')$('fCount').value=v.count;
+  if(!quiet)$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;
 }
 
 // ---------- save ----------
@@ -388,12 +417,13 @@ async function doSave(o,mergeInto){
       const m=mergeInto;
       const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],updated:Date.now()};
       for(const k of['color','where','date','stored'])if(!m[k]&&o[k])upd[k]=o[k];
+      if(!m.ids&&edit.ids)upd.ids=edit.ids;
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
       await db.doc('rocks/'+m.id).update(upd);
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','sheet','notDup'])if(old[k]!=null)keep[k]=old[k];
+      const keep={};if(old)for(const k of['guide','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;
       await db.doc('rocks/'+id).set({...o,...keep,id,photos,created:old?.created||Date.now(),updated:Date.now()});
       const renamed=old&&norm(old.name)!==norm(o.name);
       if(!old||!old.guide||renamed)queueGuide({...o,id});
@@ -424,21 +454,23 @@ $('multiFile').addEventListener('change',async e=>{
     const d=line(`Photo ${i+1} of ${files.length}: looking…`);
     try{
       const blob=await shrink(files[i],1600,.85),small=await shrink(files[i],1024,.8);
-      const v=await sample.json(idPrompt({},'one kind of rock, mineral or fossil, possibly several pieces of it'),{images:[small],modelTier:'default'})||{};
-      const name=String(v.name||'Not sure').slice(0,120);
-      const type=TYPES.includes(v.type)?v.type:'Rock';
-      const count=Math.max(1,Math.min(999,parseInt(v.count)||1));
+      const v=cleanIds(await sample.json(idPrompt({},'one kind of rock, mineral or fossil, possibly several pieces of it'),{images:[small],modelTier:'default'}));
+      const top=v.guesses[0];
+      const name=top?top.name:'Not sure';
+      const type=top?top.type:'Rock';
+      const count=v.count;
       const up=await assets.upload(blob);
-      const notes=[v.why,v.tumbling].filter(Boolean).join(' ').slice(0,600);
+      const notes=(top?[top.why,top.tumbling]:[v.note]).filter(Boolean).join(' ').slice(0,600);
+      const say=v.guesses.map(g=>`${g.name} ${g.sure}%`).join(', ');
       const m=rocks.find(r=>norm(r.name)===norm(name)&&(r.stage||'Raw')==='Raw');
       if(m&&name!=='Not sure'){
         await db.doc('rocks/'+m.id).update({count:(+m.count||0)+count,photos:[...(m.photos||[]),up.id],updated:Date.now()});
-        d.textContent=`Photo ${i+1}: ${name} — added ${count} to your existing ${m.name}.`;
+        d.textContent=`Photo ${i+1}: ${name} — added ${count} to your existing ${m.name}. Guesses: ${say}.`;
       }else{
         const id=uid();
-        await db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:String(v.color||'').slice(0,120),where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],created:Date.now(),updated:Date.now()});
+        await db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),created:Date.now(),updated:Date.now()});
         if(name!=='Not sure')queueGuide({id,name,type,notes});
-        d.textContent=`Photo ${i+1}: ${name} × ${count}${v.confidence?` (${v.confidence} confidence)`:''}.`;
+        d.textContent=`Photo ${i+1}: ${name} × ${count}.${say?` Guesses: ${say}. Open it for the test.`:''}`;
       }
       added++;
     }catch(err){d.textContent=`Photo ${i+1}: couldn’t add it${err?.code==='rate_limited'?' (Claude is busy, try again in a minute)':''}.`}
@@ -576,6 +608,7 @@ async function mergeGroup(g,keepId){
   for(const k of['color','where','date','stored'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
   if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
   if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
+  if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
   const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
   await db.doc('rocks/'+keep.id).update(upd);
   for(const r of others)await db.doc('rocks/'+r.id).delete();
@@ -603,11 +636,11 @@ $('expCopy').addEventListener('click',async()=>{
 // ---------- keep an unsaved form across page updates ----------
 let restore=null;
 const hot=window.claude?.hot;
-try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm()}:{})}catch{}
+try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null}:{})}catch{}
 function applyRestore(){
   if(!restore)return;const d=restore;
   if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else openSheet(null);
-  fill(d.f||{});restore=null;
+  fill(d.f||{});if(d.ids){edit.ids=cleanIds(d.ids);showId(edit.ids,true)}restore=null;
 }
 try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 
