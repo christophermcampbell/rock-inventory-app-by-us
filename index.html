@@ -31,33 +31,100 @@ header p{margin:0;opacity:.8}
 .stat{background:rgba(255,255,255,.09);border-radius:14px;padding:10px 12px}
 .stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
-.add{width:100%;min-height:56px;font-size:18px}
-.addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-label.multi{position:relative;display:grid;place-items:center;border-radius:12px;border:2px solid rgba(255,255,255,.5);font-weight:700;cursor:pointer;text-align:center;padding:4px}
-label.multi:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-label.multi input{position:absolute;opacity:0;width:1px;height:1px}
-.hint{font-size:13px;margin-top:8px!important}
-.batch{margin-top:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font-size:14px}
-.batch div{padding:3px 0;overflow-wrap:anywhere}
 </style>
+<nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a></div></nav>
+<style>
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.mwrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px;margin:0 auto}
+.menu a{display:grid;justify-items:center;align-content:start;gap:2px;min-height:60px;padding:6px 1px;font-size:12px;letter-spacing:-.01em;line-height:1.15;text-align:center;color:var(--mute);text-decoration:none;font-weight:500}
+.menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu a[aria-current=page]{color:var(--ink);font-weight:700}
+.menu a[aria-current=page] svg{stroke:var(--acc)}
+.menu a:focus-visible,.card:focus-visible,.mini:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.page{padding-top:18px;padding-bottom:28px}
+.page>h2,.rhead h2{font-size:22px;font-weight:800;margin:0}
+.lead{margin:4px 0 16px;color:var(--mute)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px;cursor:pointer;color:inherit;text-decoration:none}
+.card b{display:block;font-size:19px;line-height:1.25}.card span{display:block;margin-top:4px;font-size:15px;color:var(--mute);font-weight:400}
+.card.pri{background:var(--acc);border-color:var(--acc)}.card.pri span{color:var(--acc-ink)}
+.card input{position:absolute;opacity:0;width:1px;height:1px}
+.card:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.batch{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.batch div{padding:3px 0;overflow-wrap:anywhere}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 10px}.rhead a{color:inherit;min-height:32px}
+.recent{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.mini{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+.mini img,.mini i{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;background:var(--rock);font-style:normal;font-size:34px}
+.mini b{display:block;padding:8px 10px 10px;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.wform{display:grid;gap:10px;margin-bottom:18px}
+.wish{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-bottom:10px}
+.wish h3{margin:0;font-size:18px;overflow-wrap:anywhere}.wish p{margin:2px 0 0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-line}
+.wish .acts{margin-top:0}.wish .acts button{white-space:nowrap;flex:1 0 auto}
+.wish.got h3::after{content:" ✓ Found";color:var(--mute);font-weight:500;font-size:15px}
+.idmode .formonly{display:none!important}
+form:not(.idmode) .idonly{display:none!important}
+@media(min-width:800px){
+ body{padding-bottom:0}.menu{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0}
+ .menu a{display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;min-height:58px;border-bottom:3px solid transparent}
+ .menu a[aria-current=page]{border-bottom-color:var(--acc)}.menu svg{width:22px;height:22px}
+ .wrap{max-width:1040px}.tools{top:62px!important}#list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recent{grid-template-columns:repeat(4,minmax(0,1fr))}.wform{grid-template-columns:1fr 1.4fr auto;align-items:end}.wish{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+</style>
+<section data-page="home">
 <header>
   <div class="wrap">
     <h1>My rock collection</h1>
-    <p>Snap a photo, let Claude identify it, keep count.</p>
-    <div class="stats">
+    <p>Everything you’ve found, in one place.</p>
+    <div class="stats" style="margin-bottom:0">
       <div class="stat"><b id="sTotal">–</b><span>Total pieces</span></div>
       <div class="stat"><b id="sKinds">–</b><span>Kinds</span></div>
       <div class="stat"><b id="sFossil">–</b><span>Fossils</span></div>
     </div>
-    <div class="addrow">
-      <button class="pri add" id="addBtn">＋ Add a rock</button>
-      <label class="add multi" id="multiLabel">📷 Add many photos<input type="file" id="multiFile" accept="image/*" multiple></label>
-    </div>
-    <p class="hint">“Add a rock” takes several photos of one find: dry, wet, close-up and with a coin. “Add many” makes a separate entry from each photo.</p>
-    <div id="batch" class="batch hidden"></div>
-    <a class="showcase" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a>
   </div>
 </header>
+<div class="wrap page">
+  <div class="cards">
+    <a class="card pri" href="#add"><b>Add a find</b><span>Save something new, with photos</span></a>
+    <a class="card" href="#identify"><b>What is this?</b><span>Take a photo and get Claude’s best guesses</span></a>
+  </div>
+  <div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div>
+  <div class="recent" id="recent"></div>
+  <p class="msg hidden" id="homeMsg"></p>
+  <p style="margin:22px 0 0"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
+</div>
+</section>
+
+<section data-page="add" class="hidden"><div class="wrap page">
+  <h2>Add a Find</h2><p class="lead">Which would you like to do?</p>
+  <div class="cards">
+    <button type="button" class="card pri" id="addBtn"><b>Add one find</b><span>Take a few photos of the same piece, or just type it in</span></button>
+    <label class="card" id="multiLabel"><b>Add many at once</b><span>Pick several photos. Each photo becomes its own entry, named by Claude</span><input type="file" id="multiFile" accept="image/*" multiple></label>
+  </div>
+  <div id="batch" class="batch hidden"></div>
+</div></section>
+
+<section data-page="identify" class="hidden"><div class="wrap page">
+  <h2>Identify</h2><p class="lead">Not sure what you’ve got? Claude gives its top three guesses, how sure it is, and a test to tell them apart. Nothing is saved unless you choose to add it.</p>
+  <div class="cards"><button type="button" class="card pri" id="identBtn"><b>Start with a photo</b><span>One photo works. Dry, wet, close-up and coin shots work better</span></button></div>
+  <p class="msg hidden" id="identMsg">Photo identification isn’t available in this view. Open the app while signed in to Claude.</p>
+</div></section>
+
+<section data-page="wishlist" class="hidden"><div class="wrap page">
+  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day.</p>
+  <form class="wform" id="wForm">
+    <div class="f"><label for="wName">What would you love to find?</label><input id="wName" maxlength="120" autocomplete="off" placeholder="e.g. Herkimer diamond"></div>
+    <div class="f"><label for="wNote">Notes, if you like</label><input id="wNote" maxlength="500" autocomplete="off" placeholder="Where to look, why you want it…"></div>
+    <button class="pri" id="wAdd">Add to wishlist</button>
+  </form>
+  <p class="msg" id="wMsg" role="status"></p>
+  <div id="wList"></div>
+</div></section>
+
+<section data-page="collection" class="hidden">
+<div class="wrap page" style="padding-bottom:0"><h2>My Collection</h2></div>
 
 <style>
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
@@ -95,8 +162,9 @@ label.multi input{position:absolute;opacity:0;width:1px;height:1px}
   <div class="bar"><span id="shown">Loading your collection…</span><button type="button" id="csvBtn" class="pri hidden">Export my collection</button></div>
   <button type="button" class="dupBtn hidden" id="dupBtn"></button>
   <div id="list"></div>
-  <div class="empty hidden" id="empty">No rocks match yet. Tap <b>Add a rock</b> to start.</div>
+  <div class="empty hidden" id="empty">Nothing here yet. Tap <b>Add a Find</b> in the menu, or clear your search.</div>
 </main>
+</section>
 
 <style>
 .ov{position:fixed;inset:0;z-index:20;background:rgba(10,6,16,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -163,7 +231,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .links a b{display:block}.links a span{font-size:13px;color:var(--mute)}
 .guide details{margin-top:10px}.guide summary{cursor:pointer;font-weight:700;min-height:32px}
 #gBtn{width:100%;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
 .dupBtn{width:100%;margin-bottom:10px;background:light-dark(#fff1e4,#3a2310);border-color:var(--acc);font-weight:700;text-align:left}
 .dgroup{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;background:var(--card)}
 .dopt{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-radius:12px;cursor:pointer}
@@ -175,7 +243,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 </style>
 <div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <form class="sheet" id="form" novalidate>
-    <h2 id="sheetTitle">Add a rock</h2>
+    <h2 id="sheetTitle">Add a find</h2>
     <p class="msg" style="margin-top:-6px">Add as many of these as you can, all of the same find. One is enough to start.</p>
     <div class="shots" id="shots"></div>
     <p class="msg">Skip the wet shot if it’s metallic, crumbly or fragile. Water can damage pyrite and some fossils.</p>
@@ -189,7 +257,8 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="guide hidden" id="fcard"></div>
     <div class="guide hidden" id="guide"></div>
 
-    <div class="grid" style="margin-top:12px">
+    <button type="button" class="pri idonly hidden" id="idAdd" style="width:100%;margin-top:6px">Add it to my collection</button>
+    <div class="grid formonly" id="fields" style="margin-top:12px">
       <div class="f full"><label for="fName">Rock / mineral / fossil</label><input id="fName" autocomplete="off" placeholder="e.g. Banded agate"></div>
       <div class="f"><label for="fType">Type</label><select id="fType"><option>Rock</option><option>Mineral / crystal</option><option>Fossil</option></select></div>
       <div class="f"><label for="fCount">Count</label><div class="step"><button type="button" id="minus" aria-label="Fewer">−</button><input id="fCount" type="number" inputmode="numeric" min="1" value="1"><button type="button" id="plus" aria-label="More">＋</button></div></div>
@@ -204,7 +273,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="warn hidden" id="merge"></div>
     <div class="acts">
       <button type="button" id="cancel">Cancel</button>
-      <button type="submit" class="pri" id="save">Save</button>
+      <button type="submit" class="pri formonly" id="save">Save</button>
     </div>
     <div class="acts hidden" id="delRow"><button type="button" class="danger" id="del">Delete this rock</button></div>
     <div class="warn hidden" id="delConfirm">This removes the rock and its photos from your collection.<div class="acts"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Yes, delete</button></div></div>
@@ -249,6 +318,50 @@ let rocks=[],filter='All',query='';
 let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
 let pendingMerge=null;
 
+// ---------- menu ----------
+const PAGES=['home','collection','add','identify','wishlist'];
+let page='';
+function showPage(p){
+  if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
+  document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+function go(p){if(location.hash!=='#'+p){try{location.hash=p}catch{}}showPage(p)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#'+page)scrollTo(0,0);else go(a.getAttribute('href').slice(1))});
+addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+showPage(location.hash.slice(1));
+
+function drawRecent(){
+  const box=$('recent');box.innerHTML='';
+  [...rocks].sort((a,b)=>(+b.created||0)-(+a.created||0)).slice(0,4).forEach(r=>{
+    const b=el('button','mini');b.type='button';const ph=(r.photos||[])[0];
+    if(ph){const i=el('img');i.src='/_blob/'+ph;i.alt='';b.append(i)}else b.append(el('i',null,'🪨'));
+    b.append(el('b',null,r.name||'Unnamed'));b.addEventListener('click',()=>openSheet(rocks.find(x=>x.id===r.id)||r));box.append(b)});
+}
+
+// ---------- wishlist (its own list, separate from the collection) ----------
+let wishes=[];
+function drawWishes(){
+  const box=$('wList');box.innerHTML='';
+  if(!wishes.length){box.append(el('p','empty','Your wishlist is empty. Add the first thing you’d love to find.'));return}
+  [...wishes].sort((a,b)=>(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
+    const d=el('div','wish'+(w.found?' got':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
+    const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
+    const normal=()=>{acts.innerHTML='';if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
+      acts.append(mk('Remove','',()=>{acts.innerHTML='';acts.append(mk('Keep it','',normal),mk('Yes, remove','danger',async()=>{try{await db.doc('wishlist/'+w.id).delete()}catch{$('wMsg').textContent='Could not remove that. Try again.';normal()}}))}))};
+    normal();d.append(t,acts);box.append(d)});
+}
+$('wForm').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('wName').value.trim();
+  if(!name){$('wMsg').textContent='Type what you’d love to find first.';$('wName').focus();return}
+  if(!db){$('wMsg').textContent='Still connecting. Try again in a moment.';return}
+  $('wAdd').disabled=true;$('wMsg').textContent='';const id=uid();
+  try{await db.doc('wishlist/'+id).set({name,note:$('wNote').value.trim(),found:false,created:Date.now()});$('wName').value=$('wNote').value=''}
+  catch{$('wMsg').textContent='Could not save that. Your words are still here, so try again.'}
+  $('wAdd').disabled=false;
+});
+
 // ---------- list ----------
 const chips=$('chips');
 chips.innerHTML=['All',...TYPES,...STAGES].map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
@@ -265,6 +378,7 @@ function render(){
   if(query)rs=rs.filter(r=>norm([r.name,r.color,r.where,r.stored,r.notes,r.type,r.stage].join(' ')).includes(query));
   rs.sort((a,b)=>norm(a.name).localeCompare(norm(b.name)));
   $('shown').textContent=rs.length+(rs.length===1?' entry':' entries')+(filter!=='All'||query?' shown':'');
+  drawRecent();
   if(db)drawDupBtn();
   $('empty').classList.toggle('hidden',rs.length>0);
   $('list').innerHTML=rs.map(r=>{
@@ -294,7 +408,7 @@ function fill(o){for(const k in F)$(F[k]).value=o[k]??''}
 function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);return o}
 function openSheet(r){
   edit={id:r?r.id:null,photos:(r?.photos||[]).map(id=>({id,kind:SHOT_NAME[kindsOf(r)[id]]?kindsOf(r)[id]:''}))};
-  $('sheetTitle').textContent=r?'Edit rock':'Add a rock';
+  $('sheetTitle').textContent=r?'Edit find':'Add a find';setIdMode(false);$('idAdd').classList.add('hidden');
   fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
   $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
@@ -309,6 +423,11 @@ function closeSheet(){
   edit=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
 }
 $('addBtn').addEventListener('click',()=>openSheet(null));
+// Identify: same photo tools, but nothing is saved until she chooses to add it
+function setIdMode(on){$('form').classList.toggle('idmode',on);$('cancel').textContent=on?'Close':'Cancel'}
+$('identBtn').addEventListener('click',()=>{openSheet(null);$('sheetTitle').textContent='Identify a find';$('fWhere').value='';setIdMode(true)});
+function keepFind(){setIdMode(false);$('sheetTitle').textContent='Add a find';if(!$('fWhere').value)$('fWhere').value=DEFAULT_WHERE;$('fields').scrollIntoView({block:'start'})}
+$('idAdd').addEventListener('click',keepFind);
 $('cancel').addEventListener('click',closeSheet);
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
 $('minus').addEventListener('click',()=>{$('fCount').value=Math.max(1,(parseInt($('fCount').value)||1)-1)});
@@ -411,7 +530,7 @@ function cleanIds(v){
   return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:str(o.size,80),note:str(o.note,300),changed:str(o.changed,600),tested:!!o.tested,prev:(Array.isArray(o.prev)?o.prev:[]).filter(x=>x&&str(x.name,120)).slice(0,3).map(x=>({name:str(x.name,120),sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0))}))};
 }
 function showId(v,saved){
-  const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');
+  const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');$('idAdd').classList.toggle('hidden',!v.guesses.length);
   if(!v.guesses.length){box.append(el('h4',null,'Not sure'),el('p',null,v.note||'Claude couldn’t match this to a rock, mineral or fossil. Try a closer photo in daylight.'));return}
   box.append(el('h4',null,v.tested?'Top guesses after your tests':saved?'Claude’s top guesses from the photo':'Top guesses'));
   if(v.changed)box.append(el('p',null,v.changed));
@@ -437,7 +556,7 @@ function applyId(v,g,quiet){
   $('fName').value=g.name;$('fType').value=g.type;
   if(v.color&&!$('fColor').value.trim())$('fColor').value=v.color;
   if(!edit?.id&&v.count>1&&$('fCount').value==='1')$('fCount').value=v.count;
-  if(!quiet)$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;
+  if(!quiet){$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;if($('form').classList.contains('idmode'))keepFind()}
 }
 
 // ---------- walk through the tests ----------
@@ -542,7 +661,9 @@ async function doSave(o,mergeInto){
       if(!old||!old.facts||renamed)queueFacts({...o,id,ids:keep.ids});
       if(!old||!old.guide||renamed)queueGuide({...o,id});
     }
-    closeSheet();
+    const wish=edit.wish,isNew=!edit.id;closeSheet();
+    if(isNew){toast('Saved to your collection.',3000);go('collection')}
+    if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});
   }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Check your connection and try again.';$('save').disabled=false}
 }
 $('del').addEventListener('click',()=>{$('delConfirm').classList.remove('hidden');$('delConfirm').scrollIntoView({block:'nearest'})});
@@ -801,10 +922,10 @@ $('expCopy').addEventListener('click',async()=>{
 // ---------- keep an unsaved form across page updates ----------
 let restore=null;
 const hot=window.claude?.hot;
-try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null,tests:edit.tests}:{})}catch{}
+try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null,tests:edit.tests,idm:$('form').classList.contains('idmode')}:{})}catch{}
 function applyRestore(){
   if(!restore)return;const d=restore;
-  if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else openSheet(null);
+  if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else{openSheet(null);if(d.idm){$('sheetTitle').textContent='Identify a find';setIdMode(true)}}
   fill(d.f||{});if(d.tests){edit.tests=cleanTests(d.tests);drawWalk()}if(d.ids){edit.ids=cleanIds(d.ids);showId(edit.ids,true)}restore=null;
 }
 try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
@@ -816,10 +937,11 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   const use=window.claude?.use;if(!use){$('shown').textContent='Open this page in Claude to use your collection.';return}
   [db,assets,sample,downloads]=await Promise.all(['db','assets','sample','downloads'].map(n=>use(n).catch(()=>null)));
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
-  $('idBtn').classList.toggle('hidden',!(sample&&canImg));
-  if(!db){clearTimeout(timer);$('shown').textContent='Sign in to Claude to see your collection.';return}
-  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
-    ()=>{clearTimeout(timer);$('shown').textContent='Could not load your collection. Reopen the page to try again.'});
+  $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
+  if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
+  db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+    ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
 }
 </script>
