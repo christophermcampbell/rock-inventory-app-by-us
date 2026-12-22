@@ -63,6 +63,24 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .wish h3{margin:0;font-size:18px;overflow-wrap:anywhere}.wish p{margin:2px 0 0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-line}
 .wish .acts{margin-top:0}.wish .acts button{white-space:nowrap;flex:1 0 auto}
 .wish.got h3::after{content:" ✓ Found";color:var(--mute);font-weight:500;font-size:15px}
+.tbox{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;margin-bottom:14px}
+.tbox h3{margin:0;font-size:20px;font-weight:800}.tbox .msg{margin-top:4px;font-size:15px}.tbox .dupBtn{margin:10px 0 0}.tbox .pri,.tbox .dupBtn{padding:9px 16px;line-height:1.3}
+#undoList{margin:8px 0 0;padding-left:22px}#undoList li{margin:4px 0;overflow-wrap:anywhere}#undoList li:first-child{font-weight:700}#undoList span{color:var(--mute);font-weight:400;font-size:14px}
+.gaplist{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.gaplist span{background:var(--yel);border-radius:999px;padding:3px 11px;font-size:14px}
+.gaphead{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}.gaphead h4{margin:0;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.gapq{margin-top:16px}.gapq>b{display:block;font-size:16px;margin-bottom:6px}
+.gapq input:not([type=file]),.gapq textarea{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px}
+.gapq .picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.gapq .picks button{min-height:40px;font-size:14px;border-radius:999px;background:var(--bg);text-align:left}
+.gapq .picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.snap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.snap label{position:relative;display:grid;place-items:center;text-align:center;min-height:56px;border:2px dashed var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-weight:700;padding:6px}
+.snap input{position:absolute;opacity:0;width:1px;height:1px}.snap label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.pics{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.pics img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none}
+.home{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;margin-bottom:16px}
+.home form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;width:100%}.home .f input{background:var(--bg)}
+.winfo{grid-column:1/-1}.winfo h4{margin:14px 0 2px;font-size:16px}.winfo p{color:var(--ink);margin:2px 0 0}.winfo .sub{font-size:14px;color:var(--mute)}
+.place{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;margin-top:8px}.place b{display:block;font-size:17px;overflow-wrap:anywhere}.place .links a{background:var(--card)}
+.winfo summary{cursor:pointer;font-weight:700;min-height:40px;padding-top:8px}
+.toast button{min-height:36px;margin-left:12px;padding:0 14px;border-radius:999px;background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700;font-size:14px}
 .idmode .formonly{display:none!important}
 form:not(.idmode) .idonly{display:none!important}
 @media(min-width:800px){
@@ -93,6 +111,7 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div>
   <div class="recent" id="recent"></div>
   <p class="msg hidden" id="homeMsg"></p>
+  <div class="cards" style="margin-top:22px"><a class="card" href="#tidy"><b>Tidy Up</b><span id="tidySub">Undo a change, merge duplicates, fill in what’s missing</span></a></div>
   <p style="margin:22px 0 0"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
 </div>
 </section>
@@ -113,7 +132,8 @@ form:not(.idmode) .idonly{display:none!important}
 </div></section>
 
 <section data-page="wishlist" class="hidden"><div class="wrap page">
-  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day.</p>
+  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day. Claude looks up each one and where to hunt for it near you.</p>
+  <div class="home" id="homeBox"></div>
   <form class="wform" id="wForm">
     <div class="f"><label for="wName">What would you love to find?</label><input id="wName" maxlength="120" autocomplete="off" placeholder="e.g. Herkimer diamond"></div>
     <div class="f"><label for="wNote">Notes, if you like</label><input id="wNote" maxlength="500" autocomplete="off" placeholder="Where to look, why you want it…"></div>
@@ -121,6 +141,14 @@ form:not(.idmode) .idonly{display:none!important}
   </form>
   <p class="msg" id="wMsg" role="status"></p>
   <div id="wList"></div>
+</div></section>
+
+<section data-page="tidy" class="hidden"><div class="wrap page">
+  <p style="margin:0 0 6px"><a href="#collection" style="color:inherit;display:inline-block;min-height:32px">‹ My Collection</a></p>
+  <h2>Tidy Up</h2><p class="lead">Undo a change, merge duplicates, and fill in what’s missing.</p>
+  <div class="tbox"><h3>Undo</h3><p class="msg" id="undoInfo"></p><ol id="undoList"></ol><div class="acts" id="undoActs"></div><p class="msg" id="undoMsg" role="status"></p></div>
+  <div class="tbox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
+  <div class="tbox"><h3>Missing info</h3><div id="gapBox"></div></div>
 </div></section>
 
 <section data-page="collection" class="hidden">
@@ -159,7 +187,7 @@ form:not(.idmode) .idonly{display:none!important}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 </style>
 <main class="wrap">
-  <div class="bar"><span id="shown">Loading your collection…</span><button type="button" id="csvBtn" class="pri hidden">Export my collection</button></div>
+  <div class="bar"><span id="shown">Loading your collection…</span><button type="button" id="tidyBtn" style="margin-left:auto">Tidy Up</button><button type="button" id="csvBtn" class="pri hidden">Export my collection</button></div>
   <button type="button" class="dupBtn hidden" id="dupBtn"></button>
   <div id="list"></div>
   <div class="empty hidden" id="empty">Nothing here yet. Tap <b>Add a Find</b> in the menu, or clear your search.</div>
@@ -231,7 +259,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .links a b{display:block}.links a span{font-size:13px;color:var(--mute)}
 .guide details{margin-top:10px}.guide summary{cursor:pointer;font-weight:700;min-height:32px}
 #gBtn{width:100%;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
+.toast{display:flex;align-items:center;width:max-content;position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
 .dupBtn{width:100%;margin-bottom:10px;background:light-dark(#fff1e4,#3a2310);border-color:var(--acc);font-weight:700;text-align:left}
 .dgroup{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;background:var(--card)}
 .dopt{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-radius:12px;cursor:pointer}
@@ -275,8 +303,8 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <button type="button" id="cancel">Cancel</button>
       <button type="submit" class="pri formonly" id="save">Save</button>
     </div>
-    <div class="acts hidden" id="delRow"><button type="button" class="danger" id="del">Delete this rock</button></div>
-    <div class="warn hidden" id="delConfirm">This removes the rock and its photos from your collection.<div class="acts"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Yes, delete</button></div></div>
+    <div class="acts hidden" id="delRow"><button type="button" class="danger" id="del">Delete this find</button></div>
+    <div class="warn hidden" id="delConfirm">Are you sure? This removes the find and its photos from your collection. You can bring it back with Undo until you’ve made 4 more changes.<div class="acts"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Yes, delete</button></div></div>
     <div class="msg" id="saveMsg"></div>
   </form>
 </div>
@@ -319,13 +347,13 @@ let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
 let pendingMerge=null;
 
 // ---------- menu ----------
-const PAGES=['home','collection','add','identify','wishlist'];
+const PAGES=['home','collection','add','identify','wishlist','tidy'];
 let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='tidy'?'collection':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
 }
 function go(p){if(location.hash!=='#'+p){try{location.hash=p}catch{}}showPage(p)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#'+page)scrollTo(0,0);else go(a.getAttribute('href').slice(1))});
@@ -340,24 +368,85 @@ function drawRecent(){
     b.append(el('b',null,r.name||'Unnamed'));b.addEventListener('click',()=>openSheet(rocks.find(x=>x.id===r.id)||r));box.append(b)});
 }
 
+// ---------- undo: remembers the last 4 changes, on every device ----------
+const UNDO_MAX=4;
+let undos=[],quietUntil=0;
+const plain=x=>JSON.parse(JSON.stringify(x));
+const listOf=p=>p.startsWith('wishlist/')?wishes:rocks;
+const find=p=>listOf(p).find(x=>x.id===p.split('/')[1]);
+const wasAdd=p=>({p,k:'add'});
+const wasDel=p=>({p,k:'del',doc:plain(find(p))});
+function wasUpd(p,keys){const c=find(p)||{},was={},none=[];for(const k of keys)if(c[k]===undefined)none.push(k);else was[k]=plain(c[k]);return{p,k:'upd',was,none}}
+// keep the note first, then make the change; if the change fails, drop the note again
+async function change(label,items,work,opt={}){
+  const id=opt.id||(Date.now().toString(36).padStart(10,'0')+uid().slice(0,6));
+  await db.doc('undo/'+id).set({label:String(label).slice(0,160),at:Date.now(),items,tag:opt.tag||''});
+  try{await work()}catch(e){if(!opt.keep)try{await db.doc('undo/'+id).delete()}catch{}throw e}
+  const rec={id,label,at:Date.now(),items,tag:opt.tag||''};
+  undos=[rec,...undos.filter(u=>u.id!==id)];trimUndo();drawUndo();
+  if(!opt.silent)toast(label+'.',7000,true);
+  return id;
+}
+const purging=new Set();
+async function trimUndo(){
+  const old=undos.slice(UNDO_MAX);undos=undos.slice(0,UNDO_MAX);
+  for(const u of old){
+    if(purging.has(u.id))continue;purging.add(u.id);
+    try{await db.doc('undo/'+u.id).delete()}catch{continue}
+    // photos of a deleted find go for good only now, and only if nothing else uses them
+    const ids=u.items.filter(i=>i.k==='del'&&i.p.startsWith('rocks/')).flatMap(i=>i.doc?.photos||[]);
+    const rest=JSON.stringify(undos);
+    if(assets&&loaded)for(const a of ids)if(!rocks.some(r=>(r.photos||[]).includes(a))&&!rest.includes(a))try{await assets.delete(a)}catch{}
+  }
+}
+let undoing=false;
+async function undoLast(){
+  const u=undos[0];if(!u||undoing||!db)return;undoing=true;drawUndo();
+  try{
+    for(const i of [...u.items].reverse()){
+      const id=i.p.split('/')[1];
+      if(i.k==='add'){if(find(i.p))await db.doc(i.p).delete()}
+      else if(i.k==='del')await db.doc(i.p).set({...plain(i.doc),id});
+      else{const c=find(i.p);if(!c)continue;const n={...plain(c),...plain(i.was),id};for(const k of i.none||[])delete n[k];await db.doc(i.p).set(n)}
+    }
+    await db.doc('undo/'+u.id).delete();undos=undos.filter(x=>x.id!==u.id);
+    toast('Undone: '+u.label+'.',5000);$('undoMsg').textContent='';
+  }catch{const t='Could not undo that. Check your connection and try again.';toast(t,6000);$('undoMsg').textContent=t}
+  undoing=false;drawUndo();
+}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString()};
+function drawUndo(){
+  const l=$('undoList'),a=$('undoActs');l.innerHTML='';a.innerHTML='';
+  $('undoInfo').textContent=undos.length?'Your last changes, newest first. Undo takes them back one at a time.':'Nothing to undo yet. Your last 4 changes will show up here.';
+  undos.forEach(u=>{const li=el('li',null,u.label+' ');li.append(el('span',null,ago(u.at)));l.append(li)});
+  if(!undos.length)return;
+  const b=el('button','pri',undoing?'Undoing…':'Undo: '+undos[0].label);b.type='button';b.disabled=undoing;
+  b.addEventListener('click',()=>{
+    if(!undos[0].items.some(i=>i.k==='add'&&(find(i.p)?.photos||[]).length)){undoLast();return}
+    a.innerHTML='';const n=el('button',null,'Keep it'),y=el('button','danger','Yes, take it out');n.type=y.type='button';n.addEventListener('click',drawUndo);y.addEventListener('click',undoLast);
+    $('undoMsg').textContent='This takes the new find and its photos out of your collection. Are you sure?';a.append(n,y)});
+  $('undoMsg').textContent='';a.append(b);
+}
+
 // ---------- wishlist (its own list, separate from the collection) ----------
-let wishes=[];
+let wishes=[],loaded=false;
 function drawWishes(){
   const box=$('wList');box.innerHTML='';
-  if(!wishes.length){box.append(el('p','empty','Your wishlist is empty. Add the first thing you’d love to find.'));return}
+  if(!wishes.length){box.append(el('p','empty','Your wishlist is empty. Add the first thing you’d love to find.'));drawHome();return}
   [...wishes].sort((a,b)=>(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
     const d=el('div','wish'+(w.found?' got':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
     const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
     const normal=()=>{acts.innerHTML='';if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
-      acts.append(mk('Remove','',()=>{acts.innerHTML='';acts.append(mk('Keep it','',normal),mk('Yes, remove','danger',async()=>{try{await db.doc('wishlist/'+w.id).delete()}catch{$('wMsg').textContent='Could not remove that. Try again.';normal()}}))}))};
-    normal();d.append(t,acts);box.append(d)});
+      acts.append(mk('Remove','',()=>{acts.innerHTML='';acts.append(mk('Keep it','',normal),mk('Yes, remove','danger',async()=>{try{await change(`Removed ${w.name} from the wishlist`,[wasDel('wishlist/'+w.id)],()=>db.doc('wishlist/'+w.id).delete())}catch{$('wMsg').textContent='Could not remove that. Try again.';normal()}}))}))};
+    normal();d.append(t,acts,wishInfo(w));box.append(d)});
+  drawHome();
 }
 $('wForm').addEventListener('submit',async e=>{
   e.preventDefault();const name=$('wName').value.trim();
   if(!name){$('wMsg').textContent='Type what you’d love to find first.';$('wName').focus();return}
   if(!db){$('wMsg').textContent='Still connecting. Try again in a moment.';return}
   $('wAdd').disabled=true;$('wMsg').textContent='';const id=uid();
-  try{await db.doc('wishlist/'+id).set({name,note:$('wNote').value.trim(),found:false,created:Date.now()});$('wName').value=$('wNote').value=''}
+  try{const w={name,note:$('wNote').value.trim(),found:false,created:Date.now()};await change(`Added ${name} to the wishlist`,[wasAdd('wishlist/'+id)],()=>db.doc('wishlist/'+id).set(w));$('wName').value=$('wNote').value='';queueWish({...w,id})}
   catch{$('wMsg').textContent='Could not save that. Your words are still here, so try again.'}
   $('wAdd').disabled=false;
 });
@@ -396,8 +485,10 @@ $('list').addEventListener('click',async e=>{
   const it=e.target.closest('.item');if(!it)return;
   const r=rocks.find(x=>x.id===it.dataset.id);if(!r)return;
   const d=e.target.closest('[data-d]');
-  if(d){const n=Math.max(0,(+r.count||0)+(+d.dataset.d));r.count=n;render();
-    try{await db.doc('rocks/'+r.id).update({count:n,updated:Date.now()})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
+  if(d){const was=+r.count||0,n=Math.max(0,was+(+d.dataset.d));if(n===was)return;r.count=n;render();
+    try{const top=undos[0],same=top&&top.tag==='count:'+r.id&&Date.now()-top.at<60000;
+      const work=()=>db.doc('rocks/'+r.id).update({count:n,updated:Date.now()});
+      if(same)await work();else await change(`Changed the count of ${r.name}`,[{p:'rocks/'+r.id,k:'upd',was:{count:was},none:[]}],work,{tag:'count:'+r.id})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
     return}
   if(e.target.closest('[data-open]'))openSheet(r);
 });
@@ -644,6 +735,7 @@ async function doSave(o,mergeInto){
   try{
     const photos=await uploadNew();
     const photoKinds=Object.fromEntries(edit.photos.filter(p=>p.kind&&p.id).map(p=>[p.id,p.kind]));
+    const wi=edit.wish&&find('wishlist/'+edit.wish)?[wasUpd('wishlist/'+edit.wish,['found'])]:[];
     if(mergeInto){
       const m=mergeInto;
       const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],photoKinds:{...kindsOf(m),...photoKinds},updated:Date.now()};
@@ -651,18 +743,19 @@ async function doSave(o,mergeInto){
       if(!m.ids&&edit.ids)upd.ids=edit.ids;
       if(!m.testResults&&testText(edit.tests).length)upd.testResults=edit.tests;
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
-      await db.doc('rocks/'+m.id).update(upd);
+      await change(`Added ${o.count} to ${m.name}`,[...wi,wasUpd('rocks/'+m.id,Object.keys(upd))],()=>db.doc('rocks/'+m.id).update(upd));
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
-      await db.doc('rocks/'+id).set({...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()});
+      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
+      const next={...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()};
+      await change(old?`Edited ${old.name}`:`Added ${o.name}`,[...wi,old?wasUpd('rocks/'+id,[...new Set([...Object.keys(next),...Object.keys(old)])].filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])||(norm(old.name)!==norm(o.name)&&(k==='guide'||k==='facts')))):wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set(next));
       const renamed=old&&norm(old.name)!==norm(o.name);
       if(!old||!old.facts||renamed)queueFacts({...o,id,ids:keep.ids});
       if(!old||!old.guide||renamed)queueGuide({...o,id});
     }
     const wish=edit.wish,isNew=!edit.id;closeSheet();
-    if(isNew){toast('Saved to your collection.',3000);go('collection')}
+    if(isNew)go('collection');
     if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});
   }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Check your connection and try again.';$('save').disabled=false}
 }
@@ -670,8 +763,7 @@ $('del').addEventListener('click',()=>{$('delConfirm').classList.remove('hidden'
 $('delNo').addEventListener('click',()=>$('delConfirm').classList.add('hidden'));
 $('delYes').addEventListener('click',async()=>{
   const id=edit?.id;if(!id)return;const r=rocks.find(x=>x.id===id);
-  try{await db.doc('rocks/'+id).delete();
-    if(assets)for(const p of(r?.photos||[])){try{Promise.resolve(assets.delete(p)).catch(()=>{})}catch{}}
+  try{await change(`Deleted ${r?.name||'a find'}`,[wasDel('rocks/'+id)],()=>db.doc('rocks/'+id).delete());
     closeSheet()}catch{$('saveMsg').textContent='Could not delete. Try again.'}
 });
 
@@ -684,7 +776,8 @@ $('multiFile').addEventListener('change',async e=>{
   const line=t=>{const d=document.createElement('div');d.textContent=t;box.append(d);return d};
   if(!db||!assets||!sample||!canImg){line('Adding many needs Claude and photo storage, which aren’t available here.');return}
   busy=true;$('multiLabel').style.opacity=.5;
-  let added=0;
+  let added=0,items=[];const bid=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6);
+  const note=(it,work)=>{const list=items.some(x=>x.p===it.p)?items:[...items,it];return change(`Added ${added+1} photo${added?'s':''} with Add many`,list,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=list})};
   for(let i=0;i<files.length;i++){
     const d=line(`Photo ${i+1} of ${files.length}: looking…`);
     try{
@@ -699,11 +792,11 @@ $('multiFile').addEventListener('change',async e=>{
       const say=v.guesses.map(g=>`${g.name} ${g.sure}%`).join(', ');
       const m=rocks.find(r=>norm(r.name)===norm(name)&&(r.stage||'Raw')==='Raw');
       if(m&&name!=='Not sure'){
-        await db.doc('rocks/'+m.id).update({count:(+m.count||0)+count,photos:[...(m.photos||[]),up.id],updated:Date.now()});
+        await note(wasUpd('rocks/'+m.id,['count','photos','updated']),()=>db.doc('rocks/'+m.id).update({count:(+m.count||0)+count,photos:[...(m.photos||[]),up.id],updated:Date.now()}));
         d.textContent=`Photo ${i+1}: ${name} — added ${count} to your existing ${m.name}. Guesses: ${say}.`;
       }else{
         const id=uid();
-        await db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),created:Date.now(),updated:Date.now()});
+        await note(wasAdd('rocks/'+id),()=>db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),created:Date.now(),updated:Date.now()}));
         if(name!=='Not sure'){queueFacts({id,name,type,notes,color:v.color,where:DEFAULT_WHERE,ids:v});queueGuide({id,name,type,notes})}
         d.textContent=`Photo ${i+1}: ${name} × ${count}.${say?` Guesses: ${say}. Open it for the test.`:''}`;
       }
@@ -764,7 +857,12 @@ Reply with JSON only, exactly this shape:
 Rules: plain, friendly language, short sentences. For fossils, artifacts or anything whose value is in its natural surface, say No to rotary work on the specimen itself and say why. Only give video and source URLs that appeared in your search results; give 2 to 4 videos if you found them, otherwise an empty list. Never invent a URL.`;
 }
 let gChain=Promise.resolve();
-function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.classList.add('hidden'),ms)}
+function toast(t,ms,canUndo){
+  if(!canUndo&&Date.now()<quietUntil&&/^(Looking|Filling|Care guide added|Fact card added|Finding)/.test(t))return; // don't cover the Undo button
+  quietUntil=canUndo?Date.now()+7000:0;
+  const e=$('toast');e.textContent=t;
+  if(canUndo){const b=el('button',null,'Undo');b.type='button';b.addEventListener('click',()=>{e.classList.add('hidden');quietUntil=0;const u=undos[0];if(u?.items.some(i=>i.k==='add'&&(find(i.p)?.photos||[]).length)){go('tidy');$('undoActs').querySelector('button')?.click()}else undoLast()});e.append(b)}
+  e.classList.remove('hidden');clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.classList.add('hidden'),ms)}
 function queueGuide(r,manual){
   if(!sample||!db)return;
   gChain=gChain.then(async()=>{
@@ -782,6 +880,7 @@ function queueGuide(r,manual){
         videos:vid,similarQuery:String(v.similarQuery||r.name).slice(0,80),sources:links(v.sources,8),
         updated:today(),by:canSearch?'Claude, from web search':'Claude (no web search available here)'};
       g.similar=simLinks(g.similarQuery);
+      const nowR=rocks.find(x=>x.id===r.id);if(!nowR||norm(nowR.name)!==norm(r.name))return;
       await db.doc('rocks/'+r.id).update({guide:g});
       toast(`Care guide added for ${r.name}.`,4000);
       if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id);drawGuide({...(cur||r),guide:g})}
@@ -835,6 +934,7 @@ function queueFacts(r){
     const show=f=>{if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id)||r;drawFacts(f?{...cur,facts:f}:cur)}};
     try{
       const f=cleanFacts(await sample.json(factPrompt(r),{modelTier:'default',webSearch:canSearch}),r.name);
+      const nowR=rocks.find(x=>x.id===r.id);if(!nowR||norm(nowR.name)!==norm(r.name))return;
       await db.doc('rocks/'+r.id).update({facts:f});
       toast(`Fact card added for ${r.name}.`,4000);show(f);
     }catch(err){toast(err?.code==='rate_limited'?'Claude is busy. Try the fact card again in a minute.':`Couldn’t fill in the fact card for ${r.name}. Open it and tap the button to retry.`,6000);show()}
@@ -858,7 +958,9 @@ function dupGroups(){
   const g=new Map();rocks.forEach(r=>{const k=find(r.id);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
   return [...g.values()].filter(x=>x.length>1);
 }
-function drawDupBtn(){const n=dupGroups().length;const b=$('dupBtn');b.classList.toggle('hidden',!n);b.textContent=n?`⚠︎ ${n} possible duplicate${n>1?'s':''} found. Tap to review and merge.`:''}
+function drawDupBtn(){const n=dupGroups().length;for(const id of['dupBtn','dupBtn2']){const b=$(id);b.classList.toggle('hidden',!n);b.textContent=n?`⚠︎ ${n} possible duplicate${n>1?'s':''} found. Tap to review and merge.`:''}$('dupNone').classList.toggle('hidden',!!n);drawTidy()}
+$('dupBtn2').addEventListener('click',()=>$('dupBtn').click());
+$('tidyBtn').addEventListener('click',()=>go('tidy'));
 $('dupBtn').addEventListener('click',()=>{drawDupList();$('dupOv').classList.remove('hidden');document.body.style.overflow='hidden'});
 $('dupClose').addEventListener('click',()=>{$('dupOv').classList.add('hidden');document.body.style.overflow=''});
 $('dupOv').addEventListener('click',e=>{if(e.target===$('dupOv'))$('dupClose').click()});
@@ -877,9 +979,9 @@ function drawDupList(){
     const no=el('button',null,'Not duplicates');no.type='button';
     const yes=el('button','pri',`Merge into one (× ${total})`);yes.type='button';
     yes.addEventListener('click',async()=>{const keepId=d.querySelector('input:checked')?.value;yes.disabled=no.disabled=true;msg.textContent='Merging…';
-      try{await mergeGroup(g,keepId);toast('Merged.',3000);drawDupList()}catch{msg.textContent='Could not merge. Check your connection and try again.';yes.disabled=no.disabled=false}});
+      try{await mergeGroup(g,keepId);drawDupList()}catch{msg.textContent='Could not merge. Check your connection and try again.';yes.disabled=no.disabled=false}});
     no.addEventListener('click',async()=>{yes.disabled=no.disabled=true;
-      try{await Promise.all(g.map(r=>db.doc('rocks/'+r.id).update({notDup:[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]})));g.map(x=>rocks.find(r=>r.id===x.id)).filter(Boolean).forEach(r=>{r.notDup=[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]});render();drawDupList()}
+      try{await change(`Marked ${g[0].name} as not duplicates`,g.map(r=>wasUpd('rocks/'+r.id,['notDup'])),()=>Promise.all(g.map(r=>db.doc('rocks/'+r.id).update({notDup:[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]}))));g.map(x=>rocks.find(r=>r.id===x.id)).filter(Boolean).forEach(r=>{r.notDup=[...new Set([...(r.notDup||[]),...g.filter(x=>x.id!==r.id).map(x=>x.id)])]});render();drawDupList()}
       catch{msg.textContent='Could not save that. Try again.';yes.disabled=no.disabled=false}});
     acts.append(no,yes);d.append(acts,msg);box.append(d);
   });
@@ -896,10 +998,147 @@ async function mergeGroup(g,keepId){
   if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
   if(!keep.testResults){const x=others.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
   const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
-  await db.doc('rocks/'+keep.id).update(upd);
-  for(const r of others)await db.doc('rocks/'+r.id).delete();
+  await change(`Merged ${g.length} entries into ${keep.name}`,[wasUpd('rocks/'+keep.id,Object.keys(upd)),...others.map(r=>wasDel('rocks/'+r.id))],async()=>{
+    await db.doc('rocks/'+keep.id).update(upd);
+    for(const r of others)await db.doc('rocks/'+r.id).delete();
+  },{keep:true});
   Object.assign(keep,upd);rocks=rocks.filter(r=>!others.includes(r));render();
 }
+
+// ---------- missing info: walk through the gaps one find at a time ----------
+const GAPS=[['name','a name'],['photos','photos'],['where','where you found it'],['date','date found'],['color','color']];
+const gapsOf=r=>GAPS.map(g=>g[0]).filter(k=>!(r.unknown||[]).includes(k)&&(k==='photos'?!(r.photos||[]).length:k==='name'?!r.name||r.name==='Not sure':!r[k]));
+let gapRun=null,skipped=new Set(); // gapRun={id,pics,f,unk} while she is filling one in
+function drawTidy(fresh){
+  const todo=rocks.filter(r=>gapsOf(r).length);
+  $('tidySub').textContent=todo.length?`${todo.length} find${todo.length>1?'s are':' is'} missing a photo or details`:'Undo a change, merge duplicates, fill in what’s missing';
+  if(fresh)drawUndo();
+  if(gapRun&&!fresh)return; // never redraw under her fingers
+  if(gapRun&&fresh)return;
+  const box=$('gapBox');box.innerHTML='';
+  if(!loaded){box.append(el('p','msg','Loading…'));return}
+  if(!todo.length){box.append(el('p','msg','Nothing is missing. Every find has a photo, a place, a date and a color.'));return}
+  box.append(el('p','msg',`${todo.length} of your ${rocks.length} finds are missing something. Go through them one at a time, and skip any you like.`));
+  const c=el('div','gaplist');GAPS.forEach(([k,n])=>{const x=todo.filter(r=>gapsOf(r).includes(k)).length;if(x)c.append(el('span',null,`${n}: ${x}`))});box.append(c);
+  const b=el('button','pri','Start filling in');b.type='button';b.style.cssText='width:100%;margin-top:14px';b.addEventListener('click',()=>{skipped=new Set();nextGap()});box.append(b);
+}
+function endGap(){gapRun?.pics.forEach(p=>URL.revokeObjectURL(p.url));gapRun=null}
+function nextGap(){
+  endGap();const left=rocks.filter(r=>gapsOf(r).length&&!skipped.has(r.id)).sort((a,b)=>gapsOf(b).length-gapsOf(a).length||norm(a.name).localeCompare(norm(b.name)));
+  if(!left.length){drawTidy();$('gapBox').prepend(el('p','msg','That’s everything for now. Nice work!'));$('gapBox').scrollIntoView({block:'center'});return}
+  gapForm(left[0],left.length);
+}
+function gapForm(r,n){
+  const g=gapsOf(r),run=gapRun={id:r.id,pics:[],f:{},unk:new Set()};const box=$('gapBox');box.innerHTML='';
+  box.append(el('p','msg',n===1?'Last one':`${n} left`));
+  const hd=el('div','gaphead');const ph=(r.photos||[])[0];if(ph){const i=el('img','thumb');i.src='/_blob/'+ph;i.alt='';hd.append(i)}else hd.append(el('span','thumb','🪨'));
+  const t=el('div');t.append(el('h4',null,r.name||'Not named yet'),el('div','meta',[r.type,r.stage,'× '+(r.count||1)].filter(Boolean).join(' · ')));hd.append(t);box.append(hd);
+  if(r.notes)box.append(el('p','msg',r.notes.length>180?r.notes.slice(0,180)+'…':r.notes));
+  const ask=(title,k)=>{const d=el('div','gapq');d.append(el('b',null,title));box.append(d);return d};
+  const pick=(row,label,on)=>{const b=el('button',null,label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>on(b));row.append(b);return b};
+  const text=(d,k,ph)=>{const i=document.createElement('input');i.placeholder=ph;i.autocomplete='off';i.setAttribute('aria-label',d.firstChild.textContent);d.append(i);
+    const row=el('div','picks');d.append(row);const clear=()=>row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    i.addEventListener('input',()=>{run.f[k]=i.value.trim();run.unk.delete(k);clear()});return{i,row,clear}};
+  const unk=(x,k)=>pick(x.row,'I don’t know',b=>{const on=!run.unk.has(k);x.clear();x.i.value='';delete run.f[k];run.unk[on?'add':'delete'](k);b.setAttribute('aria-pressed',on)});
+  if(g.includes('photos')&&assets){
+    const d=ask('Take some photos');const s=el('div','snap'),pics=el('div','pics'),m=el('p','msg');
+    for(const[lab,cam]of[['📷 Take a photo',1],['🖼 Choose photos',0]]){const l=el('label',null,lab);const f=document.createElement('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
+      f.addEventListener('change',async()=>{const files=[...f.files];f.value='';for(const x of files){try{const blob=await shrink(x,1600,.85);if(gapRun!==run)return;const url=URL.createObjectURL(blob);run.pics.push({blob,url});const i=el('img');i.src=url;i.alt='New photo '+run.pics.length;pics.append(i);m.textContent=''}catch{m.textContent='One photo could not be read. Try another.'}}});l.append(f);s.append(l)}
+    d.append(s,pics,m);
+  }
+  if(g.includes('name')){const d=ask('What is it?');text(d,'name','e.g. Banded agate')}
+  if(g.includes('where')){
+    const d=ask('Where might you have found it?');const x=text(d,'where','A mine, beach, shop, trip, or a best guess');
+    const cnt={};rocks.forEach(y=>{if(y.where)cnt[y.where]=(cnt[y.where]||0)+1});
+    Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4).forEach(w=>pick(x.row,w,b=>{x.clear();x.i.value=w;run.f.where=w;run.unk.delete('where');b.setAttribute('aria-pressed','true')}));unk(x,'where');
+  }
+  if(g.includes('date')){const d=ask('When did you find it? A rough date is fine');const x=text(d,'date','');x.i.type='date';x.i.max=today();unk(x,'date')}
+  if(g.includes('color')){const d=ask('What color is it?');text(d,'color','e.g. Pale pink with white bands')}
+  const nd=ask('Anything else you remember? (optional)');const ta=document.createElement('textarea');ta.rows=2;ta.setAttribute('aria-label','Anything else you remember');ta.addEventListener('input',()=>{run.note=ta.value.trim()});nd.append(ta);
+  const acts=el('div','acts'),msg=el('p','msg');msg.setAttribute('role','status');
+  const stop=el('button',null,'Stop'),skip=el('button',null,'Skip'),save=el('button','pri','Save and next');[stop,skip,save].forEach(b=>b.type='button');
+  stop.addEventListener('click',()=>{endGap();drawTidy()});skip.addEventListener('click',()=>{skipped.add(r.id);nextGap()});
+  save.addEventListener('click',async()=>{
+    const cur=rocks.find(x=>x.id===r.id);if(!cur){nextGap();return}
+    const upd={};for(const k in run.f)if(run.f[k])upd[k]=run.f[k];
+    if(run.unk.size)upd.unknown=[...new Set([...(cur.unknown||[]),...run.unk])];
+    if(run.note)upd.notes=[cur.notes,run.note].filter(Boolean).join('\n');
+    if(!Object.keys(upd).length&&!run.pics.length){msg.textContent='Fill in at least one thing, or tap Skip.';return}
+    [stop,skip,save].forEach(b=>b.disabled=true);msg.textContent='Saving…';
+    try{
+      if(run.pics.length){for(const p of run.pics)if(!p.id)p.id=(await assets.upload(p.blob)).id;upd.photos=[...(cur.photos||[]),...run.pics.map(p=>p.id)]}
+      upd.updated=Date.now();
+      await change(`Filled in ${upd.name||cur.name}`,[wasUpd('rocks/'+r.id,[...Object.keys(upd),...(upd.name?['guide','facts']:[])])],()=>db.doc('rocks/'+r.id).update(upd));
+      Object.assign(cur,upd);skipped.add(r.id);if(upd.name){queueFacts(cur);queueGuide(cur)}nextGap();$('gapBox').scrollIntoView({block:'start'});
+    }catch{msg.textContent='Could not save. Check your connection and try again. Your answers are still here.';[stop,skip,save].forEach(b=>b.disabled=false)}
+  });
+  acts.append(stop,skip,save);box.append(msg,acts);
+}
+
+// ---------- wishlist: what it is and where to hunt near home ----------
+let home=null,homeKnown=false,homeEdit=false;const RADIUS=150,wishBusy=new Set();
+const wishStale=w=>!w.info||(home&&norm(w.info.near)!==norm(home));
+function drawHome(){
+  const b=$('homeBox');if(homeEdit&&b.querySelector('form'))return;b.innerHTML='';
+  if(!homeKnown){b.append(el('span',null,'Loading…'));return}
+  if(home&&!homeEdit){
+    b.append(el('span',null,`Looking within ${RADIUS} miles of ${home}`));const e=el('button',null,'Change');e.type='button';e.addEventListener('click',()=>{homeEdit=true;drawHome()});b.append(e);
+    const old=wishes.filter(w=>!w.found&&wishStale(w)&&!wishBusy.has(w.id));
+    if(old.length&&sample){const a=el('button','pri',`Look up ${old.length} wish${old.length>1?'es':''}`);a.type='button';a.addEventListener('click',()=>old.forEach(queueWish));b.append(a)}
+    return}
+  const f=el('form');const d=el('div','f'),l=el('label',null,`Where should Claude look around? It searches within ${RADIUS} miles.`),i=document.createElement('input');i.id='homeIn';l.htmlFor='homeIn';i.placeholder='Your town and state, or ZIP code';i.maxLength=80;i.autocomplete='off';i.value=home||'';d.append(l,i);
+  const s=el('button','pri','Save');f.append(d,s);const m=el('p','msg','Use a town or ZIP, not your street address. Anyone you share the app with can see it.');m.style.margin='0';
+  f.addEventListener('submit',async e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}s.disabled=true;
+    try{await db.doc('settings/home').set({place:v});home=v;homeEdit=false;drawHome();wishes.filter(w=>!w.found&&wishStale(w)).forEach(queueWish)}catch{m.textContent='Could not save that. Try again.';s.disabled=false}});
+  b.append(f,m);
+}
+function wishPrompt(w){
+  return `You are a careful rockhounding guide. A hobby collector hopes to find this herself: "${w.name}". Her note: "${String(w.note||'').slice(0,300)}". She lives near: "${home}".
+Search the web (state geological surveys, museums, park and forest agencies, mine websites, rock clubs) before answering.
+Reply with JSON only, exactly this shape:
+{"about":"2 short sentences: what it is and what it looks like","spot":"1-2 short sentences: how to recognize it in the field and what it is often mistaken for","rarity":"Common" or "Uncommon" or "Rare" or "Very rare","chance":"1 sentence: honest chance of finding it within ${RADIUS} miles","places":[{"name":"real place name","town":"nearest town, state","miles":approximate straight-line miles from her home as a number,"why":"1 sentence: what has been found there","access":"1 sentence: who may collect there, fees, permission or season, as far as the source says","sure":"Likely" or "Possible" or "Long shot","u":"https:// page from your search results that supports this"}],"further":[same shape, at most 2, only if there are fewer than 2 good places within ${RADIUS} miles],"tips":["up to 3 short tips: where to look on the ground, best season, tools"],"sources":[{"t":"page title","u":"https://..."}]}
+Rules: up to 5 places in "places", all within ${RADIUS} miles, most likely first. Only list a place if a page from your search says this material (or for a general name, that kind of material) occurs there. An empty list is a fine answer; say so plainly in "chance". Salted buckets at gem mines may be listed only if you say the material is brought in. Never send her to places where collecting is banned, such as national parks, closed mines or private land without permission; if access is unclear, say "Check first". Never suggest entering old mine tunnels. Never invent a place, distance or URL. Plain, friendly words.`;
+}
+function cleanWish(v){
+  if(!v||typeof v!=='object'||!str(v.about,600))throw new Error('empty');
+  const pl=a=>(Array.isArray(a)?a:[]).filter(x=>x&&str(x.name,120)).slice(0,5).map(x=>({name:str(x.name,120),town:str(x.town,120),miles:Math.max(0,Math.round(+x.miles)||0),why:str(x.why,400),access:str(x.access,400)||'Check first whether collecting is allowed.',sure:['Likely','Possible','Long shot'].includes(x.sure)?x.sure:'Possible',u:safeUrl(x.u)}));
+  const all=pl(v.places),far=all.filter(x=>x.miles>RADIUS);
+  return{about:str(v.about,600),spot:str(v.spot,600),rarity:['Common','Uncommon','Rare','Very rare'].includes(v.rarity)?v.rarity:'',chance:str(v.chance,400),places:all.filter(x=>x.miles<=RADIUS),further:[...far,...pl(v.further)].slice(0,3),tips:(Array.isArray(v.tips)?v.tips:[]).map(x=>str(x,300)).filter(Boolean).slice(0,3),
+    sources:(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:str(x.t,160),u:safeUrl(x.u)})),near:home,searched:canSearch,updated:today()};
+}
+function queueWish(w){
+  if(!sample||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
+  gChain=gChain.then(async()=>{
+    try{
+      if(!wishes.some(x=>x.id===w.id))return;
+      toast(`Finding places to look for ${w.name}…`);
+      const info=cleanWish(await sample.json(wishPrompt(w),{modelTier:'default',webSearch:canSearch}));
+      if(!wishes.some(x=>x.id===w.id))return;
+      await db.doc('wishlist/'+w.id).update({info});toast(`Finding done: ${w.name}.`,3000);
+    }catch(err){toast(err?.code==='rate_limited'?'Claude is busy. Try again in a minute.':`Couldn’t look up ${w.name}. Tap “Look it up” to retry.`,6000)}
+    finally{wishBusy.delete(w.id);drawWishes()}
+  });
+}
+function wishInfo(w){
+  const d=el('div','winfo'),i=w.info;
+  if(wishBusy.has(w.id)){d.append(el('p','sub','Claude is looking this up. It can take a minute, and you can keep using the app.'));if(!i)return d}
+  if(i){
+    d.append(el('p',null,i.about));
+    const op=openWish.has(w.id),det=el('details');det.open=op;det.addEventListener('toggle',()=>openWish[det.open?'add':'delete'](w.id));
+    det.append(el('summary',null,i.places.length?`${i.places.length} place${i.places.length>1?'s':''} to look within ${RADIUS} miles`:`No good spots found within ${RADIUS} miles`));
+    if(i.rarity||i.chance)det.append(el('p',null,[i.rarity&&i.rarity+'.',i.chance].filter(Boolean).join(' ')));
+    if(i.spot)det.append(el('h4',null,'How to spot it'),el('p',null,i.spot));
+    const draw=(t,a)=>{if(!a.length)return;det.append(el('h4',null,t));a.forEach(x=>{const c=el('div','place');const b=el('b',null,x.name);b.append(el('span','verdict v-'+(x.sure==='Likely'?'Yes':x.sure==='Possible'?'Careful':'No'),x.sure));c.append(b,el('div','sub',[x.town,x.miles?`about ${x.miles} miles away`:''].filter(Boolean).join(' · ')));if(x.why)c.append(el('p',null,x.why));c.append(el('p','sub','Collecting: '+x.access));if(!x.u)c.append(el('p','sub','No web page found for this one, so double-check it.'));
+      c.append(linkList([...(x.u?[{t:'Read about it',u:x.u}]:[]),{t:'Open in Maps',u:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.name,x.town].filter(Boolean).join(', '))}]));det.append(c)})};
+    draw('Where to look',i.places);draw('A longer drive',i.further||[]);
+    if(i.tips?.length)det.append(el('h4',null,'Tips'),list(i.tips));
+    if(i.sources?.length)det.append(el('h4',null,'Where this came from'),linkList(i.sources));
+    det.append(el('p','sub',`Looked up ${i.updated} for ${i.near}${i.searched?'':', without web search'}. Distances are estimates. Rules change, so call or check before you go.`));d.append(det);
+  }
+  if(sample&&!wishBusy.has(w.id)&&!w.found){const b=el('button',null,!home?'Add your town above to find places':i?(wishStale(w)?'Update for '+home:'Look it up again'):'Look it up');b.type='button';b.style.marginTop='10px';b.addEventListener('click',()=>home?queueWish(w):$('homeIn')?.focus());d.append(b)}
+  return d;
+}
+const openWish=new Set();
 
 // ---------- export ----------
 $('csvBtn').addEventListener('click',async()=>{
@@ -939,8 +1178,10 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
   $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
   if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
+  db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;drawWishes()},()=>{homeKnown=true;drawHome()});
+  db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
   db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
-  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
     ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
 }
