@@ -108,6 +108,8 @@ form:not(.idmode) .idonly{display:none!important}
     <a class="card pri" href="#add"><b>Add a find</b><span>Save something new, with photos</span></a>
     <a class="card" href="#identify"><b>What is this?</b><span>Take a photo and get Claude’s best guesses</span></a>
   </div>
+  <a class="card hidden" id="laterCard" href="#tidy" style="margin-top:12px"><b id="laterCount"></b><span>Answer a few questions when you have time</span></a>
+  <button type="button" class="card" id="showBtn" style="margin-top:12px"><b>Show off my collection</b><span>A full-screen photo gallery, with a slideshow</span></button>
   <div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div>
   <div class="recent" id="recent"></div>
   <p class="msg hidden" id="homeMsg"></p>
@@ -119,7 +121,8 @@ form:not(.idmode) .idonly{display:none!important}
 <section data-page="add" class="hidden"><div class="wrap page">
   <h2>Add a Find</h2><p class="lead">Which would you like to do?</p>
   <div class="cards">
-    <button type="button" class="card pri" id="addBtn"><b>Add one find</b><span>Take a few photos of the same piece, or just type it in</span></button>
+    <label class="card pri" id="quickLabel"><b>📷 Quick add</b><span>Snap it and go. It saves with a quick ID, and asks you the questions later</span><input type="file" id="quickFile" accept="image/*" multiple></label>
+    <button type="button" class="card" id="addBtn"><b>Add one find</b><span>Take your time, or just type it in</span></button>
     <label class="card" id="multiLabel"><b>Add many at once</b><span>Pick several photos. Each photo becomes its own entry, named by Claude</span><input type="file" id="multiFile" accept="image/*" multiple></label>
   </div>
   <div id="batch" class="batch hidden"></div>
@@ -127,7 +130,7 @@ form:not(.idmode) .idonly{display:none!important}
 
 <section data-page="identify" class="hidden"><div class="wrap page">
   <h2>Identify</h2><p class="lead">Not sure what you’ve got? Claude gives its top three guesses, how sure it is, and a test to tell them apart. Nothing is saved unless you choose to add it.</p>
-  <div class="cards"><button type="button" class="card pri" id="identBtn"><b>Start with a photo</b><span>One photo works. Dry, wet, close-up and coin shots work better</span></button></div>
+  <div class="cards"><button type="button" class="card pri" id="identBtn"><b>Start with a photo</b><span>One photo works. A few different ones work better</span></button></div>
   <p class="msg hidden" id="identMsg">Photo identification isn’t available in this view. Open the app while signed in to Claude.</p>
 </div></section>
 
@@ -145,7 +148,12 @@ form:not(.idmode) .idonly{display:none!important}
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
   <p style="margin:0 0 6px"><a href="#collection" style="color:inherit;display:inline-block;min-height:32px">‹ My Collection</a></p>
-  <h2>Tidy Up</h2><p class="lead">Undo a change, merge duplicates, and fill in what’s missing.</p>
+  <h2>Tidy Up</h2><p class="lead">Back up your collection, undo a change, merge duplicates, and fill in what’s missing.</p>
+  <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
+  <div class="tbox" id="backupBox"><h3>Backup</h3><p class="msg" id="bkInfo"></p>
+    <button type="button" class="pri" id="bkBtn" style="width:100%;margin-top:12px">Back up my collection</button><p class="msg" id="bkMsg" role="status"></p>
+    <div class="acts" style="margin-top:6px"><label class="addph" id="rsLabel" style="flex:1 1 150px;padding:0 10px;text-align:center">Restore from a backup<input type="file" id="rsFile" accept=".zip,application/zip"></label><button type="button" id="csvBtn" style="flex:1 1 150px">Spreadsheet only</button></div>
+    <div id="rsBox"></div></div>
   <div class="tbox"><h3>Undo</h3><p class="msg" id="undoInfo"></p><ol id="undoList"></ol><div class="acts" id="undoActs"></div><p class="msg" id="undoMsg" role="status"></p></div>
   <div class="tbox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
   <div class="tbox"><h3>Missing info</h3><div id="gapBox"></div></div>
@@ -157,16 +165,24 @@ form:not(.idmode) .idonly{display:none!important}
 <style>
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
 #q{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.qrow button[data-on]{border:2px solid var(--acc);font-weight:700}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}@media(min-width:800px){.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-.chips button{flex:none;min-height:36px;border-radius:999px;padding:0 14px;font-size:14px}
+.chips button{flex:none;min-height:44px;border-radius:999px;padding:0 14px;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
 .bar button{min-height:36px;font-size:14px}
 </style>
 <div class="tools">
   <div class="wrap">
-    <input id="q" type="search" placeholder="Search name, color, place, notes…" aria-label="Search">
-    <div class="chips" id="chips"></div>
+    <div class="qrow"><input id="q" type="search" placeholder="Search your rocks" aria-label="Search your rocks" autocomplete="off" enterkeyhint="search"><button type="button" id="moreBtn" aria-expanded="false" aria-controls="more">Filters</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Show"></div>
+    <div class="more hidden" id="more">
+      <div class="f"><label for="xStage">Stage</label><select id="xStage"></select></div>
+      <div class="f"><label for="xColor">Color</label><select id="xColor"></select></div>
+      <div class="f"><label for="xWhere">Where found</label><select id="xWhere"></select></div>
+      <div class="f"><label for="xSort">Sort by</label><select id="xSort"><option value="az">Name, A to Z</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="most">Most pieces</option></select></div>
+    </div>
   </div>
 </div>
 
@@ -179,7 +195,34 @@ form:not(.idmode) .idonly{display:none!important}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--rock)}
 .pill.Mineral{background:var(--min)}.pill.Fossil{background:var(--fos)}
-.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
+.pill.later{background:var(--yel)}.same{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}.same .thumb{width:64px;height:64px}.same b{display:block;overflow-wrap:anywhere}.same span:not(.thumb){font-size:14px;color:var(--mute)}
+#pickBody input{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}#pickBody .same{width:100%;text-align:left;padding:8px;border-radius:14px}
+.need{display:grid;gap:8px;margin-top:6px}.need a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;text-decoration:none}
+.need svg{width:56px;height:56px;border-radius:10px;background:light-dark(#efeaf4,#2b2436)}.need b{display:block;font-size:16px;line-height:1.25}.need span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.need i{font-style:normal;font-size:14px;font-weight:700;text-decoration:underline;white-space:nowrap}
+.need em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--ok);border-radius:999px;padding:1px 8px;margin-top:3px}.guide .way{margin:12px 0 0;font-size:16px;font-weight:700}
+.viewonly{display:none!important}.view .viewonly:not(.hidden){display:flex!important}
+.view #intoBtn,.view #delRow,.view #save,.view .sech[data-sec=details],.view #sec-details,.view .sech[data-sec=photos],.view #sec-photos,.view .sech[data-sec=guess],.view #sec-guess,.view .sech[data-sec=tests],.view #sec-tests,.view #idMsg{display:none!important}
+.gal{display:none}.view .gal{display:block;position:relative;margin:-18px -16px 16px;background:#17121e;color:#f6f0ff}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0;border:0;border-radius:0;background:none;height:min(105vw,58vh);display:grid;place-items:center}.strip img{width:100%;height:min(105vw,58vh);object-fit:contain;display:block}
+.none{height:200px;display:grid;place-content:center;justify-items:center;gap:12px;font-size:17px}.none span{font-size:44px;line-height:1}
+.gal .rnd,.big .rnd{position:absolute;width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:rgba(10,6,16,.62);color:#fff;font-size:24px;line-height:1;z-index:2}
+.rnd.x{top:12px;right:12px}.gal .rnd.ed{top:12px;left:12px;width:auto;padding:0 18px;font-size:16px;font-weight:700}.rnd.pv{left:10px;top:calc(50% - 22px)}.rnd.nx{right:10px;top:calc(50% - 22px)}.big .rnd.x{top:calc(12px + env(safe-area-inset-top))}
+.num{position:absolute;left:12px;bottom:12px;background:rgba(10,6,16,.62);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:#fff}
+.view #sheetTitle{font-size:28px;line-height:1.15;overflow-wrap:anywhere}.about{flex-direction:column;gap:14px;margin-bottom:8px}.about .pills{margin:0}.about .pill{font-size:14px;padding:4px 12px}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:17px}.about dt{color:var(--mute)}.about dd{margin:0;overflow-wrap:anywhere}.about .nt{margin:0;font-size:17px;white-space:pre-line;overflow-wrap:anywhere}.about h3{margin:0 0 4px;font-size:18px}
+.big{position:fixed;inset:0;z-index:40;background:#0c0912;overflow:auto;display:grid;overscroll-behavior:contain}.big img{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:zoom-in}.big.zoom img{width:250vw;height:auto;max-width:none;cursor:zoom-out}.big .rnd,.big .num{position:fixed}
+.show{position:fixed;inset:0;z-index:35;background:#0f0b15;color:#f6f0ff;overflow-y:auto;overscroll-behavior:contain;color-scheme:dark}
+.show .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#0f0b15}.show .top h2{flex:1;margin:0;font-size:24px;line-height:1.1;font-weight:800}
+.show button{color:#f6f0ff;background:#2b2140;border-color:#443560}.show .top .pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.show .top .sq{width:44px;padding:0;font-size:24px;line-height:1}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44vw,260px),1fr));gap:6px;padding:0 6px calc(24px + env(safe-area-inset-bottom))}
+.wall button{position:relative;display:block;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#1c1528}.wall button:first-child{grid-column:span 2;grid-row:span 2}.wall img{width:100%;height:100%;object-fit:cover;display:block}
+.wall span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;text-align:left;font-size:15px;line-height:1.2;font-weight:700;background:linear-gradient(transparent,rgba(8,5,12,.86))}.wall button:first-child span{font-size:22px}
+.slide{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:#0f0b15}.slide .pic{flex:1;min-height:0;position:relative}.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
+.slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
+#rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
+.batch .acts{margin:8px 0 6px}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
 .cnt{display:grid;justify-items:center;gap:2px}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt div{display:flex;gap:4px}
@@ -194,10 +237,10 @@ form:not(.idmode) .idonly{display:none!important}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 </style>
 <main class="wrap">
-  <div class="bar"><span id="shown">Loading your collection…</span><button type="button" id="tidyBtn" style="margin-left:auto">Tidy Up</button><button type="button" id="csvBtn" class="pri hidden">Export my collection</button></div>
+  <div class="bar"><span id="shown" role="status">Loading your collection…</span><button type="button" class="hidden" id="clearBtn">Clear</button><button type="button" id="tidyBtn" style="margin-left:auto">Tidy Up</button><button type="button" id="toBackup" class="hidden">Back up</button></div>
   <button type="button" class="dupBtn hidden" id="dupBtn"></button>
   <div id="list"></div>
-  <div class="empty hidden" id="empty">Nothing here yet. Tap <b>Add a Find</b> in the menu, or clear your search.</div>
+  <div class="empty hidden" id="empty"></div>
 </main>
 </section>
 
@@ -205,13 +248,7 @@ form:not(.idmode) .idonly{display:none!important}
 .ov{position:fixed;inset:0;z-index:20;background:rgba(10,6,16,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet h2{font-size:24px;margin:0 0 12px;font-weight:800}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
-.shot{position:relative;display:block;min-height:64px;padding:10px 12px;border-radius:14px;border:2px dashed var(--line);cursor:pointer}
-.shot b{display:block;font-size:16px}.shot span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
-.shot.has{border-style:solid;border-color:var(--acc);background:var(--card)}
-.shot:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.shot input{position:absolute;opacity:0;width:1px;height:1px}
-.ph select{display:block;width:110px;min-height:40px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;padding:0 4px}
+.addph{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:14px;background:var(--card);font-weight:700;cursor:pointer}.addph:focus-within{outline:3px solid var(--acc);outline-offset:2px}.addph input{position:absolute;opacity:0;width:1px;height:1px}
 .photos{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .ph{position:relative;flex:none}
 .ph img{width:110px;height:110px;object-fit:cover;border-radius:14px;display:block}
@@ -274,25 +311,52 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .dopt img,.dopt .ph0{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center}
 .dopt b{display:block;overflow-wrap:anywhere}.dopt span{font-size:13px;color:var(--mute)}
 .dgroup .acts{margin-top:8px}
+.read{position:sticky;top:-19px;z-index:4;margin:0 -16px 12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.read p{margin:0 0 8px;font-size:15px}.read p:empty{display:none}
+.read .acts{margin:0;flex-wrap:nowrap;gap:8px}.read .acts button{padding:0 8px}.read .chips{flex-wrap:wrap}.read .chips button{min-height:44px}.read .chips p{flex-basis:100%;margin:0;font-size:14px;color:var(--mute)}
+#fields,#walk,#idbox,#laterBox{scroll-margin-top:120px}
+.sech{display:none}.folds .sech{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;margin-top:10px;font-size:18px;font-weight:700;text-align:left;scroll-margin-top:84px}
+.sech::after,.grp>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.sech[aria-expanded=true]::after,.grp[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.folds .secb{padding-top:10px}.folds .secb.shut{display:none}.folds #fcard,.folds #guide,.folds .secb .idbox{margin-top:0}.folds #fcard>h3,.folds #guide>h3{display:none}
+.guide .grp{margin:0;border-top:1px solid var(--line);scroll-margin-top:84px}.guide .grp>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;list-style:none}.guide .grp>summary::-webkit-details-marker{display:none}
+.guide .grp>summary h4{margin:6px 0}.guide .grp[open]{padding-bottom:12px}
 .showcase{display:inline-block;margin-top:10px;color:var(--band-ink);font-size:14px}
 </style>
 <div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <form class="sheet" id="form" novalidate>
+    <div class="gal" id="gal"></div>
     <h2 id="sheetTitle">Add a find</h2>
-    <p class="msg" style="margin-top:-6px">Add as many of these as you can, all of the same find. One is enough to start.</p>
-    <div class="shots" id="shots"></div>
-    <p class="msg">Skip the wet shot if it’s metallic, crumbly or fragile. Water can damage pyrite and some fossils.</p>
-    <div class="photos" id="photos">
-      <label class="btn" id="photoLabel">📷<br>Any other photos<input type="file" id="file" accept="image/*" multiple></label>
-    </div>
+    <div class="read hidden" id="read"><p id="readNow" role="status"></p><div class="acts" id="readBtns"></div><div class="chips hidden" id="readVoices" role="group" aria-label="Voice"></div></div>
+    <div class="idbox walk hidden" id="laterBox"></div>
+    <div class="about viewonly" id="about"></div>
+    <button type="button" class="sech" data-sec="photos" aria-controls="sec-photos">Photos</button>
+    <div class="secb" id="sec-photos">
+    <div class="photos" id="photos"></div>
+    <label class="addph" id="photoLabel">📷 Add photos<input type="file" id="file" accept="image/*" multiple></label>
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
+    </div>
     <div class="msg" id="idMsg"></div>
+    <button type="button" class="sech" data-sec="guess" aria-controls="sec-guess">Best guesses</button>
+    <div class="secb" id="sec-guess">
     <div class="idbox hidden" id="idbox"></div>
+    </div>
+    <button type="button" class="sech" data-sec="tests" aria-controls="sec-tests">Home tests</button>
+    <div class="secb" id="sec-tests">
     <div class="idbox" id="walk"></div>
+    </div>
+    <button type="button" class="sech" data-sec="facts" aria-controls="sec-facts">Fact card</button>
+    <div class="secb" id="sec-facts">
     <div class="guide hidden" id="fcard"></div>
+    </div>
+    <button type="button" class="sech" data-sec="care" aria-controls="sec-care">Care &amp; shaping guide</button>
+    <div class="secb" id="sec-care">
     <div class="guide hidden" id="guide"></div>
+    </div>
 
     <button type="button" class="pri idonly hidden" id="idAdd" style="width:100%;margin-top:6px">Add it to my collection</button>
+    <button type="button" class="sech" data-sec="details" aria-controls="sec-details">My details</button>
+    <div class="secb" id="sec-details">
     <div class="grid formonly" id="fields" style="margin-top:12px">
       <div class="f full"><label for="fName">Rock / mineral / fossil</label><input id="fName" autocomplete="off" placeholder="e.g. Banded agate"></div>
       <div class="f"><label for="fType">Type</label><select id="fType"><option>Rock</option><option>Mineral / crystal</option><option>Fossil</option></select></div>
@@ -304,12 +368,15 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
       <div class="f full"><label for="fStored">Stored in</label><input id="fStored" autocomplete="off" placeholder="Box, drawer, shelf…"></div>
       <div class="f full"><label for="fNotes">Notes</label><textarea id="fNotes"></textarea></div>
     </div>
+    </div>
 
     <div class="warn hidden" id="merge"></div>
     <div class="acts">
       <button type="button" id="cancel">Cancel</button>
       <button type="submit" class="pri formonly" id="save">Save</button>
+      <button type="button" class="pri viewonly" id="editBtn" style="justify-content:center;align-items:center">Edit</button>
     </div>
+    <button type="button" class="formonly" id="intoBtn" style="width:100%;margin-top:10px">Add to an entry I already have</button>
     <div class="acts hidden" id="delRow"><button type="button" class="danger" id="del">Delete this find</button></div>
     <div class="warn hidden" id="delConfirm">Are you sure? This removes the find and its photos from your collection. You can bring it back with Undo until you’ve made 4 more changes.<div class="acts"><button type="button" id="delNo">Keep it</button><button type="button" class="danger" id="delYes">Yes, delete</button></div></div>
     <div class="msg" id="saveMsg"></div>
@@ -318,6 +385,9 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 <div class="ov hidden" id="askOv" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
   <div class="sheet ask"><div id="askPic"></div><h2 id="askTitle"></h2><p id="askText"></p><p class="msg" id="askMsg" role="status"></p>
     <div class="acts"><button type="button" id="askNo">Keep it</button><button type="button" class="del" id="askYes">Yes, delete</button></div></div>
+</div>
+<div class="ov hidden" id="pickOv" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <div class="sheet"><h2 id="pickTitle">Add to which one?</h2><div id="pickBody"></div></div>
 </div>
 <div class="ov hidden" id="dupOv" role="dialog" aria-modal="true" aria-labelledby="dupTitle">
   <div class="sheet">
@@ -336,6 +406,8 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="acts"><button type="button" id="expClose">Done</button><button type="button" class="pri" id="expCopy">Copy all</button></div>
   </div>
 </div>
+<div class="show hidden" id="show" role="dialog" aria-modal="true" aria-label="My rock collection, photo gallery"></div>
+<div class="big hidden" id="big" role="dialog" aria-modal="true" aria-label="Photo, full screen"></div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -371,6 +443,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 
+function drawWaiting(){
+  const w=rocks.filter(r=>r.later).sort((a,b)=>(+b.created||0)-(+a.created||0)),box=$('laterList');
+  $('laterCard').classList.toggle('hidden',!w.length);$('laterTbox').classList.toggle('hidden',!w.length);
+  $('laterCount').textContent=`${w.length} quick add${w.length===1?'':'s'} to finish`;box.innerHTML='';w.forEach(r=>box.append(mini(r)));
+}
+function mini(r){
+  const b=el('button','mini');b.type='button';const ph=(r.photos||[])[0];
+  if(ph){const i=el('img');i.src='/_blob/'+ph;i.alt='';b.append(i)}else b.append(el('i',null,'🪨'));
+  b.append(el('b',null,r.name||'Unnamed'));b.addEventListener('click',()=>openSheet(rocks.find(x=>x.id===r.id)||r));return b;
+}
 function drawRecent(){
   const box=$('recent');box.innerHTML='';
   [...rocks].sort((a,b)=>(+b.created||0)-(+a.created||0)).slice(0,4).forEach(r=>{
@@ -474,10 +556,43 @@ $('wForm').addEventListener('submit',async e=>{
 });
 
 // ---------- list ----------
-const chips=$('chips');
-chips.innerHTML=['All',...TYPES,...STAGES].map(c=>`<button type="button" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const KINDS=[['All','All'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils']];
+const COLORS=[['Black','black'],['Blue','blue|teal|turquoise|indigo'],['Brown','brown|tan|chocolate|rust|rusty|caramel|bronze'],['Clear','clear|colorless|transparent'],['Gold or yellow','gold|golden|yellow|brassy|brass|honey'],['Gray','gray|grey|silver|silvery'],['Green','green|olive'],['Orange','orange|peach|amber'],['Pink','pink|rose|salmon'],['Purple','purple|lavender|violet|lilac'],['Red','red|maroon|burgundy'],['White or cream','white|cream|creamy|ivory|beige|milky']].map(([n,w])=>[n,new RegExp('\\b('+w+')\\b','i')]);
+const more={stage:'',color:'',where:'',sort:'az'};
+const colorText=r=>r.color||r.name||'';
+const moreOn=()=>(more.stage?1:0)+(more.color?1:0)+(more.where?1:0);
+function clearFilters(){filter='All';query='';$('q').value='';more.stage=more.color=more.where='';render()}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;render()});
 $('q').addEventListener('input',e=>{query=norm(e.target.value);render()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('moreBtn').addEventListener('click',()=>{const on=$('more').classList.toggle('hidden');$('moreBtn').setAttribute('aria-expanded',!on)});
+$('clearBtn').addEventListener('click',clearFilters);
+for(const[id,k]of[['xStage','stage'],['xColor','color'],['xWhere','where'],['xSort','sort']])$(id).addEventListener('change',e=>{more[k]=e.target.value;render()});
+// search: every word must fit somewhere, small typos are fine, and hits in the name come first
+const wordsOf=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f’']/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(w=>w==='teeth'?'tooth':w==='grey'?'gray':(w.length>3||w==='gems')&&/[^s]s$/.test(w)?w.slice(0,-1):w);
+function near(a,b,max){ // letters to change to turn a into b, giving up past max
+  if(Math.abs(a.length-b.length)>max)return false;let p=[...Array(b.length+1).keys()],pp=null;
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1)}pp=p;p=c}
+  return p[b.length]<=max;
+}
+function searchRocks(rs,q){
+  const qs=wordsOf(q).map(w=>w==='gem'?'mineral':w);if(!qs.length)return rs.map(r=>[r,0]);
+  const has=(ws,w)=>ws.some(x=>x.startsWith(w)||(w.length>3&&x.includes(w))),off=(ws,w)=>w.length>3&&ws.some(x=>near(w,x,w.length>6?2:1));
+  const run=fit=>rs.map(r=>{const a=wordsOf(r.name),b=wordsOf([r.color,r.type,r.stage,r.where,r.stored].join(' ')),c=wordsOf(r.notes);let n=0;
+    for(const w of qs){if(fit(a,w))n+=0;else if(fit(b,w))n+=1;else if(fit(c,w))n+=3;else return null}return[r,n]}).filter(Boolean);
+  const exact=run(has);return exact.length?exact:run((ws,w)=>has(ws,w)||off(ws,w));
+}
+function drawFilters(){
+  const n=k=>k==='All'?rocks.length:k==='Finish later'?rocks.filter(r=>r.later).length:rocks.filter(r=>(r.type||'Rock')===k).length;
+  const ks=[...KINDS,...(n('Finish later')?[['Finish later','Finish later']]:[])];if(!ks.some(x=>x[0]===filter))filter='All';
+  const box=$('chips'),x=box.scrollLeft;box.innerHTML=ks.map(([k,t])=>`<button type="button" aria-pressed="${k===filter}" data-c="${esc(k)}">${esc(t)} ${n(k)}</button>`).join('');box.scrollLeft=x;
+  const fillSel=(id,k,any,opts)=>{const el0=$(id);if(more[k]&&!opts.some(o=>o[0]===more[k]))more[k]='';el0.innerHTML='';for(const[v,t]of[['',any],...opts]){const o=document.createElement('option');o.value=v;o.textContent=t;el0.append(o)}el0.value=more[k]};
+  fillSel('xStage','stage','Any stage',STAGES.map(k=>[k,k]));
+  fillSel('xColor','color','Any color',COLORS.filter(([,re])=>rocks.some(r=>re.test(colorText(r)))).map(([k])=>[k,k]));
+  const w=[...new Set(rocks.map(r=>r.where).filter(Boolean))].sort((a,b)=>norm(a).localeCompare(norm(b)));
+  fillSel('xWhere','where','Anywhere',[...w.map(k=>[k,k]),...(rocks.some(r=>!r.where)?[['?','Not filled in']]:[])]);
+  const m=moreOn();$('moreBtn').textContent=m?`Filters (${m})`:'Filters';$('moreBtn').toggleAttribute('data-on',!!m);
+}
 
 function photoUrl(p){return p.url||('/_blob/'+p.id)}
 function render(){
@@ -485,11 +600,18 @@ function render(){
   $('sTotal').textContent=tot;
   $('sKinds').textContent=new Set(rocks.map(r=>norm(r.name))).size;
   $('sFossil').textContent=rocks.filter(r=>r.type==='Fossil').reduce((a,r)=>a+(+r.count||0),0);
-  let rs=rocks.filter(r=>filter==='All'||r.type===filter||r.stage===filter);
-  if(query)rs=rs.filter(r=>norm([r.name,r.color,r.where,r.stored,r.notes,r.type,r.stage].join(' ')).includes(query));
-  rs.sort((a,b)=>norm(a.name).localeCompare(norm(b.name)));
-  $('shown').textContent=rs.length+(rs.length===1?' entry':' entries')+(filter!=='All'||query?' shown':'');
-  drawRecent();
+  drawFilters();
+  let rs=rocks.filter(r=>filter==='All'||(filter==='Finish later'?r.later:(r.type||'Rock')===filter));
+  if(more.stage)rs=rs.filter(r=>(r.stage||'Raw')===more.stage);
+  if(more.color){const re=COLORS.find(c=>c[0]===more.color)[1];rs=rs.filter(r=>re.test(colorText(r)))}
+  if(more.where)rs=rs.filter(r=>more.where==='?'?!r.where:r.where===more.where);
+  const by={az:()=>0,new:(a,b)=>(+b.created||0)-(+a.created||0),old:(a,b)=>(+a.created||0)-(+b.created||0),most:(a,b)=>(+b.count||0)-(+a.count||0)}[more.sort];
+  rs=searchRocks(rs,query).sort((a,b)=>a[1]-b[1]||by(a[0],b[0])||norm(a[0].name).localeCompare(norm(b[0].name))).map(x=>x[0]);
+  const narrowed=filter!=='All'||!!query||!!moreOn(),pcs=rs.reduce((a,r)=>a+(+r.count||0),0);
+  $('shown').textContent=narrowed?`${rs.length} of ${rocks.length} shown`:`${rs.length} ${rs.length===1?'entry':'entries'}, ${pcs} piece${pcs===1?'':'s'}`;
+  $('clearBtn').classList.toggle('hidden',!narrowed);
+  $('empty').innerHTML=rocks.length?(query?`Nothing matches “${esc($('q').value.trim())}” here.`:'Nothing fits those filters.')+' Tap <b>Clear</b> to see everything.':'Nothing here yet. Tap <b>Add a Find</b> in the menu.';
+  drawRecent();drawWaiting();
   if(db)drawDupBtn();
   $('empty').classList.toggle('hidden',rs.length>0);
   $('list').innerHTML=rs.map(r=>{
@@ -499,7 +621,7 @@ function render(){
     return `<div class="item" data-id="${esc(r.id)}">
       <button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button>
       <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
-        <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span></div></div>
+        <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span>${r.later?'<span class="pill later">Finish later</span>':''}</div></div>
       <div class="cnt"><b>${esc(r.count||0)}</b><div><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div></div>
       <div class="ibtns"><button type="button" data-edit aria-label="Edit ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Edit</button><button type="button" class="danger" data-del aria-label="Delete ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete</button></div>
     </div>`}).join('');
@@ -513,7 +635,7 @@ $('list').addEventListener('click',async e=>{
       const work=()=>db.doc('rocks/'+r.id).update({count:n,updated:Date.now()});
       if(same)await work();else await change(`Changed the count of ${r.name}`,[{p:'rocks/'+r.id,k:'upd',was:{count:was},none:[]}],work,{tag:'count:'+r.id})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
     return}
-  if(e.target.closest('[data-edit]')){openSheet(r);$('fields').scrollIntoView({block:'start'});return}
+  if(e.target.closest('[data-edit]')){openSheet(r,true);openSec('details');return}
   if(e.target.closest('[data-del]')){askDelete(r,e.target.closest('[data-del]'));return}
   if(e.target.closest('[data-open]'))openSheet(r);
 });
@@ -542,11 +664,115 @@ $('askYes').addEventListener('click',async()=>{
   catch{$('askMsg').textContent='Could not delete it. Check your connection and try again.';$('askYes').textContent='Yes, delete';$('askYes').disabled=$('askNo').disabled=false}
 });
 
+// ---------- sheet sections: open or close each one (this device remembers) ----------
+let openSecs=new Set(['details']);try{const a=JSON.parse(localStorage.getItem('openSecs2'));if(Array.isArray(a))openSecs=new Set(a.map(String))}catch{}
+const keepSecs=()=>{try{localStorage.setItem('openSecs2',JSON.stringify([...openSecs]))}catch{}};
+const secUsed=k=>k==='guess'?!$('idbox').classList.contains('hidden'):k==='facts'?!$('fcard').classList.contains('hidden'):k==='care'?!$('guide').classList.contains('hidden'):true;
+function drawSecs(){
+  document.querySelectorAll('#form .sech').forEach(b=>{const k=b.dataset.sec,on=openSecs.has(k);b.classList.toggle('hidden',!secUsed(k));b.setAttribute('aria-expanded',on);$('sec-'+k).classList.toggle('shut',!on)});
+}
+function openSec(k){if(!openSecs.has(k)){openSecs.add(k);keepSecs()}drawSecs()}
+$('form').addEventListener('click',e=>{const b=e.target.closest('.sech');if(!b)return;const k=b.dataset.sec;openSecs[openSecs.has(k)?'delete':'add'](k);keepSecs();drawSecs()});
+// each heading in the care guide becomes a part that opens and closes
+function foldGuide(){
+  for(const h of[...$('guide').children].filter(x=>x.tagName==='H4')){
+    const name=h.firstChild.textContent,d=document.createElement('details'),m=document.createElement('summary');d.className='grp';d.dataset.g=name;d.open=openSecs.has('g:'+name);
+    let n=h.nextSibling;h.before(d);m.append(h);d.append(m);
+    while(n&&!['H4','DETAILS','BUTTON'].includes(n.tagName)){const x=n.nextSibling;d.append(n);n=x}
+    m.addEventListener('click',()=>setTimeout(()=>{openSecs[d.open?'add':'delete']('g:'+name);keepSecs();drawSecs()}));
+  }
+}
+
 // ---------- sheet ----------
 const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',notes:'fNotes'};
 function fill(o){for(const k in F)$(F[k]).value=o[k]??''}
 function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);return o}
-function openSheet(r){
+// a saved find opens as a page to look at; Edit switches it to the form
+let shot=0;
+function setView(on){
+  $('form').classList.toggle('view',on);edit.view=on;if(on)drawView();else{$('sheetTitle').textContent='Edit find';$('gal').innerHTML=''}
+  $('cancel').textContent=on?'Close':'Cancel';
+}
+const niceDate=x=>{const d=x?new Date(x+'T12:00'):null;return d&&!isNaN(d)?d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):''};
+function drawView(){
+  const r=rocks.find(x=>x.id===edit.id);if(!r)return;$('sheetTitle').textContent=r.name||'Unnamed';
+  const g=$('gal'),ph=r.photos||[];g.innerHTML='';shot=0;
+  const rnd=(c,t,l,f)=>{const b=el('button','rnd '+c,t);b.type='button';b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
+  if(ph.length){
+    const s=el('div','strip');s.setAttribute('aria-label','Photos');
+    ph.forEach((id,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label',`Photo ${i+1} of ${ph.length}, show full screen`);const im=el('img');im.src='/_blob/'+id;im.alt=`${r.name||'Find'}, photo ${i+1}`;if(i)im.loading='lazy';b.append(im);b.addEventListener('click',()=>openBig(ph,i));s.append(b)});g.append(s);
+    if(ph.length>1){
+      const n=el('div','num',`1 of ${ph.length}`),to=i=>s.scrollTo({left:s.clientWidth*((i+ph.length)%ph.length),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      s.addEventListener('scroll',()=>{shot=Math.round(s.scrollLeft/(s.clientWidth||1));n.textContent=`${shot+1} of ${ph.length}`},{passive:true});
+      g.append(rnd('pv','‹','Previous photo',()=>to(shot-1)),rnd('nx','›','Next photo',()=>to(shot+1)),n);
+    }
+  }else{const d=el('div','none');d.append(el('span',null,'🪨'),el('div',null,'No photo yet'));const b=el('button',null,'Add a photo');b.type='button';b.style.color='var(--ink)';b.addEventListener('click',()=>{toEdit();openSec('photos');$('photoLabel').scrollIntoView({block:'center'})});d.append(b);g.append(d)}
+  g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
+  const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));a.append(p);
+  const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
+  if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));a.append(d)}
+}
+function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.back=true;$('form').scrollTop=0}
+// ---------- show-off mode: photos only, nothing to edit ----------
+let slides=[],slideAt=-1,playing=null,awake=null;const EACH=7000; // milliseconds per photo in the slideshow
+const showOn=()=>!$('show').classList.contains('hidden');
+const showable=()=>rocks.filter(r=>(r.photos||[]).length&&!r.later&&norm(r.name)!=='not sure').sort((a,b)=>(b.photos.length-a.photos.length)||norm(a.name).localeCompare(norm(b.name)));
+function funFact(r){const f=r.facts||{};if(f.forName&&norm(f.forName)!==norm(r.name))return'';for(const k of['critter','forms','made','age']){const x=f[k];if(x?.t&&!x.u)return x.t}return''}
+function openShow(){
+  const rs=showable();slides=rs.flatMap(r=>r.photos.map(p=>({r,p})));slideAt=-1;$('show').classList.remove('hidden');document.body.style.overflow='hidden';
+  try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch{}
+  drawWall();
+}
+function closeShow(){stopShow();$('show').classList.add('hidden');$('show').innerHTML='';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}}
+function drawWall(){
+  const box=$('show');box.innerHTML='';const btn=(c,t,l,f)=>{const b=el('button',c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
+  const top=el('div','top');top.append(el('h2',null,'My rock collection'));if(slides.length>1)top.append(btn('pri','▶ Slideshow','',()=>{slideAt=0;startShow()}));top.append(btn('sq','×','Close the gallery',closeShow));box.append(top);
+  if(!slides.length){box.append(el('p','empty','Add a photo to a rock and it will show up here.'));return}
+  const w=el('div','wall');slides.forEach((x,i)=>{if(i&&slides[i-1].r===x.r)return;const b=btn('',null,`Show ${x.r.name}`,()=>{slideAt=i;drawSlide()});const im=el('img');im.src='/_blob/'+x.p;im.alt='';if(i>5)im.loading='lazy';b.append(im,el('span',null,x.r.name));w.append(b)});box.append(w);
+}
+function drawSlide(){
+  const box=$('show'),x=slides[slideAt],r=x.r;let s=box.querySelector('.slide');
+  if(!s){
+    s=el('div','slide');const pic=el('div','pic'),ctl=(c,t,l,f)=>{const b=el('button','ctl '+c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);pic.append(b)};
+    pic.append(el('img'));ctl('bk','All photos','',()=>{stopShow();slideAt=-1;s.remove()});ctl('pp','','',()=>{playing?stopShow():startShow();drawSlide()});
+    ctl('pv','‹','Previous',()=>stepShow(-1));ctl('nx','›','Next',()=>stepShow(1));const c=el('div','cap');c.append(el('h3'),el('p','pl'),el('p','fx'));s.append(pic,c);box.append(s);
+    let t0=null;s.addEventListener('touchstart',e=>{t0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+    s.addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)stepShow(dx<0?1:-1)},{passive:true});
+  }
+  const im=s.querySelector('img');im.src='/_blob/'+x.p;im.alt=r.name;s.querySelector('h3').textContent=r.name+(+r.count>1?` × ${r.count}`:'');
+  s.querySelector('.pl').textContent=[r.where,niceDate(r.date)].filter(Boolean).join(' · ');s.querySelector('.fx').textContent=funFact(r);s.querySelector('.pp').textContent=playing?'❚❚ Pause':'▶ Play';
+  const nx=slides[(slideAt+1)%slides.length];new Image().src='/_blob/'+nx.p;
+}
+function stepShow(n){slideAt=(slideAt+n+slides.length)%slides.length;if(playing)startShow();else drawSlide()}
+function startShow(){clearInterval(playing);playing=setInterval(()=>{slideAt=(slideAt+1)%slides.length;drawSlide()},EACH);if(!awake)try{navigator.wakeLock?.request('screen').then(l=>{if(playing)awake=l;else l.release()}).catch(()=>{})}catch{}drawSlide()}
+function stopShow(){clearInterval(playing);playing=null;try{awake?.release()?.catch?.(()=>{})}catch{}awake=null}
+$('showBtn').addEventListener('click',openShow);
+let bigSet=[],bigAt=0;
+function openBig(set,i){bigSet=set;bigAt=i;drawBig();$('big').classList.remove('hidden')}
+function closeBig(){$('big').classList.add('hidden');$('big').innerHTML=''}
+function drawBig(){
+  const b=$('big');b.innerHTML='';b.classList.remove('zoom');const im=el('img');im.src='/_blob/'+bigSet[bigAt];im.alt='Photo '+(bigAt+1);
+  im.addEventListener('click',e=>{const z=b.classList.toggle('zoom');if(z){const x=e.clientX/innerWidth,y=e.clientY/innerHeight;b.scrollLeft=(b.scrollWidth-b.clientWidth)*x;b.scrollTop=(b.scrollHeight-b.clientHeight)*y}});
+  const mk=(c,t,l,f)=>{const k=el('button','rnd '+c,t);k.type='button';k.setAttribute('aria-label',l);k.addEventListener('click',f);b.append(k)};b.append(im);mk('x','×','Close photo',closeBig);
+  if(bigSet.length>1){mk('pv','‹','Previous photo',()=>stepBig(-1));mk('nx','›','Next photo',()=>stepBig(1));b.append(el('div','num',`${bigAt+1} of ${bigSet.length}`))}
+}
+function stepBig(n){bigAt=(bigAt+n+bigSet.length)%bigSet.length;drawBig()}
+let swipe=null;
+$('big').addEventListener('touchstart',e=>{swipe=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+$('big').addEventListener('touchend',e=>{if(!swipe||$('big').classList.contains('zoom'))return;const t=e.changedTouches[0],x=t.clientX-swipe[0],y=t.clientY-swipe[1];swipe=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5&&bigSet.length>1)stepBig(x<0?1:-1);else if(y>90&&Math.abs(y)>Math.abs(x)*1.5)closeBig()},{passive:true});
+addEventListener('keydown',e=>{
+  if(showOn()){
+    if(e.key==='Escape'){e.preventDefault();if(slideAt>=0){stopShow();slideAt=-1;$('show').querySelector('.slide')?.remove()}else closeShow()}
+    else if(slideAt>=0&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))stepShow(e.key==='ArrowLeft'?-1:1);
+    return}
+  const big=!$('big').classList.contains('hidden');
+  if(big){if(e.key==='Escape'){e.preventDefault();closeBig()}else if(bigSet.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))stepBig(e.key==='ArrowLeft'?-1:1);return}
+  if(!edit?.view||!$('pickOv').classList.contains('hidden'))return;
+  if(e.key==='Escape'&&!reading){e.preventDefault();closeSheet()}
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))$('gal').querySelector(e.key==='ArrowLeft'?'.pv':'.nx')?.click();
+});
+function openSheet(r,editing){
+  stopRead();
   edit={id:r?r.id:null,photos:(r?.photos||[]).map(id=>({id,kind:SHOT_NAME[kindsOf(r)[id]]?kindsOf(r)[id]:''}))};
   $('sheetTitle').textContent=r?'Edit find':'Add a find';setIdMode(false);$('idAdd').classList.add('hidden');
   fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
@@ -554,13 +780,14 @@ function openSheet(r){
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
-  drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;drawWalk();
+  drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
-  $('save').disabled=false;
+  $('save').disabled=false;$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
 }
 function closeSheet(){
+  stopRead();
   edit?.photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url));
-  edit=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
+  edit=null;later=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
 }
 $('addBtn').addEventListener('click',()=>openSheet(null));
 // Identify: same photo tools, but nothing is saved until she chooses to add it
@@ -568,36 +795,26 @@ function setIdMode(on){$('form').classList.toggle('idmode',on);$('cancel').textC
 $('identBtn').addEventListener('click',()=>{openSheet(null);$('sheetTitle').textContent='Identify a find';$('fWhere').value='';setIdMode(true)});
 function keepFind(){setIdMode(false);$('sheetTitle').textContent='Add a find';if(!$('fWhere').value)$('fWhere').value=DEFAULT_WHERE;$('fields').scrollIntoView({block:'start'})}
 $('idAdd').addEventListener('click',keepFind);
-$('cancel').addEventListener('click',closeSheet);
+$('cancel').addEventListener('click',()=>{const r=edit?.back&&rocks.find(x=>x.id===edit.id);if(!r){closeSheet();return}closeSheet();openSheet(r)});
+$('editBtn').addEventListener('click',toEdit);
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
 $('minus').addEventListener('click',()=>{$('fCount').value=Math.max(1,(parseInt($('fCount').value)||1)-1)});
 $('plus').addEventListener('click',()=>{$('fCount').value=(parseInt($('fCount').value)||0)+1});
 
 function drawPhotos(){
-  const box=$('photos'),lab=$('photoLabel');
+  const box=$('photos');
   box.querySelectorAll('.ph').forEach(n=>n.remove());
   edit.photos.forEach((p,i)=>{
     const d=document.createElement('div');d.className='ph';
     const im=document.createElement('img');im.src=photoUrl(p);im.alt='Rock photo '+(i+1);
     const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove photo '+(i+1));
     b.addEventListener('click',()=>{const[x]=edit.photos.splice(i,1);x.url&&URL.revokeObjectURL(x.url);drawPhotos()});
-    const sel=document.createElement('select');sel.setAttribute('aria-label','What photo '+(i+1)+' shows');
-    [['','Other'],...SHOTS].forEach(([k,n])=>{const o=document.createElement('option');o.value=k;o.textContent=k==='coin'?'Coin':n;sel.append(o)});
-    sel.value=p.kind||'';sel.addEventListener('change',()=>{p.kind=sel.value;drawShots()});
-    d.append(im,b,sel);box.insertBefore(d,lab);
+    d.append(im,b);box.append(d);
   });
   drawShots();
   $('photoLabel').classList.toggle('hidden',!assets&&!canImg);
 }
 function drawShots(){
-  const box=$('shots');box.classList.toggle('hidden',!assets&&!canImg);
-  if(!box.children.length)SHOTS.forEach(([k,n,hint])=>{
-    const l=document.createElement('label');l.className='shot';l.dataset.k=k;
-    const b=document.createElement('b'),h=document.createElement('span'),f=document.createElement('input');
-    h.textContent=hint;f.type='file';f.accept='image/*';f.id='shot-'+k;f.setAttribute('aria-label',n+' photo. '+hint);
-    f.addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';addPhotos(files,k)});
-    l.append(b,h,f);box.append(l)});
-  box.querySelectorAll('.shot').forEach(l=>{const c=edit.photos.filter(p=>p.kind===l.dataset.k).length;l.classList.toggle('has',c>0);l.querySelector('b').textContent=(c?'✓ ':'＋ ')+SHOT_NAME[l.dataset.k]+(c>1?' × '+c:'')});
   const n=edit.photos.length;$('idBtn').textContent=n>1?`Identify from ${Math.min(n,maxImg)} photos`:'Identify with Claude';
 }
 function shrink(file,max,q){
@@ -616,8 +833,7 @@ async function addPhotos(files,kind){
   }
   if(edit!==cur)return;
   drawPhotos();
-  const left=SHOTS.filter(([k])=>!cur.photos.some(p=>p.kind===k)).map(x=>x[1].toLowerCase());
-  $('idMsg').textContent=bad?'One photo could not be read. Try a JPEG or PNG.':sample&&canImg?(left.length?`Still open: ${left.join(', ')}. Add more, or tap Identify now.`:'All four shots are in. Tap Identify.'):'';
+  $('idMsg').textContent=bad?'One photo could not be read. Try a JPEG or PNG.':'';
 }
 // one of each kind first, then extras, up to what Claude can look at in one go
 function pickForId(){
@@ -670,6 +886,7 @@ function cleanIds(v){
   return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:str(o.size,80),note:str(o.note,300),changed:str(o.changed,600),tested:!!o.tested,prev:(Array.isArray(o.prev)?o.prev:[]).filter(x=>x&&str(x.name,120)).slice(0,3).map(x=>({name:str(x.name,120),sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0))}))};
 }
 function showId(v,saved){
+  drawRead();
   const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');$('idAdd').classList.toggle('hidden',!v.guesses.length);
   if(!v.guesses.length){box.append(el('h4',null,'Not sure'),el('p',null,v.note||'Claude couldn’t match this to a rock, mineral or fossil. Try a closer photo in daylight.'));return}
   box.append(el('h4',null,v.tested?'Top guesses after your tests':saved?'Claude’s top guesses from the photo':'Top guesses'));
@@ -691,6 +908,7 @@ function showId(v,saved){
   }
   box.append(el('p','sub2','The percentages are Claude’s estimates, not measurements. Trust the tests over the number.'));
   if(!saved&&(!$('fName').value.trim()||$('fName').value===edit.auto)){applyId(v,v.guesses[0],true);edit.auto=v.guesses[0].name}
+  if(edit?.id){if(saved||later)drawSecs();else openSec('guess')}
 }
 function applyId(v,g,quiet){
   $('fName').value=g.name;$('fType').value=g.type;
@@ -714,7 +932,7 @@ const testText=t=>TESTS.filter(x=>t?.[x.k]).map(x=>`${x.n}: ${t[x.k]}`).concat(t
 function cleanTests(t){const o={};for(const k of[...TESTS.map(x=>x.k),'other']){const x=str(t?.[k],200);if(x)o[k]=x}return o}
 let wStep=-1; // -1 summary, 0..3 a test
 function drawWalk(){
-  const box=$('walk');box.className='idbox walk';box.innerHTML='';const t=edit.tests,done=TESTS.filter(x=>t[x.k]).length;
+  const box=later==='tests'&&wStep>=0?$('laterBox'):$('walk');box.className='idbox walk';box.innerHTML='';const t=edit.tests,done=TESTS.filter(x=>t[x.k]).length;
   const btn=(txt,cls,fn)=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b};
   if(wStep>=0){
     const x=TESTS[wStep];
@@ -722,20 +940,69 @@ function drawWalk(){
     if(x.scratch)box.append(el('p','care',($('fType').value==='Fossil'?'This one is marked as a fossil, so skip this test. ':'')+'This leaves a mark. Skip it for fossils, arrowheads, polished pieces and nice crystal faces.'));
     const ol=el('ol');x.how.forEach(h=>ol.append(el('li',null,h)));box.append(ol,el('p',null,'What did you see?'));
     const o=el('div','opts');x.opts.forEach(v=>{const b=btn(v,'',()=>{t[x.k]=v;next()});b.setAttribute('aria-pressed',t[x.k]===v);o.append(b)});box.append(o);
-    const a=el('div','acts');a.append(btn('Back','',()=>{wStep--;drawWalk()}),btn('Skip this one','',()=>{delete t[x.k];next()}));box.append(a);
+    const a=el('div','acts');a.append(btn('Back','',()=>{wStep--;if(wStep<0&&later){later='start';drawLater()}else drawWalk()}),btn('Skip this one','',()=>{delete t[x.k];next()}));box.append(a);
     return;
   }
-  function next(){wStep=wStep+1<TESTS.length?wStep+1:-1;drawWalk();$('walk').scrollIntoView({block:'start'})}
+  function next(){wStep=wStep+1<TESTS.length?wStep+1:-1;if(later==='tests'&&wStep<0){afterTests();return}drawWalk();box.scrollIntoView({block:'start'})}
   box.append(el('h4',null,'Home tests'));
   if(!done&&!t.other)box.append(el('p',null,'Luster, magnet, streak and hardness, one step at a time. Then Claude updates its guess. The gentle ones come first.'));
   else{const dl=el('dl');TESTS.forEach(x=>dl.append(el('dt',null,x.n),el('dd',null,t[x.k]||'Not tested')));box.append(dl)}
   if(done){const l=el('label','sub2','Anything else you noticed? (optional)');const i=el('input');i.id='wOther';i.maxLength=200;i.placeholder='Glows with a flashlight, feels heavy…';i.value=t.other||'';l.htmlFor='wOther';i.addEventListener('input',()=>{const v=i.value.trim();if(v)t.other=v;else delete t.other});box.append(l,i)}
   const a=el('div','acts');a.append(btn(done?'Redo tests':'Start the tests',done?'':'pri',()=>{wStep=0;drawWalk();$('walk').scrollIntoView({block:'start'})}));
   if(done&&sample){const u=btn('Update the guess','pri',()=>updateGuess());u.id='wUpd';a.append(u)}
-  box.append(a);const m=el('div','msg');m.id='wMsg';m.setAttribute('role','status');box.append(m);
+  box.append(a);const m=el('div','msg');m.id='tMsg';m.setAttribute('role','status');box.append(m);
+}
+// ---------- finish later: the questions a quick add skipped, one at a time ----------
+let later=null,lMsg=''; // null, start, tests, which, count, same, where, end
+const BUSY='Claude is looking at it…';
+async function afterTests(){
+  const cur=edit,box=$('laterBox');drawWalkSummary();
+  if(sample&&testText(cur.tests).length){
+    box.innerHTML='';box.append(el('h4',null,'One moment'));const m=el('p',null,'');m.id='tMsg';box.append(m);box.scrollIntoView({block:'start'});
+    await updateGuess();if(edit!==cur)return;lMsg=$('tMsg')?.textContent||'';
+  }
+  later='which';drawLater(true);
+}
+function drawWalkSummary(){wStep=-1;drawWalk()}
+function drawLater(jump){
+  const box=$('laterBox');box.classList.toggle('hidden',!later);if(!later){box.innerHTML='';return}
+  if(later==='tests')return;
+  box.className='idbox walk';box.innerHTML='';
+  const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b},go2=x=>{later=x;lMsg='';drawLater(true)};
+  const row=(...b)=>{const a=el('div','acts');a.append(...b);box.append(a)};
+  if(later==='start'){
+    box.append(el('h4',null,'Got time to finish this one?'),el('p',null,'A few quick home tests, then you pick what it is. Skip anything you like.'));
+    const m=alike($('fName').value,edit.id)[0];if(m){box.append(sameCard(m),el('p','sub2','This looks like one you already have.'));const a=el('div','acts');a.append(btn('It’s another one of these','',()=>go2('same')));box.append(a)}
+    row(btn('Not now','',()=>{later=null;drawLater()}),btn('Start','pri',()=>{toEdit();later='tests';wStep=0;drawWalk();$('laterBox').scrollIntoView({block:'start'})}));
+  }else if(later==='which'){
+    box.append(el('h4',null,'Which one is it?'));if(lMsg)box.append(el('p','sub2',lMsg));if(edit.ids?.changed)box.append(el('p',null,edit.ids.changed));
+    const o=el('div','opts'),v=edit.ids;
+    (v?.guesses||[]).forEach(g=>{const b=btn('','',()=>{applyId(v,g,true);go2('count')});b.append(el('b',null,`${g.name}, ${g.sure}% sure`));if(g.why)b.append(el('span','sub2',' '+g.why));b.firstChild.style.display='block';o.append(b)});
+    if(!v?.guesses?.length&&sample&&canImg&&edit.photos.length)o.append(btn('Get a quick ID from the photo','pri',async e=>{const cur=edit;e.target.disabled=true;e.target.textContent=BUSY;await identify();if(edit!==cur)return;lMsg=edit.ids?.guesses?.length?'':$('idMsg').textContent||'Claude couldn’t tell from this photo.';drawLater()}));
+    box.append(o);
+    const l=el('label','sub2','Something else? Type it here');const i=el('input');i.id='lName';i.maxLength=120;i.autocomplete='off';l.htmlFor='lName';l.style.display='block';l.style.marginTop='12px';box.append(l,i);
+    row(btn('Still not sure','',()=>go2('count')),btn('Next','pri',()=>{const n=i.value.trim();if(!n){lMsg='Tap a guess, type a name, or tap Still not sure.';drawLater();return}$('fName').value=n;go2('count')}));
+  }else if(later==='count'){
+    box.append(el('h4',null,'How many do you have?'));const d=el('div','step');d.style.marginTop='10px';const i=el('input');i.type='number';i.min=1;i.inputMode='numeric';i.value=$('fCount').value||1;i.setAttribute('aria-label','How many');i.style.marginTop=0;
+    const set=n=>{i.value=Math.max(1,n);$('fCount').value=i.value},a=btn('−','',()=>set((+i.value||1)-1)),b=btn('＋','',()=>set((+i.value||0)+1));a.setAttribute('aria-label','Fewer');b.setAttribute('aria-label','More');i.addEventListener('input',()=>{if(+i.value>0)$('fCount').value=i.value});d.append(a,i,b);box.append(d);
+    row(btn('Back','',()=>go2('which')),btn('Next','pri',()=>go2(alike($('fName').value,edit.id).length?'same':'where')));
+  }else if(later==='same'){
+    const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}const n=+$('fCount').value||1;
+    box.append(el('h4',null,'Is it another one of these?'),sameCard(m),el('p',null,`Adding it makes ${(+m.count||0)+n}, moves the photo over, and looks up its facts and care guide again.`));const p=el('p','msg',lMsg);box.append(p);
+    row(btn('Keep separate','',()=>go2('where')),btn('Add to it','pri',async e=>{const b=e.target;b.disabled=true;if(!await sheetInto(m.id,t=>{p.textContent=t}))b.disabled=false}));
+  }else if(later==='where'){
+    box.append(el('h4',null,'Where did you find it?'));const i=el('input');i.value=$('fWhere').value;i.setAttribute('aria-label','Where did you find it?');i.placeholder='A mine, beach, shop or trip';i.addEventListener('input',()=>{$('fWhere').value=i.value});box.append(i);
+    const c={},o=el('div','opts');rocks.forEach(y=>{if(y.where)c[y.where]=(c[y.where]||0)+1});Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).forEach(w=>o.append(btn(w,'',()=>{i.value=$('fWhere').value=w;go2('end')})));box.append(o);
+    row(btn('Back','',()=>go2('count')),btn('Next','pri',()=>go2('end')));
+  }else{
+    const no=!$('fName').value.trim()||$('fName').value==='Not sure';
+    box.append(el('h4',null,no?'Still a mystery':`${$('fName').value} × ${$('fCount').value||1}`),el('p',null,no?'I’ll save your answers and keep it on your Finish later list.':'All set. Saving also looks up its fact card and care guide.'));
+    row(btn('Back','',()=>go2('where')),btn(no?'Save for later':'Save and finish','pri',()=>{edit.finish=!no;if(no&&!$('fName').value.trim())$('fName').value='Not sure';$('form').requestSubmit()}));
+  }
+  if(jump)box.scrollIntoView({block:'start'});
 }
 async function updateGuess(){
-  const cur=edit,u=$('wUpd'),say=x=>{const m=$('wMsg');if(m)m.textContent=x};u.disabled=true;say('Claude is weighing your test results…');
+  const cur=edit,u=$('wUpd')||{},say=x=>{const m=$('tMsg');if(m)m.textContent=x};u.disabled=true;say('Claude is weighing your test results…');
   try{
     const used=canImg?pickForId():[],images=await Promise.all(used.map(smallBlob)),ctx=readForm(),before=cur.ids?.guesses||[];
     const extra=`\nThis is a SECOND look, after the collector ran home tests.
@@ -746,7 +1013,7 @@ ${images.length?'':'No photos are attached: go by the name, notes and test resul
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
     v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;
-    cur.ids=v;showId(v);say('');$('idbox').scrollIntoView({block:'start'});
+    cur.ids=v;showId(v);say('');if(!later)$('idbox').scrollIntoView({block:'start'});
     const top=v.guesses[0].name;$('idMsg').textContent=$('fName').value===top?'Guess updated. Tap Save to keep it.':`Top guess is now ${top}. Tap “Use this ID” if you agree, then Save.`;
   }catch(err){if(edit===cur)say(err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude was not allowed to help here.':'Couldn’t update the guess. Your results are still here, so try again.')}
   finally{u.disabled=false}
@@ -766,7 +1033,7 @@ async function uploadNew(){
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const o=readForm();
-  if(!o.name){$('saveMsg').textContent='Give it a name (or tap Identify with Claude).';$('fName').focus();return}
+  if(!o.name){$('saveMsg').textContent='Give it a name (or tap Identify with Claude).';openSec('details');$('fName').focus();return}
   if(!db){$('saveMsg').textContent='Saving is not available right now.';return}
   if(!edit.id&&!pendingMerge){
     const m=rocks.find(r=>sameKind(r.name,o.name)&&r.stage===o.stage)||rocks.find(r=>sameKind(r.name,o.name));
@@ -792,19 +1059,19 @@ async function doSave(o,mergeInto){
       if(!m.ids&&edit.ids)upd.ids=edit.ids;
       if(!m.testResults&&testText(edit.tests).length)upd.testResults=edit.tests;
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
-      await change(`Added ${o.count} to ${m.name}`,[...wi,wasUpd('rocks/'+m.id,Object.keys(upd))],()=>db.doc('rocks/'+m.id).update(upd));
+      await change(`Added ${o.count} to ${m.name}`,[...wi,wasUpd('rocks/'+m.id,[...Object.keys(upd),'facts','guide'])],()=>db.doc('rocks/'+m.id).update(upd));refreshInfo(m);
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown'])if(old[k]!=null)keep[k]=old[k];if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
+      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
       const next={...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()};
       await change(old?`Edited ${old.name}`:`Added ${o.name}`,[...wi,old?wasUpd('rocks/'+id,[...new Set([...Object.keys(next),...Object.keys(old)])].filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])||(norm(old.name)!==norm(o.name)&&(k==='guide'||k==='facts')))):wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set(next));
       const renamed=old&&norm(old.name)!==norm(o.name);
-      if(!old||!old.facts||renamed)queueFacts({...o,id,ids:keep.ids});
-      if(!old||!old.guide||renamed)queueGuide({...o,id});
+      if(!next.later&&(!old||!old.facts||renamed))queueFacts({...o,id,ids:keep.ids});
+      if(!next.later&&o.name!=='Not sure'&&(!old||!old.guide||renamed))queueGuide({...o,id});
     }
     const wish=edit.wish,isNew=!edit.id;closeSheet();
-    if(isNew)go('collection');
+    if(isNew){clearFilters();go('collection')}
     if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});
   }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Check your connection and try again.';$('save').disabled=false}
 }
@@ -814,6 +1081,33 @@ $('delYes').addEventListener('click',async()=>{
   const id=edit?.id;if(!id)return;const r=rocks.find(x=>x.id===id);
   try{await change(`Deleted ${r?.name||'a find'}`,[wasDel('rocks/'+id)],()=>db.doc('rocks/'+id).delete());
     closeSheet()}catch{$('saveMsg').textContent='Could not delete. Try again.'}
+});
+
+// ---------- quick add: save first, name it in the background, ask the questions later ----------
+let qChain=Promise.resolve();
+$('quickFile').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  const box=$('batch');box.classList.remove('hidden');const d=el('div',null,'Saving your find…');box.prepend(d);
+  if(!db||!assets){d.textContent='Still connecting, so nothing was saved. Try again in a moment.';return}
+  const id=uid(),photos=[],small=[];
+  try{
+    for(const f of files){let blob;try{blob=await shrink(f,1600,.85);if(small.length<maxImg)small.push(await shrink(f,1024,.8))}catch{continue}photos.push((await assets.upload(blob)).id)}
+    if(!photos.length){d.textContent='That photo could not be read. Try another one.';return}
+    await change('Quick added a find',[wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where:'',date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));
+  }catch{d.textContent='Could not save that one. Check your connection and try again.';return}
+  if(!sample||!canImg){d.textContent='Saved. It’s on your Finish later list.';return}
+  d.textContent='Saved! You can add another one now. Claude is taking a quick look…';
+  qChain=qChain.then(async()=>{
+    try{
+      const v=cleanIds(await sample.json(idPrompt({},'the same specimen or the same kind of specimen'),{images:small,modelTier:'default'})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
+      if(!r){d.remove();return}
+      if(!g){d.textContent='Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.';return}
+      const upd={ids:v};if(r.name==='Not sure')Object.assign(upd,{name:g.name,type:g.type,count:Math.max(+r.count||1,v.count)});if(!r.color&&v.color)upd.color=v.color;
+      await db.doc('rocks/'+id).update(upd);
+      if(edit?.id===id){edit.ids=v;edit.auto='Not sure';showId(v);if(later!=='tests')drawLater()}
+      d.textContent=`Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.`;setTimeout(()=>offerSame(d,id),60);
+    }catch(err){d.textContent=`Saved, but ${err?.code==='rate_limited'?'Claude is busy right now':'the quick ID didn’t work'}. You can ID it when you finish it later.`}
+  });
 });
 
 // ---------- add many: one entry per photo ----------
@@ -839,14 +1133,10 @@ $('multiFile').addEventListener('change',async e=>{
       const up=await assets.upload(blob);
       const notes=(top?[top.why,top.tumbling]:[v.note]).filter(Boolean).join(' ').slice(0,600);
       const say=v.guesses.map(g=>`${g.name} ${g.sure}%`).join(', ');
-      const m=rocks.find(r=>norm(r.name)===norm(name)&&(r.stage||'Raw')==='Raw');
-      if(m&&name!=='Not sure'){
-        await note(wasUpd('rocks/'+m.id,['count','photos','updated']),()=>db.doc('rocks/'+m.id).update({count:(+m.count||0)+count,photos:[...(m.photos||[]),up.id],updated:Date.now()}));
-        d.textContent=`Photo ${i+1}: ${name} — added ${count} to your existing ${m.name}. Guesses: ${say}.`;
-      }else{
+      {
         const id=uid();
-        await note(wasAdd('rocks/'+id),()=>db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),created:Date.now(),updated:Date.now()}));
-        if(name!=='Not sure'){queueFacts({id,name,type,notes,color:v.color,where:DEFAULT_WHERE,ids:v});queueGuide({id,name,type,notes})}
+        await note(wasAdd('rocks/'+id),()=>db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),later:true,created:Date.now(),updated:Date.now()}));
+        if(name!=='Not sure'){setTimeout(()=>offerSame(d,id,`Photo ${i+1}: `),60)}
         d.textContent=`Photo ${i+1}: ${name} × ${count}.${say?` Guesses: ${say}. Open it for the test.`:''}`;
       }
       added++;
@@ -870,6 +1160,74 @@ let canSearch=false;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function list(arr){const ul=el('ul');(arr||[]).forEach(t=>ul.append(el('li',null,t)));return ul}
 function linkList(arr){const d=el('div','links');(arr||[]).forEach(x=>{const u=safeUrl(x.u);if(!u)return;const a=el('a');a.href=u;a.target='_blank';a.rel='noopener';a.append(el('b',null,x.t||u));if(x.n)a.append(el('span',null,x.n));d.append(a)});return d}
+// ---------- tools and techniques: rotary tool first, then other ways, then a list with links to buy ----------
+// each drawing is 48 x 48: m = metal, w = wood or tan, a = accent, d = dark, l = light
+const INK={m:'#9aa3ad',w:'#c79a63',a:'#e07a2e',d:'#4a4356',l:'#fbf8ff',b:'#5b8fd6',g:'#5fa777',p:'#c98bb0'};
+const R=(x,y,w,h,c,r=2,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${INK[c]}"${t&&` transform="${t}"`}/>`,C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK[c]}"/>`,L=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${INK[c]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,S=(d,c)=>`<path d="${d}" fill="${INK[c]}"/>`;
+const bit=(x,head)=>R(x-1.500,22,3,19,'m',1)+head;
+const TOOLS={
+ rotary:['Rotary tool','dremel variable speed rotary tool kit','Low speed setting matters most',R(8,18,24,13,'d',6)+R(12,18,5,13,'a',0)+R(32,21,6,7,'m',1)+R(38,23.500,6,2,'m',1)+L('M8 25c-5 1-3 9-6 13','d',2)],
+ burrs:['Diamond burrs','diamond burr set 1/8 shank 120 grit lapidary','Shaping hard stone',bit(12,C(12,17,6,'b'))+bit(24,R(19.500,9,9,14,'b',2))+bit(36,S('M36 7l6 16H30z','b'))],
+ cutoff:['Diamond cutting disc','diamond cutting disc rotary tool 1/8 mandrel','Trimming extra rock',C(24,20,14,'m')+C(24,20,10,'b')+C(24,20,3,'l')+R(22.500,20,3,24,'d',1)],
+ discs:['Fine sanding discs','diamond sanding discs rotary tool 400 1000 3000 grit 1/8 shank','Taking out scratches, coarse to fine',C(16,19,10,'w')+C(32,19,10,'a')+C(24,33,10,'p')+C(16,19,2,'l')+C(32,19,2,'l')+C(24,33,2,'l')],
+ rubber:['Rubber polishing bits','silicone rubber polishing bits rotary tool 1/8 shank','Smoothing before the final shine',bit(12,S('M12 6c5 6 5 12 4 17H8c-1-5-1-11 4-17z','g'))+bit(24,R(19,10,10,13,'p',3))+bit(36,S('M36 6c5 6 5 12 4 17h-8c-1-5-1-11 4-17z','b'))],
+ felt:['Felt polishing wheels','felt polishing wheels rotary tool 1/8 mandrel','Final shine with polish',R(10,8,28,12,'l',4)+L('M14 14h20','w',1.500)+R(22.500,20,3,22,'m',1)],
+ cerium:['Cerium oxide polish','cerium oxide polishing powder lapidary','Glassy shine on quartz and jasper',R(11,14,26,28,'l',4)+R(11,21,26,13,'p',0)+R(14,7,20,8,'d',2)+L('M17 27.500h14','l',2.500)],
+ alumina:['Aluminum oxide polish','aluminum oxide polishing powder lapidary','Gentler shine on softer stone',R(11,14,26,28,'l',4)+R(11,21,26,13,'b',0)+R(14,7,20,8,'d',2)+L('M17 27.500h14','l',2.500)],
+ paper:['Wet/dry sandpaper','wet dry sandpaper assortment 220 to 3000 grit','Hand sanding with water',R(9,8,24,30,'d',1,'rotate(-8 21 23)')+R(14,10,24,30,'w',1)+L('M19 17h14M19 23h14M19 29h9','l',1.500)],
+ leather:['Smooth leather piece','smooth leather scraps pieces for polishing','Rubbing in the polish by hand',S('M10 12c8-5 12 1 18-1s12 2 11 9 2 10-3 16-12 1-18 3-10-4-9-11-3-11 1-16z','w')+L('M14 17c6-3 12 0 20-2','l',1.200)],
+ vise:['Small clamp or vise','small bench vise soft jaws hobby','Holds the stone, not your fingers',R(8,18,9,14,'m',2)+R(31,18,9,14,'m',2)+C(24,24,7,'p')+R(8,32,32,6,'d',2)+R(40,23,5,3,'d',1)],
+ goggles:['Safety goggles','safety goggles anti fog clear','Chips fly',R(5,17,38,16,'d',8)+R(9,20,13,10,'b',5)+R(26,20,13,10,'b',5)],
+ mask:['P100 respirator','NIOSH P100 half mask respirator','Stone dust harms your lungs',S('M24 9c9 0 14 9 13 18-1 8-7 12-13 12s-12-4-13-12C10 18 15 9 24 9z','d')+C(11,30,7,'p')+C(37,30,7,'p')+R(20,27,8,6,'m',2)],
+ gfci:['GFCI safety plug','GFCI adapter plug portable','Cuts the power if water gets in',R(12,8,24,32,'l',5)+R(16,13,3,8,'d',1)+R(29,13,3,8,'d',1)+C(24,24,2.500,'d')+R(16,30,7,5,'a',1)+R(25,30,7,5,'g',1)],
+ tumbler:['Rock tumbler','rotary rock tumbler kit 3 lb','Rounds and polishes a whole batch',C(24,20,13,'d')+C(24,20,9,'b')+C(21,22,3,'w')+C(27,20,3.500,'p')+R(8,35,32,6,'a',2)],
+ grit:['Tumbler grit and polish set','rock tumbler grit refill kit 4 step','One step at a time, coarse to polish',S('M8 16h9l2 24H6z','w')+S('M20 13h9l2 27H18z','m')+S('M32 16h9l2 24H30z','p')],
+ brush:['Soft brushes','soft bristle detail brush set cleaning','Loosens dirt without scratching',R(5,22,27,6,'a',3)+R(30,20,13,5,'m',1)+L('M32 26v9M35.500 26v9M39 26v9M42 26v9','l',2.200)],
+ blower:['Air blower bulb','camera lens air blower bulb','Blows dust off without touching',S('M8 28c0-9 7-13 14-13 6 0 9 4 9 8v4c0 5-4 9-10 9-7 0-13-3-13-8z','d')+S('M30 22l14 2v3l-14 2z','m')],
+ picks:['Dental picks','stainless steel dental pick set hobby','Lifts dirt and soft rock away',L('M12 42L22 20','m',3.500)+L('M22 20c2-6 6-8 9-6','m',2)+L('M27 42l5-20','m',3.500)+L('M32 22c0-7 5-9 8-7','m',2)],
+ pinvise:['Pin vise with needles','pin vise hand tool with needles','Tiny, careful scraping',R(20,18,8,24,'m',3)+R(20,24,8,8,'d',0)+R(22,12,4,7,'m',1)+R(23.200,3,1.600,10,'d',0)],
+ loupe:['Magnifier with light','10x loupe magnifier with LED light','See what you’re about to touch',L('M29 29l12 12','d',6)+C(20,20,13,'d')+C(20,20,9.500,'b')+L('M15 18c1-3 4-4 6-4','l',2)],
+ b72:['Paraloid B-72','Paraloid B-72 fossil consolidant','Museum glue for crumbly fossils',S('M18 7h12v8l5 7v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V22l5-7z','l')+R(13,26,22,10,'g',0)+R(18,4,12,5,'d',1)],
+ gloves:['Nitrile gloves','nitrile gloves disposable','For glue and chemicals',S('M14 42V25l-5-6c-2-3 1-5 3-3l5 5V9c0-3 4-3 4 0v-2c0-3 4-3 4 0v2c0-3 4-3 4 0v3c0-3 4-3 4 0v18c0 5-2 7-2 12z','b')],
+ silica:['Silica gel packs','silica gel packets desiccant','Keeps damp air off',R(9,10,30,28,'l',3)+L('M9 15h30M9 33h30','m',1.500)+C(18,22,2.500,'b')+C(25,26,2.500,'b')+C(31,21,2.500,'b')+C(22,29,2,'b')],
+ box:['Display box with a lid','clear display box with lid rock specimen','Keeps off dust and bumps',R(7,14,34,27,'b',3)+R(10,18,28,20,'l',1)+S('M17 36l4-11 6-3 5 14z','p')+R(5,9,38,6,'d',2)],
+ putty:['Museum putty','museum putty clear','Holds it upright, comes off clean',S('M9 34c0-7 6-7 9-11s8-6 12-2 9 6 9 12-6 7-15 7-15-1-15-6z','l')+S('M20 21l5-14 7 13z','p')],
+ sticks:['Bamboo skewers','bamboo skewers thin','Softer than metal for tight spots',L('M10 40L30 7','w',2.500)+L('M18 41L38 9','w',2.500)+L('M26 42l15-24','w',2.500)]
+};
+const OWNED=['rotary','tumbler'];
+const HAND={n:'By hand with wet sandpaper',s:['Lay the sandpaper flat on something hard and keep it wet.','Rub in small circles. Go 220, 400, 600, 1000, then 2000 or finer.','Wash the stone and your hands each time you change paper. One stray grain leaves scratches.','Finish on leather with a pinch of cerium oxide and a few drops of water. When it’s nearly dry and starts to drag, the shine is coming.','Quartz is hard, so this is slow. It’s great for flat spots and for fixing what the rotary tool missed.']};
+const WET=['goggles','mask','gfci'];
+const PLANS={
+ hard:{w:[HAND,{n:'In your rock tumbler',s:['Best for rounding a whole batch with no hand work.','Only mix stones that are about the same hardness.','Rinse everything well between grits.']},{n:'On a cabbing machine',s:['A set of wet diamond wheels, from coarse to polish. It gives the most even dome and shine.','They cost a lot. Many rock clubs have one that members can use.']}],t:['rotary','burrs','discs','rubber','felt','cerium','vise',...WET,'paper','leather','tumbler','grit']},
+ cluster:{w:[{n:'Clean it and leave the points natural',s:['Use a soft brush, lukewarm water and a drop of dish soap.','Get into tight spots with a bamboo skewer, not metal.','Let it air dry.']},{n:'Make it stand without grinding',s:['Museum putty holds it upright, so you may not need to cut the base at all.']}],t:['rotary','burrs','cutoff','discs',...WET,'brush','sticks','putty']},
+ soft:{w:[{n:'By hand with wet sandpaper',s:['This is the safest way for a soft stone. You feel it before it chips.','Go 400, 800, 1200, then 2000. Start at 220 only for deep scratches.','Use light pressure and keep it wet and cool.','Finish with aluminum oxide on leather or old denim.','Wear your mask and wash your hands after.']}],t:['rotary','rubber','discs','felt','alumina','paper','leather',...WET]},
+ metal:{w:[{n:'Dry cleaning only',s:['Brush it lightly with a soft, dry brush.','Use an air blower for the cracks.','Skip water, vinegar and polish. They can dull it or start it crumbling.']},{n:'Keep it dry',s:['Store it in a closed box with silica gel packs, and change the packs now and then.']}],t:['brush','blower','silica','box']},
+ matrix:{w:[{n:'Gentle cleaning',s:['Use a soft brush first, dry.','Tease dirt out with a bamboo skewer. Metal picks can scratch or snap crystals.','Look through a magnifier and stop if anything moves.']},{n:'Show it off as it is',s:['Museum putty lets you tilt the best side toward the light.']}],t:['brush','sticks','blower','loupe','putty','box']},
+ fossil:{w:[{n:'Brush first',s:['Start with a soft, dry brush and an air blower.','If the dirt won’t budge and the fossil is solid, use a damp brush and let it dry fully.']},{n:'Pick away stuck rock',s:['Work under a magnifier with a dental pick or a needle in a pin vise.','Scrape beside the fossil, never on it, and push away from it.','Take off a little at a time and brush as you go. Stop if the color changes.']},{n:'Only if it’s crumbling',s:['Museums use thin Paraloid B-72, about 2 to 10 percent mixed in acetone.','Acetone catches fire easily. Work outside, away from flames, with gloves on.','Test a hidden spot first.']}],t:['brush','blower','loupe','picks','pinvise','b72','gloves','box']},
+ leave:{w:[{n:'Leave the surface alone',s:['Dust it with a soft, dry brush. That’s all it needs.','No sanding, polishing or picking. The natural surface is how it gets identified and what makes it worth keeping.']}],t:['brush','loupe','box']}
+};
+function planKind(r){
+  const n=norm(r.name),v=r.guide?.rotary?.verdict;
+  if(/arrowhead|projectile|unidentified|not sure|\(possible\)/.test(n))return'leave';
+  if(/pyrite|peacock|marcasite|galena|bornite/.test(n))return'metal';
+  if(/petrified|fossil wood/.test(n))return'hard';
+  if(/coral|fluorite|calcite|onyx|malachite|serpentine/.test(n))return'soft';
+  if(r.type==='Fossil')return'fossil';
+  if(/cluster|geode|druz|druse/.test(n))return'cluster';
+  if(/matrix|tourmaline/.test(n))return'matrix';
+  if(/quartz|jasper|agate|amethyst|citrine|tiger|chalcedony|carnelian|aventurine/.test(n)||v==='Yes')return'hard';
+  return'matrix';
+}
+function planOf(r){
+  const g=r.guide||{},P=PLANS[planKind(r)],bits=(g.rotary?.bits||[]).join(' ');
+  if(g.toolkit?.length)return{ways:(g.methods||[]).map(m=>({n:m.n,s:m.steps})),tools:g.toolkit.filter(x=>TOOLS[x.k])};
+  let t=[...P.t];if(planKind(r)==='fossil'&&g.rotary?.verdict==='Careful')t=['rotary',.../rubber/i.test(bits)?['rubber']:[],.../cut/i.test(bits)?['cutoff']:[],.../burr/i.test(bits)?['burrs']:[],...WET,...t];
+  return{ways:P.w,tools:t.map(k=>({k,why:k==='mask'&&/tiger/i.test(r.name)?'Its fibers and dust shouldn’t be breathed':''}))};
+}
+function needList(tools){
+  const d=el('div','need');tools.forEach(({k,why})=>{const[n,q,def,art]=TOOLS[k],a=el('a');a.href='https://www.amazon.com/s?k='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';
+    a.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;const t=el('div');t.append(el('b',null,n),el('span',null,why||def));if(OWNED.includes(k))t.append(el('em',null,'You have one'));a.append(t,el('i',null,'Amazon ↗'));d.append(a)});return d;
+}
 function drawGuide(r){
   const box=$('guide');box.innerHTML='';
   if(!r){box.classList.add('hidden');return}
@@ -882,7 +1240,9 @@ function drawGuide(r){
     const sec=(t,arr)=>{if(arr&&arr.length){box.append(el('h4',null,t),list(arr))}};
     sec('Care and storage',g.care);sec('Cleaning',g.cleaning);sec('Avoid',g.avoid);
     if(g.rotary){const h=el('h4',null,'Shaping and polishing with your rotary tool');const v=el('span','verdict v-'+(['Yes','Careful','No'].includes(g.rotary.verdict)?g.rotary.verdict:'Careful'),g.rotary.verdict==='Yes'?'Good to go':g.rotary.verdict==='No'?'Not recommended':'Careful');h.append(v);box.append(h,list(g.rotary.steps));
-      if(g.rotary.bits?.length){box.append(el('h4',null,'Best bits for this one'),list(g.rotary.bits))}}
+      if(g.rotary.bits?.length)box.append(el('p','way','Best bits'),list(g.rotary.bits))}
+    {const P=planOf(r);if(P.ways.length){box.append(el('h4',null,'Other ways to do it'));P.ways.forEach(w=>box.append(el('p','way',w.n),list(w.s)))}
+    box.append(el('h4',null,'Tools and materials'),needList(P.tools),el('p','sub','Pictures are drawings, not the exact product. Links open an Amazon search.'))}
     const h=el('h4',null,'Tumbling');if(g.tumbleVerdict)h.append(el('span','verdict v-'+(/never|don|wait/i.test(g.tumbleVerdict)?'No':/only|care/i.test(g.tumbleVerdict)?'Careful':'Yes'),g.tumbleVerdict));box.append(h);
     if(g.tumbleWith?.length){box.append(el('div','sub','Tumble with:'));const t=el('div','tags');g.tumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
     if(g.dontTumbleWith?.length){box.append(el('div','sub','Keep out of the barrel with:'));const t=el('div','tags no');g.dontTumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
@@ -894,6 +1254,7 @@ function drawGuide(r){
   }
   const kit=el('details');kit.append(el('summary',null,'Rotary tool kit for stones (general)'),list(ROTARY_KIT));box.append(kit);
   if(sample){const b=el('button',null,g?'Look it up again online':'Look up the care guide online');b.type='button';b.id='gBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is searching the web…';queueGuide(r,true)});box.append(b)}
+  foldGuide();drawSecs();
 }
 function guidePrompt(r){
   const mine=[...new Set(rocks.map(x=>x.name).filter(Boolean))].slice(0,80).join('; ');
@@ -902,8 +1263,8 @@ Specimen: "${r.name}" (type: ${r.type||'unknown'}). Her notes: "${String(r.notes
 Her collection includes: ${mine}.
 Search the web for current, reliable advice (museums, geological surveys, established lapidary and fossil-collecting sources) and for real YouTube videos showing how to clean this kind of specimen and how to shape or polish this material with a rotary tool.
 Reply with JSON only, exactly this shape:
-{"care":["storage and display advice"],"cleaning":["step-by-step safe cleaning, especially for fossils"],"avoid":["things that damage it"],"rotary":{"verdict":"Yes" or "Careful" or "No","steps":["detailed rotary-tool steps: speed, water, grit progression"],"bits":["best specific rotary bits for this material"]},"tumbleVerdict":"short phrase","tumbleWith":["stones of similar hardness that can share a barrel, preferring ones from her collection"],"dontTumbleWith":["stones that must not share a barrel with it"],"tumbleNote":"one sentence","videos":[{"t":"video title","u":"https://www.youtube.com/watch?v=...","n":"what it shows"}],"similarQuery":"3-6 search words for photos of this kind of specimen","sources":[{"t":"page title","u":"https://..."}]}
-Rules: plain, friendly language, short sentences. For fossils, artifacts or anything whose value is in its natural surface, say No to rotary work on the specimen itself and say why. Only give video and source URLs that appeared in your search results; give 2 to 4 videos if you found them, otherwise an empty list. Never invent a URL.`;
+{"care":["storage and display advice"],"cleaning":["step-by-step safe cleaning, especially for fossils"],"avoid":["things that damage it"],"rotary":{"verdict":"Yes" or "Careful" or "No","steps":["detailed rotary-tool steps: speed, water, grit progression"],"bits":["best specific rotary bits for this material"]},"methods":[{"n":"another technique besides the rotary tool","steps":["short steps"]}],"toolkit":[{"k":"key from the tool list","why":"what it is for on this piece, under 8 words"}],"tumbleVerdict":"short phrase","tumbleWith":["stones of similar hardness that can share a barrel, preferring ones from her collection"],"dontTumbleWith":["stones that must not share a barrel with it"],"tumbleNote":"one sentence","videos":[{"t":"video title","u":"https://www.youtube.com/watch?v=...","n":"what it shows"}],"similarQuery":"3-6 search words for photos of this kind of specimen","sources":[{"t":"page title","u":"https://..."}]}
+Rules: plain, friendly language, short sentences. "methods": 1 to 3 techniques that suit this exact piece (hand sanding, tumbling, cabbing machine, careful cleaning, stabilizing), best first, no rotary steps. "toolkit": 4 to 14 items, rotary items first when rotary work is advised, chosen only from these keys: ${Object.keys(TOOLS).map(k=>k+' = '+TOOLS[k][0]).join('; ')}. Any grinding or sanding needs goggles and mask, and gfci when water is near a power tool. For fossils, artifacts or anything whose value is in its natural surface, say No to rotary work on the specimen itself and say why. Only give video and source URLs that appeared in your search results; give 2 to 4 videos if you found them, otherwise an empty list. Never invent a URL.`;
 }
 let gChain=Promise.resolve();
 function toast(t,ms,canUndo){
@@ -925,6 +1286,7 @@ function queueGuide(r,manual){
       const ro=v.rotary||{};
       const g={care:arr(v.care),cleaning:arr(v.cleaning),avoid:arr(v.avoid),
         rotary:{verdict:['Yes','Careful','No'].includes(ro.verdict)?ro.verdict:'Careful',steps:arr(ro.steps),bits:arr(ro.bits)},
+        methods:(Array.isArray(v.methods)?v.methods:[]).filter(m=>m&&str(m.n,80)).slice(0,3).map(m=>({n:str(m.n,80),steps:arr(m.steps,8)})),toolkit:(Array.isArray(v.toolkit)?v.toolkit:[]).filter((x,i,a)=>x&&Object.hasOwn(TOOLS,x.k)&&a.findIndex(y=>y?.k===x.k)===i).slice(0,16).map(x=>({k:x.k,why:str(x.why,80)})),
         tumbleVerdict:String(v.tumbleVerdict||'').slice(0,60),tumbleWith:arr(v.tumbleWith,15),dontTumbleWith:arr(v.dontTumbleWith,15),tumbleNote:String(v.tumbleNote||'').slice(0,300),
         videos:vid,similarQuery:String(v.similarQuery||r.name).slice(0,80),sources:links(v.sources,8),
         updated:today(),by:canSearch?'Claude, from web search':'Claude (no web search available here)'};
@@ -990,6 +1352,69 @@ function queueFacts(r){
   });
 }
 
+// ---------- add to an entry she already has: always asked, never automatic ----------
+const PLAIN=new Set(['green','lavender','purple','blue','red','pink','yellow','white','black','brown','fossil','fossilized','tooth','teeth','shark','shell','rock','stone','mineral','crystal','worn','partial','cluster','colored','light','dark','unidentified','ribbed','side','root','cube','cubes','natural','polished','tumbled','rough','of','with','in','and','or']);
+const waysToSay=n=>{const t=String(n||'');return[t.replace(/\([^)]*\)/g,' '),...[...t.matchAll(/\(([^)]*)\)/g)].map(m=>m[1])].flatMap(x=>x.split(/\/|,| or /)).map(kindKey).filter(Boolean)};
+function likeness(a,b){
+  let best=0;for(const x of waysToSay(a))for(const y of waysToSay(b)){
+    const X=x.split(' ').filter(w=>!PLAIN.has(w)),Y=y.split(' ').filter(w=>!PLAIN.has(w));
+    const m=Math.max(new Set(X).size,new Set(Y).size),n=[...new Set(X)].filter(w=>Y.includes(w)).length;
+    const v=x===y?1:n?n/m*.5+dice(x,y)*.5:0;if(v>best)best=v}
+  return best;
+}
+function alike(name,skip,min=.68){
+  if(!name||norm(name)==='not sure')return[];
+  return rocks.filter(r=>r.id!==skip&&!r.later&&norm(r.name)!=='not sure').map(r=>[likeness(name,r.name),r]).filter(x=>x[0]>=min).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+function sameCard(r,tag='div'){
+  const d=el(tag,'same');const ph=(r.photos||[])[0];if(ph){const i=el('img','thumb');i.src='/_blob/'+ph;i.alt='';d.append(i)}else d.append(el('span','thumb','🪨'));
+  const t=el('div');t.append(el('b',null,r.name||'Unnamed'),el('span',null,`You have ${r.count||1}${r.stage?' · '+r.stage:''}`));d.append(t);return d;
+}
+function refreshInfo(r){const x=rocks.find(y=>y.id===r.id)||r;if(x.later)return;queueFacts(x);queueGuide(x)}
+// src: a saved entry, or a new one with no id yet
+async function combine(src,toId){
+  const t=rocks.find(r=>r.id===toId);if(!t)throw new Error('gone');
+  const n=Math.max(1,+src.count||1),upd={count:(+t.count||0)+n,photos:[...new Set([...(t.photos||[]),...(src.photos||[])])],photoKinds:{...kindsOf(t),...kindsOf(src)},updated:Date.now()};
+  for(const k of['color','where','date','stored'])if(!t[k]&&src[k])upd[k]=src[k];
+  if(!t.ids&&src.ids)upd.ids=src.ids;
+  const tests=testText(src.testResults),add=[src.notes&&(sameKind(src.name,t.name)||!src.name?src.notes:`From “${src.name}”: ${src.notes}`)];
+  if(tests.length){if(testText(t.testResults).length)add.push('Tests on an added piece: '+tests.join('; '));else upd.testResults=src.testResults}
+  const notes=[...new Set([t.notes,...add].filter(Boolean))].join('\n');if(notes!==(t.notes||''))upd.notes=notes;
+  const items=[wasUpd('rocks/'+t.id,[...Object.keys(upd),'facts','guide'])];if(src.id)items.push(wasDel('rocks/'+src.id));
+  await change(`Added ${n} to ${t.name}`,items,async()=>{await db.doc('rocks/'+t.id).update(upd);if(src.id)await db.doc('rocks/'+src.id).delete()},{keep:true});
+  Object.assign(t,upd);if(src.id)rocks=rocks.filter(r=>r.id!==src.id);render();refreshInfo(t);return t;
+}
+async function sheetSrc(){const o=readForm(),r=rocks.find(x=>x.id===edit.id)||{},photos=await uploadNew();return{...r,...o,id:edit.id,photos,photoKinds:Object.fromEntries(edit.photos.filter(p=>p.kind&&p.id).map(p=>[p.id,p.kind])),ids:edit.ids||r.ids,testResults:edit.tests}}
+async function sheetInto(toId,say){
+  if(!db){say('Still connecting. Try again in a moment.');return false}
+  const wish=edit.wish;say('Adding…');
+  try{await combine(await sheetSrc(),toId)}catch{say('Could not add it. Check your connection and try again.');return false}
+  closeSheet();if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});return true;
+}
+$('intoBtn').addEventListener('click',()=>{drawPick();$('pickOv').classList.remove('hidden')});
+const closePick=()=>$('pickOv').classList.add('hidden');
+$('pickOv').addEventListener('click',e=>{if(e.target===$('pickOv'))closePick()});
+function drawPick(){
+  const box=$('pickBody'),me=edit.id,near=alike($('fName').value,me,.4).slice(0,3);box.innerHTML='';$('pickTitle').textContent='Add to which one?';
+  const q=el('input');q.type='search';q.placeholder='Search your collection';q.setAttribute('aria-label','Search your collection');const l=el('div');
+  const draw=()=>{l.innerHTML='';const w=norm(q.value),rest=rocks.filter(r=>r.id!==me&&!near.includes(r)).sort((a,b)=>norm(a.name).localeCompare(norm(b.name))),all=[...near,...rest].filter(r=>!w||norm([r.name,r.color,r.notes].join(' ')).includes(w));
+    if(!all.length)l.append(el('p','msg','Nothing matches that.'));
+    all.forEach((r,i)=>{if(!w&&near.length&&(i===0||i===near.length))l.append(el('p','msg',i?'Everything else':'Closest matches'));const b=sameCard(r,'button');b.type='button';b.addEventListener('click',()=>ask(r));l.append(b)})};
+  const ask=r=>{box.innerHTML='';$('pickTitle').textContent='Add it to this one?';const n=Math.max(1,parseInt($('fCount').value)||1);
+    box.append(sameCard(r),el('p',null,`The count goes from ${r.count||0} to ${(+r.count||0)+n}${edit.photos.length?`, and the photo${edit.photos.length>1?'s move':' moves'} over`:''}. Then Claude looks up its facts and care guide again.${me?' This separate entry goes away, and you can undo that.':''}`));
+    const m=el('p','msg');m.setAttribute('role','status');const a=el('div','acts'),b=el('button',null,'Back'),y=el('button','pri','Add it');b.type=y.type='button';b.addEventListener('click',drawPick);
+    y.addEventListener('click',async()=>{b.disabled=y.disabled=true;if(await sheetInto(r.id,t=>{m.textContent=t}))closePick();else b.disabled=y.disabled=false});a.append(b,y);box.append(a,m)};
+  q.addEventListener('input',draw);const a=el('div','acts'),c=el('button',null,'Cancel');c.type='button';c.addEventListener('click',closePick);a.append(c);box.append(q,l,a);draw();
+}
+// under a line of the quick add or add many results
+function offerSame(d,id,said){
+  const r=rocks.find(x=>x.id===id),m=r&&alike(r.name,id)[0];if(!m)return;
+  const w=el('div');w.append(el('div',null,'This looks like one you have. Is it another?'),sameCard(m));const a=el('div','acts'),n=el('button',null,'Keep separate'),y=el('button','pri','Add to it');n.type=y.type='button';
+  n.addEventListener('click',()=>w.remove());y.addEventListener('click',async()=>{n.disabled=y.disabled=true;y.textContent='Adding…';
+    try{const src=rocks.find(x=>x.id===id);if(!src){w.remove();return}const t=await combine(src,m.id);d.textContent=`${said||''}Added to ${t.name}. You now have ${t.count}.`}catch{y.textContent='Try again';n.disabled=y.disabled=false}});
+  a.append(n,y);w.append(a);d.append(w);
+}
+
 // ---------- duplicates: find and merge ----------
 const HEDGE=new Set(['likely','possible','possibly','probably','maybe','pale','the','a','an','raw','piece','pieces','specimen','specimens','chunk','chunks','small','large','big','little']);
 function kindKey(name){
@@ -998,7 +1423,7 @@ function kindKey(name){
 }
 function bigrams(s){const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a}
 function dice(a,b){if(a===b)return 1;const A=bigrams(a),B=bigrams(b);if(!A.length||!B.length)return 0;const m=new Map();A.forEach(x=>m.set(x,(m.get(x)||0)+1));let n=0;B.forEach(x=>{const c=m.get(x);if(c){n++;m.set(x,c-1)}});return 2*n/(A.length+B.length)}
-function sameKind(a,b){const x=kindKey(a),y=kindKey(b);if(!x||!y)return norm(a)===norm(b);return x===y||(Math.min(x.length,y.length)>=5&&dice(x,y)>=0.85)}
+function sameKind(a,b){if(norm(a)==='not sure'||norm(b)==='not sure')return false;const x=kindKey(a),y=kindKey(b);if(!x||!y)return norm(a)===norm(b);return x===y||(Math.min(x.length,y.length)>=5&&dice(x,y)>=0.85)}
 function dupGroups(){
   const parent=new Map(rocks.map(r=>[r.id,r.id]));const find=i=>{while(parent.get(i)!==i)i=parent.get(i);return i};
   for(let i=0;i<rocks.length;i++)for(let j=i+1;j<rocks.length;j++){const a=rocks[i],b=rocks[j];
@@ -1191,13 +1616,104 @@ function wishInfo(w){
 const openWish=new Set();
 
 // ---------- export ----------
-$('csvBtn').addEventListener('click',async()=>{
+function collectionCsv(){
   const cols=['name','type','count','stage','color','where','date','stored','notes'];
   const head=['Rock / mineral','Type','Count','Stage','Color','Where found','Date found','Stored in','Notes'];
   const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  const csv=[head.map(q).join(','),...rocks.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
-  if(!downloads){showExport(csv);return}
+  return[head.map(q).join(','),...rocks.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
+}
+$('csvBtn').addEventListener('click',async()=>{
+  const csv=collectionCsv();if(!downloads){showExport(csv);return}
   try{await downloads.save({filename:'rock-inventory.csv',data:csv})}catch(err){if(err?.code!=='declined')showExport(csv)}
+});
+$('toBackup').addEventListener('click',()=>{go('tidy');$('backupBox').scrollIntoView({block:'start'})});
+
+// ---------- backup: one zip with every entry, every photo and a spreadsheet ----------
+let lastBackup=0,bkBusy=false;
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){ // [{name,data:Uint8Array}], stored as they are
+  const out=[],dir=[],enc=new TextEncoder(),d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5);let at=0,ds=0;
+  for(const f of files){
+    const n=enc.encode(f.name),c=crc32(f.data),z=f.data.length,h=new DataView(new ArrayBuffer(30)),k=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,z,true);h.setUint32(22,z,true);h.setUint16(26,n.length,true);
+    k.setUint32(0,0x02014b50,true);k.setUint16(4,20,true);k.setUint16(6,20,true);k.setUint16(8,0x800,true);k.setUint16(12,tm,true);k.setUint16(14,dt,true);k.setUint32(16,c,true);k.setUint32(20,z,true);k.setUint32(24,z,true);k.setUint16(28,n.length,true);k.setUint32(42,at,true);
+    out.push(h.buffer,n,f.data);dir.push(k.buffer,n);at+=30+n.length+z;ds+=46+n.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,ds,true);e.setUint32(16,at,true);
+  return new Blob([...out,...dir,e.buffer],{type:'application/zip'});
+}
+async function readZip(blob){
+  const u=new Uint8Array(await blob.arrayBuffer()),v=new DataView(u.buffer),dec=new TextDecoder();let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  const m=new Map();let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i>0;i--){
+    if(v.getUint32(p,true)!==0x02014b50)throw new Error('zip');const how=v.getUint16(p+10,true),crc=v.getUint32(p+16,true),z=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),at=v.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));
+    m.set(name,async()=>{const s=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true);let d=u.subarray(s,s+z);if(how===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(how)throw new Error('zip');if(crc32(d)!==crc)throw new Error('damaged');return d});
+    p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+  return m;
+}
+async function getPhoto(id){for(let t=0;;t++)try{const r=await fetch('/_blob/'+id);if(!r.ok)throw new Error('photo');const b=await r.blob();return{data:new Uint8Array(await b.arrayBuffer()),type:/png|webp|gif/.exec(b.type)?.[0]||'jpeg'}}catch(e){if(t)throw e;await new Promise(z=>setTimeout(z,600))}}
+function drawBackup(){
+  const n=rocks.reduce((a,r)=>a+(r.photos||[]).length,0),days=lastBackup?Math.floor((Date.now()-lastBackup)/864e5):-1;
+  $('bkInfo').textContent=`Saves one file with all ${rocks.length} entries and ${n} photos. ${days<0?'You haven’t made one yet.':days<1?'Last backup: today.':days===1?'Last backup: yesterday.':`Last backup: ${days} days ago.`}`;
+}
+$('bkBtn').addEventListener('click',async()=>{
+  const say=t=>{$('bkMsg').textContent=t};if(bkBusy)return;if(!loaded){say('Your collection is still loading. Try again in a moment.');return}
+  if(!downloads){say('This view can’t save files. Open the app from your own Claude account and try again.');return}
+  bkBusy=true;$('bkBtn').disabled=true;
+  try{
+    const enc=new TextEncoder(),all=plain(rocks),files=[],photoFiles={},missing=[],total=new Set(all.flatMap(r=>r.photos||[])).size;let i=0;
+    for(const r of all){let k=0;for(const id of r.photos||[]){if(photoFiles[id])continue;k++;say(`Gathering photo ${++i} of ${total}…`);
+      try{const f=await getPhoto(id),name=`photos/${String(r.name||'find').normalize('NFD').replace(/[^A-Za-z0-9 -]+/g,'').replace(/\s+/g,' ').trim().slice(0,60)||'find'} ${k} ${id.slice(0,6)}.${f.type==='jpeg'?'jpg':f.type}`;files.push({name,data:f.data});photoFiles[id]=name}catch{missing.push(r.name||'a find')}}}
+    const made=Date.now(),json={what:'rock-collection-backup',version:1,made,rocks:all,wishlist:plain(wishes),home:home||'',photoFiles};
+    const readme=`My rock collection, saved ${new Date(made).toLocaleString()}\n\n${all.length} entries and ${files.length} photos.\n\nphotos: every picture, named after its rock.\nmy-collection.csv: opens in Excel, Numbers or Google Sheets.\nbackup.json: what the app reads to put everything back. Please don't change it.\n\nTo restore: open the rock app, go to Tidy Up, tap Restore from a backup, and pick this zip file.\n`;
+    const zip=makeZip([{name:'READ ME.txt',data:enc.encode(readme)},{name:'backup.json',data:enc.encode(JSON.stringify(json))},{name:'my-collection.csv',data:enc.encode('\ufeff'+collectionCsv())},...files]);
+    say('Ready. Choose where to save it.');
+    await downloads.save({filename:`rock-collection-backup-${today()}.zip`,data:zip});
+    say(`Saved: ${all.length} entries and ${files.length} photos.${missing.length?` ${missing.length} photo${missing.length>1?'s':''} couldn’t be copied (${[...new Set(missing)].slice(0,3).join(', ')}). Try again to get everything.`:''} Keep it somewhere safe, like Files or iCloud.`);
+    if(!missing.length){lastBackup=made;drawBackup();db?.doc('settings/backup').set({at:made}).catch(()=>{})}
+  }catch(err){const c=err?.code;say(c==='declined'?'Not saved. Tap the button when you’re ready.':c==='host_unavailable'?'The Claude app on this phone can’t save files. Open the rock app in a browser or on a computer to back up.':c==='rate_limited'?'Give it a minute, then try again.':'The backup didn’t save. Try again, or try it on a computer.')}
+  bkBusy=false;$('bkBtn').disabled=false;
+});
+
+// ---------- restore: nothing changes until she picks one of the choices ----------
+const okId=x=>typeof x==='string'&&/^[\w-]{1,80}$/.test(x);
+const flat=x=>x&&typeof x==='object'?Array.isArray(x)?x.map(flat):Object.fromEntries(Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>[k,flat(x[k])])):x;
+const sameDoc=(a,b)=>{const f=x=>{const{updated,id,photos,photoKinds,...r}=x;return JSON.stringify([flat(r),(photos||[]).length])};return f(a)===f(b)};
+$('rsFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file||bkBusy)return;const box=$('rsBox');box.innerHTML='';const p=el('p','msg','Reading the backup…');p.setAttribute('role','status');box.append(p);
+  if(!db||!loaded){p.textContent='Your collection is still loading. Try again in a moment.';return}
+  let zip,b;try{zip=await readZip(file);b=JSON.parse(new TextDecoder().decode(await zip.get('backup.json')()));if(b?.what!=='rock-collection-backup'||!Array.isArray(b.rocks))throw new Error('kind')}
+  catch(err){p.textContent=err?.message==='damaged'?'That file is damaged, so nothing was changed. Try another backup.':'That isn’t a backup from this app. Pick the zip file named rock-collection-backup.';return}
+  const list=b.rocks.filter(r=>okId(r?.id)&&typeof r.name==='string').map(r=>({...r,photos:(Array.isArray(r.photos)?r.photos:[]).filter(okId)})),wl=(Array.isArray(b.wishlist)?b.wishlist:[]).filter(w=>okId(w?.id)&&typeof w.name==='string');
+  const gone=list.filter(r=>!rocks.some(x=>x.id===r.id)),diff=list.filter(r=>{const x=rocks.find(y=>y.id===r.id);return x&&!sameDoc(x,r)}),wGone=wl.filter(w=>!wishes.some(x=>x.id===w.id));
+  p.textContent=`Backup from ${new Date(+b.made||0).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}: ${list.length} entries, ${Object.keys(b.photoFiles||{}).length} photos.`;
+  const names=a=>a.slice(0,4).map(r=>r.name).join(', ')+(a.length>4?` and ${a.length-4} more`:'');
+  const stop=t=>{const c=el('button',null,t);c.type='button';c.addEventListener('click',()=>{box.innerHTML=''});return c};
+  if(!gone.length&&!diff.length&&!wGone.length){box.append(el('p','msg','Everything in this backup is already in your app. There’s nothing to put back.'),stop('OK'));return}
+  if(gone.length||wGone.length)box.append(el('p',null,`Missing from your app: ${[gone.length&&names(gone),wGone.length&&`${wGone.length} wish${wGone.length>1?'es':''}`].filter(Boolean).join(', plus ')}.`));
+  if(diff.length)box.append(el('p',null,`Changed since the backup: ${names(diff)}.`));
+  const a=el('div','acts'),st=el('p','msg');st.setAttribute('role','status');box.append(a,st);
+  const run=async over=>{
+    a.querySelectorAll('button').forEach(x=>x.disabled=true);bkBusy=true;
+    try{
+      const todo=over?[...gone,...diff]:gone,docs=[];let lost=0,i=0;
+      for(const r of todo){
+        st.textContent=`Putting back ${++i} of ${todo.length}…`;const ids={};
+        for(const id of r.photos){let ok=false;try{ok=(await fetch('/_blob/'+id)).ok}catch{}if(ok){ids[id]=id;continue}
+          const name=b.photoFiles?.[id];try{if(!assets||!zip.has(name))throw 0;const d=await zip.get(name)(),t=/\.(\w+)$/.exec(name)?.[1];ids[id]=(await assets.upload(new Blob([d],{type:'image/'+(t==='jpg'?'jpeg':t)}))).id}catch{lost++}}
+        docs.push({...r,photos:r.photos.map(x=>ids[x]).filter(Boolean),photoKinds:Object.fromEntries(Object.entries(kindsOf(r)).filter(([k])=>ids[k]).map(([k,x])=>[ids[k],x])),updated:Date.now()});
+      }
+      const items=[...docs.map(r=>{const x=rocks.find(y=>y.id===r.id);return x?wasUpd('rocks/'+r.id,[...new Set([...Object.keys(x),...Object.keys(r)])]):wasAdd('rocks/'+r.id)}),...wGone.map(w=>wasAdd('wishlist/'+w.id))];
+      await change(`Restored ${docs.length} find${docs.length===1?'':'s'} from a backup`,items,async()=>{for(const r of docs)await db.doc('rocks/'+r.id).set(r);for(const w of wGone)await db.doc('wishlist/'+w.id).set(w)},{keep:true});
+      if(!home&&str(b.home,80))db.doc('settings/home').set({place:str(b.home,80)}).catch(()=>{});
+      box.innerHTML='';box.append(el('p','msg',`Done. ${docs.length} find${docs.length===1?'':'s'} put back.${lost?` ${lost} photo${lost>1?'s':''} couldn’t be restored.`:''} You can undo this below.`));
+    }catch{st.textContent='That didn’t finish. Your backup file is fine, so check your connection and try again.';a.querySelectorAll('button').forEach(x=>x.disabled=false)}
+    bkBusy=false;
+  };
+  a.append(stop('Cancel'));
+  if(gone.length||wGone.length){const y=el('button','pri','Put back what’s missing');y.type='button';y.addEventListener('click',()=>run(false));a.append(y)}
+  if(diff.length){const z=el('button',null,gone.length?'Put back everything as it was':'Change them back');z.type='button';z.addEventListener('click',()=>run(true));a.append(z);box.append(el('p','msg','Putting everything back replaces those changes with the backup’s version. Finds you added since then stay.'))}
 });
 function showExport(csv){$('expText').value=csv;$('expMsg').textContent='';$('expOv').classList.remove('hidden');document.body.style.overflow='hidden'}
 $('expClose').addEventListener('click',()=>{$('expOv').classList.add('hidden');document.body.style.overflow=''});
@@ -1208,13 +1724,127 @@ $('expCopy').addEventListener('click',async()=>{
   $('expMsg').textContent=ok?'Copied.':'Couldn’t copy automatically. The text is selected, so copy it by hand.';
 });
 
+// ---------- read out loud: Claude's voice where offered, else the device's best one ----------
+let tts=null,ttsKnown=false,ttsWait=null,readOff=false,reading=null,readMsg='',sound={drawn:false,on:false};
+const VOICES=[['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']];
+let voicePick='',voiceOpen=false;try{const v=localStorage.getItem('readVoice');if(VOICES.some(x=>x[0]===v))voicePick=v}catch{}
+const synth=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+const spoken=s=>String(s??'').replace(/https?:\/\/\S+/g,'').replace(/(\d)\s*[–—-]\s*(?=\d)/g,'$1 to ').replace(/1\/8\s*(?:"|”|inch)/g,'one eighth inch').replace(/(^|[^#\d])(\d[\d./]*)\s*(?:"|”)/g,'$1$2 inch').replace(/×/g,'times').replace(/\s+/g,' ').trim();
+function readParts(){
+  const P=[],r=edit.id&&rocks.find(x=>x.id===edit.id)||{},o=readForm();
+  const dot=x=>{x=spoken(x);return x&&!/[.!?]$/.test(x)?x+'.':x};
+  const add=(t,...x)=>{const b=x.flat().map(dot).filter(Boolean).join(' ');if(b)P.push({t,b})};
+  if(edit.id){
+    const d=o.date?new Date(o.date+'T12:00'):null,when=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
+    add('The basics',o.name,`Type: ${o.type}`,`You have ${o.count}`,`Stage: ${o.stage}`,o.color&&`Color: ${o.color}`,o.where&&`Where found: ${o.where}`,when&&`Date found: ${when}`,o.stored&&`Stored in: ${o.stored}`);
+    add('Your notes',o.notes);
+  }
+  const v=edit.ids;
+  if(v?.guesses?.length){
+    add('Claude’s guesses',v.changed,v.guesses.flatMap((g,i)=>[`Guess ${i+1}: ${g.name}, ${g.sure} percent sure`,g.why]));
+    add('Tests that tell them apart',(v.tests||[]).flatMap(t=>[t.do,...t.results.map(x=>`${x.name}: ${x.expect}`)]));
+  }
+  add('Your test results',testText(edit.tests));
+  const f=r.facts;
+  if(f){if(f.forName&&norm(f.forName)!==norm(r.name))add('About the fact card',`It was written for ${f.forName}, not the new name`);if(f.idu)add('What it is',`Not sure. ${f.idu}`);for(const[k,t]of FACT_ROWS)if(f[k]?.t)add(t,f[k].t,f[k].u&&`Not sure about this one. ${f[k].u}`)}
+  const g=r.guide;
+  if(g){
+    add('Care and storage',g.care);add('Cleaning',g.cleaning);add('Things to avoid',g.avoid);
+    if(g.rotary){add('Shaping and polishing with your rotary tool',{Yes:'Good to go',No:'Not recommended'}[g.rotary.verdict]||'Be careful with this one',g.rotary.steps||[]);add('Best bits for this one',g.rotary.bits||[])}
+    {const P=planOf(r);P.ways.forEach(w=>add(w.n,w.s));add('Tools and materials',P.tools.map(x=>TOOLS[x.k][0]).join(', '))}
+    add('Tumbling',g.tumbleVerdict,g.tumbleWith?.length&&`Tumble it with: ${g.tumbleWith.join(', ')}`,g.dontTumbleWith?.length&&`Keep it out of the barrel with: ${g.dontTumbleWith.join(', ')}`,g.tumbleNote);
+  }
+  return P;
+}
+function cut(text,max){ // whole sentences, up to max characters each
+  const out=[];let c='';
+  for(let x of text.replace(/([.!?])\s+/g,'$1\n').split('\n')){
+    while(x.length>max){const k=x.lastIndexOf(' ',max),n=k>0?k:max;if(c){out.push(c);c=''}out.push(x.slice(0,n));x=x.slice(n).trim()}
+    if(c&&c.length+x.length+1>max){out.push(c);c=x}else c=c?c+' '+x:x;
+  }
+  if(c)out.push(c);return out;
+}
+const lineOf=(p,i)=>p.plain?p.b:i||p.t!=='The basics'?`${p.t}. ${p.b}`:p.b;
+function drawVoices(show){
+  const v=$('readVoices');v.classList.toggle('hidden',!show);v.innerHTML='';if(!show)return;
+  if(!tts){v.append(el('p',null,ttsKnown?'Claude’s smooth voice isn’t available in this view, so this uses your device’s own voice, which can sound robotic.':'Still connecting to Claude’s voice. Give it a few seconds.'));return}
+  v.append(el('p',null,'Tap a voice to hear it. The app remembers the last one you pick.'));
+  VOICES.forEach(([k,n])=>{const b=el('button',null,n);b.type='button';b.setAttribute('aria-pressed',voicePick===k);b.addEventListener('click',()=>{voicePick=k;try{localStorage.setItem('readVoice',k)}catch{}stopRead();readFrom(0,[{t:n+' voice',b:'Hi! This is how I sound when I read about your rocks. Quartz forms slowly, deep underground, one tiny layer at a time.',plain:1}])});v.append(b)});
+}
+function drawRead(){
+  const box=$('read'),b=$('readBtns'),can=!readOff&&(tts||synth||!ttsKnown)&&edit&&(edit.id||edit.ids?.guesses?.length);
+  box.classList.toggle('hidden',!can&&!readMsg);b.innerHTML='';
+  const mk=(t,c,fn)=>{const x=el('button',c,t);x.type='button';x.addEventListener('click',fn);b.append(x)};
+  const u=reading;let t=readMsg;
+  if(u){
+    t=u.claude&&sound.drawn&&!sound.on?'Tap the speaker button that popped up on your screen to turn the sound on.':`${u.paused?'Paused':u.going?'Reading':'Getting ready'}: ${u.parts[u.i].t} (${u.i+1} of ${u.parts.length})`;
+    mk(u.paused?'Go on':'Pause','pri',pauseRead);
+    if(u.i+1<u.parts.length)mk('Skip ahead','',()=>readFrom(u.i+1));
+    mk('Stop','',()=>{stopRead();drawRead()});
+  }else if(can){mk('🔊 Read it to me','pri',()=>readFrom(0));mk('Voice','',()=>{voiceOpen=!voiceOpen;drawRead()});}
+  drawVoices(voiceOpen&&!!can&&(!u||!!u.parts[0].plain));
+  if($('readNow').textContent!==t)$('readNow').textContent=t;
+}
+function stopRead(){const u=reading;reading=null;readMsg='';if(!u)return;if(u.claude)tts?.stop().catch(()=>{});synth?.cancel()}
+function endRead(m){reading=null;readMsg=m||'';drawRead()}
+async function readFrom(i,parts){
+  const old=reading,u=reading={parts:parts||(old?old.parts:readParts()),i,paused:false,going:false,claude:false,key:uid().slice(0,8)};
+  readMsg='';if(!u.parts.length){endRead('There is nothing to read here yet.');return}
+  synth?.cancel();drawRead();
+  if(!ttsKnown&&ttsWait){if(synth)synth.speak(new SpeechSynthesisUtterance(''));await Promise.race([ttsWait,new Promise(z=>setTimeout(z,20000))]);if(reading!==u)return}
+  if(tts)readClaude(u);else if(synth)readDevice(u,0);else endRead('Reading out loud isn’t available on this device.');
+}
+async function readClaude(u){
+  u.claude=true;const lines=[];
+  u.parts.forEach((p,k)=>{if(k>=u.i)cut(lineOf(p,k),1800).forEach((text,j)=>lines.push({text,id:u.key+':'+k,...(j?{}:{gapBeforeMs:500})}))});
+  try{await tts.speak(lines.slice(0,100),{language:'en',...(voicePick?{voice:voicePick}:{})});if(reading===u)endRead()}
+  catch(e){
+    if(reading!==u)return;const c=e?.code,w=e?.reason,min=Math.ceil((+e?.retryAfterMs||0)/60000);
+    if(c==='not_granted'){readOff=true;endRead('Reading out loud is turned off for this app. You can turn it back on in the app’s Permissions menu.')}
+    else if(c==='rate_limited')endRead(`Claude’s voice needs a rest. Try again in ${min>1?min+' minutes':'a few minutes'}.`);
+    else if(c==='unavailable'){tts=null;endRead(synth?'Claude’s voice isn’t available right now. Tap again to use this device’s own voice.':'Reading out loud isn’t available right now.')}
+    else if(c==='stopped')endRead(w==='viewer_stopped'?'':sound.drawn&&!sound.on?'The sound is still off. Tap Read it to me, then the speaker button that pops up.':w==='hidden'?'Reading stopped when you left the app.':'Reading stopped.');
+    else endRead(c==='busy'?'Finish what the microphone is doing, then try again.':'The reading didn’t work that time. Tap to try again.');
+  }
+}
+function bestVoice(){
+  const odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak|compact/i;
+  const pts=v=>(/premium|natural|neural/i.test(v.name+v.voiceURI)?8:0)+(/enhanced|siri/i.test(v.name+v.voiceURI)?6:0)+(/google|online/i.test(v.name)?4:0)+(/ava|samantha|zoe|allison|evan|joelle/i.test(v.name)?2:0)+(/en[-_]US/i.test(v.lang)?1:0)-(odd.test(v.name)?20:0);
+  return synth.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>pts(b)-pts(a))[0]||null;
+}
+function readDevice(u,j){
+  const p=u.parts[u.i],bits=cut(lineOf(p,u.i),220),n=new SpeechSynthesisUtterance(bits[j]),v=bestVoice(),turn=u.turn=(u.turn||0)+1;
+  u.j=j;n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.95;u.keep=n;
+  const live=()=>reading===u&&u.turn===turn&&!u.paused;
+  n.onstart=()=>{if(live()&&!u.going){u.going=true;drawRead()}};
+  n.onend=()=>{if(!live())return;if(j+1<bits.length)readDevice(u,j+1);else if(u.i+1<u.parts.length){u.i++;drawRead();readDevice(u,0)}else endRead()};
+  n.onerror=()=>{if(live())endRead('The reading didn’t work that time. Tap to try again.')};
+  synth.speak(n);
+}
+function pauseRead(){
+  const u=reading;if(!u)return;u.paused=!u.paused;
+  if(u.claude)(u.paused?tts.pause():tts.resume()).catch(()=>{});
+  else if(u.paused)synth.cancel();else if(u.j!=null)readDevice(u,u.j);
+  drawRead();
+}
+function startTts(t){
+  tts=t;ttsKnown=true;
+  if(t){
+    t.onLine(({id})=>{const u=reading,[k,i]=String(id||'').split(':');if(u?.claude&&k===u.key){u.i=+i;u.going=true;drawRead()}});
+    t.onState(({state})=>{const u=reading;if(!u?.claude)return;if(state==='paused'||state==='speaking'){u.paused=state==='paused';drawRead()}});
+    t.onSound?.(x=>{sound=x;drawRead()});
+  }
+  drawRead();return t;
+}
+addEventListener('pagehide',()=>synth?.cancel());
+
 // ---------- keep an unsaved form across page updates ----------
 let restore=null;
 const hot=window.claude?.hot;
-try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null,tests:edit.tests,idm:$('form').classList.contains('idmode')}:{})}catch{}
+try{hot?.snapshot?.(()=>edit?{open:true,id:edit.id,f:readForm(),ids:edit.ids||null,tests:edit.tests,v:!!edit.view,idm:$('form').classList.contains('idmode')}:{})}catch{}
 function applyRestore(){
   if(!restore)return;const d=restore;
-  if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r)}else{openSheet(null);if(d.idm){$('sheetTitle').textContent='Identify a find';setIdMode(true)}}
+  if(d.id){const r=rocks.find(x=>x.id===d.id);if(!r)return;openSheet(r,!d.v);if(d.v){restore=null;return}}else{openSheet(null);if(d.idm){$('sheetTitle').textContent='Identify a find';setIdMode(true)}}
   fill(d.f||{});if(d.tests){edit.tests=cleanTests(d.tests);drawWalk()}if(d.ids){edit.ids=cleanIds(d.ids);showId(edit.ids,true)}restore=null;
 }
 try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
@@ -1223,15 +1853,16 @@ try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 render();
 const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… your collection will appear in a moment.'},10000);
 (async()=>{
-  const use=window.claude?.use;if(!use){$('shown').textContent='Open this page in Claude to use your collection.';return}
+  const use=window.claude?.use;if(!use){ttsKnown=true;$('shown').textContent='Open this page in Claude to use your collection.';return}
+  ttsWait=use('tts').catch(()=>null).then(startTts);
   [db,assets,sample,downloads]=await Promise.all(['db','assets','sample','downloads'].map(n=>use(n).catch(()=>null)));
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
   $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
   if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
-  db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;drawWishes()},()=>{homeKnown=true;drawHome()});
+  db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes()},()=>{homeKnown=true;drawHome()});
   db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
   db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
-  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('csvBtn').classList.toggle('hidden',!rocks.length);render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!rocks.length);drawBackup();render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
     ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
 }
