@@ -184,6 +184,13 @@ form:not(.idmode) .idonly{display:none!important}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt div{display:flex;gap:4px}
 .cnt button{width:40px;min-height:40px;padding:0;font-size:20px;border-radius:10px}
+.ibtns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ibtns button{background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px}
+.ibtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet.ask{text-align:center;align-self:center;max-width:420px;border-radius:22px;margin:16px;padding:22px 18px}
+.ask img,.ask i{width:110px;height:110px;border-radius:16px;object-fit:cover;background:var(--rock);display:grid;place-items:center;margin:0 auto 12px;font-style:normal;font-size:38px}
+.ask h2{font-size:22px;line-height:1.2;overflow-wrap:anywhere}.ask p{margin:0}
+.del{background:light-dark(#b3261e,#ff8a80);border-color:transparent;color:light-dark(#fff,#3a0a07);font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 </style>
 <main class="wrap">
@@ -308,6 +315,10 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="msg" id="saveMsg"></div>
   </form>
 </div>
+<div class="ov hidden" id="askOv" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
+  <div class="sheet ask"><div id="askPic"></div><h2 id="askTitle"></h2><p id="askText"></p><p class="msg" id="askMsg" role="status"></p>
+    <div class="acts"><button type="button" id="askNo">Keep it</button><button type="button" class="del" id="askYes">Yes, delete</button></div></div>
+</div>
 <div class="ov hidden" id="dupOv" role="dialog" aria-modal="true" aria-labelledby="dupTitle">
   <div class="sheet">
     <h2 id="dupTitle">Possible duplicates</h2>
@@ -430,13 +441,24 @@ function drawUndo(){
 
 // ---------- wishlist (its own list, separate from the collection) ----------
 let wishes=[],loaded=false;
+let wishEdit=null;
 function drawWishes(){
+  if(wishEdit&&wishes.some(w=>w.id===wishEdit))return; // don't redraw while she is typing
   const box=$('wList');box.innerHTML='';
   if(!wishes.length){box.append(el('p','empty','Your wishlist is empty. Add the first thing you’d love to find.'));drawHome();return}
   [...wishes].sort((a,b)=>(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
     const d=el('div','wish'+(w.found?' got':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
     const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
     const normal=()=>{acts.innerHTML='';if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
+      acts.append(mk('Edit','',()=>{acts.innerHTML='';t.innerHTML='';
+        const f=(lab,v,max)=>{const d=el('div','f'),l=el('label',null,lab),i=document.createElement('input');i.value=v||'';i.maxLength=max;i.autocomplete='off';i.setAttribute('aria-label',lab);d.append(l,i);t.append(d);return i};
+        const a=f('What you’d love to find',w.name,120),b=f('Notes',w.note,500);b.parentNode.style.marginTop='8px';a.focus();wishEdit=w.id;
+        const done=()=>{wishEdit=null;drawWishes()};
+        const save=mk('Save','pri',async()=>{const name=a.value.trim(),note=b.value.trim();if(!name){a.focus();return}
+          if(name===w.name&&note===(w.note||'')){done();return}save.disabled=true;
+          try{const ren=norm(name)!==norm(w.name);await change(`Edited ${w.name} on the wishlist`,[wasUpd('wishlist/'+w.id,ren?['name','note','info']:['name','note'])],()=>db.doc('wishlist/'+w.id).update(ren?{name,note,info:null}:{name,note}));
+            Object.assign(w,{name,note});if(ren)w.info=null;done();if(ren)queueWish({...w})}catch{$('wMsg').textContent='Could not save that. Try again.';save.disabled=false}});
+        acts.append(mk('Cancel','',done),save)}));
       acts.append(mk('Remove','',()=>{acts.innerHTML='';acts.append(mk('Keep it','',normal),mk('Yes, remove','danger',async()=>{try{await change(`Removed ${w.name} from the wishlist`,[wasDel('wishlist/'+w.id)],()=>db.doc('wishlist/'+w.id).delete())}catch{$('wMsg').textContent='Could not remove that. Try again.';normal()}}))}))};
     normal();d.append(t,acts,wishInfo(w));box.append(d)});
   drawHome();
@@ -479,6 +501,7 @@ function render(){
       <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
         <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span></div></div>
       <div class="cnt"><b>${esc(r.count||0)}</b><div><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div></div>
+      <div class="ibtns"><button type="button" data-edit aria-label="Edit ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Edit</button><button type="button" class="danger" data-del aria-label="Delete ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete</button></div>
     </div>`}).join('');
 }
 $('list').addEventListener('click',async e=>{
@@ -490,7 +513,33 @@ $('list').addEventListener('click',async e=>{
       const work=()=>db.doc('rocks/'+r.id).update({count:n,updated:Date.now()});
       if(same)await work();else await change(`Changed the count of ${r.name}`,[{p:'rocks/'+r.id,k:'upd',was:{count:was},none:[]}],work,{tag:'count:'+r.id})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
     return}
+  if(e.target.closest('[data-edit]')){openSheet(r);$('fields').scrollIntoView({block:'start'});return}
+  if(e.target.closest('[data-del]')){askDelete(r,e.target.closest('[data-del]'));return}
   if(e.target.closest('[data-open]'))openSheet(r);
+});
+
+// ---------- are you sure? ----------
+let asking=null;
+function askDelete(r,from){
+  asking={id:r.id,from};const pic=$('askPic');pic.innerHTML='';const ph=(r.photos||[])[0];
+  if(ph){const i=el('img');i.src='/_blob/'+ph;i.alt='';pic.append(i)}else pic.append(el('i',null,'🪨'));
+  const n=+r.count||0,k=(r.photos||[]).length;
+  $('askTitle').textContent=`Are you sure you want to delete ${r.name||'this find'}?`;
+  $('askText').textContent=`This removes the whole entry: ${n} piece${n===1?'':'s'}, ${k?`${k} photo${k===1?'':'s'}`:'no photos'} and its notes. You can bring it back with Undo until you’ve made 4 more changes.`;
+  $('askMsg').textContent='';$('askYes').disabled=$('askNo').disabled=false;$('askYes').textContent='Yes, delete';
+  $('askOv').classList.remove('hidden');document.body.style.overflow='hidden';$('askNo').focus();
+}
+function closeAsk(){const f=asking?.from;asking=null;$('askOv').classList.add('hidden');document.body.style.overflow='';if(f?.isConnected)f.focus()}
+$('askNo').addEventListener('click',closeAsk);
+$('askOv').addEventListener('click',e=>{if(e.target===$('askOv')&&!$('askNo').disabled)closeAsk()});
+$('askOv').addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('askNo').disabled)closeAsk();
+  if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('askNo')?$('askYes'):$('askNo')).focus()}});
+$('askYes').addEventListener('click',async()=>{
+  const r=rocks.find(x=>x.id===asking?.id);if(!r){closeAsk();return}
+  $('askYes').disabled=$('askNo').disabled=true;$('askYes').textContent='Deleting…';
+  try{await change(`Deleted ${r.name||'a find'}`,[wasDel('rocks/'+r.id)],()=>db.doc('rocks/'+r.id).delete());closeAsk()}
+  catch{$('askMsg').textContent='Could not delete it. Check your connection and try again.';$('askYes').textContent='Yes, delete';$('askYes').disabled=$('askNo').disabled=false}
 });
 
 // ---------- sheet ----------
@@ -1096,12 +1145,12 @@ function wishPrompt(w){
   return `You are a careful rockhounding guide. A hobby collector hopes to find this herself: "${w.name}". Her note: "${String(w.note||'').slice(0,300)}". She lives near: "${home}".
 Search the web (state geological surveys, museums, park and forest agencies, mine websites, rock clubs) before answering.
 Reply with JSON only, exactly this shape:
-{"about":"2 short sentences: what it is and what it looks like","spot":"1-2 short sentences: how to recognize it in the field and what it is often mistaken for","rarity":"Common" or "Uncommon" or "Rare" or "Very rare","chance":"1 sentence: honest chance of finding it within ${RADIUS} miles","places":[{"name":"real place name","town":"nearest town, state","miles":approximate straight-line miles from her home as a number,"why":"1 sentence: what has been found there","access":"1 sentence: who may collect there, fees, permission or season, as far as the source says","sure":"Likely" or "Possible" or "Long shot","u":"https:// page from your search results that supports this"}],"further":[same shape, at most 2, only if there are fewer than 2 good places within ${RADIUS} miles],"tips":["up to 3 short tips: where to look on the ground, best season, tools"],"sources":[{"t":"page title","u":"https://..."}]}
-Rules: up to 5 places in "places", all within ${RADIUS} miles, most likely first. Only list a place if a page from your search says this material (or for a general name, that kind of material) occurs there. An empty list is a fine answer; say so plainly in "chance". Salted buckets at gem mines may be listed only if you say the material is brought in. Never send her to places where collecting is banned, such as national parks, closed mines or private land without permission; if access is unclear, say "Check first". Never suggest entering old mine tunnels. Never invent a place, distance or URL. Plain, friendly words.`;
+{"about":"2 short sentences: what it is and what it looks like","spot":"1-2 short sentences: how to recognize it in the field and what it is often mistaken for","rarity":"Common" or "Uncommon" or "Rare" or "Very rare","chance":"1 sentence: honest chance of finding it within ${RADIUS} miles","places":[{"name":"real place name","town":"nearest town, state","miles":approximate straight-line miles from her home as a number,"why":"1 sentence: what has been found there","access":"1 sentence: who may collect there, fees, permission or season, as far as the source says","sure":"Likely" or "Possible" or "Long shot","brought":true if the stones there are brought in from elsewhere or salted, or a source says so, else false,"u":"https:// page from your search results that supports this"}],"further":[same shape, at most 2, only if there are fewer than 2 good places within ${RADIUS} miles],"tips":["up to 3 short tips: where to look on the ground, best season, tools"],"sources":[{"t":"page title","u":"https://..."}]}
+Rules: up to 5 places in "places", all within ${RADIUS} miles, most likely first. Only list a place if a page from your search says this material (or for a general name, that kind of material) occurs there. An empty list is a fine answer; say so plainly in "chance". "sure" is only about finding it occurring naturally there. Put places with natural finds first. List a mine with brought-in or salted stones only after those, with "brought":true, and say so in "why". Never send her to places where collecting is banned, such as national parks, closed mines or private land without permission; if access is unclear, say "Check first". Never suggest entering old mine tunnels. Never invent a place, distance or URL. Plain, friendly words.`;
 }
 function cleanWish(v){
   if(!v||typeof v!=='object'||!str(v.about,600))throw new Error('empty');
-  const pl=a=>(Array.isArray(a)?a:[]).filter(x=>x&&str(x.name,120)).slice(0,5).map(x=>({name:str(x.name,120),town:str(x.town,120),miles:Math.max(0,Math.round(+x.miles)||0),why:str(x.why,400),access:str(x.access,400)||'Check first whether collecting is allowed.',sure:['Likely','Possible','Long shot'].includes(x.sure)?x.sure:'Possible',u:safeUrl(x.u)}));
+  const pl=a=>(Array.isArray(a)?a:[]).filter(x=>x&&str(x.name,120)).slice(0,5).map(x=>({name:str(x.name,120),town:str(x.town,120),miles:Math.max(0,Math.round(+x.miles)||0),why:str(x.why,400),access:str(x.access,400)||'Check first whether collecting is allowed.',sure:['Likely','Possible','Long shot'].includes(x.sure)?x.sure:'Possible',brought:x.brought===true,u:safeUrl(x.u)})).sort((a,b)=>a.brought-b.brought);
   const all=pl(v.places),far=all.filter(x=>x.miles>RADIUS);
   return{about:str(v.about,600),spot:str(v.spot,600),rarity:['Common','Uncommon','Rare','Very rare'].includes(v.rarity)?v.rarity:'',chance:str(v.chance,400),places:all.filter(x=>x.miles<=RADIUS),further:[...far,...pl(v.further)].slice(0,3),tips:(Array.isArray(v.tips)?v.tips:[]).map(x=>str(x,300)).filter(Boolean).slice(0,3),
     sources:(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:str(x.t,160),u:safeUrl(x.u)})),near:home,searched:canSearch,updated:today()};
@@ -1110,10 +1159,11 @@ function queueWish(w){
   if(!sample||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
   gChain=gChain.then(async()=>{
     try{
+      for(let n=0;n<20&&!wishes.some(x=>x.id===w.id);n++)await new Promise(r=>setTimeout(r,250)); // a new wish may still be saving
       if(!wishes.some(x=>x.id===w.id))return;
       toast(`Finding places to look for ${w.name}…`);
       const info=cleanWish(await sample.json(wishPrompt(w),{modelTier:'default',webSearch:canSearch}));
-      if(!wishes.some(x=>x.id===w.id))return;
+      if(!wishes.some(x=>x.id===w.id&&norm(x.name)===norm(w.name)))return;
       await db.doc('wishlist/'+w.id).update({info});toast(`Finding done: ${w.name}.`,3000);
     }catch(err){toast(err?.code==='rate_limited'?'Claude is busy. Try again in a minute.':`Couldn’t look up ${w.name}. Tap “Look it up” to retry.`,6000)}
     finally{wishBusy.delete(w.id);drawWishes()}
@@ -1128,7 +1178,7 @@ function wishInfo(w){
     det.append(el('summary',null,i.places.length?`${i.places.length} place${i.places.length>1?'s':''} to look within ${RADIUS} miles`:`No good spots found within ${RADIUS} miles`));
     if(i.rarity||i.chance)det.append(el('p',null,[i.rarity&&i.rarity+'.',i.chance].filter(Boolean).join(' ')));
     if(i.spot)det.append(el('h4',null,'How to spot it'),el('p',null,i.spot));
-    const draw=(t,a)=>{if(!a.length)return;det.append(el('h4',null,t));a.forEach(x=>{const c=el('div','place');const b=el('b',null,x.name);b.append(el('span','verdict v-'+(x.sure==='Likely'?'Yes':x.sure==='Possible'?'Careful':'No'),x.sure));c.append(b,el('div','sub',[x.town,x.miles?`about ${x.miles} miles away`:''].filter(Boolean).join(' · ')));if(x.why)c.append(el('p',null,x.why));c.append(el('p','sub','Collecting: '+x.access));if(!x.u)c.append(el('p','sub','No web page found for this one, so double-check it.'));
+    const draw=(t,a)=>{if(!a.length)return;det.append(el('h4',null,t));a.forEach(x=>{const c=el('div','place');const b=el('b',null,x.name);const bi=x.brought||/\b(brought in|salted|imported)\b/i.test(x.why||'');b.append(el('span','verdict v-'+(bi?'Careful':x.sure==='Likely'?'Yes':x.sure==='Possible'?'Careful':'No'),bi?'Stones brought in':x.sure));c.append(b,el('div','sub',[x.town,x.miles?`about ${x.miles} miles away`:''].filter(Boolean).join(' · ')));if(x.why)c.append(el('p',null,x.why));c.append(el('p','sub','Collecting: '+x.access));if(!x.u)c.append(el('p','sub','No web page found for this one, so double-check it.'));
       c.append(linkList([...(x.u?[{t:'Read about it',u:x.u}]:[]),{t:'Open in Maps',u:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([x.name,x.town].filter(Boolean).join(', '))}]));det.append(c)})};
     draw('Where to look',i.places);draw('A longer drive',i.further||[]);
     if(i.tips?.length)det.append(el('h4',null,'Tips'),list(i.tips));
