@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:39 PM: Settings page and a home page you can rearrange.**
+  - Settings, from the round button on Home or from Utilities: light or dark, colors, text size, font, sort order, photo size, what new rocks start with, tumbler and backup reminders.
+  - Home page pieces can be turned on or off, moved, and set to half or full width. New ones: quick buttons, Rock of the day, and sections for rocks, gems, fossils, Finish later, the tumbler and the wishlist.
+  - Settings stay on each device. You can save yours as the shared setup, and resetting never touches your rocks.
 - **2:28 PM: Most accurate ID: pick the stronger or quicker model.**
   - A dropdown at Step 3. Stronger is the default. The choice also covers "Update the guess" after the home tests.
 - **12:06 PM: Most accurate ID, a third way to add.**

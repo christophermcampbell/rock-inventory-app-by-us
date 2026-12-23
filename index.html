@@ -94,8 +94,9 @@ form:not(.idmode) .idonly{display:none!important}
 <section data-page="home">
 <header>
   <div class="wrap">
-    <h1>My rock collection</h1>
-    <p>Everything you’ve found, in one place.</p>
+    <h1 id="hTitle">My rock collection</h1>
+    <p id="hSub">Everything you’ve found, in one place.</p>
+    <a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
     <div class="stats" style="margin-bottom:0">
       <div class="stat"><b id="sTotal">–</b><span>Total pieces</span></div>
       <div class="stat"><b id="sKinds">–</b><span>Kinds</span></div>
@@ -104,18 +105,20 @@ form:not(.idmode) .idonly{display:none!important}
   </div>
 </header>
 <div class="wrap page">
-  <div class="cards">
-    <a class="card pri" href="#add"><b>Add a find</b><span>Save something new, with photos</span></a>
-    <a class="card" href="#identify"><b>What is this?</b><span>Take a photo and get Claude’s best guesses</span></a>
-  </div>
-  <a class="card hidden" id="tumCard" href="#tidy" style="margin-top:12px"><b id="tumCount"></b><span>Open the tumbler tracker</span></a>
-  <a class="card hidden" id="laterCard" href="#tidy" style="margin-top:12px"><b id="laterCount"></b><span>Answer a few questions when you have time</span></a>
-  <button type="button" class="card" id="showBtn" style="margin-top:12px"><b>Show off my collection</b><span>A full-screen photo gallery, with a slideshow</span></button>
-  <div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div>
-  <div class="recent" id="recent"></div>
   <p class="msg hidden" id="homeMsg"></p>
-  <div class="cards" style="margin-top:22px"><a class="card" href="#tidy"><b>Utilities</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a></div>
-  <p style="margin:22px 0 0"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
+  <div class="hgrid" id="hgrid">
+    <a class="card pri" data-h="add" href="#add"><b>Add a find</b><span>Save something new, with photos</span></a>
+    <a class="card" data-h="ident" href="#identify"><b>What is this?</b><span>Take a photo and get Claude’s best guesses</span></a>
+    <div class="fav" data-h="fav" role="group" aria-label="Quick buttons"></div>
+    <a class="card hidden" data-h="tum" id="tumCard" href="#tidy"><b id="tumCount"></b><span>Open the tumbler tracker</span></a>
+    <a class="card hidden" data-h="later" id="laterCard" href="#tidy"><b id="laterCount"></b><span>Answer a few questions when you have time</span></a>
+    <button type="button" class="card" data-h="show" id="showBtn"><b>Show off my collection</b><span>A full-screen photo gallery, with a slideshow</span></button>
+    <div data-h="day"></div>
+    <div data-h="new"><div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div><div class="recent" id="recent"></div></div>
+    <div data-h="rocks"></div><div data-h="gems"></div><div data-h="fossils"></div><div data-h="latew"></div><div data-h="tumw"></div><div data-h="wish"></div>
+    <a class="card" data-h="utils" href="#tidy"><b>Utilities</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a>
+    <p data-h="link"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
+  </div>
 </div>
 </section>
 
@@ -165,6 +168,12 @@ form:not(.idmode) .idonly{display:none!important}
   <div id="batch" class="batch hidden"></div>
 </div></section>
 
+<section data-page="settings" class="hidden"><div class="wrap page">
+  <h2>Settings</h2><p class="lead">Make the app yours. Changes happen right away.</p>
+  <p class="msg" id="setMsg" role="status"></p>
+  <div id="setBody"></div>
+</div></section>
+
 <section data-page="identify" class="hidden"><div class="wrap page">
   <h2>Identify</h2><p class="lead">Not sure what you’ve got? Claude gives its top three guesses, how sure it is, and a test to tell them apart. Nothing is saved unless you choose to add it.</p>
   <div class="cards"><button type="button" class="card pri" id="identBtn"><b>Start with a photo</b><span>One photo works. A few different ones work better</span></button></div>
@@ -185,6 +194,7 @@ form:not(.idmode) .idonly{display:none!important}
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
   <h2>Utilities</h2><p class="lead">Handy tools for your collection. Tap one to open it.</p>
+  <a class="card" href="#settings" style="margin-bottom:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
   <div class="tbox" id="tumBox"><h3>Tumbler tracker</h3><div id="tumBody"></div></div>
   <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
   <div class="tbox" id="backupBox"><h3>Backup</h3><p class="msg" id="bkInfo"></p>
@@ -382,6 +392,21 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .guide .grp{margin:0;border-top:1px solid var(--line);scroll-margin-top:84px}.guide .grp>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;list-style:none}.guide .grp>summary::-webkit-details-marker{display:none}
 .guide .grp>summary h4{margin:6px 0}.guide .grp[open]{padding-bottom:12px}
 .showcase{display:inline-block;margin-top:10px;color:var(--band-ink);font-size:14px}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+.item{grid-template-columns:var(--th,72px) minmax(0,1fr) auto}.item .thumb{width:var(--th,72px);height:var(--th,72px)}
+.nometa .item .meta,.nopills .item .pills,.nocnt .item [data-d],.nostats .stats,.hoff{display:none!important}
+header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhere}.gear{position:absolute;right:16px;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;background:rgba(255,255,255,.14);color:inherit}.gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hgrid>*{grid-column:1/-1;margin:0}.hgrid>.half{grid-column:span 1}.hgrid .rhead{margin:8px 0}
+.half .recent{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.half .rhead{flex-wrap:wrap;gap:0 10px}.half .rhead h2{font-size:18px}.half .mini b{font-size:13px;padding:6px 8px 8px}.half.card{padding:14px}
+@media(min-width:800px){.hgrid>.auto{grid-column:span 1}}
+.fav{display:flex;flex-wrap:wrap;gap:8px}.fav button{flex:1 1 auto}.wl{margin:0;padding-left:20px}.wl li{margin:4px 0;overflow-wrap:anywhere}
+.day{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:12px;text-align:left;border-radius:18px}.day img{width:96px;height:96px;object-fit:cover;border-radius:12px}.day b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.day span{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}.half .day{grid-template-columns:1fr}.half .day img{width:100%;height:auto;aspect-ratio:1}
+.set>summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;list-style:none}.set>summary::-webkit-details-marker{display:none}.set>summary::after{content:"";width:11px;height:11px;border:solid var(--mute);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px 0}.set[open]>summary::after{transform:rotate(-135deg);margin:6px 6px 0 0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.srow:has(>input[type=checkbox]){grid-template-columns:minmax(0,1fr) auto}.srow.wide{grid-template-columns:1fr}.srow>label b,.srow>div>b{display:block;font-size:16px;line-height:1.3;font-weight:500}.srow small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+.srow select,.srow input[type=text],.mv select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 12px;font-size:16px}.srow input[type=checkbox],.hb input{width:24px;height:24px;accent-color:var(--acc);justify-self:end;margin:0}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sws button,.sws label{position:relative;width:44px;height:44px;min-height:0;padding:0;border-radius:999px;border:2px solid var(--line);overflow:hidden;cursor:pointer}.sws [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.sws label{display:grid;place-items:center;font-size:20px;background:conic-gradient(#e55,#ec5,#5c6,#5ce,#66e,#e5c,#e55)}.sws label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sws label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.pickf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pickf button{border-radius:999px;background:var(--bg)}.pickf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hb{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 12px 12px;margin-top:8px}.hb.offb{opacity:.72}.hb label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;cursor:pointer}.mv{display:flex;flex-wrap:wrap;gap:6px}.mv button{flex:none;width:40px;padding:0;font-size:18px;background:var(--card)}.mv select{flex:1 1 104px;width:auto}.mv button:disabled{opacity:.35}
 </style>
 <div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <form class="sheet" id="form" novalidate>
@@ -487,25 +512,62 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 
+// ---------- settings: kept on this device, with a shared starting setup for everyone else ----------
+const PICKS={
+ mode:[['auto','Match my device'],['light','Light'],['dark','Dark']],font:[['app','App font'],['device','My device’s font'],['serif','Book style']],
+ fs:[[.9,'Small'],[1,'Normal'],[1.15,'Large'],[1.3,'Extra large']],th:[[56,'Small'],[72,'Normal'],[96,'Large'],[120,'Extra large']],
+ start:[['home','Home'],['collection','My Collection'],['add','Add a Find'],['identify','Identify'],['wishlist','Wishlist'],['tidy','Utilities']],
+ sort:[['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['most','Most pieces']],filter:[['All','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],['Finish later','Finish later']],
+ type:TYPES.map(x=>[x,x]),stage:STAGES.map(x=>[x,x]),model:[['complex','Stronger'],['default','Quicker']],
+ tumDays:[3,5,7,10,14].map(x=>[x,x+' days']),slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
+// home page pieces: key, name in Settings, width, on to start with
+const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
+const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumDays:7,slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
+function cleanPrefs(x){
+  const o=x&&typeof x==='object'?x:{},p={};
+  for(const k in DEF){const v=o[k],d=DEF[k];p[k]=k==='fav'?(Array.isArray(v)?v.filter((y,i)=>typeof y==='string'&&v.indexOf(y)===i).slice(0,20):[...d]):k==='home'?null:PICKS[k]?(PICKS[k].some(y=>y[0]===v)?v:d):k==='acc'||k==='band'?(/^#[0-9a-f]{6}$/i.test(v)?v:''):typeof v===typeof d?(typeof v==='string'?v.slice(0,120):v):d}
+  const h=(Array.isArray(o.home)?o.home:[]).filter((b,i,a)=>b&&HOME_BLOCKS.some(y=>y[0]===b.k)&&a.findIndex(y=>y?.k===b.k)===i).map(b=>({k:b.k,w:['auto','half','full'].includes(b.w)?b.w:'full',on:!!b.on}));
+  p.home=[...h,...DEF.home.filter(b=>!h.some(y=>y.k===b.k)).map(b=>({...b,on:h.length?false:b.on}))];return p;
+}
+let P=null,ownPrefs=false,sharedLook=null,scaled=false;try{const s=localStorage.getItem('prefs1');if(s){P=cleanPrefs(JSON.parse(s));ownPrefs=true}}catch{}
+P=P||cleanPrefs();
+const inkOn=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]>.18?'#16100a':'#ffffff'};
+function scaleFonts(){ // make every text size on the page follow one number
+  if(scaled)return;scaled=true;
+  const walk=l=>{for(const q of l){if(q.style&&q.selectorText){const f=q.style.fontSize;if(/px/.test(f)&&!/--fs/.test(f)){const v=`calc(${f} * ${/\.menu/.test(q.selectorText)?'min(var(--fs),1.1)':'var(--fs)'})`;q.style.setProperty('font-size',/input|select|textarea/.test(q.selectorText)?`max(16px,${v})`:v,q.style.getPropertyPriority('font-size'))}}else if(q.cssRules)walk(q.cssRules)}};
+  for(const s of document.styleSheets)try{walk(s.cssRules)}catch{}
+}
+function applyPrefs(){
+  const r=document.documentElement,b=document.body,set=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
+  if(P.mode==='auto')delete r.dataset.mode;else r.dataset.mode=P.mode;
+  set('--acc',P.acc);set('--acc-ink',P.acc&&inkOn(P.acc));set('--band',P.band);set('--th',P.th+'px');set('--fs',String(P.fs));if(P.fs!==1)scaleFonts();
+  b.style.fontFamily={device:'system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif'}[P.font]||'';
+  for(const[c,on]of[['nometa',!P.meta],['nopills',!P.pills],['nocnt',!P.cnt],['nostats',!P.stats]])b.classList.toggle(c,on);
+  $('hTitle').textContent=P.title||DEF.title;$('hSub').textContent=P.sub;
+  const g=$('hgrid');P.home.forEach(x=>{const n=g.querySelector(`[data-h=${x.k}]`);n.classList.toggle('hoff',!x.on);n.classList.toggle('half',x.w==='half');n.classList.toggle('auto',x.w==='auto');g.append(n)});
+}
+applyPrefs();
+
 let db=null,assets=null,sample=null,downloads=null,canImg=false,maxImg=4;
 let rocks=[],filter='All',query='';
 let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
 let pendingMerge=null;
 
 // ---------- menu ----------
-const PAGES=['home','collection','add','identify','wishlist','tidy'];
+const PAGES=['home','collection','add','identify','wishlist','tidy','settings'];
 let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='settings'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(p==='settings')try{drawSettings()}catch{}
+  if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
   if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
 }
 function go(p){if(location.hash!=='#'+p){try{location.hash=p}catch{}}showPage(p)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#'+page)scrollTo(0,0);else go(a.getAttribute('href').slice(1))});
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
-showPage(location.hash.slice(1));
+showPage(location.hash.slice(1)||P.start);
 
 function drawWaiting(){
   const w=rocks.filter(r=>r.later).sort((a,b)=>(+b.created||0)-(+a.created||0)),box=$('laterList');
@@ -519,7 +581,7 @@ function mini(r){
 }
 function drawRecent(){
   const box=$('recent');box.innerHTML='';
-  [...rocks].sort((a,b)=>(+b.created||0)-(+a.created||0)).slice(0,4).forEach(r=>{
+  [...rocks].sort((a,b)=>(+b.created||0)-(+a.created||0)).slice(0,P.homeN).forEach(r=>{
     const b=el('button','mini');b.type='button';const ph=(r.photos||[])[0];
     if(ph){const i=el('img');i.src='/_blob/'+ph;i.alt='';b.append(i)}else b.append(el('i',null,'🪨'));
     b.append(el('b',null,r.name||'Unnamed'));b.addEventListener('click',()=>openSheet(rocks.find(x=>x.id===r.id)||r));box.append(b)});
@@ -676,7 +738,7 @@ function render(){
   $('shown').textContent=narrowed?`${rs.length} of ${rocks.length} shown`:`${rs.length} ${rs.length===1?'entry':'entries'}, ${pcs} piece${pcs===1?'':'s'}`;
   $('clearBtn').classList.toggle('hidden',!narrowed);
   $('empty').innerHTML=rocks.length?(query?`Nothing matches “${esc($('q').value.trim())}” here.`:'Nothing fits those filters.')+' Tap <b>Clear</b> to see everything.':'Nothing here yet. Tap <b>Add a Find</b> in the menu.';
-  drawRecent();drawWaiting();drawTumbler();drawUtil();
+  drawRecent();drawWaiting();drawTumbler();drawUtil();drawHomeW();
   if(db)drawDupBtn();
   $('empty').classList.toggle('hidden',rs.length>0);
   $('list').innerHTML=rs.map(r=>{
@@ -736,7 +798,7 @@ function say2(id,t,hot){const s=utilLine[id];if(s){s.textContent=t;s.parentNode.
 function drawUtil(){
   const n=rocks.filter(r=>r.later).length,g=rocks.filter(r=>gapsOf(r).length).length,d=dupGroups().length,days=lastBackup?Math.floor((Date.now()-lastBackup)/864e5):-1;
   say2('laterTbox',`${n} waiting for your answers`);say2('gapTbox',g?`${g} find${g===1?' is':'s are'} missing something`:'Nothing is missing');say2('dupBox',d?`${d} possible duplicate${d===1?'':'s'}`:'None right now',d);
-  say2('undoBox',undos.length?'Last change: '+undos[0].label:'Nothing to undo yet');say2('backupBox',days<0?'You haven’t made one yet':days<1?'Last backup: today':days===1?'Last backup: yesterday':`Last backup: ${days} days ago`,days<0||days>30);
+  say2('undoBox',undos.length?'Last change: '+undos[0].label:'Nothing to undo yet');say2('backupBox',days<0?'You haven’t made one yet':days<1?'Last backup: today':days===1?'Last backup: yesterday':`Last backup: ${days} days ago`,days<0||(P.bk&&days>P.bk));
 }
 $('laterCard').addEventListener('click',()=>openUtil('laterTbox'));$('tumCard').addEventListener('click',()=>openUtil('tumBox'));
 
@@ -803,7 +865,7 @@ function closeTum(){tum?.pics.forEach(p=>URL.revokeObjectURL(p.url));tum=null;$(
 $('tumOv').addEventListener('click',e=>{if(e.target===$('tumOv')&&!tum?.busy&&!tum?.pics.length)closeTum()});
 $('tumOv').addEventListener('keydown',e=>{if(e.key==='Escape'&&!tum?.busy)closeTum()});
 function tumQ(s,t){const d=el('div','gapq');d.append(el('b',null,t));s.append(d);return d}
-function tumDays(s){const d=tumQ(s,'Check on it in how many days?'),i=el('input');i.type='number';i.min=1;i.max=90;i.inputMode='numeric';i.value=7;i.setAttribute('aria-label','Days until you check');d.append(i,el('p','msg','A barrel (rotary) tumbler usually takes about a week for each step. A vibrating one is faster.'));return i}
+function tumDays(s){const d=tumQ(s,'Check on it in how many days?'),i=el('input');i.type='number';i.min=1;i.max=90;i.inputMode='numeric';i.value=P.tumDays;i.setAttribute('aria-label','Days until you check');d.append(i,el('p','msg','A barrel (rotary) tumbler usually takes about a week for each step. A vibrating one is faster.'));return i}
 function tumPhotos(s,title,r,have){
   const d=tumQ(s,title),me=tum;if(assets){const w=el('div','snap'),pics=el('div','pics'),m=el('p','msg');m.setAttribute('role','status');
     for(const[lab,cam]of[['📷 Take a photo',1],['🖼 Choose photos',0]]){const l=el('label',null,lab),f=el('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
@@ -948,7 +1010,7 @@ function drawView(){
 }
 function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.back=true;$('form').scrollTop=0}
 // ---------- show-off mode: photos only, nothing to edit ----------
-let slides=[],slideAt=-1,playing=null,awake=null;const EACH=7000; // milliseconds per photo in the slideshow
+let slides=[],slideAt=-1,playing=null,awake=null;
 const showOn=()=>!$('show').classList.contains('hidden');
 const showable=()=>rocks.filter(r=>(r.photos||[]).length&&!r.later&&norm(r.name)!=='not sure').sort((a,b)=>(b.photos.length-a.photos.length)||norm(a.name).localeCompare(norm(b.name)));
 function funFact(r){const f=r.facts||{};if(f.forName&&norm(f.forName)!==norm(r.name))return'';for(const k of['critter','forms','made','age']){const x=f[k];if(x?.t&&!x.u)return x.t}return''}
@@ -960,7 +1022,7 @@ function openShow(){
 function closeShow(){stopShow();$('show').classList.add('hidden');$('show').innerHTML='';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}}
 function drawWall(){
   const box=$('show');box.innerHTML='';const btn=(c,t,l,f)=>{const b=el('button',c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
-  const top=el('div','top');top.append(el('h2',null,'My rock collection'));if(slides.length>1)top.append(btn('pri','▶ Slideshow','',()=>{slideAt=0;startShow()}));top.append(btn('sq','×','Close the gallery',closeShow));box.append(top);
+  const top=el('div','top');top.append(el('h2',null,P.title||DEF.title));if(slides.length>1)top.append(btn('pri','▶ Slideshow','',()=>{slideAt=0;startShow()}));top.append(btn('sq','×','Close the gallery',closeShow));box.append(top);
   if(!slides.length){box.append(el('p','empty','Add a photo to a rock and it will show up here.'));return}
   const w=el('div','wall');slides.forEach((x,i)=>{if(i&&slides[i-1].r===x.r)return;const b=btn('',null,`Show ${x.r.name}`,()=>{slideAt=i;drawSlide()});const im=el('img');im.src='/_blob/'+x.p;im.alt='';if(i>5)im.loading='lazy';b.append(im,el('span',null,x.r.name));w.append(b)});box.append(w);
 }
@@ -978,7 +1040,7 @@ function drawSlide(){
   const nx=slides[(slideAt+1)%slides.length];new Image().src='/_blob/'+nx.p;
 }
 function stepShow(n){slideAt=(slideAt+n+slides.length)%slides.length;if(playing)startShow();else drawSlide()}
-function startShow(){clearInterval(playing);playing=setInterval(()=>{slideAt=(slideAt+1)%slides.length;drawSlide()},EACH);if(!awake)try{navigator.wakeLock?.request('screen').then(l=>{if(playing)awake=l;else l.release()}).catch(()=>{})}catch{}drawSlide()}
+function startShow(){clearInterval(playing);playing=setInterval(()=>{slideAt=(slideAt+1)%slides.length;drawSlide()},P.slide*1000);if(!awake)try{navigator.wakeLock?.request('screen').then(l=>{if(playing)awake=l;else l.release()}).catch(()=>{})}catch{}drawSlide()}
 function stopShow(){clearInterval(playing);playing=null;try{awake?.release()?.catch?.(()=>{})}catch{}awake=null}
 $('showBtn').addEventListener('click',openShow);
 let bigSet=[],bigAt=0;
@@ -1009,7 +1071,7 @@ function openSheet(r,editing){
   stopRead();
   edit={id:r?r.id:null,photos:(r?.photos||[]).map(id=>({id,kind:SHOT_NAME[kindsOf(r)[id]]?kindsOf(r)[id]:''}))};
   $('sheetTitle').textContent=r?'Edit find':'Add a find';setIdMode(false);$('idAdd').classList.add('hidden');
-  fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
+  fill(r||{type:P.type,stage:P.stage,count:1,date:P.date?today():'',where:P.where});
   $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('bestBox').classList.add('hidden');$('bestBox').innerHTML='';$('delConfirm').classList.add('hidden');
@@ -1041,7 +1103,7 @@ function openBest(){
   ask('textarea','fNotes','What did you notice?','Heavy for its size, gritty, sticks to a magnet, what rock was around it…','This is saved in the notes for this find.');
   box.append(el('h3',null,'Step 3: Have Claude look'));
   {const d=el('div','f'),l=el('label',null,'Which Claude model?'),s=el('select');s.id='bestModel';l.htmlFor=s.id;for(const[v,t]of[['complex','Stronger: best for hard ones (recommended)'],['default','Quicker: uses less of your limit']]){const o=el('option',null,t);o.value=v;s.append(o)}
-    edit.tier=s.value='complex';s.addEventListener('change',()=>{if(edit)edit.tier=s.value});d.append(l,s,el('p','msg','Your choice is used for this rock, including after the home tests.'));box.append(d)}
+    edit.tier=s.value=P.model;s.addEventListener('change',()=>{if(edit)edit.tier=s.value});d.append(l,s,el('p','msg','Your choice is used for this rock, including after the home tests.'));box.append(d)}
   box.append(el('p','msg','Tap Identify below. After that comes Step 4, the home tests, to settle close calls.'));
   box.classList.remove('hidden');drawBest();
 }
@@ -1053,7 +1115,7 @@ $('bestBtn').addEventListener('click',openBest);
 // Identify: same photo tools, but nothing is saved until she chooses to add it
 function setIdMode(on){$('form').classList.toggle('idmode',on);$('cancel').textContent=on?'Close':'Cancel'}
 $('identBtn').addEventListener('click',()=>{openSheet(null);$('sheetTitle').textContent='Identify a find';$('fWhere').value='';setIdMode(true)});
-function keepFind(){setIdMode(false);$('sheetTitle').textContent='Add a find';if(!$('fWhere').value)$('fWhere').value=DEFAULT_WHERE;$('fields').scrollIntoView({block:'start'})}
+function keepFind(){setIdMode(false);$('sheetTitle').textContent='Add a find';if(!$('fWhere').value)$('fWhere').value=P.where;$('fields').scrollIntoView({block:'start'})}
 $('idAdd').addEventListener('click',keepFind);
 $('cancel').addEventListener('click',()=>{const r=edit?.back&&rocks.find(x=>x.id===edit.id);if(!r){closeSheet();return}closeSheet();openSheet(r)});
 $('editBtn').addEventListener('click',toEdit);
@@ -1361,7 +1423,7 @@ $('quickFile').addEventListener('change',async e=>{
 
 // ---------- batch: a tray of photos, then one entry per photo ----------
 let tray=[],trayReading=0,traySaving=false;
-$('bWhere').value=DEFAULT_WHERE;
+$('bWhere').value=P.where;
 function drawTray(){
   const box=$('bTray'),n=tray.length,b=$('bSave');box.innerHTML='';
   tray.forEach((p,i)=>{const d=el('div','ph'),im=el('img'),x=el('button',null,'×');im.src=p.url;im.alt='Rock '+(i+1);x.type='button';x.setAttribute('aria-label','Remove rock '+(i+1));x.addEventListener('click',()=>{tray=tray.filter(y=>y!==p);drawTray()});d.append(im,x);box.append(d)});
@@ -2301,6 +2363,62 @@ function applyRestore(){
 }
 try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 
+// ---------- home page widgets, quick buttons and the settings page ----------
+const showKind=k=>{clearFilters();filter=k;render();go('collection')},toUtil=id=>{go('tidy');openUtil(id);$(id).scrollIntoView({block:'start'})};
+const FAVS={add:['Add a find',()=>go('add')],batch:['Add a batch',()=>{go('add');if($('batchBox').classList.contains('hidden'))$('batchBtn').click()}],best:['Most accurate ID',()=>{go('add');openBest()}],ident:['Identify',()=>go('identify')],search:['Search',()=>{go('collection');$('q').focus()}],rocks:['Rocks',()=>showKind('Rock')],gems:['Gems',()=>showKind('Mineral / crystal')],fossils:['Fossils',()=>showKind('Fossil')],later:['Finish later',()=>showKind('Finish later')],tum:['Tumbler',()=>showTumbler()],wish:['Wishlist',()=>go('wishlist')],show:['Photo gallery',()=>openShow()],backup:['Backup',()=>toUtil('backupBox')],dup:['Duplicates',()=>toUtil('dupBox')],gap:['Missing info',()=>toUtil('gapTbox')],undo:['Undo',()=>toUtil('undoBox')]};
+const WIDGETS={rocks:['Rocks',r=>(r.type||'Rock')==='Rock','Rock'],gems:['Gems',r=>r.type==='Mineral / crystal','Mineral / crystal'],fossils:['Fossils',r=>r.type==='Fossil','Fossil'],latew:['Finish later',r=>r.later,'Finish later'],tumw:['In the tumbler',r=>r.tumble?.on,'']};
+function drawHomeW(){
+  const at=k=>$('hgrid').querySelector(`[data-h=${k}]`),on=k=>P.home.find(b=>b.k===k)?.on;
+  const top=(n,t,f)=>{const h=el('div','rhead'),b=el('a',null,'See all');b.href='#';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();f()});h.append(el('h2',null,t),b);n.append(h)};
+  const fv=at('fav');fv.innerHTML='';if(on('fav'))P.fav.filter(k=>Object.hasOwn(FAVS,k)).forEach(k=>{const b=el('button',null,FAVS[k][0]);b.type='button';b.addEventListener('click',FAVS[k][1]);fv.append(b)});
+  for(const k in WIDGETS){const n=at(k),[t,fit,f]=WIDGETS[k];n.innerHTML='';if(!on(k))continue;const l=rocks.filter(fit).sort((a,b)=>(+b.created||0)-(+a.created||0));
+    top(n,`${t} (${l.length})`,()=>f?showKind(f):showTumbler());if(!l.length){n.append(el('p','msg','Nothing here right now.'));continue}const g=el('div','recent');l.slice(0,P.homeN).forEach(r=>g.append(mini(r)));n.append(g)}
+  const w=at('wish');w.innerHTML='';if(on('wish')){const l=wishes.filter(x=>!x.found);top(w,`Wishlist (${l.length})`,()=>go('wishlist'));if(l.length){const u=el('ul','wl');l.slice(0,P.homeN).forEach(x=>u.append(el('li',null,x.name)));w.append(u)}else w.append(el('p','msg','Nothing here right now.'))}
+  const d=at('day');d.innerHTML='';if(on('day')){const l=showable().sort((a,b)=>a.id<b.id?-1:1),t=new Date(),r=l[Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)%(l.length||1)];const h=el('div','rhead');h.append(el('h2',null,'Rock of the day'));d.append(h);
+    if(r){const b=el('button','day'),i=el('img'),x=el('div');b.type='button';i.src='/_blob/'+r.photos[0];i.alt='';x.append(el('b',null,r.name),el('span',null,funFact(r)||r.where||''));b.append(i,x);b.addEventListener('click',()=>openSheet(rocks.find(y=>y.id===r.id)||r));d.append(b)}else d.append(el('p','msg','Add a photo to a rock and one will show up here each day.'))}
+}
+function usePrefs(){more.sort=P.sort;$('xSort').value=P.sort;filter=P.filter;$('bWhere').value=P.where;render()}
+function setPref(k,v){P[k]=v;keepPrefs();if(k==='sort'||k==='filter'||k==='where')usePrefs();else render()}
+function keepPrefs(){ownPrefs=true;let ok=true;try{localStorage.setItem('prefs1',JSON.stringify(P))}catch{ok=false}applyPrefs();$('setMsg').textContent=ok?'Saved on this device.':'This browser won’t save settings, so they last until you close the app.'}
+function takeShared(d){const was=JSON.stringify(sharedLook);sharedLook=d?.p?cleanPrefs(d.p):null;if(sharedLook&&!ownPrefs&&JSON.stringify(P)!==JSON.stringify(sharedLook)){P=cleanPrefs(sharedLook);applyPrefs();usePrefs()}if(page==='settings'&&was!==JSON.stringify(sharedLook))drawSettings()}
+let setOpen=new Set(['Look']);
+function drawSettings(){
+  const box=$('setBody');box.innerHTML='';let cur=null;
+  const sec=t=>{const d=el('details','tbox set'),s=el('summary');s.append(el('h3',null,t));d.open=setOpen.has(t);d.addEventListener('toggle',()=>setOpen[d.open?'add':'delete'](t));d.append(s);box.append(d);cur=d};
+  const row=(t,tip,input,wide)=>{const r=el('div','srow'+(wide?' wide':'')),l=el(input.matches('select,input')?'label':'div');l.append(el('b',null,t));if(tip)l.append(el('small',null,tip));if(input.matches('select,input')){input.id='set-'+(row.n=(row.n||0)+1);l.htmlFor=input.id}r.append(l,input);cur.append(r)};
+  const pick=(k,t,tip)=>{const s=el('select');PICKS[k].forEach(([v,n],i)=>{const o=el('option',null,n);o.value=i;s.append(o)});s.value=PICKS[k].findIndex(y=>y[0]===P[k]);s.addEventListener('change',()=>setPref(k,PICKS[k][s.value][0]));row(t,tip,s)};
+  const flip=(k,t,tip)=>{const c=el('input');c.type='checkbox';c.checked=P[k];c.addEventListener('change',()=>setPref(k,c.checked));row(t,tip,c)};
+  const text=(k,t,tip,ph)=>{const i=el('input');i.type='text';i.maxLength=120;i.value=P[k];i.placeholder=ph||'';i.autocomplete='off';i.addEventListener('change',()=>setPref(k,i.value.trim()));row(t,tip,i,true)};
+  const color=(k,t,list,own)=>{const d=el('div','sws');const mark=()=>d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===P[k]));
+    list.forEach(([c,n,show])=>{const b=el('button');b.type='button';b.dataset.c=c;b.style.background=show||c;b.setAttribute('aria-label',n);b.title=n;b.addEventListener('click',()=>{setPref(k,c);mark()});d.append(b)});
+    if(own){const l=el('label',null,'＋'),i=el('input');i.type='color';i.value=P[k]||'#e07a2e';i.setAttribute('aria-label','Pick any color');l.title='Pick any color';i.addEventListener('input',()=>{setPref(k,i.value);mark()});l.append(i);d.append(l)}
+    mark();row(t,'',d,true)};
+  sec('Look');pick('mode','Light or dark');color('acc','Button color',[['','Orange','#e07a2e'],['#9b6bd6','Amethyst'],['#2a9d8f','Teal'],['#d9577e','Rose quartz'],['#3f83d6','Sapphire'],['#5a9e4b','Jade'],['#d4a72c','Citrine']],true);
+  color('band','Top banner color',[['','Purple','#3b2557'],['#1f3a5f','Navy'],['#1f4a3a','Forest'],['#5a2a22','Red rock'],['#33373d','Slate'],['#4a3a20','Bronze']]);pick('fs','Text size');pick('font','Font');
+  sec('Home page');pick('start','Open the app on');text('title','Title','');text('sub','Line under the title','');flip('stats','Show the totals at the top');pick('homeN','Photos in each section');
+  {const d=el('div','pickf');const draw=()=>{d.innerHTML='';for(const k in FAVS){const at=P.fav.indexOf(k),b=el('button',null,(at>=0?`${at+1}. `:'')+FAVS[k][0]);b.type='button';b.setAttribute('aria-pressed',at>=0);b.addEventListener('click',()=>{const add=at<0;P.fav=add?[...P.fav,k]:P.fav.filter(x=>x!==k);if(add){const h=P.home.find(x=>x.k==='fav');if(!h.on){h.on=true;blocks()}}setPref('fav',P.fav);draw();[...d.children][Object.keys(FAVS).indexOf(k)].focus()});d.append(b)}};
+    row('Quick buttons','Tap the ones you want, in the order you want them.',d,true);draw()}
+  const list=el('div');function blocks(focus){
+    list.innerHTML='';P.home.forEach((b,i)=>{
+      const n=HOME_BLOCKS.find(y=>y[0]===b.k)[1],d=el('div','hb'+(b.on?'':' offb')),l=el('label'),c=el('input'),m=el('div','mv');c.type='checkbox';c.checked=b.on;c.addEventListener('change',()=>{b.on=c.checked;setPref('home',P.home);d.classList.toggle('offb',!b.on)});l.append(c,n);
+      const mv=(t,lab,to)=>{const x=el('button',null,t);x.type='button';x.dataset.m=b.k+t;x.setAttribute('aria-label',`${lab}: ${n}`);x.title=lab;x.disabled=to<0||to>=P.home.length||to===i;x.addEventListener('click',()=>{P.home.splice(i,1);P.home.splice(to,0,b);setPref('home',P.home);blocks(b.k+t)});m.append(x)};
+      mv('⤒','Move to top',0);mv('↑','Move up',i-1);mv('↓','Move down',i+1);mv('⤓','Move to bottom',P.home.length-1);
+      const s=el('select');s.setAttribute('aria-label','Width: '+n);for(const[v,t]of[['full','Full width'],['half','Half width'],['auto','Auto width']]){const o=el('option',null,t);o.value=v;s.append(o)}s.value=b.w;s.addEventListener('change',()=>{b.w=s.value;setPref('home',P.home)});m.append(s);d.append(l,m);list.append(d)});
+    if(focus){const f=[...list.querySelectorAll('[data-m]')].find(x=>x.dataset.m===focus);(f&&!f.disabled?f:f?.parentNode.querySelector('button:not(:disabled)'))?.focus()}
+  }
+  row('What’s on it, and where','Check what you want to see. Two half-width pieces in a row sit side by side, and the first one goes on the left. Auto is full width on phones and half on bigger screens.',list,true);blocks();
+  sec('My Collection');pick('sort','Sort by');pick('filter','Show first');pick('th','Photo size');flip('meta','Show color and place');flip('pills','Show type and stage labels');flip('cnt','Show the − and ＋ buttons');
+  sec('Adding rocks');text('where','Where found starts as','Leave it blank to fill it in each time. Most accurate ID always starts blank.','A mine, beach, shop or trip');pick('type','Type starts as');pick('stage','Stage starts as');flip('date','Fill in today as the date found','For Take your time, Most accurate ID and Identify.');pick('model','Most accurate ID uses','Stronger is slower and uses more of your Claude limit.');
+  sec('Tools');pick('tumDays','Check the tumbler after');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
+  sec('Share or reset');const wrap=el('div');cur.append(wrap);const m=el('p','msg');m.setAttribute('role','status');
+  const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.style.cssText='width:100%;margin-top:10px';b.addEventListener('click',()=>f(b));wrap.append(b);return b};
+  wrap.append(el('p','msg','Your settings stay on this device, so everyone can set up their own. The shared setup is for your other devices, and for anyone who hasn’t changed theirs.'));
+  btn('Save mine as the shared setup','',async b=>{if(!db){m.textContent='Still connecting. Try again in a moment.';return}b.disabled=true;try{await db.doc('settings/look').set({p:plain(P),at:Date.now()});m.textContent='Saved. Other devices can use it now.'}catch{m.textContent='Could not save that. Check your connection and try again.'}b.disabled=false});
+  if(sharedLook)btn('Use the shared setup here','',()=>{P=cleanPrefs(sharedLook);keepPrefs();usePrefs();drawSettings()});
+  let sure=false;btn('Put everything back to normal','danger',b=>{if(!sure){sure=true;b.textContent='Tap again to reset this device';return}P=cleanPrefs();keepPrefs();usePrefs();drawSettings()});wrap.append(el('p','msg','Resetting only changes settings. Your rocks are never touched.'),m);
+}
+usePrefs();if(page==='settings')drawSettings();
+
 // ---------- boot ----------
 render();
 const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… your collection will appear in a moment.'},10000);
@@ -2311,9 +2429,9 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
   $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
   if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
-  db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes()},()=>{homeKnown=true;drawHome()});
+  db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes();takeShared(s.docs.find(x=>x.id==='look')?.data())},()=>{homeKnown=true;drawHome()});
   db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
-  db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
+  db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes();drawHomeW()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
   db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!rocks.length);drawBackup();render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
     ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
