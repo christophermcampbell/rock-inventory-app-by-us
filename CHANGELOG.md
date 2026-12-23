@@ -4,6 +4,8 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **5:17 PM: Reworded one code comment.**
+  - Nothing changed on screen. The live app and this copy match again.
 - **4:50 PM: Tumbler: add several rocks at once and check that they match.**
   - Pick as many rocks as you want for one load. Each gets a line that says good match, close match, or red flag against the others.
   - A bad mix is split into loads that work, with a button to keep just one of them.
