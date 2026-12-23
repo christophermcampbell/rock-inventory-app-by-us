@@ -4,6 +4,8 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:49 PM: Gem mine dropdown for where a rock was found.**
+  - Everywhere the app asks where a rock was found, you can pick from 42 gem mines and bucket spots, or places you have used before. "Other" lets you type your own.
 - **2:39 PM: Settings page and a home page you can rearrange.**
   - Settings, from the round button on Home or from Utilities: light or dark, colors, text size, font, sort order, photo size, what new rocks start with, tumbler and backup reminders.
   - Home page pieces can be turned on or off, moved, and set to half or full width. New ones: quick buttons, Rock of the day, and sections for rocks, gems, fossils, Finish later, the tumbler and the wishlist.

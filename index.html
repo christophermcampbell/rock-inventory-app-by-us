@@ -270,6 +270,7 @@ form:not(.idmode) .idonly{display:none!important}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
 .batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.way2{margin:12px 0 0;font-weight:700}.need2{margin:4px 0 0;padding-left:20px}.need2 li{margin:3px 0}.need2 b{color:var(--ink)}#bestMsg:empty{display:none}
+.psel{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;color:inherit;text-overflow:ellipsis}.tbox .psel,.idbox .psel,.mbox .psel{background:var(--bg)}.psel+.pown:not(.hidden){margin-top:8px}
 #bestBox h3{margin:16px 0 4px;font-size:18px}#bestBox h3:first-child{margin-top:0}#bestBox .f{margin-top:10px}.shots{display:grid;gap:8px;margin:10px 0}.shotrow{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}.shotrow.has{border:2px solid var(--acc)}.shotrow:focus-within{outline:3px solid var(--acc);outline-offset:2px}.shotrow input{position:absolute;opacity:0;width:1px;height:1px}
 .shotrow img,.shotrow .no{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center;font-size:24px}.shotrow b{display:block;font-size:16px;line-height:1.25}.shotrow div span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.shotrow i{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
 .mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
@@ -553,6 +554,33 @@ let rocks=[],filter='All',query='';
 let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
 let pendingMerge=null;
 
+// ---------- where found: gem mines with buckets and flumes within about 120 miles, or type your own ----------
+const PLACES=[['Asheville and Hendersonville','Asheville Gem Mine, Asheville NC|Asheville’s Best Gem Mine, Asheville NC|Chimney Rock Gemstone Mine, Chimney Rock NC|Elijah Mountain Gem Mine, Hendersonville NC|Pisgah Forest Gem Mine, Hendersonville NC'],
+ ['Spruce Pine and Marion','Emerald Village, Little Switzerland NC|Gem Mountain, Spruce Pine NC|Lucky Strike Gold and Gem Mine, Marion NC|Rio Dòce Gem Mine, Spruce Pine NC|Thermal City Gold and Gem Mine, Union Mills NC'],
+ ['Franklin and Highlands','Cherokee Ruby and Sapphire Mine, Franklin NC (not salted)|Cowee Mountain Ruby Mine, Franklin NC|Gold City Gem Mine, Franklin NC|Highlands Road Gem Mine, Franklin NC|Jackson Hole Gem Mine, Highlands NC|Mason Mountain Mine, Franklin NC|Mason’s Ruby and Sapphire Mine, Franklin NC|Old Cardinal Gem Mine, Franklin NC|Rose Creek Mine, Franklin NC|Sheffield Mine, Franklin NC'],
+ ['Cherokee, Sylva and Bryson City','Nantahala River Gem Mine, Bryson City NC|Rockhound Ridge Gem Mine, Sylva NC|Smoky Mountain Gold and Ruby Mine, Cherokee NC'],
+ ['Boone, Banner Elk and Hiddenite','Doc’s Rocks Gem Mine, Blowing Rock NC|Emerald Hollow Mine, Hiddenite NC|Foggy Mountain Gem Mine, Boone NC|Greater Foscoe Mining Company, Banner Elk NC|Prospector Hill Gem Mining, Blowing Rock NC|Sugar Creek Gem Mine, Banner Elk NC'],
+ ['East Tennessee','Cooper’s Gem Mine, Blountville TN|Gatlinburg Adventure Mining, Gatlinburg TN|Little River Gem Mine, Sevierville TN|Lucky 7 Mine, Pigeon Forge TN|Old Smoky Gem Mine, Gatlinburg TN|Pigeon Forge Gem Mine, Pigeon Forge TN'],
+ ['Upstate South Carolina','Greenville Gemstone Mine, Greenville SC|Heritage Gold Mine Park, McCormick SC'],
+ ['North Georgia','Consolidated Gold Mine, Dahlonega GA|Crisson Gold Mine, Dahlonega GA|Dukes Creek Gold and Ruby Mines, Helen GA|Huck’s Lost Mine, Blue Ridge GA|Outpost Gold and Gem Mining, Helen GA']].map(([t,l])=>[t,l.split('|')]);
+const placeDraw=[];
+// puts a dropdown in front of a "where found" box; the box itself only shows for Other
+function placeSel(i,keep){
+  const s=el('select','psel'),own=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');let other=false;s.id='pl'+uid().slice(0,8);s.setAttribute('aria-label','Where it was found');
+  const lab=i.id&&i.getRootNode().querySelector?.(`label[for="${i.id}"]`);if(lab)lab.htmlFor=s.id;i.setAttribute('aria-label','Type the place');i.placeholder='Type the place';i.classList.add('pown');i.before(s);
+  const draw=()=>{
+    const v=own.get.call(i).trim(),c={},all=new Set(PLACES.flatMap(x=>x[1]));rocks.forEach(r=>{if(r.where&&!all.has(r.where))c[r.where]=(c[r.where]||0)+1});
+    const used=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,12);if(P.where&&!all.has(P.where)&&!used.includes(P.where))used.unshift(P.where);
+    s.innerHTML='';const opt=(to,v,t)=>{const o=el('option',null,t);o.value=v;to.append(o)};opt(s,'','Pick a place, or leave blank');opt(s,'\u0000','Other (type it in)');
+    for(const[t,l]of[['Places you’ve used',used],...PLACES])if(l.length){const g=el('optgroup');g.label=t;l.forEach(x=>opt(g,x,x));s.append(g)}
+    const known=used.includes(v)||all.has(v);if(v)other=!known;s.value=v&&known?v:other?'\u0000':'';i.classList.toggle('hidden',!other);
+  };
+  Object.defineProperty(i,'value',{configurable:true,get(){return own.get.call(this)},set(v){own.set.call(this,v);other=false;draw()}});
+  const tell=()=>{for(const t of['input','change'])i.dispatchEvent(new Event(t,{bubbles:true}))};
+  s.addEventListener('change',e=>{e.stopPropagation();const v=s.value;if(v==='\u0000'){own.set.call(i,'');other=true;draw();tell();i.focus()}else{i.value=v;tell()}});
+  if(keep)placeDraw.push(()=>{if(document.activeElement!==s&&document.activeElement!==i)draw()});draw();return s;
+}
+
 // ---------- menu ----------
 const PAGES=['home','collection','add','identify','wishlist','tidy','settings'];
 let page='';
@@ -738,7 +766,7 @@ function render(){
   $('shown').textContent=narrowed?`${rs.length} of ${rocks.length} shown`:`${rs.length} ${rs.length===1?'entry':'entries'}, ${pcs} piece${pcs===1?'':'s'}`;
   $('clearBtn').classList.toggle('hidden',!narrowed);
   $('empty').innerHTML=rocks.length?(query?`Nothing matches “${esc($('q').value.trim())}” here.`:'Nothing fits those filters.')+' Tap <b>Clear</b> to see everything.':'Nothing here yet. Tap <b>Add a Find</b> in the menu.';
-  drawRecent();drawWaiting();drawTumbler();drawUtil();drawHomeW();
+  drawRecent();drawWaiting();drawTumbler();drawUtil();drawHomeW();placeDraw.forEach(f=>f());
   if(db)drawDupBtn();
   $('empty').classList.toggle('hidden',rs.length>0);
   $('list').innerHTML=rs.map(r=>{
@@ -1097,7 +1125,7 @@ function openBest(){
     const r=el('label','shotrow'),t=el('div'),f=el('input');r.dataset.k=k;f.type='file';f.accept='image/*';f.setAttribute('aria-label',n+' photo');f.addEventListener('change',()=>{const a=[...f.files];f.value='';addPhotos(a,k)});
     t.append(el('b',null,n+(k==='light'?' (optional)':'')),el('span',null,BEST_HOW[k]));r.append(el('span','no','📷'),t,el('i',null,'Add'),f);rows.append(r);
   }
-  const ask=(tag,to,label,ph,tip)=>{const d=el('div','f'),l=el('label',null,label),i=el(tag);i.id='best-'+to;l.htmlFor=i.id;i.placeholder=ph;i.autocomplete='off';i.addEventListener('input',()=>{$(to).value=i.value});if(tag==='input')i.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});d.append(l,i,el('p','msg',tip));box.append(d)};
+  const ask=(tag,to,label,ph,tip)=>{const d=el('div','f'),l=el('label',null,label),i=el(tag);i.id='best-'+to;l.htmlFor=i.id;i.placeholder=ph;i.autocomplete='off';i.addEventListener('input',()=>{$(to).value=i.value});if(tag==='input')i.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});d.append(l,i,el('p','msg',tip));box.append(d);if(to==='fWhere')placeSel(i)};
   box.append(el('h3',null,'Step 2: Tell Claude what a photo can’t show'));
   ask('input','fWhere','Where did you find it?','A creek, mine, beach or shop','Claude uses this as a clue, so leave it blank if you’re not sure.');
   ask('textarea','fNotes','What did you notice?','Heavy for its size, gritty, sticks to a magnet, what rock was around it…','This is saved in the notes for this find.');
@@ -1313,7 +1341,7 @@ function drawLater(jump){
     const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}
     box.append(mergeBox(m,{...sheetAsk(),no:()=>go2('where'),yes:(f,say)=>sheetInto(m.id,say,f)}));
   }else if(later==='where'){
-    box.append(el('h4',null,'Where did you find it?'));const i=el('input');i.value=$('fWhere').value;i.setAttribute('aria-label','Where did you find it?');i.placeholder='A mine, beach, shop or trip';i.addEventListener('input',()=>{$('fWhere').value=i.value});box.append(i);
+    box.append(el('h4',null,'Where did you find it?'));const i=el('input');i.value=$('fWhere').value;i.setAttribute('aria-label','Where did you find it?');i.placeholder='A mine, beach, shop or trip';i.addEventListener('input',()=>{$('fWhere').value=i.value});box.append(i);placeSel(i);
     const c={},o=el('div','opts');rocks.forEach(y=>{if(y.where)c[y.where]=(c[y.where]||0)+1});Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).forEach(w=>o.append(btn(w,'',()=>{i.value=$('fWhere').value=w;go2('end')})));box.append(o);
     row(btn('Back','',()=>go2('count')),btn('Next','pri',()=>go2('end')));
   }else{
@@ -1859,7 +1887,7 @@ function mergeBox(t0,o){ // o: n() pieces, pics() photos, vals() answers so far,
     const t=cur(),gaps=ASK_MISSING.filter(([k])=>!t[k]);if(!gaps.length){run({});return}
     at='gaps';w.innerHTML='';const v=o.vals(),ins={},done=()=>run(Object.fromEntries(gaps.map(([k])=>[k,ins[k].value.trim()])));
     w.append(el('b',null,`${t.name} is missing some info`),el('div','msg','Fill in what you know and leave the rest blank. Check anything already filled in.'));
-    gaps.forEach(([k,q])=>{const d=el('div','f'),l=el('label',null,q),i=el('input');i.id='mb'+uid().slice(0,8)+k;l.htmlFor=i.id;if(k==='date'){i.type='date';i.max=today()}else{i.autocomplete='off';i.maxLength=200}i.value=v[k]||'';i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done()}});ins[k]=i;d.append(l,i);w.append(d)});
+    gaps.forEach(([k,q])=>{const d=el('div','f'),l=el('label',null,q),i=el('input');i.id='mb'+uid().slice(0,8)+k;l.htmlFor=i.id;if(k==='date'){i.type='date';i.max=today()}else{i.autocomplete='off';i.maxLength=200}i.value=v[k]||'';i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done()}});ins[k]=i;d.append(l,i);w.append(d);if(k==='where')placeSel(i)});
     row(btn('Back','',ask),btn('Update this entry','pri',done));
   };
   const run=async f=>{
@@ -2007,7 +2035,7 @@ function gapForm(r,n){
   }
   if(g.includes('name')){const d=ask('What is it?');text(d,'name','e.g. Banded agate')}
   if(g.includes('where')){
-    const d=ask('Where might you have found it?');const x=text(d,'where','A mine, beach, shop, trip, or a best guess');
+    const d=ask('Where might you have found it?');const x=text(d,'where','A mine, beach, shop, trip, or a best guess');placeSel(x.i);
     const cnt={};rocks.forEach(y=>{if(y.where)cnt[y.where]=(cnt[y.where]||0)+1});
     Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4).forEach(w=>pick(x.row,w,b=>{x.clear();x.i.value=w;run.f.where=w;run.unk.delete('where');b.setAttribute('aria-pressed','true')}));unk(x,'where');
   }
@@ -2388,7 +2416,7 @@ function drawSettings(){
   const row=(t,tip,input,wide)=>{const r=el('div','srow'+(wide?' wide':'')),l=el(input.matches('select,input')?'label':'div');l.append(el('b',null,t));if(tip)l.append(el('small',null,tip));if(input.matches('select,input')){input.id='set-'+(row.n=(row.n||0)+1);l.htmlFor=input.id}r.append(l,input);cur.append(r)};
   const pick=(k,t,tip)=>{const s=el('select');PICKS[k].forEach(([v,n],i)=>{const o=el('option',null,n);o.value=i;s.append(o)});s.value=PICKS[k].findIndex(y=>y[0]===P[k]);s.addEventListener('change',()=>setPref(k,PICKS[k][s.value][0]));row(t,tip,s)};
   const flip=(k,t,tip)=>{const c=el('input');c.type='checkbox';c.checked=P[k];c.addEventListener('change',()=>setPref(k,c.checked));row(t,tip,c)};
-  const text=(k,t,tip,ph)=>{const i=el('input');i.type='text';i.maxLength=120;i.value=P[k];i.placeholder=ph||'';i.autocomplete='off';i.addEventListener('change',()=>setPref(k,i.value.trim()));row(t,tip,i,true)};
+  const text=(k,t,tip,ph)=>{const i=el('input');i.type='text';i.maxLength=120;i.value=P[k];i.placeholder=ph||'';i.autocomplete='off';i.addEventListener('change',()=>setPref(k,i.value.trim()));row(t,tip,i,true);if(k==='where')placeSel(i)};
   const color=(k,t,list,own)=>{const d=el('div','sws');const mark=()=>d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===P[k]));
     list.forEach(([c,n,show])=>{const b=el('button');b.type='button';b.dataset.c=c;b.style.background=show||c;b.setAttribute('aria-label',n);b.title=n;b.addEventListener('click',()=>{setPref(k,c);mark()});d.append(b)});
     if(own){const l=el('label',null,'＋'),i=el('input');i.type='color';i.value=P[k]||'#e07a2e';i.setAttribute('aria-label','Pick any color');l.title='Pick any color';i.addEventListener('input',()=>{setPref(k,i.value);mark()});l.append(i);d.append(l)}
@@ -2417,6 +2445,7 @@ function drawSettings(){
   if(sharedLook)btn('Use the shared setup here','',()=>{P=cleanPrefs(sharedLook);keepPrefs();usePrefs();drawSettings()});
   let sure=false;btn('Put everything back to normal','danger',b=>{if(!sure){sure=true;b.textContent='Tap again to reset this device';return}P=cleanPrefs();keepPrefs();usePrefs();drawSettings()});wrap.append(el('p','msg','Resetting only changes settings. Your rocks are never touched.'),m);
 }
+placeSel($('fWhere'),true);placeSel($('bWhere'),true);
 usePrefs();if(page==='settings')drawSettings();
 
 // ---------- boot ----------
