@@ -120,7 +120,7 @@ form:not(.idmode) .idonly{display:none!important}
 </section>
 
 <section data-page="add" class="hidden"><div class="wrap page">
-  <h2>Add a Find</h2><p class="lead">There are two ways to add. Quick add saves now and asks questions later. Take your time does it all in one go.</p>
+  <h2>Add a Find</h2><p class="lead">There are three ways to add. Quick add saves now and asks questions later. Take your time does it all in one go. Most accurate ID takes the longest and gives Claude the most to work with.</p>
   <div class="tbox addway"><h3>📷 Quick add</h3>
     <p class="msg">Best when you’re busy or have a pile to get through. Your photos are saved right away and Claude makes a first guess at the name. Each rock then waits on your Finish later list until you have time for the questions.</p>
     <div class="cards">
@@ -151,6 +151,15 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="tbox addway"><h3>Take your time</h3>
     <p class="msg">Best when you want to finish one rock from start to end. Add photos, see Claude’s top three guesses, try the home tests and fill in where you found it and where you keep it. You can also skip the photos and just type it in.</p>
     <div class="cards"><button type="button" class="card" id="addBtn"><b>Add one rock with all its details</b><span>Makes one entry. Nothing is saved until you tap Save</span></button></div>
+  </div>
+  <div class="tbox addway"><h3>🎯 Most accurate ID</h3>
+    <p class="msg">Best when you really want to know what it is. The app walks you through the photos Claude needs, asks what a photo can’t show, then helps you run home tests to settle close calls. It uses Claude’s strongest model, so it’s slower and uses more of your Claude limit.</p>
+    <p class="way2">What to have ready</p>
+    <ul class="msg need2"><li><b>One rock, clean and dry.</b> Rinse it only if it’s solid, never if it’s crumbly or metallic</li><li><b>Daylight in the shade,</b> with no flash</li><li><b>Plain white or gray paper</b> to set it on</li><li><b>A coin</b> to show the size, and a little water for one wet photo</li><li><b>For the home tests:</b> a lamp, a strong magnet and thread, an unglazed tile, a copper penny, a steel nail and a glass jar</li></ul>
+    <p class="way2">Photos you’ll take</p>
+    <p class="msg">Dry, wet, close-up and next to a coin. Four different photos tell Claude far more than four of the same side.</p>
+    <div class="cards"><button type="button" class="card" id="bestBtn"><b>Start the most accurate ID</b><span>Makes one entry. Nothing is saved until you tap Save</span></button></div>
+    <p class="msg" id="bestMsg" role="status"></p>
   </div>
   <p class="msg">If Claude thinks you already have a rock like it, it asks before adding to that entry. Only want to know what something is? <a href="#identify" style="color:inherit">Use Identify</a>.</p>
   <div id="batch" class="batch hidden"></div>
@@ -250,7 +259,10 @@ form:not(.idmode) .idonly{display:none!important}
 .slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
-.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
+.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.way2{margin:12px 0 0;font-weight:700}.need2{margin:4px 0 0;padding-left:20px}.need2 li{margin:3px 0}.need2 b{color:var(--ink)}#bestMsg:empty{display:none}
+#bestBox h3{margin:16px 0 4px;font-size:18px}#bestBox h3:first-child{margin-top:0}#bestBox .f{margin-top:10px}.shots{display:grid;gap:8px;margin:10px 0}.shotrow{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}.shotrow.has{border:2px solid var(--acc)}.shotrow:focus-within{outline:3px solid var(--acc);outline-offset:2px}.shotrow input{position:absolute;opacity:0;width:1px;height:1px}
+.shotrow img,.shotrow .no{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center;font-size:24px}.shotrow b{display:block;font-size:16px;line-height:1.25}.shotrow div span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.shotrow i{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
+.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
 #sPic{position:relative;margin-top:10px;border-radius:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#sPic>img{display:block;width:100%;border-radius:12px;pointer-events:none}
 .sbox{position:absolute;border:3px solid var(--acc);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.55);cursor:pointer;min-width:0;min-height:0;padding:0;background:none}
 .sbox>b{position:absolute;left:0;top:0;min-width:24px;padding:1px 6px;background:var(--acc);color:var(--acc-ink);font-size:15px;line-height:1.4;border-radius:0 0 8px 0;text-align:center}
@@ -380,6 +392,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="about viewonly" id="about"></div>
     <button type="button" class="sech" data-sec="photos" aria-controls="sec-photos">Photos</button>
     <div class="secb" id="sec-photos">
+    <div class="hidden" id="bestBox"></div>
     <div class="photos" id="photos"></div>
     <label class="addph" id="photoLabel">📷 Add photos<input type="file" id="file" accept="image/*" multiple></label>
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
@@ -467,7 +480,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const DEFAULT_WHERE='Salted mine (gem-mining bucket)';
 const TYPES=['Rock','Mineral / crystal','Fossil'];
 const STAGES=['Raw','In tumbler','Sanded / shaped','Polished'];
-const SHOTS=[['dry','Dry','Whole piece in daylight'],['wet','Wet','Dampen it to bring out color'],['close','Close-up','Fill the frame with texture'],['coin','With a coin','Coin flat beside it for size']];
+const SHOTS=[['dry','Dry','Whole piece in daylight'],['wet','Wet','Dampen it to bring out color'],['close','Close-up','Fill the frame with texture'],['coin','With a coin','Coin flat beside it for size'],['light','Light behind it','Flashlight behind it, if it may be see-through']];
 const SHOT_NAME=Object.fromEntries(SHOTS.map(x=>[x[0],x[1]]));
 const kindsOf=r=>r&&r.photoKinds&&typeof r.photoKinds==='object'?r.photoKinds:{};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -999,7 +1012,7 @@ function openSheet(r,editing){
   fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
   $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
-  $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('delConfirm').classList.add('hidden');
+  $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('bestBox').classList.add('hidden');$('bestBox').innerHTML='';$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
   drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
@@ -1011,6 +1024,29 @@ function closeSheet(){
   edit=null;later=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
 }
 $('addBtn').addEventListener('click',()=>openSheet(null));
+// ---------- most accurate ID: one labeled photo of each kind, what a photo can't show, then the home tests ----------
+const BEST_HOW={dry:'The whole rock, clean and dry, on plain paper. Daylight in the shade, no flash.',wet:'Dampen it to bring out color and bands. Skip this for crumbly, metallic or salty rocks.',close:'Fill the picture with crystals, grain or fossil detail. If it blurs, back up a little.',coin:'Lay a coin flat beside it so Claude can judge the size.',light:'Only if it may be see-through. Shine a flashlight from behind.'};
+function openBest(){
+  if(!sample||!canImg){$('bestMsg').textContent='Photo identification isn’t available in this view. Open the app while signed in to Claude.';return}
+  $('bestMsg').textContent='';openSheet(null);edit.best=true;$('sheetTitle').textContent='Most accurate ID';$('fWhere').value='';
+  const box=$('bestBox'),rows=el('div','shots');box.append(el('h3',null,'Step 1: Take these photos'),el('p','msg','All of the same rock. Tap each one to add its photo.'),rows);
+  for(const[k,n]of SHOTS){
+    if(k==='light'&&maxImg<5)continue; // Claude can only look at so many at once
+    const r=el('label','shotrow'),t=el('div'),f=el('input');r.dataset.k=k;f.type='file';f.accept='image/*';f.setAttribute('aria-label',n+' photo');f.addEventListener('change',()=>{const a=[...f.files];f.value='';addPhotos(a,k)});
+    t.append(el('b',null,n+(k==='light'?' (optional)':'')),el('span',null,BEST_HOW[k]));r.append(el('span','no','📷'),t,el('i',null,'Add'),f);rows.append(r);
+  }
+  const ask=(tag,to,label,ph,tip)=>{const d=el('div','f'),l=el('label',null,label),i=el(tag);i.id='best-'+to;l.htmlFor=i.id;i.placeholder=ph;i.autocomplete='off';i.addEventListener('input',()=>{$(to).value=i.value});if(tag==='input')i.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});d.append(l,i,el('p','msg',tip));box.append(d)};
+  box.append(el('h3',null,'Step 2: Tell Claude what a photo can’t show'));
+  ask('input','fWhere','Where did you find it?','A creek, mine, beach or shop','Claude uses this as a clue, so leave it blank if you’re not sure.');
+  ask('textarea','fNotes','What did you notice?','Heavy for its size, gritty, sticks to a magnet, what rock was around it…','This is saved in the notes for this find.');
+  box.append(el('h3',null,'Step 3: Have Claude look'),el('p','msg','Tap Identify below. After that comes Step 4, the home tests, to settle close calls.'));
+  box.classList.remove('hidden');drawBest();
+}
+function drawBest(){
+  if(!edit?.best)return;
+  $('bestBox').querySelectorAll('.shotrow').forEach(r=>{const p=edit.photos.find(x=>x.kind===r.dataset.k);let i;if(p){i=el('img');i.src=photoUrl(p);i.alt=''}else i=el('span','no','📷');r.firstChild.replaceWith(i);r.classList.toggle('has',!!p);r.querySelector('i').textContent=p?'✓ Added':'Add'});
+}
+$('bestBtn').addEventListener('click',openBest);
 // Identify: same photo tools, but nothing is saved until she chooses to add it
 function setIdMode(on){$('form').classList.toggle('idmode',on);$('cancel').textContent=on?'Close':'Cancel'}
 $('identBtn').addEventListener('click',()=>{openSheet(null);$('sheetTitle').textContent='Identify a find';$('fWhere').value='';setIdMode(true)});
@@ -1036,7 +1072,7 @@ function drawPhotos(){
   $('photoLabel').classList.toggle('hidden',!assets&&!canImg);
 }
 function drawShots(){
-  const n=edit.photos.length;$('idBtn').textContent=n>1?`Identify from ${Math.min(n,maxImg)} photos`:'Identify with Claude';
+  const n=edit.photos.length;$('idBtn').textContent=n>1?`Identify from ${Math.min(n,maxImg)} photos`:'Identify with Claude';drawBest();
 }
 function shrink(file,max,q){
   return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
@@ -1071,23 +1107,24 @@ async function smallBlob(p){if(p.small)return p.small;const r=await fetch(photoU
 async function identify(){
   if(!sample||!canImg){$('idMsg').textContent='Photo identification is not available here.';return}
   if(!edit.photos.length){$('idMsg').textContent='Add a photo first, then tap Identify.';return}
+  if(edit.best&&!edit.bestOk){const miss=SHOTS.filter(([k])=>k!=='light'&&!edit.photos.some(p=>p.kind===k)).map(x=>x[1].toLowerCase());edit.bestOk=true;if(miss.length){$('idMsg').textContent=`Still missing: ${miss.join(', ')}. Add what you can for a better match, or tap Identify again to go ahead.`;return}}
   $('idBtn').disabled=true;$('idMsg').textContent='Claude is looking at your rock…';$('idbox').classList.add('hidden');
   try{
     const cur=edit,used=pickForId(),images=await Promise.all(used.map(smallBlob));
     const ctx=readForm();
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:'default'}));
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:cur.best?'complex':'default'}));
     if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
     if(v.guesses.length)edit.ids=v;
     showId(v);drawSame();
-    $('idMsg').textContent='';
+    $('idMsg').textContent=cur.best&&v.guesses.length&&!v.tested?'Step 4: Scroll down to Home tests, do the ones that are safe for this rock, then tap Update the guess.':'';
   }catch(err){
     $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
   }finally{$('idBtn').disabled=false}
 }
 function idPrompt(ctx,what,kinds,extra=''){
-  const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin for scale'};
-  const views=(kinds||[]).some(k=>label[k])?`\nThe photos, in order: ${kinds.map((k,i)=>`${i+1} = ${label[k]||'unlabeled'}`).join('; ')}. The collector chose these labels, so if a photo plainly shows something else, trust the photo. Combine the evidence: use dry for true luster and surface, wet for color, banding and translucency (ignore shine that is only water), close-up for grain, crystals, cleavage or fossil structure, and the coin for size.`:'';
+  const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin for scale',light:'lit from behind'};
+  const views=(kinds||[]).some(k=>label[k])?`\nThe photos, in order: ${kinds.map((k,i)=>`${i+1} = ${label[k]||'unlabeled'}`).join('; ')}. The collector chose these labels, so if a photo plainly shows something else, trust the photo. Combine the evidence: use dry for true luster and surface, wet for color, banding and translucency (ignore shine that is only water), close-up for grain, crystals, cleavage or fossil structure, the coin for size, and the backlit one for translucency and internal banding.`:'';
   return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
 Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".${views}${extra}
 Reply with JSON only, exactly this shape:
@@ -1229,7 +1266,7 @@ async function updateGuess(){
 ${ctx.name?`Current name in her collection (may be wrong): "${ctx.name}".\n`:''}${before.length?`Earlier guesses: ${before.map(g=>`${g.name} ${g.sure}%`).join('; ')}.`:'There are no earlier guesses.'}
 Test results: ${testText(cur.tests).join('; ')}. Tests not listed were not done, so draw nothing from them.
 ${images.length?'':'No photos are attached: go by the name, notes and test results, keep "sure" modest, and do not return empty guesses.\n'}Weigh the results against known properties of each candidate. Drop or replace guesses that the tests rule out, and raise or lower "sure" honestly. Beginners can misread a test (metal rubbed onto a hard rock looks like a scratch; coatings and weathering change streak and luster), so if a result conflicts with the photos or another result, say which test to repeat. In "tests" suggest only what would still separate the remaining guesses, not tests already done. Add one more key to the JSON: "changed":"1-3 plain sentences: which results moved the guess and how, or why it stayed the same".`;
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:'default'}));
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:cur.best?'complex':'default'}));
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
     v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;
@@ -1241,7 +1278,7 @@ ${images.length?'':'No photos are attached: go by the name, notes and test resul
 
 // ---------- save ----------
 async function uploadNew(){
-  const ids=[],order={dry:0,'':0,wet:1,close:2,coin:3};
+  const ids=[],order={dry:0,'':0,wet:1,close:2,coin:3,light:4};
   edit.photos.sort((a,b)=>order[a.kind||'']-order[b.kind||'']);
   for(const p of edit.photos){
     if(p.id){ids.push(p.id);continue}

@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **12:06 PM: Most accurate ID, a third way to add.**
+  - New option on the Add page for the rocks that stump you. It has a labeled spot for each photo: dry, wet, close-up and next to a coin, plus an optional backlit one.
+  - Asks where it was found and what you noticed, tells you once if a photo is missing, then sends you on to the home tests.
+  - Uses Claude's strongest model. The place starts blank here, so Claude isn't told "salted mine" about a creek rock.
 - **1:54 AM: Menu button on each rock, Utilities tab and tumbler tracker.**
   - The big Edit and Delete buttons in My Collection are now one "..." menu with Edit, Add to tumbler and Delete.
   - "Tidy Up" is now the Utilities tab. Tumbler tracker, Finish later, Backup, Undo, Duplicates and Missing info each fold up, with a line showing how they stand.
