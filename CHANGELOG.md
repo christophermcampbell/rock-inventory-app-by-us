@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **1:34 AM: Quick add: many rocks in one photo.**
+  - Lay 6 to 8 rocks on white paper and take one picture. The app finds each rock, numbers it with a box, and cuts the picture into one photo per rock.
+  - Boxes can be moved, resized, removed or added before cutting. "Have Claude find them" is there if the app gets it wrong.
+  - The cut photos go into the batch, so you check them and the place before anything is saved. One undo takes back the whole batch.
 - **1:07 AM:** A batch of rocks now asks "Where did you find these?" and starts with the gem mine filled in, instead of leaving the place blank.
 - **1:06 AM:** Read aloud can use any English voice on the device. The Voice menu lists them with the best one first and plays a sample when you pick one.
 - **12:27 AM: Re-organized add specimen page and made it more detailed so it's clear.**

@@ -125,6 +125,17 @@ form:not(.idmode) .idonly{display:none!important}
     <div class="cards">
       <label class="card pri" id="quickLabel"><b>Just one rock</b><span>Makes one entry. If you pick several photos, they should all show the same rock, like the front and back</span><input type="file" id="quickFile" accept="image/*" multiple></label>
       <button type="button" class="card pri" id="batchBtn" aria-expanded="false" aria-controls="batchBox"><b>A batch of rocks</b><span>Makes a new entry for every photo. Use one photo for each rock</span></button>
+      <button type="button" class="card pri" id="splitBtn" aria-expanded="false" aria-controls="splitBox"><b>Many rocks in one photo</b><span>Lay them out on white paper and take one picture. The app cuts it into a photo for each rock</span></button>
+    </div>
+    <div class="hidden" id="splitBox" style="margin-top:14px">
+      <ul class="msg" style="margin:0;padding-left:20px"><li>Put 6 to 8 rocks on plain white paper</li><li>Leave a finger’s width between them</li><li>Hold the phone straight above, close enough that the paper fills the picture</li></ul>
+      <div class="snap" style="margin-top:10px"><label>📷 Take the photo<input type="file" id="sShot" accept="image/*" capture="environment"></label><label>🖼 Choose a photo<input type="file" id="sPick" accept="image/*"></label></div>
+      <p class="msg" id="sMsg" role="status"></p>
+      <div class="hidden" id="sEdit">
+        <div id="sPic"><img id="sImg" alt="Your photo, with a box around each rock"></div>
+        <div class="acts"><button type="button" class="danger hidden" id="sDel"></button><button type="button" id="sAdd">Add a box</button><button type="button" id="sAsk">Have Claude find them</button></div>
+        <button type="button" class="pri" id="sGo" style="width:100%;margin-top:10px"></button>
+      </div>
     </div>
     <div class="hidden" id="batchBox" style="margin-top:14px">
       <p class="msg">One photo per rock. Take them one after another, choose a bunch you already have, or do both. Nothing is saved until you tap Save.</p>
@@ -238,7 +249,14 @@ form:not(.idmode) .idonly{display:none!important}
 .slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
-.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty{display:none}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
+.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
+#sPic{position:relative;margin-top:10px;border-radius:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#sPic>img{display:block;width:100%;border-radius:12px;pointer-events:none}
+.sbox{position:absolute;border:3px solid var(--acc);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.55);cursor:pointer;min-width:0;min-height:0;padding:0;background:none}
+.sbox>b{position:absolute;left:0;top:0;min-width:24px;padding:1px 6px;background:var(--acc);color:var(--acc-ink);font-size:15px;line-height:1.4;border-radius:0 0 8px 0;text-align:center}
+.sbox.on{z-index:2;touch-action:none;cursor:move;background:rgba(255,255,255,.16);border-color:#fff}.sbox:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sbox .z{position:absolute;display:none;place-items:center;right:-34px;bottom:-34px;width:40px;height:40px;border-radius:999px;border:2px solid #fff;font-size:20px;line-height:1;font-weight:700;background:var(--acc);color:var(--acc-ink);touch-action:none;cursor:nwse-resize}
+.sbox.on .z{display:grid}.sbox.on::before{content:"";position:absolute;inset:-14px}@media(max-width:600px){.sbox{border-width:2px}.sbox>b{min-width:18px;padding:0 4px;font-size:12px}}
+.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
 .cnt{display:grid;justify-items:center;gap:2px}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt div{display:flex;gap:4px}
@@ -1147,6 +1165,133 @@ $('bSave').addEventListener('click',async()=>{
   head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
   traySaving=false;tray=[...failed,...tray];drawTray();
   if(failed.length)$('bMsg').textContent='Some photos did not save. Check your connection, then tap Save again.';
+});
+
+// ---------- many rocks in one photo: find each rock on white paper, let her fix the boxes, cut it up ----------
+// Paper is grown outward from its brightest plain area. Soft shading and shadows are smooth, so they join the paper; a rock's edge stops it.
+function findRocks(img){ // {data,width,height} -> [{x,y,w,h}] as shares of the picture
+  const W=img.width,H=img.height,N=W*H,d=img.data,ch=[0,1,2].map(()=>new Float32Array(N));
+  for(let i=0;i<N;i++)for(let c=0;c<3;c++)ch[c][i]=d[i*4+c];
+  const blur=a=>{const t=new Float32Array(N),o=new Float32Array(N);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;t[i]=(a[i]*2+a[x?i-1:i]+a[x<W-1?i+1:i])/4}
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;o[i]=(t[i]*2+t[y?i-W:i]+t[y<H-1?i+W:i])/4}return o};
+  const[R,G,B]=ch.map(blur),L=new Float32Array(N),S=new Float32Array(N),hist=new Uint32Array(256);
+  for(let i=0;i<N;i++){L[i]=.3*R[i]+.59*G[i]+.11*B[i];S[i]=Math.max(R[i],G[i],B[i])-Math.min(R[i],G[i],B[i])}
+  const edge=(i,j)=>Math.abs(R[i]-R[j])+Math.abs(G[i]-G[j])+Math.abs(B[i]-B[j]);
+  let n=0;for(let i=0;i<N;i++)if(S[i]<70){hist[L[i]|0]++;n++}
+  if(n<N*.1)return[];let top=255,k=0;while(top>0&&(k+=hist[top])<n*.25)top--;
+  let r=0,g=0,b=0,m=0;for(let i=0;i<N;i++)if(S[i]<70&&L[i]>=top){r+=R[i];g+=G[i];b+=B[i];m++}
+  r/=m;g/=m;b/=m;const l0=.3*r+.59*g+.11*b;
+  const like=i=>{const f=L[i]/l0;return f>.45&&Math.abs(R[i]-r*f)+Math.abs(G[i]-g*f)+Math.abs(B[i]-b*f)<34*Math.max(.6,f)};
+  const seen=new Uint8Array(N),q=new Int32Array(N);let paper=null,best=0;
+  for(let s=0;s<N;s++){
+    if(seen[s]||S[s]>=70||L[s]<top)continue;let a=0,z=0;q[z++]=s;seen[s]=1;
+    while(a<z){const i=q[a++],x=i%W,y=i/W|0;for(const j of[x?i-1:-1,x<W-1?i+1:-1,y?i-W:-1,y<H-1?i+W:-1])if(j>=0&&!seen[j]&&like(j)&&edge(i,j)<16){seen[j]=1;q[z++]=j}}
+    if(z>best){best=z;paper=q.slice(0,z)}
+  }
+  if(!paper||best<N*.12)return[];
+  // everything inside the outline of the paper that is not paper
+  const is=new Uint8Array(N);for(const i of paper)is[i]=1;
+  const lo=new Int32Array(H).fill(W),hi=new Int32Array(H).fill(-1);for(const i of paper){const x=i%W,y=i/W|0;if(x<lo[y])lo[y]=x;if(x>hi[y])hi[y]=x}
+  const pts=[];for(let y=0;y<H;y++)if(hi[y]>=0)pts.push([lo[y],y],[hi[y],y]);pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const half=p=>{const o=[];for(const v of p){while(o.length>1){const[a,c]=o.slice(-2);if((c[0]-a[0])*(v[1]-a[1])-(c[1]-a[1])*(v[0]-a[0])<=0)o.pop();else break}o.push(v)}return o};
+  const hull=[...half(pts).slice(0,-1),...half([...pts].reverse()).slice(0,-1)],x0=new Float32Array(H).fill(W),x1=new Float32Array(H).fill(-1);
+  for(let e=0;e<hull.length;e++){const a=hull[e],c=hull[(e+1)%hull.length],y0=Math.min(a[1],c[1]),y1=Math.max(a[1],c[1]);for(let y=y0;y<=y1;y++){const x=a[1]===c[1]?null:a[0]+(c[0]-a[0])*(y-a[1])/(c[1]-a[1]);for(const v of x==null?[a[0],c[0]]:[x]){x0[y]=Math.min(x0[y],v);x1[y]=Math.max(x1[y],v)}}}
+  let area=0,mask=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=Math.ceil(x0[y]);x<=x1[y];x++){area++;if(!is[y*W+x])mask[y*W+x]=1}
+  const morph=(a,v,t)=>{for(let k=0;k<t;k++){const o=a.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(a[i]!==v&&((x&&a[i-1]===v)||(x<W-1&&a[i+1]===v)||(y&&a[i-W]===v)||(y<H-1&&a[i+W]===v)))o[i]=v}a=o}return a};
+  mask=morph(morph(mask,1,1),0,3);mask=morph(mask,1,2); // close pinholes, drop thin lines like the paper's edge
+  const out=[],done=new Uint8Array(N);
+  for(let s=0;s<N;s++){
+    if(!mask[s]||done[s])continue;let a=0,z=0,l=W,t=H,e=0,f=0;q[z++]=s;done[s]=1;
+    while(a<z){const i=q[a++],x=i%W,y=i/W|0;l=Math.min(l,x);e=Math.max(e,x);t=Math.min(t,y);f=Math.max(f,y);for(const j of[x?i-1:-1,x<W-1?i+1:-1,y?i-W:-1,y<H-1?i+W:-1])if(j>=0&&mask[j]&&!done[j]){done[j]=1;q[z++]=j}}
+    const w=e-l+1,hh=f-t+1;if(z<area*.0022||z>area*.6||Math.max(w,hh)>9*Math.min(w,hh))continue;out.push({l,t,r:e+1,b:f+1});
+  }
+  // second look for pale stones: compare the paper with its own smooth shade, and keep faint patches away from the rocks already found
+  const near=new Uint8Array(N),inside=new Uint8Array(N),gap=Math.round(W/60);for(const o of out)for(let y=Math.max(0,o.t-gap);y<Math.min(H,o.b+gap);y++)for(let x=Math.max(0,o.l-gap);x<Math.min(W,o.r+gap);x++)near[y*W+x]=1;for(let y=0;y<H;y++)for(let x=Math.ceil(x0[y])+6;x<=x1[y]-6;x++)if(y>5&&y<H-6&&y*W+x-6*W>=0&&x0[y-6]<x-5&&x1[y-6]>x+5&&x0[y+6]<x-5&&x1[y+6]>x+5)inside[y*W+x]=1;
+  let use=new Uint8Array(N);for(let i=0;i<N;i++)use[i]=inside[i]&&!near[i]&&!mask[i]?1:0;
+  let faint=null;const rad=Math.round(W/9);
+  for(let turn=0;turn<3;turn++){
+    const I=new Float64Array((W+1)*(H+1)),C=new Float64Array((W+1)*(H+1));
+    for(let y=0;y<H;y++)for(let x=0,a=0,c=0;x<W;x++){const i=y*W+x;if(use[i]){a+=L[i];c++}I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+a;C[(y+1)*(W+1)+x+1]=C[y*(W+1)+x+1]+c}
+    const sum=(A,l,t,r,b)=>A[b*(W+1)+r]-A[t*(W+1)+r]-A[b*(W+1)+l]+A[t*(W+1)+l];faint=new Uint8Array(N);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!inside[i]||near[i])continue;
+      const k=Math.min(rad,x,W-1-x,y,H-1-y)<rad/2?rad:Math.min(rad,x,W-1-x,y,H-1-y),t=[Math.max(0,x-k),Math.max(0,y-k),Math.min(W,x+k+1),Math.min(H,y+k+1)],c=sum(C,...t);if(c<k*k*.4)continue;
+      if(mask[i]||Math.abs(L[i]/(sum(I,...t)/c)-1)>(turn<2?.05:.065))faint[i]=1}
+    for(let i=0;i<N;i++)use[i]=inside[i]&&!near[i]&&!faint[i]?1:0;
+  }
+  faint=morph(morph(morph(faint,0,1),1,5),0,4);const seen2=new Uint8Array(N);
+  for(let s=0;s<N;s++){
+    if(!faint[s]||seen2[s])continue;let a=0,z=0,l=W,t=H,e=0,f=0,touch=0;q[z++]=s;seen2[s]=1;
+    while(a<z){const i=q[a++],x=i%W,y=i/W|0;l=Math.min(l,x);e=Math.max(e,x);t=Math.min(t,y);f=Math.max(f,y);for(const j of[x?i-1:-1,x<W-1?i+1:-1,y?i-W:-1,y<H-1?i+W:-1]){if(j<0||near[j]||!inside[j]){touch++;continue}if(faint[j]&&!seen2[j]){seen2[j]=1;q[z++]=j}}}
+    const w=e-l+1,hh=f-t+1;if(z<area*.0022||z>area*.12||z<w*hh*.12||touch>(w+hh)*.3||Math.max(w,hh)>4*Math.min(w,hh))continue;out.push({l,t,r:e+1,b:f+1});
+  }
+  // pieces of one rock end up as overlapping boxes: join them
+  for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){const a=out[i],c=out[j],ov=Math.max(0,Math.min(a.r,c.r)-Math.max(a.l,c.l))*Math.max(0,Math.min(a.b,c.b)-Math.max(a.t,c.t)),sm=Math.min((a.r-a.l)*(a.b-a.t),(c.r-c.l)*(c.b-c.t));
+    if(ov>sm*.45){out[i]={l:Math.min(a.l,c.l),t:Math.min(a.t,c.t),r:Math.max(a.r,c.r),b:Math.max(a.b,c.b)};out.splice(j,1);i=-1;break}}
+  return out.map(a=>padBox({x:a.l/W,y:a.t/H,w:(a.r-a.l)/W,h:(a.b-a.t)/H}));
+}
+function padBox(b){const px=b.w*.07+.006,py=b.h*.07+.006,x=Math.max(0,b.x-px),y=Math.max(0,b.y-py);return{x,y,w:Math.min(1,b.x+b.w+px)-x,h:Math.min(1,b.y+b.h+py)-y}}
+// number them the way you read: top row first, left to right
+function inOrder(a){const o=[],left=[...a].sort((p,q)=>p.y-q.y);while(left.length){const f=left[0],row=left.filter(b=>b.y+b.h/2<f.y+f.h);row.sort((p,q)=>p.x-q.x).forEach(b=>{o.push(b);left.splice(left.indexOf(b),1)})}return o}
+let cutImg=null,boxes=[],onBox=null,cutting=false;const MAX_BOX=24;
+function drawBoxes(){
+  const pic=$('sPic');pic.querySelectorAll('.sbox').forEach(x=>x.remove());
+  boxes.forEach((b,i)=>{const d=el('div','sbox'+(b===onBox?' on':''));const put=()=>{d.style.cssText=`left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${b.h*100}%`};put();d.tabIndex=0;d.setAttribute('role','group');d.setAttribute('aria-label',`Rock ${i+1}. Arrow keys move the box, Shift and arrow keys resize it, Delete removes it`);
+    const z=el('span','z','⤡');z.setAttribute('aria-hidden','true');d.append(el('b',null,String(i+1)),z);
+    const gone=()=>{boxes=boxes.filter(y=>y!==b);onBox=null;drawBoxes()};
+    const move=(dx,dy)=>{b.x=Math.min(1-b.w,Math.max(0,b.x+dx));b.y=Math.min(1-b.h,Math.max(0,b.y+dy))},size=(dx,dy)=>{b.w=Math.min(1-b.x,Math.max(.04,b.w+dx));b.h=Math.min(1-b.y,Math.max(.04,b.h+dy))};
+    d.addEventListener('click',()=>{if(onBox!==b){onBox=b;drawBoxes()}});
+    d.addEventListener('pointerdown',e=>{
+      if(onBox!==b)return;e.preventDefault();const r=pic.getBoundingClientRect(),big=e.target===z;let px=e.clientX,py=e.clientY;d.setPointerCapture(e.pointerId);
+      const mv=v=>{(big?size:move)((v.clientX-px)/r.width,(v.clientY-py)/r.height);px=v.clientX;py=v.clientY;put()},up=()=>{d.removeEventListener('pointermove',mv);d.removeEventListener('pointerup',up);d.removeEventListener('pointercancel',up)};
+      d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up)});
+    d.addEventListener('keydown',e=>{const s={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[e.key];if(e.target!==d)return;if(s){e.preventDefault();(e.shiftKey?size:move)(...s);put()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();gone()}else if(e.key==='Enter'){onBox=b;drawBoxes()}});
+    pic.append(d)});
+  const n=boxes.length,at=boxes.indexOf(onBox);$('sDel').classList.toggle('hidden',at<0||cutting);$('sDel').textContent='Remove box '+(at+1);$('sGo').disabled=!n||cutting;$('sGo').textContent=cutting?'Cutting it up…':n?`Make ${n} photo${n===1?'':'s'}`:'Add a box around a rock';$('sAdd').disabled=cutting||n>=MAX_BOX;$('sAsk').classList.toggle('hidden',!(sample&&canImg));$('sAsk').disabled=cutting;
+}
+const CUT_HELP='To fix one, tap it. Then drag it, pull its corner, or remove it.';
+const cutCanvas=(b,max)=>{const w=cutImg.naturalWidth*b.w,h=cutImg.naturalHeight*b.h,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(cutImg,cutImg.naturalWidth*b.x,cutImg.naturalHeight*b.y,w,h,0,0,c.width,c.height);return c};
+const toJpg=(c,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/jpeg',q));
+async function openCut(file){
+  if(!file||cutting)return;const im=new Image(),u=URL.createObjectURL(file);$('sMsg').textContent='Looking for your rocks…';
+  try{await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u})}catch{URL.revokeObjectURL(u);$('sMsg').textContent='That photo could not be read. Try a JPEG or PNG.';return}
+  if(cutImg)URL.revokeObjectURL(cutImg.src);cutImg=im;$('sImg').src=u;boxes=[];onBox=null;$('sEdit').classList.remove('hidden');drawBoxes();
+  await new Promise(r=>setTimeout(r,30));if(cutImg!==im)return;
+  try{const c=cutCanvas({x:0,y:0,w:1,h:1},480);boxes=inOrder(findRocks(c.getContext('2d').getImageData(0,0,c.width,c.height))).slice(0,MAX_BOX)}catch{boxes=[]}
+  drawBoxes();
+  if(boxes.length>1)$('sMsg').textContent=`Found ${boxes.length} rocks. Is there one box around each? ${CUT_HELP}`;
+  else if(sample&&canImg)await askBoxes();
+  else $('sMsg').textContent=`The app couldn’t pick them out on its own. Tap “Add a box” for each rock. ${CUT_HELP}`;
+  $('sPic').scrollIntoView({block:'nearest'});
+}
+async function askBoxes(){
+  const im=cutImg;if(!im||cutting)return;cutting=true;onBox=null;drawBoxes();$('sGo').textContent='Claude is looking…';$('sMsg').textContent='Claude is finding each rock. This can take a few seconds.';let msg;
+  try{
+    const v=await sample.json(`This photo shows several separate rocks, minerals or fossils laid out on paper. Find every separate specimen and give a tight box around each whole one. Do not box shadows, paper edges, coins, rulers, hands or writing. Touching specimens get one box each.
+Reply with JSON only: {"boxes":[[left,top,right,bottom],...]} where each number runs from 0 to 1000 across the full width (left, right) or the full height (top, bottom) of the picture.`,{images:[await toJpg(cutCanvas({x:0,y:0,w:1,h:1},1280),.85)],modelTier:'default'});
+    if(cutImg!==im)return;
+    const got=(Array.isArray(v?.boxes)?v.boxes:[]).map(a=>Array.isArray(a)?a.map(n=>Math.min(1,Math.max(0,+n/1000))):[]).filter(a=>a.length===4&&a.every(Number.isFinite)&&a[2]-a[0]>.015&&a[3]-a[1]>.015).map(([l,t,r,b])=>padBox({x:l,y:t,w:r-l,h:b-t}));
+    if(got.length)boxes=inOrder(got).slice(0,MAX_BOX);
+    msg=got.length?`Claude found ${boxes.length} rock${boxes.length===1?'':'s'}. Is there one box around each? ${CUT_HELP}`:`Claude couldn’t find any rocks in this photo. Tap “Add a box” for each one, or try another photo.`;
+  }catch(err){msg=`${err?.code==='rate_limited'?'Claude is busy right now.':'Claude couldn’t look at this photo.'} Tap “Add a box” for each rock. ${CUT_HELP}`}
+  finally{cutting=false}
+  $('sMsg').textContent=msg;drawBoxes();
+}
+for(const k of['sShot','sPick'])$(k).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';openCut(f)});
+$('splitBtn').addEventListener('click',()=>{const off=$('splitBox').classList.toggle('hidden');$('splitBtn').setAttribute('aria-expanded',!off);if(!off)$('splitBox').scrollIntoView({block:'nearest'})});
+$('sAsk').addEventListener('click',askBoxes);
+$('sDel').addEventListener('click',()=>{boxes=boxes.filter(b=>b!==onBox);onBox=null;drawBoxes()});
+$('sAdd').addEventListener('click',()=>{const b={x:.36,y:.36,w:.28,h:.28};while(boxes.some(o=>Math.abs(o.x-b.x)<.03&&Math.abs(o.y-b.y)<.03)&&b.x<.7){b.x+=.05;b.y+=.05}boxes.push(b);onBox=b;drawBoxes();$('sMsg').textContent='Drag the new box over a rock. Drag its corner to change the size.'});
+$('sPic').addEventListener('click',e=>{if(e.target===$('sPic')&&onBox){onBox=null;drawBoxes()}});
+$('sGo').addEventListener('click',async()=>{
+  if(!boxes.length||cutting)return;cutting=true;onBox=null;drawBoxes();const made=[];
+  try{for(const b of boxes){const blob=await toJpg(cutCanvas(b,1600),.88),small=await toJpg(cutCanvas(b,1024),.82);made.push({blob,small,url:URL.createObjectURL(blob)})}}
+  catch{made.forEach(m=>URL.revokeObjectURL(m.url));cutting=false;drawBoxes();$('sMsg').textContent='Could not cut up this photo. Try again, or take it a little farther away.';return}
+  const tiny=boxes.some(b=>Math.max(cutImg.naturalWidth*b.w,cutImg.naturalHeight*b.h)<350);
+  cutting=false;URL.revokeObjectURL(cutImg.src);cutImg=null;boxes=[];$('sImg').removeAttribute('src');$('sEdit').classList.add('hidden');$('sMsg').textContent='';drawBoxes();
+  $('splitBox').classList.add('hidden');$('splitBtn').setAttribute('aria-expanded','false');$('batchBox').classList.remove('hidden');$('batchBtn').setAttribute('aria-expanded','true');
+  tray.push(...made);drawTray();$('bMsg').textContent=`Made ${made.length} photo${made.length===1?'':'s'}. Remove any you don’t want, check the place, then tap Save.${tiny?' Some rocks are small in the picture, so Claude’s guesses may be rougher. Closer photos work better.':''}`;
+  $('bTray').scrollIntoView({block:'center'});
 });
 
 // first guess at the name, in the background, then ask about one she already has
