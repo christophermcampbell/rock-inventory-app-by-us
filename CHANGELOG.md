@@ -4,6 +4,7 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **1:06 AM:** Read aloud can use any English voice on the device. The Voice menu lists them with the best one first and plays a sample when you pick one.
 - **12:27 AM: Re-organized add specimen page and made it more detailed so it's clear.**
   - The page now has two parts, "Quick add" and "Take your time", each explaining when to use it.
   - Quick add has two buttons: "Just one rock" and "A batch of rocks". The batch button replaces "Add many at once". You collect photos first, remove any you don't want, then save them all.

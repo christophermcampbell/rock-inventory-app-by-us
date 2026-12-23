@@ -1777,6 +1777,14 @@ let tts=null,ttsKnown=false,ttsWait=null,readOff=false,reading=null,readMsg='',s
 const VOICES=[['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']];
 let voicePick='',voiceOpen=false;try{const v=localStorage.getItem('readVoice');if(VOICES.some(x=>x[0]===v))voicePick=v}catch{}
 const synth=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+// device voices: iOS hands the list over late, so look now, listen for it, and look again a few times
+let devVoices=[],devPick='';try{devPick=synth&&localStorage.getItem('deviceVoice')||''}catch{} // '' = the app's usual choice, 'best' = best on this device, else one voice
+function loadVoices(){
+  if(!synth)return;const key=a=>a.map(v=>v.voiceURI).join('|'),v=(synth.getVoices()||[]).filter(x=>/^en/i.test(x.lang)),changed=key(v)!==key(devVoices);
+  if(v.length)devVoices=v;if(changed&&v.length&&voiceOpen&&edit)drawRead();
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;for(const t of[250,1000,3000])setTimeout(loadVoices,t);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadVoices()})}
+async function voicesReady(){for(let n=0;n<10&&!devVoices.length;n++){loadVoices();if(!devVoices.length)await new Promise(z=>setTimeout(z,150))}}
 const spoken=s=>String(s??'').replace(/https?:\/\/\S+/g,'').replace(/(\d)\s*[–—-]\s*(?=\d)/g,'$1 to ').replace(/1\/8\s*(?:"|”|inch)/g,'one eighth inch').replace(/(^|[^#\d])(\d[\d./]*)\s*(?:"|”)/g,'$1$2 inch').replace(/×/g,'times').replace(/\s+/g,' ').trim();
 function readParts(){
   const P=[],r=edit.id&&rocks.find(x=>x.id===edit.id)||{},o=readForm();
@@ -1815,9 +1823,23 @@ function cut(text,max){ // whole sentences, up to max characters each
 const lineOf=(p,i)=>p.plain?p.b:i||p.t!=='The basics'?`${p.t}. ${p.b}`:p.b;
 function drawVoices(show){
   const v=$('readVoices');v.classList.toggle('hidden',!show);v.innerHTML='';if(!show)return;
-  if(!tts){v.append(el('p',null,ttsKnown?'Claude’s smooth voice isn’t available in this view, so this uses your device’s own voice, which can sound robotic.':'Still connecting to Claude’s voice. Give it a few seconds.'));return}
+  loadVoices();
+  if(!tts){v.append(el('p',null,ttsKnown?'Claude’s smooth voice isn’t available in this view, so this uses your device’s own voice, which can sound robotic.':'Still connecting to Claude’s voice. Give it a few seconds.'));drawDevVoices(v);return}
   v.append(el('p',null,'Tap a voice to hear it. The app remembers the last one you pick.'));
-  VOICES.forEach(([k,n])=>{const b=el('button',null,n);b.type='button';b.setAttribute('aria-pressed',voicePick===k);b.addEventListener('click',()=>{voicePick=k;try{localStorage.setItem('readVoice',k)}catch{}stopRead();readFrom(0,[{t:n+' voice',b:'Hi! This is how I sound when I read about your rocks. Quartz forms slowly, deep underground, one tiny layer at a time.',plain:1}])});v.append(b)});
+  VOICES.forEach(([k,n])=>{const b=el('button',null,n);b.type='button';b.setAttribute('aria-pressed',!devPick&&voicePick===k);b.addEventListener('click',()=>{voicePick=k;setDevPick('');try{localStorage.setItem('readVoice',k)}catch{}stopRead();readFrom(0,[{t:n+' voice',b:SAMPLE,plain:1}])});v.append(b)});
+  drawDevVoices(v);
+}
+const SAMPLE='Hi! This is how I sound when I read about your rocks. Quartz forms slowly, deep underground, one tiny layer at a time.';
+function setDevPick(k){devPick=k;try{if(k)localStorage.setItem('deviceVoice',k);else localStorage.removeItem('deviceVoice')}catch{}}
+function drawDevVoices(box){
+  if(!synth||!devVoices.length||(!tts&&devVoices.length<2))return;
+  const d=el('div','f'),l=el('label',null,'Voices on this device'),s=el('select');s.id='devVoice';l.htmlFor=s.id;d.style.flexBasis='100%';
+  const opt=(v,t)=>{const o=el('option',null,t);o.value=v;s.append(o)},best=bestVoice(),same={};devVoices.forEach(v=>{const k=v.name+v.lang;same[k]=(same[k]||0)+1});
+  if(tts)opt('','Use Claude’s voice');opt('best',`Best one here${best?` (${best.name})`:''}`);
+  rankVoices().forEach(v=>opt(v.voiceURI,`${v.name}, ${v.lang.replace('_','-')}${same[v.name+v.lang]>1&&/enhanced|premium|compact/i.test(v.voiceURI)?' '+/enhanced|premium|compact/i.exec(v.voiceURI)[0].toLowerCase():''}`));
+  s.value=devPick&&devVoices.some(v=>v.voiceURI===devPick)?devPick:devPick||!tts?'best':'';
+  s.addEventListener('change',()=>{setDevPick(s.value);stopRead();if(s.value)readFrom(0,[{t:'Voice sample',b:SAMPLE,plain:1}]);else drawRead()});
+  d.append(l,s);box.append(d);
 }
 function drawRead(){
   const box=$('read'),b=$('readBtns'),can=!readOff&&(tts||synth||!ttsKnown)&&edit&&(edit.id||edit.ids?.guesses?.length);
@@ -1839,8 +1861,9 @@ async function readFrom(i,parts){
   const old=reading,u=reading={parts:parts||(old?old.parts:readParts()),i,paused:false,going:false,claude:false,key:uid().slice(0,8)};
   readMsg='';if(!u.parts.length){endRead('There is nothing to read here yet.');return}
   synth?.cancel();drawRead();
+  if(devPick&&synth){if(!devVoices.length){synth.speak(new SpeechSynthesisUtterance(''));await voicesReady();if(reading!==u)return}readDevice(u,0);return}
   if(!ttsKnown&&ttsWait){if(synth)synth.speak(new SpeechSynthesisUtterance(''));await Promise.race([ttsWait,new Promise(z=>setTimeout(z,20000))]);if(reading!==u)return}
-  if(tts)readClaude(u);else if(synth)readDevice(u,0);else endRead('Reading out loud isn’t available on this device.');
+  if(tts)readClaude(u);else if(synth){if(!devVoices.length){synth.speak(new SpeechSynthesisUtterance(''));await voicesReady();if(reading!==u)return}readDevice(u,0)}else endRead('Reading out loud isn’t available on this device.');
 }
 async function readClaude(u){
   u.claude=true;const lines=[];
@@ -1855,19 +1878,24 @@ async function readClaude(u){
     else endRead(c==='busy'?'Finish what the microphone is doing, then try again.':'The reading didn’t work that time. Tap to try again.');
   }
 }
-function bestVoice(){
+function rankVoices(){
   const odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak|compact/i;
-  const pts=v=>(/premium|natural|neural/i.test(v.name+v.voiceURI)?8:0)+(/enhanced|siri/i.test(v.name+v.voiceURI)?6:0)+(/google|online/i.test(v.name)?4:0)+(/ava|samantha|zoe|allison|evan|joelle/i.test(v.name)?2:0)+(/en[-_]US/i.test(v.lang)?1:0)-(odd.test(v.name)?20:0);
-  return synth.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>pts(b)-pts(a))[0]||null;
+  // Enhanced or Premium first, then Siri, Zoe, Evan, Ava, Allison, Samantha in that order, then anything decent, novelty voices last
+  const fav=[/siri/i,/\bzoe\b/i,/\bevan\b/i,/\bava\b/i,/\ballison\b/i,/\bsamantha\b/i];
+  const pts=v=>{const id=v.name+' '+v.voiceURI,i=fav.findIndex(f=>f.test(i0(v))),hq=/enhanced|premium|natural|neural/i.test(id)||i===0;
+    return(odd.test(v.name)?-1000:0)+(hq?200:0)+(i>=0?100-i*10:0)+(/google|online/i.test(v.name)?50:0)+(/premium/i.test(id)?3:0)+(/en[-_]US/i.test(v.lang)?2:0)};
+  const i0=v=>v.name+(/siri/i.test(v.voiceURI)?' siri':'');
+  return[...devVoices].sort((a,b)=>pts(b)-pts(a)||a.name.localeCompare(b.name));
 }
+const bestVoice=()=>rankVoices()[0]||null;
 function readDevice(u,j){
-  const p=u.parts[u.i],bits=cut(lineOf(p,u.i),220),n=new SpeechSynthesisUtterance(bits[j]),v=bestVoice(),turn=u.turn=(u.turn||0)+1;
-  u.j=j;n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.95;u.keep=n;
+  const p=u.parts[u.i],bits=cut(lineOf(p,u.i),220),n=new SpeechSynthesisUtterance(bits[j]),v=devVoices.find(x=>x.voiceURI===devPick)||bestVoice(),turn=u.turn=(u.turn||0)+1;
+  u.j=j;n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.98;n.pitch=1.02;u.keep=n;
   const live=()=>reading===u&&u.turn===turn&&!u.paused;
   n.onstart=()=>{if(live()&&!u.going){u.going=true;drawRead()}};
   n.onend=()=>{if(!live())return;if(j+1<bits.length)readDevice(u,j+1);else if(u.i+1<u.parts.length){u.i++;drawRead();readDevice(u,0)}else endRead()};
   n.onerror=()=>{if(live())endRead('The reading didn’t work that time. Tap to try again.')};
-  synth.speak(n);
+  synth.cancel();synth.speak(n); // clear anything still queued, so quick taps never pile up
 }
 function pauseRead(){
   const u=reading;if(!u)return;u.paused=!u.paused;
