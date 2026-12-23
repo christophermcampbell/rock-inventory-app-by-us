@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **4:50 PM: Tumbler: add several rocks at once and check that they match.**
+  - Pick as many rocks as you want for one load. Each gets a line that says good match, close match, or red flag against the others.
+  - A bad mix is split into loads that work, with a button to keep just one of them.
+  - Red flags: hardness more than 1 apart, arrowheads, most fossils, metal ores, or a care guide that says no. It asks you to tap twice before going ahead anyway.
+  - Each rock keeps its own piece count and before photo. The whole load is one undo.
 - **4:21 PM: Real photos of similar rocks in the care guide.**
   - Photos of others like yours now shows three real photos on the page instead of only links. It covers 56 kinds.
   - Each photo has a credit, and tapping it shows where it came from. Kinds without photos still get links.
