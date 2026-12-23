@@ -153,7 +153,7 @@ form:not(.idmode) .idonly{display:none!important}
     <div class="cards"><button type="button" class="card" id="addBtn"><b>Add one rock with all its details</b><span>Makes one entry. Nothing is saved until you tap Save</span></button></div>
   </div>
   <div class="tbox addway"><h3>🎯 Most accurate ID</h3>
-    <p class="msg">Best when you really want to know what it is. The app walks you through the photos Claude needs, asks what a photo can’t show, then helps you run home tests to settle close calls. It uses Claude’s strongest model, so it’s slower and uses more of your Claude limit.</p>
+    <p class="msg">Best when you really want to know what it is. The app walks you through the photos Claude needs, asks what a photo can’t show, then helps you run home tests to settle close calls. It uses Claude’s strongest model unless you pick the quicker one. The strongest is slower and uses more of your Claude limit.</p>
     <p class="way2">What to have ready</p>
     <ul class="msg need2"><li><b>One rock, clean and dry.</b> Rinse it only if it’s solid, never if it’s crumbly or metallic</li><li><b>Daylight in the shade,</b> with no flash</li><li><b>Plain white or gray paper</b> to set it on</li><li><b>A coin</b> to show the size, and a little water for one wet photo</li><li><b>For the home tests:</b> a lamp, a strong magnet and thread, an unglazed tile, a copper penny, a steel nail and a glass jar</li></ul>
     <p class="way2">Photos you’ll take</p>
@@ -1039,7 +1039,10 @@ function openBest(){
   box.append(el('h3',null,'Step 2: Tell Claude what a photo can’t show'));
   ask('input','fWhere','Where did you find it?','A creek, mine, beach or shop','Claude uses this as a clue, so leave it blank if you’re not sure.');
   ask('textarea','fNotes','What did you notice?','Heavy for its size, gritty, sticks to a magnet, what rock was around it…','This is saved in the notes for this find.');
-  box.append(el('h3',null,'Step 3: Have Claude look'),el('p','msg','Tap Identify below. After that comes Step 4, the home tests, to settle close calls.'));
+  box.append(el('h3',null,'Step 3: Have Claude look'));
+  {const d=el('div','f'),l=el('label',null,'Which Claude model?'),s=el('select');s.id='bestModel';l.htmlFor=s.id;for(const[v,t]of[['complex','Stronger: best for hard ones (recommended)'],['default','Quicker: uses less of your limit']]){const o=el('option',null,t);o.value=v;s.append(o)}
+    edit.tier=s.value='complex';s.addEventListener('change',()=>{if(edit)edit.tier=s.value});d.append(l,s,el('p','msg','Your choice is used for this rock, including after the home tests.'));box.append(d)}
+  box.append(el('p','msg','Tap Identify below. After that comes Step 4, the home tests, to settle close calls.'));
   box.classList.remove('hidden');drawBest();
 }
 function drawBest(){
@@ -1112,7 +1115,7 @@ async function identify(){
   try{
     const cur=edit,used=pickForId(),images=await Promise.all(used.map(smallBlob));
     const ctx=readForm();
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:cur.best?'complex':'default'}));
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:cur.tier||'default'}));
     if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
     if(v.guesses.length)edit.ids=v;
@@ -1266,7 +1269,7 @@ async function updateGuess(){
 ${ctx.name?`Current name in her collection (may be wrong): "${ctx.name}".\n`:''}${before.length?`Earlier guesses: ${before.map(g=>`${g.name} ${g.sure}%`).join('; ')}.`:'There are no earlier guesses.'}
 Test results: ${testText(cur.tests).join('; ')}. Tests not listed were not done, so draw nothing from them.
 ${images.length?'':'No photos are attached: go by the name, notes and test results, keep "sure" modest, and do not return empty guesses.\n'}Weigh the results against known properties of each candidate. Drop or replace guesses that the tests rule out, and raise or lower "sure" honestly. Beginners can misread a test (metal rubbed onto a hard rock looks like a scratch; coatings and weathering change streak and luster), so if a result conflicts with the photos or another result, say which test to repeat. In "tests" suggest only what would still separate the remaining guesses, not tests already done. Add one more key to the JSON: "changed":"1-3 plain sentences: which results moved the guess and how, or why it stayed the same".`;
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:cur.best?'complex':'default'}));
+    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:cur.tier||'default'}));
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
     v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;

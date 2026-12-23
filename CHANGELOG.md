@@ -4,6 +4,8 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:28 PM: Most accurate ID: pick the stronger or quicker model.**
+  - A dropdown at Step 3. Stronger is the default. The choice also covers "Update the guess" after the home tests.
 - **12:06 PM: Most accurate ID, a third way to add.**
   - New option on the Add page for the rocks that stump you. It has a labeled spot for each photo: dry, wet, close-up and next to a coin, plus an optional backlit one.
   - Asks where it was found and what you noticed, tells you once if a photo is missing, then sends you on to the home tests.
