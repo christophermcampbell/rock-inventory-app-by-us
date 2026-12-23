@@ -4,6 +4,12 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **6:09 PM: Read the size from calipers in the photo.**
+  - Measure a rock with digital calipers, lay them beside it with the number still showing, and take the photo. Claude reads the number when it names the rock and fills in the size.
+  - It shows the number it read, so a wrong one is easy to spot. If the screen is blurry, the unit is unclear, or the number does not fit how big the rock looks, it leaves the size alone and says so.
+  - A size you picked by hand for that rock always wins. The size set for a whole batch gets replaced by the calipers.
+  - Works for one rock per photo, in quick adds and in the longer ways to add. Photos cut out of a picture of many rocks are skipped.
+  - Size menus can now show an exact size, like 1.24 in.
 - **6:00 PM: Size and weight while you quick add.**
   - A batch of rocks asks "How big are most of these?" once, then lets you change the odd ones under their photo and add a weight if you have a scale. This works for many rocks in one photo too.
   - Quick adding just one rock asks for its size right after it saves.

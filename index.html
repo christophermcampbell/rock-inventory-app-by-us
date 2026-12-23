@@ -126,6 +126,7 @@ form:not(.idmode) .idonly{display:none!important}
   <h2>Add a Find</h2><p class="lead">There are three ways to add. Quick add saves now and asks questions later. Take your time does it all in one go. Most accurate ID takes the longest and gives Claude the most to work with.</p>
   <div class="tbox addway"><h3>📷 Quick add</h3>
     <p class="msg">Best when you’re busy or have a pile to get through. Your photos are saved right away and Claude makes a first guess at the name. Each rock then waits on your Finish later list until you have time for the questions.</p>
+    <details class="calhow"><summary>Got digital calipers? Skip the size question</summary><ol class="msg"><li>Turn them on, close the jaws and press zero</li><li>Close them on the rock’s longest side, then slide the rock out without moving the jaws</li><li>Lay them beside the rock with the screen facing up</li><li>Take the photo with the rock, the whole screen and no glare</li></ol><p class="msg">Claude reads the number when it names the rock, and shows you what it read. Inches or mm both work. This is for one rock in each photo, not many rocks in one photo.</p></details>
     <div class="cards">
       <label class="card pri" id="quickLabel"><b>Just one rock</b><span>Makes one entry. If you pick several photos, they should all show the same rock, like the front and back</span><input type="file" id="quickFile" accept="image/*" multiple></label>
       <button type="button" class="card pri" id="batchBtn" aria-expanded="false" aria-controls="batchBox"><b>A batch of rocks</b><span>Makes a new entry for every photo. Use one photo for each rock</span></button>
@@ -145,7 +146,7 @@ form:not(.idmode) .idonly{display:none!important}
       <p class="msg">One photo per rock. Take them one after another, choose a bunch you already have, or do both. Nothing is saved until you tap Save.</p>
       <div class="snap" style="margin-top:10px"><label><span id="bShotText">📷 Take photos</span><input type="file" id="bShot" accept="image/*" capture="environment"></label><label>🖼 Choose photos<input type="file" id="bPick" accept="image/*" multiple></label></div>
       <div class="f" style="margin-top:12px"><label>How big are most of these?</label><div id="bSize"></div></div>
-      <p class="msg">Every photo starts with this size. Change the odd ones under their photo, and add the weight if you have a scale. Leave it out if you don’t.</p>
+      <p class="msg">Every photo starts with this size. Change the odd ones under their photo, or lay calipers in the photo and Claude will read them. Add the weight if you have a scale. Leave it out if you don’t.</p>
       <div class="photos" id="bTray" style="margin-top:10px"></div>
       <div class="f" style="margin-top:12px"><label for="bWhere">Where did you find these?</label><input id="bWhere" maxlength="200" autocomplete="off" placeholder="A mine, beach, shop or trip"></div>
       <p class="msg">This goes on every rock in the batch. Change it if they came from somewhere else.</p>
@@ -280,7 +281,7 @@ form:not(.idmode) .idonly{display:none!important}
 .psel{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;color:inherit;text-overflow:ellipsis}.tbox .psel,.idbox .psel,.mbox .psel{background:var(--bg)}.psel+.pown:not(.hidden){margin-top:8px}
 #bestBox h3{margin:16px 0 4px;font-size:18px}#bestBox h3:first-child{margin-top:0}#bestBox .f{margin-top:10px}.shots{display:grid;gap:8px;margin:10px 0}.shotrow{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}.shotrow.has{border:2px solid var(--acc)}.shotrow:focus-within{outline:3px solid var(--acc);outline-offset:2px}.shotrow input{position:absolute;opacity:0;width:1px;height:1px}
 .shotrow img,.shotrow .no{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center;font-size:24px}.shotrow b{display:block;font-size:16px;line-height:1.25}.shotrow div span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.shotrow i{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
-.szb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.szb select,.szb input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:12px;padding:0 10px;font-size:16px}#bSize .szb,.ph .szb{grid-template-columns:1fr}#bTray{flex-wrap:wrap}.ph .szb{width:110px;gap:4px}.qsize{grid-column:2}
+.szb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.szb select,.szb input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:12px;padding:0 10px;font-size:16px}#bSize .szb,.ph .szb{grid-template-columns:1fr}#bTray{flex-wrap:wrap}.ph .szb{width:110px;gap:4px}.qsize{grid-column:2}.calhow{margin:10px 0}.calhow summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.calhow summary::before{content:'▸';margin-right:8px}.calhow[open] summary::before{content:'▾'}.calhow ol{margin:0 0 8px;padding-left:22px}
 .mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
 #sPic{position:relative;margin-top:10px;border-radius:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#sPic>img{display:block;width:100%;border-radius:12px;pointer-events:none}
 .sbox{position:absolute;border:3px solid var(--acc);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.55);cursor:pointer;min-width:0;min-height:0;padding:0;background:none}
@@ -999,10 +1000,12 @@ function sizeOf(r){ // longest side in inches: what she picked, else what a phot
   if(+r.psize>0)return+r.psize;const m=/([\d.]+)\s*(?:in\b|inch|")/i.exec(r.ids?.size||'');return m&&+m[1]>0?+m[1]:0;
 }
 const lbOf=r=>+r.pwt>0?r.pwt/16:.033*Math.min(4,sizeOf(r)||1)**3; // weighed in ounces, or worked out as a rough stone two-thirds as wide as it is long; no size counts as 1 inch
+// a caliper reading is rarely one of the listed sizes, so add it to the list as its own choice
+function putSize(s,k){k=+k||0;if(k&&![...s.options].some(o=>+o.value===k)){const o=el('option',null,k+' in');o.value=k;s.append(o)}s.value=k||''}
 // a size dropdown and a weight box, used everywhere a rock is added; v gets psize (inches) and pwt (ounces)
 function sizeBox(v,on,none='Size',wt=true){
   const d=el('div','szb'),s=el('select'),tell=()=>on?.(v);s.setAttribute('aria-label','How big is it?');
-  for(const[k,n]of[['',none],...PSIZE.map(([k,n])=>[k,n.split(',')[0]])]){const o=el('option',null,n);o.value=k;s.append(o)}s.value=v.psize||'';s.addEventListener('change',()=>{v.psize=+s.value||0;tell()});d.append(s);
+  for(const[k,n]of[['',none],...PSIZE.map(([k,n])=>[k,n.split(',')[0]])]){const o=el('option',null,n);o.value=k;s.append(o)}putSize(s,v.psize);d.put=x=>{v.psize=x;putSize(s,x)};s.addEventListener('change',()=>{v.psize=+s.value||0;tell()});d.append(s);
   if(wt){const i=el('input');i.type='number';i.min=0;i.step='any';i.inputMode='decimal';i.placeholder='Ounces';i.setAttribute('aria-label','Weight in ounces, if you weigh it');i.value=v.pwt||'';i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}});i.addEventListener('change',()=>{v.pwt=Math.max(0,+i.value||0);tell()});d.append(i)}
   return d;
 }
@@ -1095,7 +1098,7 @@ function pickTumble(){
     const a=el('div','acts'),c=el('button',null,'Cancel'),n=el('button','pri',got.length?`Next with ${got.length} rock${got.length===1?'':'s'}`:'Tap a rock first');c.type=n.type='button';n.disabled=!got.length;c.addEventListener('click',closeTum);n.addEventListener('click',()=>startTumble(got,{take,step,b:at<0?0:bs.value==='vibe'?5:[1,2,3,4].find(k=>!inTum().some(r=>r.tumble.b===k))||0}));a.append(c,n);bar.append(a)};
   const draw=()=>{list.innerHTML='';rows.clear();const v=norm(i.value),l=rocks.filter(r=>!r.tumble?.on&&(!v||norm(r.name).includes(v))).sort((a,b)=>(!v&&at>=0?got.some(x=>x.id===b.id)-got.some(x=>x.id===a.id):0)||(v?norm(b.name).startsWith(v)-norm(a.name).startsWith(v):0)||norm(a.name).localeCompare(norm(b.name)));
     l.forEach(r=>{const o=sameCard(r,'button'),t=el('span','fit');o.type='button';o.lastChild.append(t);o.addEventListener('click',()=>{if(got.some(x=>x.id===r.id)){got=got.filter(x=>x.id!==r.id);take.delete(r.id)}else got=[...got,r];show()});
-      const z=el('div','psz'),la=el('label'),ps=el('select');ps.id='psz-'+r.id;la.htmlFor=ps.id;for(const[k,n]of[['','Not set'],...PSIZE]){const q=el('option',null,n);q.value=k;ps.append(q)}{const k=sizeOf(r);ps.value=k?PSIZE.reduce((a,b)=>Math.abs(b[0]-k)<Math.abs(a[0]-k)?b:a)[0]:''}ps.addEventListener('change',()=>setSize(r,ps.value));z.append(la,ps);rows.set(r.id,{o,t,r,z,ps});list.append(o,z)});if(!l.length)list.append(el('p','msg','No rocks match that.'));show()};
+      const z=el('div','psz'),la=el('label'),ps=el('select');ps.id='psz-'+r.id;la.htmlFor=ps.id;for(const[k,n]of[['','Not set'],...PSIZE]){const q=el('option',null,n);q.value=k;ps.append(q)}putSize(ps,sizeOf(r));ps.addEventListener('change',()=>setSize(r,ps.value));z.append(la,ps);rows.set(r.id,{o,t,r,z,ps});list.append(o,z)});if(!l.length)list.append(el('p','msg','No rocks match that.'));show()};
   i.addEventListener('input',draw);s.append(w,list,bar);draw();
 }
 function startTumble(x,opt={}){ // one rock, or a whole load; opt has what a suggestion already worked out
@@ -1188,7 +1191,7 @@ function foldGuide(){
 
 // ---------- sheet ----------
 const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',psize:'fSize',pwt:'fWt',cat:'fCat',notes:'fNotes'};
-function fill(o){for(const k in F)$(F[k]).value=k==='psize'||k==='pwt'?+o[k]||'':o[k]??''}
+function fill(o){for(const k in F)if(k==='psize')putSize($(F[k]),o[k]);else $(F[k]).value=k==='pwt'?+o[k]||'':o[k]??''}
 function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);o.psize=+o.psize||0;o.pwt=Math.max(0,+o.pwt||0);return o}
 // a saved find opens as a page to look at; Edit switches it to the form
 let shot=0;
@@ -1327,7 +1330,7 @@ function closeSheet(){
 }
 $('addBtn').addEventListener('click',()=>openSheet(null));
 // ---------- most accurate ID: one labeled photo of each kind, what a photo can't show, then the home tests ----------
-const BEST_HOW={dry:'The whole rock, clean and dry, on plain paper. Daylight in the shade, no flash.',wet:'Dampen it to bring out color and bands. Skip this for crumbly, metallic or salty rocks.',close:'Fill the picture with crystals, grain or fossil detail. If it blurs, back up a little.',coin:'Lay a coin flat beside it so Claude can judge the size.',light:'Only if it may be see-through. Shine a flashlight from behind.'};
+const BEST_HOW={dry:'The whole rock, clean and dry, on plain paper. Daylight in the shade, no flash.',wet:'Dampen it to bring out color and bands. Skip this for crumbly, metallic or salty rocks.',close:'Fill the picture with crystals, grain or fossil detail. If it blurs, back up a little.',coin:'Lay a coin flat beside it so Claude can judge the size. Or measure it with digital calipers and lay them beside it with the number showing.',light:'Only if it may be see-through. Shine a flashlight from behind.'};
 function openBest(){
   if(!sample||!canImg){$('bestMsg').textContent='Photo identification isn’t available in this view. Open the app while signed in to Claude.';return}
   $('bestMsg').textContent='';openSheet(null);edit.best=true;$('sheetTitle').textContent='Most accurate ID';$('fWhere').value='';
@@ -1418,6 +1421,7 @@ async function identify(){
     const cur=edit,used=pickForId(),images=await Promise.all(used.map(smallBlob));
     const ctx=readForm();
     const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:cur.tier||'default'}));
+    if(edit===cur&&v.cal?.in&&!$('fSize').value)putSize($('fSize'),v.cal.in);
     if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
     if(v.guesses.length)edit.ids=v;
@@ -1428,17 +1432,27 @@ async function identify(){
   }finally{$('idBtn').disabled=false}
 }
 function idPrompt(ctx,what,kinds,extra=''){
-  const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin for scale',light:'lit from behind'};
+  const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin or calipers for scale',light:'lit from behind'};
   const views=(kinds||[]).some(k=>label[k])?`\nThe photos, in order: ${kinds.map((k,i)=>`${i+1} = ${label[k]||'unlabeled'}`).join('; ')}. The collector chose these labels, so if a photo plainly shows something else, trust the photo. Combine the evidence: use dry for true luster and surface, wet for color, banding and translucency (ignore shine that is only water), close-up for grain, crystals, cleavage or fossil structure, the coin for size, and the backlit one for translucency and internal banding.`:'';
   return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
 Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".${views}${extra}
 Reply with JSON only, exactly this shape:
-{"guesses":[{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 sentence: visible features that fit, and anything that doesn't","hardness":"Mohs hardness or range, or empty","tumbling":"1 sentence: does it tumble/polish well and any care tips"}],"tests":[{"do":"1-2 sentences: how to do the test at home","results":[{"name":"guess name, spelled exactly as above","expect":"what you would see if it is this one"}]}],"count":number of separate pieces clearly visible (not reflections),"color":"short color description","size":"approximate longest side in inches and mm, only if a coin is visible for scale, else empty"}
+{"guesses":[{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 sentence: visible features that fit, and anything that doesn't","hardness":"Mohs hardness or range, or empty","tumbling":"1 sentence: does it tumble/polish well and any care tips"}],"tests":[{"do":"1-2 sentences: how to do the test at home","results":[{"name":"guess name, spelled exactly as above","expect":"what you would see if it is this one"}]}],"count":number of separate pieces clearly visible (not reflections),"color":"short color description","size":"approximate longest side in inches and mm, only if a coin is visible for scale, else empty","calipers":null or {"shown":"digits on the screen","unit":"mm" or "in" or "","looks":number}}
+Calipers: the collector may measure the piece with digital calipers, then lay them beside it with the measurement still on the screen. They are a tool, not a specimen, so never count or identify them. If no calipers are in any photo, use null. If they are, copy the screen into "shown" exactly, with the decimal point or fraction, and the unit printed on the screen. Read it digit by digit. If any digit or the decimal point is blurred, hidden by glare or cut off, make "shown" empty instead of guessing. "looks" is your own rough estimate of the piece's longest side in inches, judged only by eye against the caliper jaws and body, not from the screen; 0 if you can't tell.
 Size: identify the coin if you can (US quarter 24 mm, nickel 21 mm, dime 18 mm, penny 19 mm across). If you can't tell which coin it is, leave size empty.
 Guesses: give exactly 3 different, realistic IDs, most likely first. "sure" is your honest chance that this guess is right from the photo alone; the three may add up to less than 100 when it could be something else. Do not inflate: look-alikes, blur, glare, wet or polished surfaces and dyed or man-made material should lower it.
 Tests: give 1 test, or 2 if one can't separate all three, chosen because the three guesses would give DIFFERENT results. Each test lists a result for every guess. If two guesses would look the same, say so plainly. Use household items (steel knife, glass, unglazed tile, magnet, kitchen scale and water, flashlight, magnifier). Put gentle tests first. For fossils, artifacts and crystals prefer looking, weighing or light over scratching; any scratch or vinegar test goes on a small hidden spot. Never suggest tasting, heating, burning, strong acids, or making dry dust.
 If the photo does not show a rock, mineral or fossil, return {"guesses":[],"tests":[],"note":"what you see instead"}.`;
 }
+// calipers in a photo: {in, mm} when the number can be trusted, {bad} when it can't, null when there are none
+function calOf(c){
+  if(!c||typeof c!=='object')return null;const bad=why=>({bad:why}),t=str(c.shown,20).replace(',','.'),u=str(c.unit,8).toLowerCase();if(!t)return bad('read');
+  const f=/^(?:(\d+)[ -]+)?(\d+)\/(\d+)/.exec(t),d=/^\d*\.?\d+/.exec(t),n=f?(+f[1]||0)+f[2]/f[3]:d?+d[0]:0;if(!(n>0&&n<1000))return bad('read');
+  const mm=u==='mm'||/mm/i.test(t),inch=!mm&&(/^in|"/.test(u)||/in|"/i.test(t)||!!f);if(!mm&&!inch)return bad('unit');
+  const x=mm?n/25.4:n,l=+c.looks||0;if(x<.1||x>12||l>0&&(x/l>2.2||l/x>2.2))return bad('odd'); // the wrong unit, a lost decimal point or a zeroed screen
+  return{in:Math.round(x*100)/100,mm:Math.round(x*254)/10};
+}
+const calText=c=>c.in?`Calipers read ${c.in} in (${c.mm} mm).`:c.bad==='odd'?'The number on the calipers doesn’t match how big the rock looks, so pick the size yourself.':c.bad==='unit'?'Claude couldn’t tell if the calipers were on inches or mm, so pick the size yourself.':'Claude couldn’t read the calipers, so pick the size yourself.';
 const str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).trim().slice(0,n):'';
 function cleanIds(v){
   const o=v&&typeof v==='object'?v:{};
@@ -1446,7 +1460,8 @@ function cleanIds(v){
   g=g.filter((x,i)=>g.findIndex(y=>norm(y.name)===norm(x.name))===i).sort((a,b)=>b.sure-a.sure).slice(0,3);
   const sum=g.reduce((a,x)=>a+x.sure,0);if(sum>100)g.forEach(x=>x.sure=Math.floor(x.sure*100/sum));
   const tests=(Array.isArray(o.tests)?o.tests:[]).filter(t=>t&&str(t.do,400)).slice(0,2).map(t=>({do:str(t.do,400),results:(Array.isArray(t.results)?t.results:[]).filter(r=>r&&str(r.name,120)&&str(r.expect,300)).slice(0,3).map(r=>({name:str(r.name,120),expect:str(r.expect,300)}))}));
-  return {guesses:g,tests,count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:str(o.size,80),note:str(o.note,300),changed:str(o.changed,600),tested:!!o.tested,prev:(Array.isArray(o.prev)?o.prev:[]).filter(x=>x&&str(x.name,120)).slice(0,3).map(x=>({name:str(x.name,120),sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0))}))};
+  const cal=o.cal?.in>0?{in:+o.cal.in,mm:+o.cal.mm||0}:calOf(o.calipers);
+  return {guesses:g,tests,...(cal?{cal}:{}),count:Math.max(1,Math.min(999,parseInt(o.count)||1)),color:str(o.color,120),size:cal?.in?`${cal.in} in (${cal.mm} mm)`:str(o.size,80),note:str(o.note,300),changed:str(o.changed,600),tested:!!o.tested,prev:(Array.isArray(o.prev)?o.prev:[]).filter(x=>x&&str(x.name,120)).slice(0,3).map(x=>({name:str(x.name,120),sure:Math.max(0,Math.min(100,Math.round(+x.sure)||0))}))};
 }
 function showId(v,saved){
   drawRead();
@@ -1461,7 +1476,8 @@ function showId(v,saved){
     const extra=[g.hardness&&'Hardness '+g.hardness+'.',g.tumbling].filter(Boolean).join(' ');if(extra)d.append(el('p','sub2',extra));
     const b=el('button',i?'':'pri',i?'It’s this one':'Use this ID');b.type='button';b.setAttribute('aria-label','Use '+g.name);b.addEventListener('click',()=>applyId(v,g));d.append(b);box.append(d);
   });
-  if(v.size)box.append(el('p',null,`Size: about ${v.size.replace(/^(about|approx\.?|approximately|~)\s*/i,'')}, judged from the coin.`));
+  if(v.cal)box.append(el('p',null,calText(v.cal)));
+  else if(v.size)box.append(el('p',null,`Size: about ${v.size.replace(/^(about|approx\.?|approximately|~)\s*/i,'')}, judged from the coin.`));
   const rest=100-v.guesses.reduce((a,g)=>a+g.sure,0);
   if(rest>=5)box.append(el('p','sub2',`About ${rest}% chance it’s something else.`));
   const gone=v.prev.filter(p=>!v.guesses.some(g=>norm(g.name)===norm(p.name)));if(gone.length)box.append(el('p','sub2','No longer in the top three: '+gone.map(p=>p.name).join(', ')+'.'));
@@ -1548,7 +1564,7 @@ function drawLater(jump){
   }else if(later==='count'){
     box.append(el('h4',null,'How many do you have?'));const d=el('div','step');d.style.marginTop='10px';const i=el('input');i.type='number';i.min=1;i.inputMode='numeric';i.value=$('fCount').value||1;i.setAttribute('aria-label','How many');i.style.marginTop=0;
     const set=n=>{i.value=Math.max(1,n);$('fCount').value=i.value},a=btn('−','',()=>set((+i.value||1)-1)),b=btn('＋','',()=>set((+i.value||0)+1));a.setAttribute('aria-label','Fewer');b.setAttribute('aria-label','More');i.addEventListener('input',()=>{if(+i.value>0)$('fCount').value=i.value});d.append(a,i,b);box.append(d);
-    box.append(el('p','sub2','How big is a usual piece? Add the weight too if you have a scale.'),sizeBox({psize:+$('fSize').value||0,pwt:+$('fWt').value||0},v=>{$('fSize').value=v.psize||'';$('fWt').value=v.pwt||''},'Pick a size'));
+    box.append(el('p','sub2','How big is a usual piece? Add the weight too if you have a scale.'),sizeBox({psize:+$('fSize').value||0,pwt:+$('fWt').value||0},v=>{putSize($('fSize'),v.psize);$('fWt').value=v.pwt||''},'Pick a size'));
     row(btn('Back','',()=>go2('which')),btn('Next','pri',()=>go2(alike($('fName').value,edit.id).length?'same':'where')));
   }else if(later==='same'){
     const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}
@@ -1575,7 +1591,7 @@ ${images.length?'':'No photos are attached: go by the name, notes and test resul
     const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:cur.tier||'default'}));
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
-    v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;
+    v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.cal?.in&&cur.ids?.cal?.in)v.cal=cur.ids.cal;if((!v.size||v.cal?.in)&&cur.ids?.size)v.size=cur.ids.size;
     cur.ids=v;showId(v);drawSame();say('');if(!later)$('idbox').scrollIntoView({block:'start'});
     const top=v.guesses[0].name;$('idMsg').textContent=$('fName').value===top?'Guess updated. Tap Save to keep it.':`Top guess is now ${top}. Tap “Use this ID” if you agree, then Save.`;
   }catch(err){if(edit===cur)say(err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude was not allowed to help here.':'Couldn’t update the guess. Your results are still here, so try again.')}
@@ -1659,8 +1675,8 @@ $('quickFile').addEventListener('change',async e=>{
     if(!blobs.length){d.textContent='That photo could not be read. Try another one.';return}
     id=await saveQuick(blobs,(it,work)=>change('Quick added a find',it,work));
   }catch{d.textContent='Could not save that one. Check your connection and try again.';return}
-  const z=el('div','qsize'),zm=el('span','msg','While it’s in your hand, how big is it?');zm.setAttribute('role','status');z.append(zm,sizeBox({},async v=>{try{await db.doc('rocks/'+id).update({psize:v.psize||0,pwt:v.pwt||0});zm.textContent='Size saved.'}catch{zm.textContent='That didn’t save. Try it again.'}},'Pick a size'));d.after(z);
-  nameQuick(d,id,small,'the same specimen or the same kind of specimen','You can add another one now.');
+  const z=el('div','qsize'),zb=sizeBox({},async v=>{try{await db.doc('rocks/'+id).update({psize:v.psize||0,pwt:v.pwt||0});zm.textContent='Size saved.'}catch{zm.textContent='That didn’t save. Try it again.'}},'Pick a size'),zm=el('span','msg','While it’s in your hand, how big is it?');zm.setAttribute('role','status');z.append(zm,zb);d.after(z);
+  nameQuick(d,id,small,'the same specimen or the same kind of specimen','You can add another one now.','',{on:(c,set)=>{zm.textContent=calText(c)+(set?' Not right? Change it here.':'');if(set)zb.put(c.in)}});
 });
 
 // ---------- batch: a tray of photos, then one entry per photo ----------
@@ -1690,7 +1706,7 @@ $('bSave').addEventListener('click',async()=>{
   const save=(it,work)=>{const l=[...items,...it];return change(`Quick added ${ok+1} rock${ok?'s':''}`,l,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=l})};
   for(let i=0;i<set.length;i++){
     const p=set[i],said=`Rock ${i+1}: `;head.textContent=`Saving ${i+1} of ${set.length}…`;const d=quickLine(grp,said+'saving…',p.url);
-    try{const id=await saveQuick([p.blob],save,where,{psize:p.psize||most.psize||0,pwt:p.pwt||0});ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
+    try{const id=await saveQuick([p.blob],save,where,{psize:p.psize||most.psize||0,pwt:p.pwt||0});ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said,p.cut||p.psize?{skip:true}:{pile:most.psize||0})}
     catch{failed.push(p);d.textContent=said+'did not save. The photo is back in your batch.'}
   }
   head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
@@ -1798,7 +1814,7 @@ async function openCut(file){
 async function askBoxes(){
   const im=cutImg;if(!im||cutting)return;cutting=true;onBox=null;drawBoxes();$('sGo').textContent='Claude is looking…';$('sMsg').textContent='Claude is finding each rock. This can take a few seconds.';let msg;
   try{
-    const v=await sample.json(`This photo shows several separate rocks, minerals or fossils laid out on paper. Find every separate specimen and give a tight box around each whole one. Do not box shadows, paper edges, coins, rulers, hands or writing. Touching specimens get one box each.
+    const v=await sample.json(`This photo shows several separate rocks, minerals or fossils laid out on paper. Find every separate specimen and give a tight box around each whole one. Do not box shadows, paper edges, coins, rulers, calipers, hands or writing. Touching specimens get one box each.
 Reply with JSON only: {"boxes":[[left,top,right,bottom],...]} where each number runs from 0 to 1000 across the full width (left, right) or the full height (top, bottom) of the picture.`,{images:[await toJpg(cutCanvas({x:0,y:0,w:1,h:1},1280),.85)],modelTier:'default'});
     if(cutImg!==im)return;
     const got=(Array.isArray(v?.boxes)?v.boxes:[]).map(a=>Array.isArray(a)?a.map(n=>Math.min(1,Math.max(0,+n/1000))):[]).filter(a=>a.length===4&&a.every(Number.isFinite)&&a[2]-a[0]>.015&&a[3]-a[1]>.015).map(([l,t,r,b])=>padBox({x:l,y:t,w:r-l,h:b-t}));
@@ -1816,7 +1832,7 @@ $('sAdd').addEventListener('click',()=>{const b={x:.36,y:.36,w:.28,h:.28};while(
 $('sPic').addEventListener('click',e=>{if(e.target===$('sPic')&&onBox){onBox=null;drawBoxes()}});
 $('sGo').addEventListener('click',async()=>{
   if(!boxes.length||cutting)return;cutting=true;onBox=null;drawBoxes();const made=[];
-  try{for(const b of boxes){const blob=await toJpg(cutCanvas(b,1600),.88),small=await toJpg(cutCanvas(b,1024),.82);made.push({blob,small,url:URL.createObjectURL(blob)})}}
+  try{for(const b of boxes){const blob=await toJpg(cutCanvas(b,1600),.88),small=await toJpg(cutCanvas(b,1024),.82);made.push({blob,small,cut:true,url:URL.createObjectURL(blob)})}}
   catch{made.forEach(m=>URL.revokeObjectURL(m.url));cutting=false;drawBoxes();$('sMsg').textContent='Could not cut up this photo. Try again, or take it a little farther away.';return}
   const tiny=boxes.some(b=>Math.max(cutImg.naturalWidth*b.w,cutImg.naturalHeight*b.h)<350);
   cutting=false;URL.revokeObjectURL(cutImg.src);cutImg=null;boxes=[];$('sImg').removeAttribute('src');$('sEdit').classList.add('hidden');$('sMsg').textContent='';drawBoxes();
@@ -1826,18 +1842,20 @@ $('sGo').addEventListener('click',async()=>{
 });
 
 // first guess at the name, in the background, then ask about one she already has
-function nameQuick(d,id,small,what,tip='',said=''){
+// cal: pile is the size the whole batch got, on hears about a reading, skip means leave the size alone
+function nameQuick(d,id,small,what,tip='',said='',cal={}){
   if(!sample||!canImg){d.textContent=said+'Saved. It’s on your Finish later list.';return}
   d.textContent=`${said}Saved! ${tip?tip+' ':''}Claude is taking a quick look…`;
   qChain=qChain.then(async()=>{
     try{
       const v=cleanIds(await sample.json(idPrompt({},what),{images:small,modelTier:'default'})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
       if(!r){d.textContent=said+'This entry was removed.';return}
-      if(!g){d.textContent=said+'Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.';return}
-      const upd={ids:v};if(r.name==='Not sure')Object.assign(upd,{name:g.name,type:g.type,count:Math.max(+r.count||1,v.count)});if(!r.color&&v.color)upd.color=v.color;
+      const c=cal.skip?null:v.cal,set=!!c?.in&&(!r.psize||r.psize===cal.pile),sz=set?{psize:c.in}:{},ct=c&&(set||c.bad)&&!cal.on?' '+calText(c):'';if(!c&&v.cal){if(v.cal.in)v.size='';delete v.cal}
+      if(!g){if(set)await db.doc('rocks/'+id).update(sz);d.textContent=said+'Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.'+ct;if(c&&(set||c.bad))cal.on?.(c,set);return}
+      const upd={ids:v,...sz};if(r.name==='Not sure')Object.assign(upd,{name:g.name,type:g.type,count:Math.max(+r.count||1,v.count)});if(!r.color&&v.color)upd.color=v.color;
       await db.doc('rocks/'+id).update(upd);
       if(edit?.id===id){edit.ids=v;edit.auto='Not sure';showId(v);if(later!=='tests')drawLater()}
-      d.textContent=`${said}Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.`;setTimeout(()=>offerSame(d,id,said),60);
+      d.textContent=`${said}Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.${ct}`;if(c&&(set&&c.in||c.bad&&!r.psize))cal.on?.(c,set);if(set&&edit?.id===id&&!$('fSize').value)putSize($('fSize'),c.in);setTimeout(()=>offerSame(d,id,said),60);
     }catch(err){d.textContent=`${said}Saved, but ${err?.code==='rate_limited'?'Claude is busy right now':'the quick ID didn’t work'}. You can ID it when you finish it later.`}
   });
 }
