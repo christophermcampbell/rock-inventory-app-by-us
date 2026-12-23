@@ -144,6 +144,8 @@ form:not(.idmode) .idonly{display:none!important}
     <div class="hidden" id="batchBox" style="margin-top:14px">
       <p class="msg">One photo per rock. Take them one after another, choose a bunch you already have, or do both. Nothing is saved until you tap Save.</p>
       <div class="snap" style="margin-top:10px"><label><span id="bShotText">📷 Take photos</span><input type="file" id="bShot" accept="image/*" capture="environment"></label><label>🖼 Choose photos<input type="file" id="bPick" accept="image/*" multiple></label></div>
+      <div class="f" style="margin-top:12px"><label>How big are most of these?</label><div id="bSize"></div></div>
+      <p class="msg">Every photo starts with this size. Change the odd ones under their photo, and add the weight if you have a scale. Leave it out if you don’t.</p>
       <div class="photos" id="bTray" style="margin-top:10px"></div>
       <div class="f" style="margin-top:12px"><label for="bWhere">Where did you find these?</label><input id="bWhere" maxlength="200" autocomplete="off" placeholder="A mine, beach, shop or trip"></div>
       <p class="msg">This goes on every rock in the batch. Change it if they came from somewhere else.</p>
@@ -278,6 +280,7 @@ form:not(.idmode) .idonly{display:none!important}
 .psel{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;color:inherit;text-overflow:ellipsis}.tbox .psel,.idbox .psel,.mbox .psel{background:var(--bg)}.psel+.pown:not(.hidden){margin-top:8px}
 #bestBox h3{margin:16px 0 4px;font-size:18px}#bestBox h3:first-child{margin-top:0}#bestBox .f{margin-top:10px}.shots{display:grid;gap:8px;margin:10px 0}.shotrow{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px 8px 8px;border:2px dashed var(--line);border-radius:14px;background:var(--card);cursor:pointer}.shotrow.has{border:2px solid var(--acc)}.shotrow:focus-within{outline:3px solid var(--acc);outline-offset:2px}.shotrow input{position:absolute;opacity:0;width:1px;height:1px}
 .shotrow img,.shotrow .no{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--rock);display:grid;place-items:center;font-size:24px}.shotrow b{display:block;font-size:16px;line-height:1.25}.shotrow div span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.shotrow i{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
+.szb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.szb select,.szb input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:12px;padding:0 10px;font-size:16px}#bSize .szb,.ph .szb{grid-template-columns:1fr}#bTray{flex-wrap:wrap}.ph .szb{width:110px;gap:4px}.qsize{grid-column:2}
 .mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty,#sMsg:empty{display:none}
 #sPic{position:relative;margin-top:10px;border-radius:12px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#sPic>img{display:block;width:100%;border-radius:12px;pointer-events:none}
 .sbox{position:absolute;border:3px solid var(--acc);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.55);cursor:pointer;min-width:0;min-height:0;padding:0;background:none}
@@ -460,6 +463,8 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
       <div class="f"><label for="fWhere">Where found</label><input id="fWhere" autocomplete="off"></div>
       <div class="f"><label for="fDate">Date found</label><input id="fDate" type="date"></div>
       <div class="f full"><label for="fStored">Stored in</label><input id="fStored" autocomplete="off" placeholder="Box, drawer, shelf…"></div>
+      <div class="f"><label for="fSize">Size of a usual piece</label><select id="fSize"></select></div>
+      <div class="f"><label for="fWt">Weight in ounces</label><input id="fWt" type="number" inputmode="decimal" min="0" step="any" placeholder="If you weigh it"></div>
       <div class="f full"><label for="fCat">Category</label><select id="fCat"></select></div>
       <div class="f full"><label for="fNotes">Notes</label><textarea id="fNotes"></textarea></div>
     </div>
@@ -993,7 +998,14 @@ const PSIZE=[[.5,'½ inch, like a pea or bean'],[.75,'¾ inch, like a marble'],[
 function sizeOf(r){ // longest side in inches: what she picked, else what a photo with a coin showed, else 0
   if(+r.psize>0)return+r.psize;const m=/([\d.]+)\s*(?:in\b|inch|")/i.exec(r.ids?.size||'');return m&&+m[1]>0?+m[1]:0;
 }
-const lbOf=r=>.033*Math.min(4,sizeOf(r)||1)**3; // rough stone about two-thirds as wide as it is long; no size counts as 1 inch
+const lbOf=r=>+r.pwt>0?r.pwt/16:.033*Math.min(4,sizeOf(r)||1)**3; // weighed in ounces, or worked out as a rough stone two-thirds as wide as it is long; no size counts as 1 inch
+// a size dropdown and a weight box, used everywhere a rock is added; v gets psize (inches) and pwt (ounces)
+function sizeBox(v,on,none='Size',wt=true){
+  const d=el('div','szb'),s=el('select'),tell=()=>on?.(v);s.setAttribute('aria-label','How big is it?');
+  for(const[k,n]of[['',none],...PSIZE.map(([k,n])=>[k,n.split(',')[0]])]){const o=el('option',null,n);o.value=k;s.append(o)}s.value=v.psize||'';s.addEventListener('change',()=>{v.psize=+s.value||0;tell()});d.append(s);
+  if(wt){const i=el('input');i.type='number';i.min=0;i.step='any';i.inputMode='decimal';i.placeholder='Ounces';i.setAttribute('aria-label','Weight in ounces, if you weigh it');i.value=v.pwt||'';i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}});i.addEventListener('change',()=>{v.pwt=Math.max(0,+i.value||0);tell()});d.append(i)}
+  return d;
+}
 const left0=r=>Math.max(1,+r.count||1),loadLb=(l,take)=>l.reduce((a,r)=>a+lbOf(r)*(take.get(r.id)??left0(r)),0);
 const lbText=x=>x<.1?'under 0.1':x.toFixed(1);
 function fillBin(list,bin,left){ // one piece of each in turn, so the load is a mix; counts are taken out of left
@@ -1063,7 +1075,7 @@ function pickTumble(){
     if(!hardOf(r))return'⚠︎ Hardness not known';if(rest.some(x=>avoids(r,x)||avoids(x,r)))return'⚠︎ A care guide says not to mix';if(most.some(x=>gapOf(r,x)>.5))return'⚠︎ Close match';if(own.length)return'⚠︎ Go easy on this one';
     return rest.length?'✓ Good match':`About ${hardOf(r)} on the hardness scale`};
   const meter=()=>{ // how full this makes it
-    const bin=BINS[bs.value],lb=loadLb(got,new Map(got.map(r=>[r.id,using(r)]))),no=got.filter(r=>!sizeOf(r)).length,big=got.filter(r=>sizeOf(r)>bin.max),d=el('div','fill'),g=el('div','gbar'),f=el('i');
+    const bin=BINS[bs.value],lb=loadLb(got,new Map(got.map(r=>[r.id,using(r)]))),no=got.filter(r=>!sizeOf(r)&&!(+r.pwt>0)).length,big=got.filter(r=>sizeOf(r)>bin.max),d=el('div','fill'),g=el('div','gbar'),f=el('i');
     f.style.width=Math.min(100,lb/bin.lb*100)+'%';g.append(f);d.append(el('b',null,`About ${lbText(lb)} of ${bin.lb} lb of rock for a ${bin.n}`),g);
     const s=[lb>bin.lb*1.15?'That’s too much. Take some out.':lb<bin.lb*.75?'Not full yet. Add more, or top it up with tumbling pellets.':'That’s a good amount.'];
     if(no)s.push(`${no} size${no===1?' is':'s are'} a guess at 1 inch, so set ${no===1?'it':'them'} for a better number.`);
@@ -1175,9 +1187,9 @@ function foldGuide(){
 }
 
 // ---------- sheet ----------
-const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',cat:'fCat',notes:'fNotes'};
-function fill(o){for(const k in F)$(F[k]).value=o[k]??''}
-function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);return o}
+const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',psize:'fSize',pwt:'fWt',cat:'fCat',notes:'fNotes'};
+function fill(o){for(const k in F)$(F[k]).value=k==='psize'||k==='pwt'?+o[k]||'':o[k]??''}
+function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);o.psize=+o.psize||0;o.pwt=Math.max(0,+o.pwt||0);return o}
 // a saved find opens as a page to look at; Edit switches it to the form
 let shot=0;
 function setView(on){
@@ -1200,7 +1212,7 @@ function drawView(){
   }else{const d=el('div','none');d.append(el('span',null,'🪨'),el('div',null,'No photo yet'));const b=el('button',null,'Add a photo');b.type='button';b.style.color='var(--ink)';b.addEventListener('click',()=>{toEdit();openSec('photos');$('photoLabel').scrollIntoView({block:'center'})});d.append(b);g.append(d)}
   g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
   const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));a.append(p);
-  const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Category',catName(mainCat(r))],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
+  const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Category',catName(mainCat(r))],['Size',sizeOf(r)&&`About ${sizeOf(r)} in`],['Weight',+r.pwt>0&&`${r.pwt} oz`],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
   a.append(tumbleView(r));
   if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));a.append(d)}
 }
@@ -1536,6 +1548,7 @@ function drawLater(jump){
   }else if(later==='count'){
     box.append(el('h4',null,'How many do you have?'));const d=el('div','step');d.style.marginTop='10px';const i=el('input');i.type='number';i.min=1;i.inputMode='numeric';i.value=$('fCount').value||1;i.setAttribute('aria-label','How many');i.style.marginTop=0;
     const set=n=>{i.value=Math.max(1,n);$('fCount').value=i.value},a=btn('−','',()=>set((+i.value||1)-1)),b=btn('＋','',()=>set((+i.value||0)+1));a.setAttribute('aria-label','Fewer');b.setAttribute('aria-label','More');i.addEventListener('input',()=>{if(+i.value>0)$('fCount').value=i.value});d.append(a,i,b);box.append(d);
+    box.append(el('p','sub2','How big is a usual piece? Add the weight too if you have a scale.'),sizeBox({psize:+$('fSize').value||0,pwt:+$('fWt').value||0},v=>{$('fSize').value=v.psize||'';$('fWt').value=v.pwt||''},'Pick a size'));
     row(btn('Back','',()=>go2('which')),btn('Next','pri',()=>go2(alike($('fName').value,edit.id).length?'same':'where')));
   }else if(later==='same'){
     const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}
@@ -1601,7 +1614,7 @@ async function doSave(o,mergeInto){
     if(mergeInto){
       const m=mergeInto;
       const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],photoKinds:{...kindsOf(m),...photoKinds},updated:Date.now()};
-      for(const k of['color','where','date','stored'])if(!m[k]&&o[k])upd[k]=o[k];
+      for(const k of['color','where','date','stored','psize','pwt'])if(!m[k]&&o[k])upd[k]=o[k];
       if(!m.ids&&edit.ids)upd.ids=edit.ids;
       if(!m.testResults&&testText(edit.tests).length)upd.testResults=edit.tests;
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
@@ -1609,7 +1622,7 @@ async function doSave(o,mergeInto){
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later','tumble','tumbled','psize'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
+      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later','tumble','tumbled'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
       const next={...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()};
       await change(old?`Edited ${old.name}`:`Added ${o.name}`,[...wi,old?wasUpd('rocks/'+id,[...new Set([...Object.keys(next),...Object.keys(old)])].filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])||(norm(old.name)!==norm(o.name)&&(k==='guide'||k==='facts')))):wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set(next));
       const renamed=old&&norm(old.name)!==norm(o.name);
@@ -1632,9 +1645,9 @@ $('delYes').addEventListener('click',async()=>{
 // ---------- quick add: save first, name it in the background, ask the questions later ----------
 let qChain=Promise.resolve();
 function quickLine(box,text,url,top){const q=el('div','qline'),d=el('div',null,text),i=el('img');i.src=url;i.alt='';q.append(i,d);box[top?'prepend':'append'](q);return d}
-async function saveQuick(blobs,save,where=''){
+async function saveQuick(blobs,save,where='',more={}){
   const id=uid(),photos=[];for(const b of blobs)photos.push((await assets.upload(b)).id);
-  await save([wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where,date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));return id;
+  await save([wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where,date:today(),stored:'',notes:'',photos,...more,later:true,created:Date.now(),updated:Date.now()}));return id;
 }
 $('quickFile').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
@@ -1646,15 +1659,17 @@ $('quickFile').addEventListener('change',async e=>{
     if(!blobs.length){d.textContent='That photo could not be read. Try another one.';return}
     id=await saveQuick(blobs,(it,work)=>change('Quick added a find',it,work));
   }catch{d.textContent='Could not save that one. Check your connection and try again.';return}
+  const z=el('div','qsize'),zm=el('span','msg','While it’s in your hand, how big is it?');zm.setAttribute('role','status');z.append(zm,sizeBox({},async v=>{try{await db.doc('rocks/'+id).update({psize:v.psize||0,pwt:v.pwt||0});zm.textContent='Size saved.'}catch{zm.textContent='That didn’t save. Try it again.'}},'Pick a size'));d.after(z);
   nameQuick(d,id,small,'the same specimen or the same kind of specimen','You can add another one now.');
 });
 
 // ---------- batch: a tray of photos, then one entry per photo ----------
-let tray=[],trayReading=0,traySaving=false;
+let tray=[],trayReading=0,traySaving=false;const most={};
 $('bWhere').value=P.where;
+$('bSize').append(sizeBox(most,()=>drawTray(),'Not set',false));
 function drawTray(){
   const box=$('bTray'),n=tray.length,b=$('bSave');box.innerHTML='';
-  tray.forEach((p,i)=>{const d=el('div','ph'),im=el('img'),x=el('button',null,'×');im.src=p.url;im.alt='Rock '+(i+1);x.type='button';x.setAttribute('aria-label','Remove rock '+(i+1));x.addEventListener('click',()=>{tray=tray.filter(y=>y!==p);drawTray()});d.append(im,x);box.append(d)});
+  tray.forEach((p,i)=>{const d=el('div','ph'),im=el('img'),x=el('button',null,'×');im.src=p.url;im.alt='Rock '+(i+1);x.type='button';x.setAttribute('aria-label','Remove rock '+(i+1));x.addEventListener('click',()=>{tray=tray.filter(y=>y!==p);drawTray()});const m=PSIZE.find(z=>z[0]===most.psize);d.append(im,x,sizeBox(p,null,m?m[1].split(',')[0]:'Size'));box.append(d)});
   b.disabled=!n||trayReading>0||traySaving;b.textContent=traySaving?'Saving…':trayReading?'Getting your photos ready…':n?`Save ${n} rock${n===1?'':'s'}`:'Add a photo to start';
   $('bShotText').textContent=n?'📷 Take the next one':'📷 Take photos';
 }
@@ -1675,7 +1690,7 @@ $('bSave').addEventListener('click',async()=>{
   const save=(it,work)=>{const l=[...items,...it];return change(`Quick added ${ok+1} rock${ok?'s':''}`,l,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=l})};
   for(let i=0;i<set.length;i++){
     const p=set[i],said=`Rock ${i+1}: `;head.textContent=`Saving ${i+1} of ${set.length}…`;const d=quickLine(grp,said+'saving…',p.url);
-    try{const id=await saveQuick([p.blob],save,where);ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
+    try{const id=await saveQuick([p.blob],save,where,{psize:p.psize||most.psize||0,pwt:p.pwt||0});ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
     catch{failed.push(p);d.textContent=said+'did not save. The photo is back in your batch.'}
   }
   head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
@@ -2130,7 +2145,7 @@ function refreshInfo(r){const x=rocks.find(y=>y.id===r.id)||r;if(x.later)return;
 async function combine(src,toId){
   const t=rocks.find(r=>r.id===toId);if(!t)throw new Error('gone');
   const n=Math.max(1,+src.count||1),upd={count:(+t.count||0)+n,photos:[...new Set([...(t.photos||[]),...(src.photos||[])])],photoKinds:{...kindsOf(t),...kindsOf(src)},updated:Date.now()};
-  for(const k of['color','where','date','stored'])if(!t[k]&&src[k])upd[k]=src[k];
+  for(const k of['color','where','date','stored','psize','pwt'])if(!t[k]&&src[k])upd[k]=src[k];
   if(!t.ids&&src.ids)upd.ids=src.ids;
   keepTumble(upd,t,[src]);
   const tests=testText(src.testResults),add=[src.notes&&(sameKind(src.name,t.name)||!src.name?src.notes:`From “${src.name}”: ${src.notes}`)];
@@ -2251,7 +2266,7 @@ async function mergeGroup(g,keepId){
   const upd={count:g.reduce((a,r)=>a+(+r.count||0),0),photos:[...new Set([...(keep.photos||[]),...others.flatMap(r=>r.photos||[])])],photoKinds:Object.assign({},...g.map(kindsOf)),updated:Date.now()};
   const notes=[keep.notes,...others.map(r=>r.notes?(norm(r.name)!==norm(keep.name)?`From “${r.name}”: ${r.notes}`:r.notes):'')].filter(Boolean);
   upd.notes=[...new Set(notes)].join('\n');
-  for(const k of['color','where','date','stored'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
+  for(const k of['color','where','date','stored','psize','pwt'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
   if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
   if(!keep.facts){const fa=others.find(r=>r.facts)?.facts;if(fa)upd.facts=fa}
   if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
@@ -2267,8 +2282,9 @@ async function mergeGroup(g,keepId){
 }
 
 // ---------- missing info: walk through the gaps one find at a time ----------
-const GAPS=[['name','a name'],['photos','photos'],['where','where you found it'],['date','date found'],['color','color']];
-const gapsOf=r=>GAPS.map(g=>g[0]).filter(k=>!(r.unknown||[]).includes(k)&&(k==='photos'?!(r.photos||[]).length:k==='name'?!r.name||r.name==='Not sure':!r[k]));
+const GAPS=[['name','a name'],['photos','photos'],['where','where you found it'],['date','date found'],['color','color'],['psize','size']];
+const noSize=r=>!sizeOf(r)&&!(+r.pwt>0)&&!soloFlags(r).some(f=>f.lv===2); // only asked for rocks that could be tumbled
+const gapsOf=r=>GAPS.map(g=>g[0]).filter(k=>!(r.unknown||[]).includes(k)&&(k==='photos'?!(r.photos||[]).length:k==='name'?!r.name||r.name==='Not sure':k==='psize'?noSize(r):!r[k]));
 let gapRun=null,skipped=new Set(); // gapRun={id,pics,f,unk} while she is filling one in
 function drawTidy(fresh){
   const todo=rocks.filter(r=>gapsOf(r).length);
@@ -2278,7 +2294,7 @@ function drawTidy(fresh){
   if(gapRun&&fresh)return;
   const box=$('gapBox');box.innerHTML='';
   if(!loaded){box.append(el('p','msg','Loading…'));return}
-  if(!todo.length){box.append(el('p','msg','Nothing is missing. Every find has a photo, a place, a date and a color.'));return}
+  if(!todo.length){box.append(el('p','msg','Nothing is missing. Every find has a photo, a place, a date and a color, and the ones you could tumble have a size.'));return}
   box.append(el('p','msg',`${todo.length} of your ${rocks.length} finds are missing something. Go through them one at a time, and skip any you like.`));
   const c=el('div','gaplist');GAPS.forEach(([k,n])=>{const x=todo.filter(r=>gapsOf(r).includes(k)).length;if(x)c.append(el('span',null,`${n}: ${x}`))});box.append(c);
   const b=el('button','pri','Start filling in');b.type='button';b.style.cssText='width:100%;margin-top:14px';b.addEventListener('click',()=>{skipped=new Set();nextGap()});box.append(b);
@@ -2315,6 +2331,7 @@ function gapForm(r,n){
   }
   if(g.includes('date')){const d=ask('When did you find it? A rough date is fine');const x=text(d,'date','');x.i.type='date';x.i.max=today();unk(x,'date')}
   if(g.includes('color')){const d=ask('What color is it?');text(d,'color','e.g. Pale pink with white bands')}
+  if(g.includes('psize')){const d=ask('How big is a usual piece?'),w=el('div','picks'),b=pick(w,'I don’t know',()=>{const on=!run.unk.has('psize');run.unk[on?'add':'delete']('psize');b.setAttribute('aria-pressed',on)});d.append(sizeBox({},v=>{run.f.psize=v.psize;run.f.pwt=v.pwt;run.unk.delete('psize');b.setAttribute('aria-pressed','false')},'Pick a size'),w)}
   const nd=ask('Anything else you remember? (optional)');const ta=document.createElement('textarea');ta.rows=2;ta.setAttribute('aria-label','Anything else you remember');ta.addEventListener('input',()=>{run.note=ta.value.trim()});nd.append(ta);
   const acts=el('div','acts'),msg=el('p','msg');msg.setAttribute('role','status');
   const stop=el('button',null,'Stop'),skip=el('button',null,'Skip'),save=el('button','pri','Save and next');[stop,skip,save].forEach(b=>b.type='button');
@@ -2404,8 +2421,8 @@ const openWish=new Set();
 
 // ---------- export ----------
 function collectionCsv(){
-  const cols=['name','type','count','stage','color','where','date','stored','notes'];
-  const head=['Rock / mineral','Type','Count','Stage','Color','Where found','Date found','Stored in','Notes'];
+  const cols=['name','type','count','stage','color','where','date','stored','psize','pwt','notes'];
+  const head=['Rock / mineral','Type','Count','Stage','Color','Where found','Date found','Stored in','Size in inches','Weight in ounces','Notes'];
   const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   return[head.map(q).join(','),...rocks.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n');
 }
@@ -2722,6 +2739,7 @@ function drawSettings(){
   let sure=false;btn('Put everything back to normal','danger',b=>{if(!sure){sure=true;b.textContent='Tap again to reset this device';return}P=cleanPrefs();keepPrefs();usePrefs();drawSettings()});wrap.append(el('p','msg','Resetting only changes settings. Your rocks are never touched.'),m);
 }
 for(const[v,t]of[['','Work it out from the name'],...CATS.map(c=>[c[0],c[1]])]){const o=el('option',null,t);o.value=v;$('fCat').append(o)}
+for(const[v,t]of[['','Not set'],...PSIZE]){const o=el('option',null,t);o.value=v;$('fSize').append(o)}
 placeSel($('fWhere'),true);placeSel($('bWhere'),true);
 usePrefs();if(page==='setup')drawSettings();
 

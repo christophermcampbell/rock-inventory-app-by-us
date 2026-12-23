@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **6:00 PM: Size and weight while you quick add.**
+  - A batch of rocks asks "How big are most of these?" once, then lets you change the odd ones under their photo and add a weight if you have a scale. This works for many rocks in one photo too.
+  - Quick adding just one rock asks for its size right after it saves.
+  - Size and weight are also in My details, on each rock's page, in Finish later and in the spreadsheet. Missing info now asks for the size of rocks that could be tumbled.
+  - A real weight beats the guess from size when the app works out how full a barrel is.
 - **5:54 PM: Tumbler: suggest a load for the barrel.**
   - New "Suggest a load" button when adding rocks to the tumbler. It picks rocks that can tumble together, and how many pieces of each. Tap it again for a different load.
   - It aims for about 2 pounds of rock in a 3 lb barrel, or 4 in the Raytech vibe, and skips anything with a warning or too big for the barrel.
