@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **4:21 PM: Real photos of similar rocks in the care guide.**
+  - Photos of others like yours now shows three real photos on the page instead of only links. It covers 56 kinds.
+  - Each photo has a credit, and tapping it shows where it came from. Kinds without photos still get links.
 - **2:55 PM: Turn off Read it to me for now.**
   - Read it to me is gone from every page. The code is still there but switched off, ready to come back later as one button per section.
   - The Settings page's address changed so its link opens properly.
