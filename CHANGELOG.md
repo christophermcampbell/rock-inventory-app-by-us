@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **5:54 PM: Tumbler: suggest a load for the barrel.**
+  - New "Suggest a load" button when adding rocks to the tumbler. It picks rocks that can tumble together, and how many pieces of each. Tap it again for a different load.
+  - It aims for about 2 pounds of rock in a 3 lb barrel, or 4 in the Raytech vibe, and skips anything with a warning or too big for the barrel.
+  - You can set how big a usual piece is for each rock. The app works out the weight from that, and shows how full the barrel would be.
+  - The Harbor Freight barrels are now listed as 3 lb each.
 - **5:53 PM: "Not recommended" now counts as a no for tumbling.**
   - Care guides that said "Not recommended" or "Not a good tumbler", like the garnet in schist, chrysocolla and crinoid, showed a green label and got no red flag. Now they show red, and the tumbler flags them.
 - **5:17 PM: Reworded one code comment.**
