@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:55 PM: Turn off Read it to me for now.**
+  - Read it to me is gone from every page. The code is still there but switched off, ready to come back later as one button per section.
+  - The Settings page's address changed so its link opens properly.
 - **2:54 PM: Gallery and slideshow: sort, group or arrange by hand.**
   - Order the show-off gallery by most photos, name, newest, oldest, type, category, place or color, mix it up, or use your own order. The slideshow follows the same order.
   - To arrange by hand, tap rocks or pick a whole group, then move them to the front, before another rock, or to the end.

@@ -96,7 +96,7 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="wrap">
     <h1 id="hTitle">My rock collection</h1>
     <p id="hSub">Everything you’ve found, in one place.</p>
-    <a class="gear" href="#settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
+    <a class="gear" href="#setup" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a>
     <div class="stats" style="margin-bottom:0">
       <div class="stat"><b id="sTotal">–</b><span>Total pieces</span></div>
       <div class="stat"><b id="sKinds">–</b><span>Kinds</span></div>
@@ -168,7 +168,7 @@ form:not(.idmode) .idonly{display:none!important}
   <div id="batch" class="batch hidden"></div>
 </div></section>
 
-<section data-page="settings" class="hidden"><div class="wrap page">
+<section data-page="setup" class="hidden"><div class="wrap page">
   <h2>Settings</h2><p class="lead">Make the app yours. Changes happen right away.</p>
   <p class="msg" id="setMsg" role="status"></p>
   <div id="setBody"></div>
@@ -194,7 +194,7 @@ form:not(.idmode) .idonly{display:none!important}
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
   <h2>Utilities</h2><p class="lead">Handy tools for your collection. Tap one to open it.</p>
-  <a class="card" href="#settings" style="margin-bottom:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
+  <a class="card" href="#setup" style="margin-bottom:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
   <div class="tbox" id="tumBox"><h3>Tumbler tracker</h3><div id="tumBody"></div></div>
   <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
   <div class="tbox" id="backupBox"><h3>Backup</h3><p class="msg" id="bkInfo"></p>
@@ -607,13 +607,13 @@ function placeSel(i,keep){
 }
 
 // ---------- menu ----------
-const PAGES=['home','collection','add','identify','wishlist','tidy','settings'];
+const PAGES=['home','collection','add','identify','wishlist','tidy','setup'];
 let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='settings'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);if(p==='settings')try{drawSettings()}catch{}
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
   if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
   if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
 }
@@ -2330,6 +2330,7 @@ $('expCopy').addEventListener('click',async()=>{
 });
 
 // ---------- read out loud: Claude's voice where offered, else the device's best one ----------
+const READ_ON=false; // read aloud is off for now; nothing below shows or asks for a voice until this is true
 let tts=null,ttsKnown=false,ttsWait=null,readOff=false,reading=null,readMsg='',sound={drawn:false,on:false};
 const VOICES=[['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']];
 let voicePick='',voiceOpen=false;try{const v=localStorage.getItem('readVoice');if(VOICES.some(x=>x[0]===v))voicePick=v}catch{}
@@ -2399,6 +2400,7 @@ function drawDevVoices(box){
   d.append(l,s);box.append(d);
 }
 function drawRead(){
+  if(!READ_ON)return;
   const box=$('read'),b=$('readBtns'),can=!readOff&&(tts||synth||!ttsKnown)&&edit&&(edit.id||edit.ids?.guesses?.length);
   box.classList.toggle('hidden',!can&&!readMsg);b.innerHTML='';
   const mk=(t,c,fn)=>{const x=el('button',c,t);x.type='button';x.addEventListener('click',fn);b.append(x)};
@@ -2499,7 +2501,7 @@ function drawHomeW(){
 function usePrefs(){more.sort=P.sort;$('xSort').value=P.sort;filter=P.filter;$('bWhere').value=P.where;render()}
 function setPref(k,v){P[k]=v;keepPrefs();if(k==='sort'||k==='filter'||k==='where')usePrefs();else render()}
 function keepPrefs(){ownPrefs=true;let ok=true;try{localStorage.setItem('prefs1',JSON.stringify(P))}catch{ok=false}applyPrefs();$('setMsg').textContent=ok?'Saved on this device.':'This browser won’t save settings, so they last until you close the app.'}
-function takeShared(d){const was=JSON.stringify(sharedLook);sharedLook=d?.p?cleanPrefs(d.p):null;if(sharedLook&&!ownPrefs&&JSON.stringify(P)!==JSON.stringify(sharedLook)){P=cleanPrefs(sharedLook);applyPrefs();usePrefs()}if(page==='settings'&&was!==JSON.stringify(sharedLook))drawSettings()}
+function takeShared(d){const was=JSON.stringify(sharedLook);sharedLook=d?.p?cleanPrefs(d.p):null;if(sharedLook&&!ownPrefs&&JSON.stringify(P)!==JSON.stringify(sharedLook)){P=cleanPrefs(sharedLook);applyPrefs();usePrefs()}if(page==='setup'&&was!==JSON.stringify(sharedLook))drawSettings()}
 let setOpen=new Set(['Look']);
 function drawSettings(){
   const box=$('setBody');box.innerHTML='';let cur=null;
@@ -2538,14 +2540,14 @@ function drawSettings(){
 }
 for(const[v,t]of[['','Work it out from the name'],...CATS.map(c=>[c[0],c[1]])]){const o=el('option',null,t);o.value=v;$('fCat').append(o)}
 placeSel($('fWhere'),true);placeSel($('bWhere'),true);
-usePrefs();if(page==='settings')drawSettings();
+usePrefs();if(page==='setup')drawSettings();
 
 // ---------- boot ----------
 render();
 const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… your collection will appear in a moment.'},10000);
 (async()=>{
   const use=window.claude?.use;if(!use){ttsKnown=true;$('shown').textContent='Open this page in Claude to use your collection.';return}
-  ttsWait=use('tts').catch(()=>null).then(startTts);
+  if(READ_ON)ttsWait=use('tts').catch(()=>null).then(startTts);
   [db,assets,sample,downloads]=await Promise.all(['db','assets','sample','downloads'].map(n=>use(n).catch(()=>null)));
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
   $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
