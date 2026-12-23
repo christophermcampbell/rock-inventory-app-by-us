@@ -213,7 +213,7 @@ form:not(.idmode) .idonly{display:none!important}
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
 #q{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.qrow button[data-on]{border:2px solid var(--acc);font-weight:700}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}@media(min-width:800px){.more{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}.more .catf{grid-column:1/-1}@media(min-width:800px){.more{grid-template-columns:repeat(5,minmax(0,1fr))}.more .catf{grid-column:auto}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
 .chips button{flex:none;min-height:44px;border-radius:999px;padding:0 14px;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -225,6 +225,7 @@ form:not(.idmode) .idonly{display:none!important}
     <div class="qrow"><input id="q" type="search" placeholder="Search your rocks" aria-label="Search your rocks" autocomplete="off" enterkeyhint="search"><button type="button" id="moreBtn" aria-expanded="false" aria-controls="more">Filters</button></div>
     <div class="chips" id="chips" role="group" aria-label="Show"></div>
     <div class="more hidden" id="more">
+      <div class="f catf"><label for="xCat">Category</label><select id="xCat"></select></div>
       <div class="f"><label for="xStage">Stage</label><select id="xStage"></select></div>
       <div class="f"><label for="xColor">Color</label><select id="xColor"></select></div>
       <div class="f"><label for="xWhere">Where found</label><select id="xWhere"></select></div>
@@ -455,6 +456,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
       <div class="f"><label for="fWhere">Where found</label><input id="fWhere" autocomplete="off"></div>
       <div class="f"><label for="fDate">Date found</label><input id="fDate" type="date"></div>
       <div class="f full"><label for="fStored">Stored in</label><input id="fStored" autocomplete="off" placeholder="Box, drawer, shelf…"></div>
+      <div class="f full"><label for="fCat">Category</label><select id="fCat"></select></div>
       <div class="f full"><label for="fNotes">Notes</label><textarea id="fNotes"></textarea></div>
     </div>
     </div>
@@ -513,6 +515,22 @@ const kindsOf=r=>r&&r.photoKinds&&typeof r.photoKinds==='object'?r.photoKinds:{}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+
+// ---------- categories: worked out from the name, unless one is picked in My details ----------
+const CATS=[['quartz','Quartz, all kinds',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert|geode/],
+ ['crystal','Crystal quartz (amethyst, rose, citrine)',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|geode/],
+ ['agate','Agate, jasper and chalcedony',/agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert/],
+ ['gem','Classic gems (ruby, emerald, garnet)',/ruby|sapphire|corundum|beryl|emerald|aquamarine|morganite|garnet|tourmaline|topaz|peridot|spinel|zircon|kyanite|\bopal/],
+ ['feldspar','Feldspar (moonstone, labradorite)',/feldspar|moonstone|labradorite|amazonite|sunstone|orthoclase/],
+ ['soft','Fluorite, calcite and other soft stones',/fluorite|calcite|^(?!.*(black onyx|sardonyx)).*onyx|selenite|gypsum|celestite|barite|marble|limestone|rhodochrosite|serpentine|soapstone|talc/],
+ ['metal','Metallic (pyrite, hematite)',/pyrite|peacock|bornite|galena|hematite|magnetite|marcasite|\bgold\b|\bsilver\b|native copper/],
+ ['copper','Copper minerals (malachite, chrysocolla)',/malachite|azurite|chrysocolla|turquoise|chalcopyrite|peacock|bornite|cuprite|copper/],
+ ['volcanic','Granite, lava and obsidian',/obsidian|basalt|lava|pumice|rhyolite|granite|unakite|gneiss|schist|porphyry/],
+ ['wood','Petrified wood and plants',/petrified|fossil wood|fern|\bamber\b/],['teeth','Teeth and bones',/tooth|teeth|vertebra|\bbone|\bclaw/],
+ ['sea','Shells and sea life',/shell|brachiopod|clam|bivalve|ammonite|snail|gastropod|coral|crinoid|trilobite|crab|urchin|orthoceras|sponge|bryozoa/],
+ ['artifact','Arrowheads and artifacts',/arrowhead|projectile|artifact/],['other','Everything else',null]];
+function catsOf(r){if(CATS.some(c=>c[0]===r.cat))return r.cat==='crystal'||r.cat==='agate'?['quartz',r.cat]:[r.cat];const n=norm(r.name).replace(/’/g,"'"),l=CATS.filter(c=>c[2]?.test(n)).map(c=>c[0]);return l.length?l:['other']}
+const catName=k=>CATS.find(c=>c[0]===k)?.[1].replace(/ \(.*/,'')||'',mainCat=r=>{const l=catsOf(r);return l.find(k=>k!=='quartz')||l[0]};
 
 // ---------- settings: kept on this device, with a shared starting setup for everyone else ----------
 const PICKS={
@@ -714,16 +732,16 @@ $('wForm').addEventListener('submit',async e=>{
 // ---------- list ----------
 const KINDS=[['All','All'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils']];
 const COLORS=[['Black','black'],['Blue','blue|teal|turquoise|indigo'],['Brown','brown|tan|chocolate|rust|rusty|caramel|bronze'],['Clear','clear|colorless|transparent'],['Gold or yellow','gold|golden|yellow|brassy|brass|honey'],['Gray','gray|grey|silver|silvery'],['Green','green|olive'],['Orange','orange|peach|amber'],['Pink','pink|rose|salmon'],['Purple','purple|lavender|violet|lilac'],['Red','red|maroon|burgundy'],['White or cream','white|cream|creamy|ivory|beige|milky']].map(([n,w])=>[n,new RegExp('\\b('+w+')\\b','i')]);
-const more={stage:'',color:'',where:'',sort:'az'};
+const more={cat:'',stage:'',color:'',where:'',sort:'az'};
 const colorText=r=>r.color||r.name||'';
-const moreOn=()=>(more.stage?1:0)+(more.color?1:0)+(more.where?1:0);
-function clearFilters(){filter='All';query='';$('q').value='';more.stage=more.color=more.where='';render()}
+const moreOn=()=>(more.cat?1:0)+(more.stage?1:0)+(more.color?1:0)+(more.where?1:0);
+function clearFilters(){filter='All';query='';$('q').value='';more.cat=more.stage=more.color=more.where='';render()}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.c;render()});
 $('q').addEventListener('input',e=>{query=norm(e.target.value);render()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('moreBtn').addEventListener('click',()=>{const on=$('more').classList.toggle('hidden');$('moreBtn').setAttribute('aria-expanded',!on)});
 $('clearBtn').addEventListener('click',clearFilters);
-for(const[id,k]of[['xStage','stage'],['xColor','color'],['xWhere','where'],['xSort','sort']])$(id).addEventListener('change',e=>{more[k]=e.target.value;render()});
+for(const[id,k]of[['xCat','cat'],['xStage','stage'],['xColor','color'],['xWhere','where'],['xSort','sort']])$(id).addEventListener('change',e=>{more[k]=e.target.value;render()});
 // search: every word must fit somewhere, small typos are fine, and hits in the name come first
 const wordsOf=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f’']/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(w=>w==='teeth'?'tooth':w==='grey'?'gray':(w.length>3||w==='gems')&&/[^s]s$/.test(w)?w.slice(0,-1):w);
 function near(a,b,max){ // letters to change to turn a into b, giving up past max
@@ -743,6 +761,7 @@ function drawFilters(){
   const ks=[...KINDS,...(n('Finish later')?[['Finish later','Finish later']]:[])];if(!ks.some(x=>x[0]===filter))filter='All';
   const box=$('chips'),x=box.scrollLeft;box.innerHTML=ks.map(([k,t])=>`<button type="button" aria-pressed="${k===filter}" data-c="${esc(k)}">${esc(t)} ${n(k)}</button>`).join('');box.scrollLeft=x;
   const fillSel=(id,k,any,opts)=>{const el0=$(id);if(more[k]&&!opts.some(o=>o[0]===more[k]))more[k]='';el0.innerHTML='';for(const[v,t]of[['',any],...opts]){const o=document.createElement('option');o.value=v;o.textContent=t;el0.append(o)}el0.value=more[k]};
+  {const c={};rocks.forEach(r=>catsOf(r).forEach(k=>c[k]=(c[k]||0)+1));fillSel('xCat','cat','Any category',CATS.filter(x=>c[x[0]]).map(([k,n])=>[k,`${n}: ${c[k]}`]))}
   fillSel('xStage','stage','Any stage',STAGES.map(k=>[k,k]));
   fillSel('xColor','color','Any color',COLORS.filter(([,re])=>rocks.some(r=>re.test(colorText(r)))).map(([k])=>[k,k]));
   const w=[...new Set(rocks.map(r=>r.where).filter(Boolean))].sort((a,b)=>norm(a).localeCompare(norm(b)));
@@ -758,6 +777,7 @@ function render(){
   $('sFossil').textContent=rocks.filter(r=>r.type==='Fossil').reduce((a,r)=>a+(+r.count||0),0);
   drawFilters();
   let rs=rocks.filter(r=>filter==='All'||(filter==='Finish later'?r.later:(r.type||'Rock')===filter));
+  if(more.cat)rs=rs.filter(r=>catsOf(r).includes(more.cat));
   if(more.stage)rs=rs.filter(r=>(r.stage||'Raw')===more.stage);
   if(more.color){const re=COLORS.find(c=>c[0]===more.color)[1];rs=rs.filter(r=>re.test(colorText(r)))}
   if(more.where)rs=rs.filter(r=>more.where==='?'?!r.where:r.where===more.where);
@@ -1040,7 +1060,7 @@ function foldGuide(){
 }
 
 // ---------- sheet ----------
-const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',notes:'fNotes'};
+const F={name:'fName',type:'fType',count:'fCount',stage:'fStage',color:'fColor',where:'fWhere',date:'fDate',stored:'fStored',cat:'fCat',notes:'fNotes'};
 function fill(o){for(const k in F)$(F[k]).value=o[k]??''}
 function readForm(){const o={};for(const k in F)o[k]=$(F[k]).value.trim();o.count=Math.max(1,parseInt(o.count)||1);return o}
 // a saved find opens as a page to look at; Edit switches it to the form
@@ -1065,7 +1085,7 @@ function drawView(){
   }else{const d=el('div','none');d.append(el('span',null,'🪨'),el('div',null,'No photo yet'));const b=el('button',null,'Add a photo');b.type='button';b.style.color='var(--ink)';b.addEventListener('click',()=>{toEdit();openSec('photos');$('photoLabel').scrollIntoView({block:'center'})});d.append(b);g.append(d)}
   g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
   const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));a.append(p);
-  const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
+  const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Category',catName(mainCat(r))],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
   a.append(tumbleView(r));
   if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));a.append(d)}
 }
@@ -2478,6 +2498,7 @@ function drawSettings(){
   if(sharedLook)btn('Use the shared setup here','',()=>{P=cleanPrefs(sharedLook);keepPrefs();usePrefs();drawSettings()});
   let sure=false;btn('Put everything back to normal','danger',b=>{if(!sure){sure=true;b.textContent='Tap again to reset this device';return}P=cleanPrefs();keepPrefs();usePrefs();drawSettings()});wrap.append(el('p','msg','Resetting only changes settings. Your rocks are never touched.'),m);
 }
+for(const[v,t]of[['','Work it out from the name'],...CATS.map(c=>[c[0],c[1]])]){const o=el('option',null,t);o.value=v;$('fCat').append(o)}
 placeSel($('fWhere'),true);placeSel($('bWhere'),true);
 usePrefs();if(page==='settings')drawSettings();
 

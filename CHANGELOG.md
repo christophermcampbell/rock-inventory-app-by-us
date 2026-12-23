@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:53 PM: Category filter.**
+  - Filter My Collection by family, like all the quartz types together. There are 14 categories, worked out from the name.
+  - If the app sorts one wrong, pick its category yourself in My details.
 - **2:51 PM: Tumbler: pick a barrel, and check dates that fit the rock.**
   - Barrels 1 to 4 are the two Harbor Freight tumblers. The fifth choice is the Raytech vibe.
   - The check date is filled in from the rock, the step and the kind of tumbler. You can still change it, or set one number for everything in Settings.
