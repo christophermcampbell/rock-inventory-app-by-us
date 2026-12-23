@@ -48,7 +48,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .card{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px;cursor:pointer;color:inherit;text-decoration:none}
 .card b{display:block;font-size:19px;line-height:1.25}.card span{display:block;margin-top:4px;font-size:15px;color:var(--mute);font-weight:400}
-.card.pri{background:var(--acc);border-color:var(--acc)}.card.pri span{color:var(--acc-ink)}
+.card.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.card.pri span{color:var(--acc-ink)}
 .card input{position:absolute;opacity:0;width:1px;height:1px}
 .card:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .batch{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
@@ -119,12 +119,26 @@ form:not(.idmode) .idonly{display:none!important}
 </section>
 
 <section data-page="add" class="hidden"><div class="wrap page">
-  <h2>Add a Find</h2><p class="lead">Which would you like to do?</p>
-  <div class="cards">
-    <label class="card pri" id="quickLabel"><b>📷 Quick add</b><span>Snap it and go. It saves with a quick ID, and asks you the questions later</span><input type="file" id="quickFile" accept="image/*" multiple></label>
-    <button type="button" class="card" id="addBtn"><b>Add one find</b><span>Take your time, or just type it in</span></button>
-    <label class="card" id="multiLabel"><b>Add many at once</b><span>Pick several photos. Each photo becomes its own entry, named by Claude</span><input type="file" id="multiFile" accept="image/*" multiple></label>
+  <h2>Add a Find</h2><p class="lead">There are two ways to add. Quick add saves now and asks questions later. Take your time does it all in one go.</p>
+  <div class="tbox addway"><h3>📷 Quick add</h3>
+    <p class="msg">Best when you’re busy or have a pile to get through. Your photos are saved right away and Claude makes a first guess at the name. Each rock then waits on your Finish later list until you have time for the questions.</p>
+    <div class="cards">
+      <label class="card pri" id="quickLabel"><b>Just one rock</b><span>Makes one entry. If you pick several photos, they should all show the same rock, like the front and back</span><input type="file" id="quickFile" accept="image/*" multiple></label>
+      <button type="button" class="card pri" id="batchBtn" aria-expanded="false" aria-controls="batchBox"><b>A batch of rocks</b><span>Makes a new entry for every photo. Use one photo for each rock</span></button>
+    </div>
+    <div class="hidden" id="batchBox" style="margin-top:14px">
+      <p class="msg">One photo per rock. Take them one after another, choose a bunch you already have, or do both. Nothing is saved until you tap Save.</p>
+      <div class="snap" style="margin-top:10px"><label><span id="bShotText">📷 Take photos</span><input type="file" id="bShot" accept="image/*" capture="environment"></label><label>🖼 Choose photos<input type="file" id="bPick" accept="image/*" multiple></label></div>
+      <div class="photos" id="bTray" style="margin-top:10px"></div>
+      <p class="msg" id="bMsg" role="status"></p>
+      <button type="button" class="pri" id="bSave" style="width:100%;margin-top:6px" disabled>Add a photo to start</button>
+    </div>
   </div>
+  <div class="tbox addway"><h3>Take your time</h3>
+    <p class="msg">Best when you want to finish one rock from start to end. Add photos, see Claude’s top three guesses, try the home tests and fill in where you found it and where you keep it. You can also skip the photos and just type it in.</p>
+    <div class="cards"><button type="button" class="card" id="addBtn"><b>Add one rock with all its details</b><span>Makes one entry. Nothing is saved until you tap Save</span></button></div>
+  </div>
+  <p class="msg">If Claude thinks you already have a rock like it, it asks before adding to that entry. Only want to know what something is? <a href="#identify" style="color:inherit">Use Identify</a>.</p>
   <div id="batch" class="batch hidden"></div>
 </div></section>
 
@@ -222,7 +236,7 @@ form:not(.idmode) .idonly{display:none!important}
 .slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
-.batch .acts{margin:8px 0 6px}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
+.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri){background:var(--bg)}#bTray:empty,#bMsg:empty{display:none}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
 .cnt{display:grid;justify-items:center;gap:2px}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt div{display:flex;gap:4px}
@@ -337,6 +351,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
     </div>
     <div class="msg" id="idMsg"></div>
+    <div class="warn hidden" id="sameBox"></div>
     <button type="button" class="sech" data-sec="guess" aria-controls="sec-guess">Best guesses</button>
     <div class="secb" id="sec-guess">
     <div class="idbox hidden" id="idbox"></div>
@@ -778,7 +793,7 @@ function openSheet(r,editing){
   fill(r||{type:'Rock',stage:'Raw',count:1,date:today(),where:DEFAULT_WHERE});
   $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
-  $('merge').classList.add('hidden');$('delConfirm').classList.add('hidden');
+  $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
   drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
@@ -858,7 +873,7 @@ async function identify(){
     if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
     if(v.guesses.length)edit.ids=v;
-    showId(v);
+    showId(v);drawSame();
     $('idMsg').textContent='';
   }catch(err){
     $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
@@ -914,7 +929,7 @@ function applyId(v,g,quiet){
   $('fName').value=g.name;$('fType').value=g.type;
   if(v.color&&!$('fColor').value.trim())$('fColor').value=v.color;
   if(!edit?.id&&v.count>1&&$('fCount').value==='1')$('fCount').value=v.count;
-  if(!quiet){$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;if($('form').classList.contains('idmode'))keepFind()}
+  if(!quiet){$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;if($('form').classList.contains('idmode'))keepFind();drawSame(true)}
 }
 
 // ---------- walk through the tests ----------
@@ -987,9 +1002,8 @@ function drawLater(jump){
     const set=n=>{i.value=Math.max(1,n);$('fCount').value=i.value},a=btn('−','',()=>set((+i.value||1)-1)),b=btn('＋','',()=>set((+i.value||0)+1));a.setAttribute('aria-label','Fewer');b.setAttribute('aria-label','More');i.addEventListener('input',()=>{if(+i.value>0)$('fCount').value=i.value});d.append(a,i,b);box.append(d);
     row(btn('Back','',()=>go2('which')),btn('Next','pri',()=>go2(alike($('fName').value,edit.id).length?'same':'where')));
   }else if(later==='same'){
-    const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}const n=+$('fCount').value||1;
-    box.append(el('h4',null,'Is it another one of these?'),sameCard(m),el('p',null,`Adding it makes ${(+m.count||0)+n}, moves the photo over, and looks up its facts and care guide again.`));const p=el('p','msg',lMsg);box.append(p);
-    row(btn('Keep separate','',()=>go2('where')),btn('Add to it','pri',async e=>{const b=e.target;b.disabled=true;if(!await sheetInto(m.id,t=>{p.textContent=t}))b.disabled=false}));
+    const m=alike($('fName').value,edit.id)[0];if(!m){go2('where');return}
+    box.append(mergeBox(m,{...sheetAsk(),no:()=>go2('where'),yes:(f,say)=>sheetInto(m.id,say,f)}));
   }else if(later==='where'){
     box.append(el('h4',null,'Where did you find it?'));const i=el('input');i.value=$('fWhere').value;i.setAttribute('aria-label','Where did you find it?');i.placeholder='A mine, beach, shop or trip';i.addEventListener('input',()=>{$('fWhere').value=i.value});box.append(i);
     const c={},o=el('div','opts');rocks.forEach(y=>{if(y.where)c[y.where]=(c[y.where]||0)+1});Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).forEach(w=>o.append(btn(w,'',()=>{i.value=$('fWhere').value=w;go2('end')})));box.append(o);
@@ -1013,7 +1027,7 @@ ${images.length?'':'No photos are attached: go by the name, notes and test resul
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
     v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.size&&cur.ids?.size)v.size=cur.ids.size;
-    cur.ids=v;showId(v);say('');if(!later)$('idbox').scrollIntoView({block:'start'});
+    cur.ids=v;showId(v);drawSame();say('');if(!later)$('idbox').scrollIntoView({block:'start'});
     const top=v.guesses[0].name;$('idMsg').textContent=$('fName').value===top?'Guess updated. Tap Save to keep it.':`Top guess is now ${top}. Tap “Use this ID” if you agree, then Save.`;
   }catch(err){if(edit===cur)say(err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude was not allowed to help here.':'Couldn’t update the guess. Your results are still here, so try again.')}
   finally{u.disabled=false}
@@ -1036,13 +1050,9 @@ $('form').addEventListener('submit',async e=>{
   if(!o.name){$('saveMsg').textContent='Give it a name (or tap Identify with Claude).';openSec('details');$('fName').focus();return}
   if(!db){$('saveMsg').textContent='Saving is not available right now.';return}
   if(!edit.id&&!pendingMerge){
-    const m=rocks.find(r=>sameKind(r.name,o.name)&&r.stage===o.stage)||rocks.find(r=>sameKind(r.name,o.name));
-    if(m){pendingMerge=m;const w=$('merge');w.innerHTML='';w.classList.remove('hidden');
-      const t=document.createElement('div');t.textContent=`This looks like ${m.name} (${m.stage||'Raw'}) × ${m.count}, which you already have. Add these ${o.count} to it so it shows ${(+m.count||0)+o.count}?`;
-      const a=document.createElement('div');a.className='acts';
-      const y=document.createElement('button');y.type='button';y.className='pri';y.textContent='Add to it';y.addEventListener('click',()=>doSave(o,m));
-      const n=document.createElement('button');n.type='button';n.textContent='Keep separate';n.addEventListener('click',()=>doSave(o,null));
-      a.append(n,y);w.append(t,a);w.scrollIntoView({block:'nearest'});return}
+    const m=rocks.find(r=>sameKind(r.name,o.name)&&r.stage===o.stage)||rocks.find(r=>sameKind(r.name,o.name))||alike(o.name)[0];
+    if(m){pendingMerge=m;$('sameBox').classList.add('hidden');const w=$('merge');w.innerHTML='';w.classList.remove('hidden');
+      w.append(mergeBox(m,{...sheetAsk(),no:()=>doSave(readForm(),null),yes:(f,say)=>sheetInto(m.id,say,f)}));w.scrollIntoView({block:'nearest'});return}
   }
   doSave(o,null);
 });
@@ -1085,66 +1095,73 @@ $('delYes').addEventListener('click',async()=>{
 
 // ---------- quick add: save first, name it in the background, ask the questions later ----------
 let qChain=Promise.resolve();
+function quickLine(box,text,url,top){const q=el('div','qline'),d=el('div',null,text),i=el('img');i.src=url;i.alt='';q.append(i,d);box[top?'prepend':'append'](q);return d}
+async function saveQuick(blobs,save){
+  const id=uid(),photos=[];for(const b of blobs)photos.push((await assets.upload(b)).id);
+  await save([wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where:'',date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));return id;
+}
 $('quickFile').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
-  const box=$('batch');box.classList.remove('hidden');const d=el('div',null,'Saving your find…');box.prepend(d);
+  const box=$('batch');box.classList.remove('hidden');const d=quickLine(box,'Saving your rock…',URL.createObjectURL(files[0]),true);
   if(!db||!assets){d.textContent='Still connecting, so nothing was saved. Try again in a moment.';return}
-  const id=uid(),photos=[],small=[];
+  const blobs=[],small=[];let id;
   try{
-    for(const f of files){let blob;try{blob=await shrink(f,1600,.85);if(small.length<maxImg)small.push(await shrink(f,1024,.8))}catch{continue}photos.push((await assets.upload(blob)).id)}
-    if(!photos.length){d.textContent='That photo could not be read. Try another one.';return}
-    await change('Quick added a find',[wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where:'',date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));
+    for(const f of files)try{const b=await shrink(f,1600,.85);if(small.length<maxImg)small.push(await shrink(f,1024,.8));blobs.push(b)}catch{}
+    if(!blobs.length){d.textContent='That photo could not be read. Try another one.';return}
+    id=await saveQuick(blobs,(it,work)=>change('Quick added a find',it,work));
   }catch{d.textContent='Could not save that one. Check your connection and try again.';return}
-  if(!sample||!canImg){d.textContent='Saved. It’s on your Finish later list.';return}
-  d.textContent='Saved! You can add another one now. Claude is taking a quick look…';
+  nameQuick(d,id,small,'the same specimen or the same kind of specimen','You can add another one now.');
+});
+
+// ---------- batch: a tray of photos, then one entry per photo ----------
+let tray=[],trayReading=0,traySaving=false;
+function drawTray(){
+  const box=$('bTray'),n=tray.length,b=$('bSave');box.innerHTML='';
+  tray.forEach((p,i)=>{const d=el('div','ph'),im=el('img'),x=el('button',null,'×');im.src=p.url;im.alt='Rock '+(i+1);x.type='button';x.setAttribute('aria-label','Remove rock '+(i+1));x.addEventListener('click',()=>{tray=tray.filter(y=>y!==p);drawTray()});d.append(im,x);box.append(d)});
+  b.disabled=!n||trayReading>0||traySaving;b.textContent=traySaving?'Saving…':trayReading?'Getting your photos ready…':n?`Save ${n} rock${n===1?'':'s'}`:'Add a photo to start';
+  $('bShotText').textContent=n?'📷 Take the next one':'📷 Take photos';
+}
+async function addTray(files){
+  if(!files.length)return;let bad=0;trayReading++;drawTray();
+  for(const f of files){try{const blob=await shrink(f,1600,.85),small=await shrink(f,1024,.8);tray.push({blob,small,url:URL.createObjectURL(blob)})}catch{bad++}drawTray()}
+  trayReading--;drawTray();$('bMsg').textContent=bad?`${bad} photo${bad===1?'':'s'} could not be read. Try a JPEG or PNG.`:'';
+}
+for(const k of['bShot','bPick'])$(k).addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';addTray(files)});
+$('batchBtn').addEventListener('click',()=>{const off=$('batchBox').classList.toggle('hidden');$('batchBtn').setAttribute('aria-expanded',!off);if(!off)$('batchBox').scrollIntoView({block:'nearest'})});
+$('bSave').addEventListener('click',async()=>{
+  if(!tray.length||trayReading||traySaving)return;
+  if(!db||!assets){$('bMsg').textContent='Still connecting. Your photos are still here, so try again in a moment.';return}
+  const set=tray,failed=[],bid=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6);let ok=0,items=[];
+  tray=[];traySaving=true;$('bMsg').textContent='';drawTray();
+  const grp=el('div'),head=el('div'),box=$('batch');head.setAttribute('role','status');grp.append(head);box.prepend(grp);box.classList.remove('hidden');box.scrollIntoView({block:'nearest'});
+  // the whole batch is one step to undo
+  const save=(it,work)=>{const l=[...items,...it];return change(`Quick added ${ok+1} rock${ok?'s':''}`,l,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=l})};
+  for(let i=0;i<set.length;i++){
+    const p=set[i],said=`Rock ${i+1}: `;head.textContent=`Saving ${i+1} of ${set.length}…`;const d=quickLine(grp,said+'saving…',p.url);
+    try{const id=await saveQuick([p.blob],save);ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
+    catch{failed.push(p);d.textContent=said+'did not save. The photo is back in your batch.'}
+  }
+  head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
+  traySaving=false;tray=[...failed,...tray];drawTray();
+  if(failed.length)$('bMsg').textContent='Some photos did not save. Check your connection, then tap Save again.';
+});
+
+// first guess at the name, in the background, then ask about one she already has
+function nameQuick(d,id,small,what,tip='',said=''){
+  if(!sample||!canImg){d.textContent=said+'Saved. It’s on your Finish later list.';return}
+  d.textContent=`${said}Saved! ${tip?tip+' ':''}Claude is taking a quick look…`;
   qChain=qChain.then(async()=>{
     try{
-      const v=cleanIds(await sample.json(idPrompt({},'the same specimen or the same kind of specimen'),{images:small,modelTier:'default'})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
-      if(!r){d.remove();return}
-      if(!g){d.textContent='Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.';return}
+      const v=cleanIds(await sample.json(idPrompt({},what),{images:small,modelTier:'default'})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
+      if(!r){d.textContent=said+'This entry was removed.';return}
+      if(!g){d.textContent=said+'Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.';return}
       const upd={ids:v};if(r.name==='Not sure')Object.assign(upd,{name:g.name,type:g.type,count:Math.max(+r.count||1,v.count)});if(!r.color&&v.color)upd.color=v.color;
       await db.doc('rocks/'+id).update(upd);
       if(edit?.id===id){edit.ids=v;edit.auto='Not sure';showId(v);if(later!=='tests')drawLater()}
-      d.textContent=`Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.`;setTimeout(()=>offerSame(d,id),60);
-    }catch(err){d.textContent=`Saved, but ${err?.code==='rate_limited'?'Claude is busy right now':'the quick ID didn’t work'}. You can ID it when you finish it later.`}
+      d.textContent=`${said}Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.`;setTimeout(()=>offerSame(d,id,said),60);
+    }catch(err){d.textContent=`${said}Saved, but ${err?.code==='rate_limited'?'Claude is busy right now':'the quick ID didn’t work'}. You can ID it when you finish it later.`}
   });
-});
-
-// ---------- add many: one entry per photo ----------
-let busy=false;
-$('multiFile').addEventListener('change',async e=>{
-  const files=[...e.target.files];e.target.value='';
-  if(!files.length||busy)return;
-  const box=$('batch');box.classList.remove('hidden');box.textContent='';
-  const line=t=>{const d=document.createElement('div');d.textContent=t;box.append(d);return d};
-  if(!db||!assets||!sample||!canImg){line('Adding many needs Claude and photo storage, which aren’t available here.');return}
-  busy=true;$('multiLabel').style.opacity=.5;
-  let added=0,items=[];const bid=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6);
-  const note=(it,work)=>{const list=items.some(x=>x.p===it.p)?items:[...items,it];return change(`Added ${added+1} photo${added?'s':''} with Add many`,list,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=list})};
-  for(let i=0;i<files.length;i++){
-    const d=line(`Photo ${i+1} of ${files.length}: looking…`);
-    try{
-      const blob=await shrink(files[i],1600,.85),small=await shrink(files[i],1024,.8);
-      const v=cleanIds(await sample.json(idPrompt({},'one kind of rock, mineral or fossil, possibly several pieces of it'),{images:[small],modelTier:'default'}));
-      const top=v.guesses[0];
-      const name=top?top.name:'Not sure';
-      const type=top?top.type:'Rock';
-      const count=v.count;
-      const up=await assets.upload(blob);
-      const notes=(top?[top.why,top.tumbling]:[v.note]).filter(Boolean).join(' ').slice(0,600);
-      const say=v.guesses.map(g=>`${g.name} ${g.sure}%`).join(', ');
-      {
-        const id=uid();
-        await note(wasAdd('rocks/'+id),()=>db.doc('rocks/'+id).set({id,name,type,count,stage:'Raw',color:v.color,where:DEFAULT_WHERE,date:today(),stored:'',notes,photos:[up.id],...(top?{ids:v}:{}),later:true,created:Date.now(),updated:Date.now()}));
-        if(name!=='Not sure'){setTimeout(()=>offerSame(d,id,`Photo ${i+1}: `),60)}
-        d.textContent=`Photo ${i+1}: ${name} × ${count}.${say?` Guesses: ${say}. Open it for the test.`:''}`;
-      }
-      added++;
-    }catch(err){d.textContent=`Photo ${i+1}: couldn’t add it${err?.code==='rate_limited'?' (Claude is busy, try again in a minute)':''}.`}
-  }
-  line(`Done: ${added} of ${files.length} added. Tap any rock to check the name and count.`);
-  busy=false;$('multiLabel').style.opacity='';
-});
+}
 
 // ---------- care & shaping guide ----------
 const ROTARY_KIT=['Shaping: 1/8" shank diamond burrs (ball, cylinder, flame), about 80–150 grit; a diamond cutoff wheel for trimming',
@@ -1385,11 +1402,42 @@ async function combine(src,toId){
   Object.assign(t,upd);if(src.id)rocks=rocks.filter(r=>r.id!==src.id);render();refreshInfo(t);return t;
 }
 async function sheetSrc(){const o=readForm(),r=rocks.find(x=>x.id===edit.id)||{},photos=await uploadNew();return{...r,...o,id:edit.id,photos,photoKinds:Object.fromEntries(edit.photos.filter(p=>p.kind&&p.id).map(p=>[p.id,p.kind])),ids:edit.ids||r.ids,testResults:edit.tests}}
-async function sheetInto(toId,say){
+async function sheetInto(toId,say,fills={}){
   if(!db){say('Still connecting. Try again in a moment.');return false}
   const wish=edit.wish;say('Adding…');
-  try{await combine(await sheetSrc(),toId)}catch{say('Could not add it. Check your connection and try again.');return false}
+  try{await combine({...await sheetSrc(),...fills},toId)}catch{say('Could not add it. Check your connection and try again.');return false}
   closeSheet();if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});return true;
+}
+// one question for every way of adding: add to the entry she has? then ask only for what that entry is missing
+const ASK_MISSING=[['where','Where did you find it?'],['date','When did you find it?'],['color','What color is it?'],['stored','Where do you keep it?']];
+function mergeBox(t0,o){ // o: n() pieces, pics() photos, vals() answers so far, yes(fills,say), no()
+  const w=el('div','mbox'),cur=()=>rocks.find(r=>r.id===t0.id)||t0;let at='ask';
+  const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b},row=(...b)=>{const a=el('div','acts');a.append(...b);w.append(a)};
+  const ask=()=>{
+    at='ask';w.innerHTML='';const t=cur(),n=o.n(),k=o.pics();
+    w.append(el('b',null,o.title||'It looks like you already have this. Add to that entry?'),sameCard(t),el('div','msg',`The count goes from ${+t.count||0} to ${(+t.count||0)+n}${k?`, and ${k>1?`these ${k} photos are`:'this photo is'} added to it`:''}. You won’t get a second entry.${o.note||''}`));
+    row(btn(o.noText||'Keep separate','',()=>o.no()),btn('Add to it','pri',check));
+  };
+  const check=()=>{
+    const t=cur(),gaps=ASK_MISSING.filter(([k])=>!t[k]);if(!gaps.length){run({});return}
+    at='gaps';w.innerHTML='';const v=o.vals(),ins={},done=()=>run(Object.fromEntries(gaps.map(([k])=>[k,ins[k].value.trim()])));
+    w.append(el('b',null,`${t.name} is missing some info`),el('div','msg','Fill in what you know and leave the rest blank. Check anything already filled in.'));
+    gaps.forEach(([k,q])=>{const d=el('div','f'),l=el('label',null,q),i=el('input');i.id='mb'+uid().slice(0,8)+k;l.htmlFor=i.id;if(k==='date'){i.type='date';i.max=today()}else{i.autocomplete='off';i.maxLength=200}i.value=v[k]||'';i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done()}});ins[k]=i;d.append(l,i);w.append(d)});
+    row(btn('Back','',ask),btn('Update this entry','pri',done));
+  };
+  const run=async f=>{
+    if(at==='run')return;at='run';const lock=x=>w.querySelectorAll('button,input').forEach(b=>b.disabled=x);lock(true);w.querySelector('.say')?.remove();
+    const m=el('div','msg say','Adding…');m.setAttribute('role','status');w.append(m);
+    if(!await o.yes(f,x=>{m.textContent=x})){at='failed';lock(false)}
+  };
+  w.fresh=()=>{if(at==='ask')ask()};ask();return w;
+}
+const sheetAsk=()=>({n:()=>Math.max(1,parseInt($('fCount').value)||1),pics:()=>edit.photos.length,vals:readForm});
+// right after an ID on a find that isn't saved yet
+function drawSame(jump){
+  if(!edit||edit.id)return;const b=$('sameBox');b.innerHTML='';b.classList.add('hidden');$('merge').classList.add('hidden');pendingMerge=null;
+  const m=alike($('fName').value)[0];if(!m)return;
+  b.append(mergeBox(m,{...sheetAsk(),no:()=>{pendingMerge=m;b.classList.add('hidden')},yes:(f,say)=>sheetInto(m.id,say,f)}));b.classList.remove('hidden');if(jump)b.scrollIntoView({block:'center'});
 }
 $('intoBtn').addEventListener('click',()=>{drawPick();$('pickOv').classList.remove('hidden')});
 const closePick=()=>$('pickOv').classList.add('hidden');
@@ -1400,19 +1448,19 @@ function drawPick(){
   const draw=()=>{l.innerHTML='';const w=norm(q.value),rest=rocks.filter(r=>r.id!==me&&!near.includes(r)).sort((a,b)=>norm(a.name).localeCompare(norm(b.name))),all=[...near,...rest].filter(r=>!w||norm([r.name,r.color,r.notes].join(' ')).includes(w));
     if(!all.length)l.append(el('p','msg','Nothing matches that.'));
     all.forEach((r,i)=>{if(!w&&near.length&&(i===0||i===near.length))l.append(el('p','msg',i?'Everything else':'Closest matches'));const b=sameCard(r,'button');b.type='button';b.addEventListener('click',()=>ask(r));l.append(b)})};
-  const ask=r=>{box.innerHTML='';$('pickTitle').textContent='Add it to this one?';const n=Math.max(1,parseInt($('fCount').value)||1);
-    box.append(sameCard(r),el('p',null,`The count goes from ${r.count||0} to ${(+r.count||0)+n}${edit.photos.length?`, and the photo${edit.photos.length>1?'s move':' moves'} over`:''}. Then Claude looks up its facts and care guide again.${me?' This separate entry goes away, and you can undo that.':''}`));
-    const m=el('p','msg');m.setAttribute('role','status');const a=el('div','acts'),b=el('button',null,'Back'),y=el('button','pri','Add it');b.type=y.type='button';b.addEventListener('click',drawPick);
-    y.addEventListener('click',async()=>{b.disabled=y.disabled=true;if(await sheetInto(r.id,t=>{m.textContent=t}))closePick();else b.disabled=y.disabled=false});a.append(b,y);box.append(a,m)};
+  const ask=r=>{box.innerHTML='';$('pickTitle').textContent='Add it to this one?';
+    box.append(mergeBox(r,{...sheetAsk(),title:'Add to this entry?',note:me?' The separate one goes away, and you can undo that.':'',noText:'Back',no:drawPick,yes:async(f,say)=>{const ok=await sheetInto(r.id,say,f);if(ok)closePick();return ok}}))};
   q.addEventListener('input',draw);const a=el('div','acts'),c=el('button',null,'Cancel');c.type='button';c.addEventListener('click',closePick);a.append(c);box.append(q,l,a);draw();
 }
 // under a line of the quick add or add many results
 function offerSame(d,id,said){
   const r=rocks.find(x=>x.id===id),m=r&&alike(r.name,id)[0];if(!m)return;
-  const w=el('div');w.append(el('div',null,'This looks like one you have. Is it another?'),sameCard(m));const a=el('div','acts'),n=el('button',null,'Keep separate'),y=el('button','pri','Add to it');n.type=y.type='button';
-  n.addEventListener('click',()=>w.remove());y.addEventListener('click',async()=>{n.disabled=y.disabled=true;y.textContent='Adding…';
-    try{const src=rocks.find(x=>x.id===id);if(!src){w.remove();return}const t=await combine(src,m.id);d.textContent=`${said||''}Added to ${t.name}. You now have ${t.count}.`}catch{y.textContent='Try again';n.disabled=y.disabled=false}});
-  a.append(n,y);w.append(a);d.append(w);
+  const src=()=>rocks.find(x=>x.id===id),next=()=>$('batch').querySelector('.mbox')?.scrollIntoView({block:'center'}); // on to the next one waiting for an answer
+  const w=mergeBox(m,{n:()=>Math.max(1,+src()?.count||1),pics:()=>(src()?.photos||[]).length,vals:()=>src()||{},no:()=>{w.remove();next()},yes:async(f,say)=>{
+    const s=src();if(!s){w.remove();return true}
+    try{const t=await combine({...s,...f},m.id);d.textContent=`${said||''}Added to ${t.name}. You now have ${t.count}.`;$('batch').querySelectorAll('.mbox').forEach(x=>x.fresh?.());next();return true}
+    catch{say('Could not add it. Check your connection and try again.');return false}}});
+  d.append(w);
 }
 
 // ---------- duplicates: find and merge ----------

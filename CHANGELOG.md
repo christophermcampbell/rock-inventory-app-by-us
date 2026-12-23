@@ -2,6 +2,15 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 23, 2026
+
+- **12:27 AM: Re-organized add specimen page and made it more detailed so it's clear.**
+  - The page now has two parts, "Quick add" and "Take your time", each explaining when to use it.
+  - Quick add has two buttons: "Just one rock" and "A batch of rocks". The batch button replaces "Add many at once". You collect photos first, remove any you don't want, then save them all.
+  - Each batch rock shows its photo while it saves. If one fails, its photo goes back in the batch to try again. The whole batch is one undo.
+  - When you already have a rock like it, every way of adding now asks the same question, then asks for anything that entry is missing (where, when, color, where you keep it).
+  - The "already have this" question now also shows up right after Claude identifies a photo.
+
 ## December 22, 2026
 
 - **6:17 PM (several upgrades in one commit):** collapsible sections, Quick Add with a Finish later list, adding to an entry you already have, tools and techniques with links to buy, read out loud, search and filters, big-photo detail page, show-off slideshow, and backup and restore. These were made one at a time between 3:45 and 6:17 PM, but only the final version was available to save here.
