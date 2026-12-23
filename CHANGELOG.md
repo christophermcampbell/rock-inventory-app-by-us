@@ -4,6 +4,7 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **1:07 AM:** A batch of rocks now asks "Where did you find these?" and starts with the gem mine filled in, instead of leaving the place blank.
 - **1:06 AM:** Read aloud can use any English voice on the device. The Voice menu lists them with the best one first and plays a sample when you pick one.
 - **12:27 AM: Re-organized add specimen page and made it more detailed so it's clear.**
   - The page now has two parts, "Quick add" and "Take your time", each explaining when to use it.

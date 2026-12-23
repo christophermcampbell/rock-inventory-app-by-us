@@ -130,6 +130,8 @@ form:not(.idmode) .idonly{display:none!important}
       <p class="msg">One photo per rock. Take them one after another, choose a bunch you already have, or do both. Nothing is saved until you tap Save.</p>
       <div class="snap" style="margin-top:10px"><label><span id="bShotText">📷 Take photos</span><input type="file" id="bShot" accept="image/*" capture="environment"></label><label>🖼 Choose photos<input type="file" id="bPick" accept="image/*" multiple></label></div>
       <div class="photos" id="bTray" style="margin-top:10px"></div>
+      <div class="f" style="margin-top:12px"><label for="bWhere">Where did you find these?</label><input id="bWhere" maxlength="200" autocomplete="off" placeholder="A mine, beach, shop or trip"></div>
+      <p class="msg">This goes on every rock in the batch. Change it if they came from somewhere else.</p>
       <p class="msg" id="bMsg" role="status"></p>
       <button type="button" class="pri" id="bSave" style="width:100%;margin-top:6px" disabled>Add a photo to start</button>
     </div>
@@ -236,7 +238,7 @@ form:not(.idmode) .idonly{display:none!important}
 .slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
-.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri){background:var(--bg)}#bTray:empty,#bMsg:empty{display:none}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
+.batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.mbox .f{margin-top:10px}.mbox .f input{background:var(--bg)}.addway .cards{margin-top:12px}.addway .card:not(.pri),.addway .f input{background:var(--bg)}#bTray:empty,#bMsg:empty{display:none}.folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
 .cnt{display:grid;justify-items:center;gap:2px}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt div{display:flex;gap:4px}
@@ -1096,9 +1098,9 @@ $('delYes').addEventListener('click',async()=>{
 // ---------- quick add: save first, name it in the background, ask the questions later ----------
 let qChain=Promise.resolve();
 function quickLine(box,text,url,top){const q=el('div','qline'),d=el('div',null,text),i=el('img');i.src=url;i.alt='';q.append(i,d);box[top?'prepend':'append'](q);return d}
-async function saveQuick(blobs,save){
+async function saveQuick(blobs,save,where=''){
   const id=uid(),photos=[];for(const b of blobs)photos.push((await assets.upload(b)).id);
-  await save([wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where:'',date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));return id;
+  await save([wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set({id,name:'Not sure',type:'Rock',count:1,stage:'Raw',color:'',where,date:today(),stored:'',notes:'',photos,later:true,created:Date.now(),updated:Date.now()}));return id;
 }
 $('quickFile').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
@@ -1115,6 +1117,7 @@ $('quickFile').addEventListener('change',async e=>{
 
 // ---------- batch: a tray of photos, then one entry per photo ----------
 let tray=[],trayReading=0,traySaving=false;
+$('bWhere').value=DEFAULT_WHERE;
 function drawTray(){
   const box=$('bTray'),n=tray.length,b=$('bSave');box.innerHTML='';
   tray.forEach((p,i)=>{const d=el('div','ph'),im=el('img'),x=el('button',null,'×');im.src=p.url;im.alt='Rock '+(i+1);x.type='button';x.setAttribute('aria-label','Remove rock '+(i+1));x.addEventListener('click',()=>{tray=tray.filter(y=>y!==p);drawTray()});d.append(im,x);box.append(d)});
@@ -1131,14 +1134,14 @@ $('batchBtn').addEventListener('click',()=>{const off=$('batchBox').classList.to
 $('bSave').addEventListener('click',async()=>{
   if(!tray.length||trayReading||traySaving)return;
   if(!db||!assets){$('bMsg').textContent='Still connecting. Your photos are still here, so try again in a moment.';return}
-  const set=tray,failed=[],bid=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6);let ok=0,items=[];
+  const where=$('bWhere').value.trim(),set=tray,failed=[],bid=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6);let ok=0,items=[];
   tray=[];traySaving=true;$('bMsg').textContent='';drawTray();
   const grp=el('div'),head=el('div'),box=$('batch');head.setAttribute('role','status');grp.append(head);box.prepend(grp);box.classList.remove('hidden');box.scrollIntoView({block:'nearest'});
   // the whole batch is one step to undo
   const save=(it,work)=>{const l=[...items,...it];return change(`Quick added ${ok+1} rock${ok?'s':''}`,l,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=l})};
   for(let i=0;i<set.length;i++){
     const p=set[i],said=`Rock ${i+1}: `;head.textContent=`Saving ${i+1} of ${set.length}…`;const d=quickLine(grp,said+'saving…',p.url);
-    try{const id=await saveQuick([p.blob],save);ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
+    try{const id=await saveQuick([p.blob],save,where);ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said)}
     catch{failed.push(p);d.textContent=said+'did not save. The photo is back in your batch.'}
   }
   head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
