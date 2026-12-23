@@ -269,6 +269,10 @@ form:not(.idmode) .idonly{display:none!important}
 .slide{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:#0f0b15}.slide .pic{flex:1;min-height:0;position:relative}.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .slide .cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto}.slide h3{margin:0;font-size:clamp(26px,4vw,44px);line-height:1.08;font-weight:800;overflow-wrap:anywhere}.slide .pl{margin:6px 0 0;font-size:clamp(16px,1.8vw,22px);color:#d9c9ef}.slide .fx{margin:8px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .slide .ctl{position:absolute;z-index:2;background:rgba(10,6,16,.62);border:0;border-radius:999px;min-height:48px;min-width:48px;padding:0;font-size:24px;line-height:1;color:#fff}.ctl.bk{top:calc(12px + env(safe-area-inset-top));left:12px;padding:0 18px!important;font-size:16px!important}.ctl.pp{top:calc(12px + env(safe-area-inset-top));right:12px;padding:0 18px!important;font-size:16px!important}.ctl.pv{left:10px;top:calc(50% - 24px)}.ctl.nx{right:10px;top:calc(50% - 24px)}
+.show .sub{display:flex;padding:0 16px 12px}.show .sub button{width:100%;text-align:left;font-size:15px}.wall h3{grid-column:1/-1;margin:14px 10px 4px;font-size:20px;font-weight:800;overflow-wrap:anywhere}
+.arr{padding:0 16px calc(24px + env(safe-area-inset-bottom));max-width:1000px;margin:0 auto}.arr .f{margin-bottom:12px}.arr .f label{color:#cbbfdc;font-size:14px}.arr .f select{width:100%;min-height:44px;border-radius:12px;border:1px solid #443560;background:#1c1528;color:#f6f0ff;padding:0 12px;font-size:16px}.arr p{margin:8px 0;font-size:15px;color:#d9c9ef}
+.arr .do{position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:1;background:#0f0b15;padding:8px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.arr .do button{padding:0 6px;font-size:15px}.arr .do p{grid-column:1/-1;margin:0;font-weight:700;color:#f6f0ff}.arr button:disabled{opacity:.4}.arr .do button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}.tiles button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border-radius:12px;overflow:hidden;min-height:0;background:#1c1528;border:2px solid transparent;text-align:left}.tiles img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.tiles span{display:block;padding:5px 7px 7px;font-size:12px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}.tiles [aria-pressed=true]{border-color:var(--acc)}.tiles i{position:absolute;top:5px;left:5px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
 #rsBox .acts{flex-direction:column-reverse}#rsBox .acts button{flex:none;width:100%}
 .batch .acts{margin:8px 0 6px}.batch .qline{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.qline>img{width:56px;height:56px;border-radius:10px;object-fit:cover}.way2{margin:12px 0 0;font-weight:700}.need2{margin:4px 0 0;padding-left:20px}.need2 li{margin:3px 0}.need2 b{color:var(--ink)}#bestMsg:empty{display:none}
 .psel{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;color:inherit;text-overflow:ellipsis}.tbox .psel,.idbox .psel,.mbox .psel{background:var(--bg)}.psel+.pown:not(.hidden){margin-top:8px}
@@ -539,13 +543,15 @@ const PICKS={
  start:[['home','Home'],['collection','My Collection'],['add','Add a Find'],['identify','Identify'],['wishlist','Wishlist'],['tidy','Utilities']],
  sort:[['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['most','Most pieces']],filter:[['All','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],['Finish later','Finish later']],
  type:TYPES.map(x=>[x,x]),stage:STAGES.map(x=>[x,x]),model:[['complex','Stronger'],['default','Quicker']],
+ showSort:[['photos','Most photos first'],['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['type','In groups by type'],['cat','In groups by category'],['place','In groups by place'],['color','In groups by color'],['shuffle','Mix them up'],['mine','My own order']],
+ showOnly:[['all','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],...CATS.map(c=>['c:'+c[0],c[1]])],
  tumChk:[['auto','Best for each rock'],...[1,2,3,5,7,10,14].map(x=>[x,x===1?'1 day':x+' days'])],slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
 // home page pieces: key, name in Settings, width, on to start with
 const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
-const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
+const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',showSort:'photos',showOnly:'all',showIds:[],slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
 function cleanPrefs(x){
   const o=x&&typeof x==='object'?x:{},p={};
-  for(const k in DEF){const v=o[k],d=DEF[k];p[k]=k==='fav'?(Array.isArray(v)?v.filter((y,i)=>typeof y==='string'&&v.indexOf(y)===i).slice(0,20):[...d]):k==='home'?null:PICKS[k]?(PICKS[k].some(y=>y[0]===v)?v:d):k==='acc'||k==='band'?(/^#[0-9a-f]{6}$/i.test(v)?v:''):typeof v===typeof d?(typeof v==='string'?v.slice(0,120):v):d}
+  for(const k in DEF){const v=o[k],d=DEF[k];p[k]=k==='fav'||k==='showIds'?(Array.isArray(v)?v.filter((y,i)=>typeof y==='string'&&v.indexOf(y)===i).slice(0,k==='fav'?20:2000):[...d]):k==='home'?null:PICKS[k]?(PICKS[k].some(y=>y[0]===v)?v:d):k==='acc'||k==='band'?(/^#[0-9a-f]{6}$/i.test(v)?v:''):typeof v===typeof d?(typeof v==='string'?v.slice(0,120):v):d}
   const h=(Array.isArray(o.home)?o.home:[]).filter((b,i,a)=>b&&HOME_BLOCKS.some(y=>y[0]===b.k)&&a.findIndex(y=>y?.k===b.k)===i).map(b=>({k:b.k,w:['auto','half','full'].includes(b.w)?b.w:'full',on:!!b.on}));
   p.home=[...h,...DEF.home.filter(b=>!h.some(y=>y.k===b.k)).map(b=>({...b,on:h.length?false:b.on}))];return p;
 }
@@ -1095,8 +1101,38 @@ let slides=[],slideAt=-1,playing=null,awake=null;
 const showOn=()=>!$('show').classList.contains('hidden');
 const showable=()=>rocks.filter(r=>(r.photos||[]).length&&!r.later&&norm(r.name)!=='not sure').sort((a,b)=>(b.photos.length-a.photos.length)||norm(a.name).localeCompare(norm(b.name)));
 function funFact(r){const f=r.facts||{};if(f.forName&&norm(f.forName)!==norm(r.name))return'';for(const k of['critter','forms','made','age']){const x=f[k];if(x?.t&&!x.u)return x.t}return''}
+// ---------- gallery order: sorted, in groups, or arranged by hand ----------
+let mixed=[];
+const onlyFit=(r,k)=>k==='all'||(k.startsWith('c:')?catsOf(r).includes(k.slice(2)):(r.type||'Rock')===k);
+const showGroup=r=>P.showSort==='type'?{Rock:'Rocks','Mineral / crystal':'Gems and minerals',Fossil:'Fossils'}[r.type||'Rock']||'Rocks':P.showSort==='cat'?catName(mainCat(r)):P.showSort==='place'?r.where||'Place not filled in':P.showSort==='color'?COLORS.find(c=>c[1].test(colorText(r)))?.[0]||'Other colors':'';
+function showOrder(){ // every rock with a photo, in the order picked
+  const l=showable(),nm=(a,b)=>norm(a.name).localeCompare(norm(b.name)),at=(a,r)=>{const i=a.indexOf(r.id);return i<0?1e6:i};
+  const g=a=>({type:['Rocks','Gems and minerals','Fossils'].indexOf(a),cat:CATS.findIndex(c=>c[1].replace(/ \(.*/,'')===a),color:(COLORS.findIndex(c=>c[0]===a)+99)%99})[P.showSort]??0;
+  const by={photos:()=>0,az:nm,new:(a,b)=>(+b.created||0)-(+a.created||0),old:(a,b)=>(+a.created||0)-(+b.created||0),shuffle:(a,b)=>at(mixed,a)-at(mixed,b),mine:(a,b)=>at(P.showIds,a)-at(P.showIds,b)}[P.showSort]||((a,b)=>{const x=showGroup(a),y=showGroup(b);return g(x)-g(y)||x.localeCompare(y)||nm(a,b)});
+  return l.sort(by);
+}
+const showList=()=>showOrder().filter(r=>onlyFit(r,P.showOnly));
+function mixUp(){mixed=showable().map(r=>r.id);for(let i=mixed.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mixed[i],mixed[j]]=[mixed[j],mixed[i]]}}
+const fillSlides=()=>{slides=showList().flatMap(r=>r.photos.map(p=>({r,p})));slideAt=-1};
+let picked=[],placing=false;
+function drawArrange(keep){
+  const box=$('show'),y=keep?box.scrollTop:0,btn=(c,t,f)=>{const b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b};box.innerHTML='';
+  const top=el('div','top');top.append(el('h2',null,'Arrange the gallery'),btn('pri','Done',()=>{picked=[];placing=false;fillSlides();drawWall()}));const a=el('div','arr');box.append(top,a);
+  const sel=(t,k)=>{const d=el('div','f'),l=el('label',null,t),s=el('select');s.id='arr-'+k;l.htmlFor=s.id;PICKS[k].forEach(([v,n])=>{const o=el('option',null,n);o.value=v;s.append(o)});s.value=P[k];s.addEventListener('change',()=>{const v=s.value;picked=[];placing=false;if(v==='shuffle')mixUp();if(v==='mine'&&!P.showIds.length)P.showIds=showOrder().map(r=>r.id);setPref(k,v);drawArrange()});d.append(l,s);a.append(d)};
+  sel('Order','showSort');sel('Show','showOnly');
+  if(P.showSort!=='mine'){a.append(btn('','Rearrange these by hand',()=>{P.showIds=showOrder().map(r=>r.id);setPref('showSort','mine');drawArrange()}),el('p',null,'It starts from the order you picked above, so you can sort first and then move a few.'));box.scrollTop=y;return}
+  const l=showList(),ids=l.map(r=>r.id);picked=picked.filter(i=>ids.includes(i));
+  const move=(to,end)=>{const all=showOrder().map(r=>r.id).filter(i=>!picked.includes(i)),shown=ids.filter(i=>!picked.includes(i));
+    let n=to?all.indexOf(to):end?(shown.length?all.indexOf(shown[shown.length-1])+1:all.length):shown.length?all.indexOf(shown[0]):0;all.splice(n,0,...picked);P.showIds=all;picked=[];placing=false;setPref('showIds',all);drawArrange(true)};
+  const n=picked.length,bar=el('div','do'),off=b=>{b.disabled=!n;return b};bar.append(el('p',null,placing?'Now tap the rock they should go in front of.':n?`${n} picked. Where should ${n===1?'it':'they'} go?`:'Tap the rocks you want to move, in order.'));
+  const bf=off(btn('','Before…',()=>{placing=!placing;drawArrange(true)}));bf.setAttribute('aria-pressed',placing);bar.append(off(btn('','To the front',()=>move())),bf,off(btn('','To the end',()=>move(null,true))));
+  const c={};l.forEach(r=>[r.type||'Rock',...catsOf(r).map(k=>'c:'+k)].forEach(k=>c[k]=(c[k]||0)+1));const d=el('div','f'),gl=el('label',null,'Or pick a whole group'),gs=el('select');gs.id='arr-g';gl.htmlFor=gs.id;gs.append(el('option',null,'Choose a group'));gs.firstChild.value='';
+  PICKS.showOnly.forEach(([v,t])=>{if(c[v]){const o=el('option',null,`${t}: ${c[v]}`);o.value=v;gs.append(o)}});gs.addEventListener('change',()=>{if(!gs.value)return;picked=l.filter(r=>onlyFit(r,gs.value)).map(r=>r.id);placing=false;drawArrange(true)});d.append(gl,gs);
+  const t=el('div','tiles');l.forEach(r=>{const at=picked.indexOf(r.id),b=btn('',null,()=>{if(placing&&at<0){move(r.id);return}picked=at<0?[...picked,r.id]:picked.filter(i=>i!==r.id);if(!picked.length)placing=false;drawArrange(true)}),i=el('img');b.dataset.r=r.id;b.setAttribute('aria-pressed',at>=0);i.src='/_blob/'+r.photos[0];i.alt='';b.append(i,el('span',null,r.name));if(at>=0)b.append(el('i',null,String(at+1)));t.append(b)});
+  a.append(d,bar,t);if(!l.length)a.append(el('p',null,'No photos in this group yet.'));box.scrollTop=y;
+}
 function openShow(){
-  const rs=showable();slides=rs.flatMap(r=>r.photos.map(p=>({r,p})));slideAt=-1;$('show').classList.remove('hidden');document.body.style.overflow='hidden';
+  if(P.showSort==='shuffle')mixUp();picked=[];placing=false;fillSlides();$('show').classList.remove('hidden');document.body.style.overflow='hidden';
   try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch{}
   drawWall();
 }
@@ -1104,8 +1140,10 @@ function closeShow(){stopShow();$('show').classList.add('hidden');$('show').inne
 function drawWall(){
   const box=$('show');box.innerHTML='';const btn=(c,t,l,f)=>{const b=el('button',c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
   const top=el('div','top');top.append(el('h2',null,P.title||DEF.title));if(slides.length>1)top.append(btn('pri','▶ Slideshow','',()=>{slideAt=0;startShow()}));top.append(btn('sq','×','Close the gallery',closeShow));box.append(top);
-  if(!slides.length){box.append(el('p','empty','Add a photo to a rock and it will show up here.'));return}
-  const w=el('div','wall');slides.forEach((x,i)=>{if(i&&slides[i-1].r===x.r)return;const b=btn('',null,`Show ${x.r.name}`,()=>{slideAt=i;drawSlide()});const im=el('img');im.src='/_blob/'+x.p;im.alt='';if(i>5)im.loading='lazy';b.append(im,el('span',null,x.r.name));w.append(b)});box.append(w);
+  const how=el('div','sub'),nm=k=>PICKS[k].find(x=>x[0]===P[k])[1];how.append(btn('',`Arrange: ${nm('showSort')}${P.showOnly==='all'?'':', only '+nm('showOnly')}`,'',()=>drawArrange()));box.append(how);
+  if(!slides.length){box.append(el('p','empty',P.showOnly==='all'?'Add a photo to a rock and it will show up here.':'No photos in this group yet. Tap Arrange to show something else.'));return}
+  let head='';
+  const w=el('div','wall');slides.forEach((x,i)=>{if(i&&slides[i-1].r===x.r)return;const gr=showGroup(x.r);if(gr&&gr!==head){head=gr;w.append(el('h3',null,gr))}const b=btn('',null,`Show ${x.r.name}`,()=>{slideAt=i;drawSlide()});const im=el('img');im.src='/_blob/'+x.p;im.alt='';if(i>5)im.loading='lazy';b.append(im,el('span',null,x.r.name));w.append(b)});box.append(w);
 }
 function drawSlide(){
   const box=$('show'),x=slides[slideAt],r=x.r;let s=box.querySelector('.slide');
@@ -2490,7 +2528,7 @@ function drawSettings(){
   row('What’s on it, and where','Check what you want to see. Two half-width pieces in a row sit side by side, and the first one goes on the left. Auto is full width on phones and half on bigger screens.',list,true);blocks();
   sec('My Collection');pick('sort','Sort by');pick('filter','Show first');pick('th','Photo size');flip('meta','Show color and place');flip('pills','Show type and stage labels');flip('cnt','Show the − and ＋ buttons');
   sec('Adding rocks');text('where','Where found starts as','Leave it blank to fill it in each time. Most accurate ID always starts blank.','A mine, beach, shop or trip');pick('type','Type starts as');pick('stage','Stage starts as');flip('date','Fill in today as the date found','For Take your time, Most accurate ID and Identify.');pick('model','Most accurate ID uses','Stronger is slower and uses more of your Claude limit.');
-  sec('Tools');pick('tumChk','Check the tumbler after','Best for each rock goes by the barrel, the step and how hard the stone is.');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
+  sec('Tools');pick('tumChk','Check the tumbler after','Best for each rock goes by the barrel, the step and how hard the stone is.');pick('showSort','Photo gallery order','To move rocks around by hand, open the gallery and tap Arrange.');pick('showOnly','Photo gallery shows');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
   sec('Share or reset');const wrap=el('div');cur.append(wrap);const m=el('p','msg');m.setAttribute('role','status');
   const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.style.cssText='width:100%;margin-top:10px';b.addEventListener('click',()=>f(b));wrap.append(b);return b};
   wrap.append(el('p','msg','Your settings stay on this device, so everyone can set up their own. The shared setup is for your other devices, and for anyone who hasn’t changed theirs.'));

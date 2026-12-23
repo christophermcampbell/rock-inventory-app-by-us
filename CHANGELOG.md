@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:54 PM: Gallery and slideshow: sort, group or arrange by hand.**
+  - Order the show-off gallery by most photos, name, newest, oldest, type, category, place or color, mix it up, or use your own order. The slideshow follows the same order.
+  - To arrange by hand, tap rocks or pick a whole group, then move them to the front, before another rock, or to the end.
 - **2:53 PM: Category filter.**
   - Filter My Collection by family, like all the quartz types together. There are 14 categories, worked out from the name.
   - If the app sorts one wrong, pick its category yourself in My details.
