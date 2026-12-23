@@ -4,6 +4,8 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **5:53 PM: "Not recommended" now counts as a no for tumbling.**
+  - Care guides that said "Not recommended" or "Not a good tumbler", like the garnet in schist, chrysocolla and crinoid, showed a green label and got no red flag. Now they show red, and the tumbler flags them.
 - **5:17 PM: Reworded one code comment.**
   - Nothing changed on screen. The live app and this copy match again.
 - **4:50 PM: Tumbler: add several rocks at once and check that they match.**

@@ -941,10 +941,11 @@ function checkDays(list,b,s){
 {const s=el('style');s.textContent='.warnbox.red{border-left-color:#d32f2f}.warnbox.ok{border-left-color:#2e9e5b}.warnbox p{margin:6px 0 0}.warnbox button{margin-top:10px;width:100%}#pickBody .same{width:100%;text-align:left}#pickBody .same[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:-3px}#pickBody .fit{display:block;font-weight:600}.pickbar{position:sticky;bottom:0;background:inherit;padding:10px 0 4px;margin-top:10px;border-top:1px solid rgba(128,128,128,.35)}.pickbar::after{content:"";position:absolute;top:100%;left:0;right:0;height:40px;background:inherit}.pickbar .flags{max-height:34vh;overflow:auto}.pickbar .warnbox:first-child{margin-top:0}.going{margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.35)}';document.head.append(s)}
 const TUMBAD=[[/arrowhead|projectile/,'Arrowheads should not be tumbled.','It grinds away the worked edges, and those are what make it worth keeping.'],[/pyrite|peacock|bornite|chalcopyrite|marcasite|galena/,'Metal ores do badly in a tumbler.','Water and grit can make it rust or break down, and the mess gets on everything else in the barrel.'],[/halite|rock salt|selenite|gypsum|satin spar/,'Water damages this one.','It can dissolve or go cloudy in the barrel.']];
 const TUMEASY=[[/cluster|geode|druz|druse/,'Crystal points can snap off.','The broken bits then scratch the other stones.'],[/mica|schist|fuchsite|matrix/,'This one may flake or crumble.','Loose bits get between the stones and scratch them, so check it early.']];
+const noTum=v=>/never|\bdon.?t\b|wait|^no\b|^not\b|not recommended/i.test(v||''); // a care guide that says no, however it words it
 const isWood=r=>/petrified|fossil wood/.test(norm(r.name));
 function soloFlags(r){ // lv 2 is a red flag, 1 is a heads-up
   const g=r.guide||{},v=g.tumbleVerdict||'',n=norm(r.name),o=[],bad=TUMBAD.find(x=>x[0].test(n)),easy=TUMEASY.find(x=>x[0].test(n));
-  if(/never|don|wait|^no\b/i.test(v))o.push({lv:2,t:'Its care guide says not to tumble this one.',x:g.tumbleNote||'Tumbling could damage it.'});
+  if(noTum(v))o.push({lv:2,t:'Its care guide says not to tumble this one.',x:g.tumbleNote||'Tumbling could damage it.'});
   else if(bad)o.push({lv:2,t:bad[1],x:bad[2]});
   else if(/only|care/i.test(v))o.push({lv:1,t:'Its care guide says to be careful with this one.',x:g.tumbleNote||''});
   else if(!v&&r.type==='Fossil'&&!isWood(r))o.push({lv:2,t:'Most fossils should not be tumbled.',x:'It can wear away the detail that makes them special.'});
@@ -1951,7 +1952,7 @@ function drawGuide(r){
       if(g.rotary.bits?.length)box.append(el('p','way','Best bits'),list(g.rotary.bits))}
     {const P=planOf(r);if(P.ways.length){box.append(el('h4',null,'Other ways to do it'));P.ways.forEach(w=>box.append(el('p','way',w.n),list(w.s)))}
     box.append(el('h4',null,'Tools and materials'),needList(P.tools),el('p','sub','Pictures are drawings, not the exact product. Links open an Amazon search.'))}
-    const h=el('h4',null,'Tumbling');if(g.tumbleVerdict)h.append(el('span','verdict v-'+(/never|don|wait/i.test(g.tumbleVerdict)?'No':/only|care/i.test(g.tumbleVerdict)?'Careful':'Yes'),g.tumbleVerdict));box.append(h);
+    const h=el('h4',null,'Tumbling');if(g.tumbleVerdict)h.append(el('span','verdict v-'+(noTum(g.tumbleVerdict)?'No':/only|care/i.test(g.tumbleVerdict)?'Careful':'Yes'),g.tumbleVerdict));box.append(h);
     if(g.tumbleWith?.length){box.append(el('div','sub','Tumble with:'));const t=el('div','tags');g.tumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
     if(g.dontTumbleWith?.length){box.append(el('div','sub','Keep out of the barrel with:'));const t=el('div','tags no');g.dontTumbleWith.forEach(x=>t.append(el('span',null,x)));box.append(t)}
     if(g.tumbleNote)box.append(el('p','sub',g.tumbleNote));
