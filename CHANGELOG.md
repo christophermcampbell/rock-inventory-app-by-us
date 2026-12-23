@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **2:51 PM: Tumbler: pick a barrel, and check dates that fit the rock.**
+  - Barrels 1 to 4 are the two Harbor Freight tumblers. The fifth choice is the Raytech vibe.
+  - The check date is filled in from the rock, the step and the kind of tumbler. You can still change it, or set one number for everything in Settings.
+  - The tracker is grouped by barrel and can move a whole barrel on together. It warns about mixed grits, mismatched hardness, soft stones, and coarse grit in the vibe.
 - **2:49 PM: Gem mine dropdown for where a rock was found.**
   - Everywhere the app asks where a rock was found, you can pick from 42 gem mines and bucket spots, or places you have used before. "Other" lets you type your own.
 - **2:39 PM: Settings page and a home page you can rearrange.**

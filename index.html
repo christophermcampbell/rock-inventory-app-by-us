@@ -299,7 +299,8 @@ form:not(.idmode) .idonly{display:none!important}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ba figure{margin:0}.ba img,.ba .none2{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--rock);color:var(--mute);font-size:14px;text-align:center;padding:0}.ba .none2{padding:8px;border:2px dashed var(--line);background:none}.ba figcaption{font-size:14px;font-weight:700;margin-bottom:4px}
 .ba{max-width:460px}
 #tumSheet .gapq input[type=number],#tumSheet select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px;color:inherit}
-.warnbox{border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:12px;font-size:15px}.warnbox b{display:block}
+.warnbox{border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:12px;font-size:15px}.warnbox b{display:block}.bh{margin:20px 0 6px;font-size:18px;font-weight:800}
+.barrels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.barrels button{text-align:left;min-height:60px;padding:8px 12px}.barrels button:last-child{grid-column:1/-1}.barrels b{display:block;font-size:17px;line-height:1.2}.barrels span{display:block;font-size:13px;line-height:1.3;color:var(--mute);font-weight:400;overflow-wrap:anywhere}.barrels [aria-pressed=true]{background:var(--ink);color:var(--bg)}.barrels [aria-pressed=true] span{color:inherit}
 .have{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:3px}.have button{flex:none;width:76px;height:76px;min-height:0;padding:0;border-radius:12px;overflow:hidden;border:0}.have img{width:100%;height:100%;object-fit:cover;display:block}.have button[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:-1px}
 .sheet.ask{text-align:center;align-self:center;max-width:420px;border-radius:22px;margin:16px;padding:22px 18px}
 .ask img,.ask i{width:110px;height:110px;border-radius:16px;object-fit:cover;background:var(--rock);display:grid;place-items:center;margin:0 auto 12px;font-style:normal;font-size:38px}
@@ -520,10 +521,10 @@ const PICKS={
  start:[['home','Home'],['collection','My Collection'],['add','Add a Find'],['identify','Identify'],['wishlist','Wishlist'],['tidy','Utilities']],
  sort:[['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['most','Most pieces']],filter:[['All','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],['Finish later','Finish later']],
  type:TYPES.map(x=>[x,x]),stage:STAGES.map(x=>[x,x]),model:[['complex','Stronger'],['default','Quicker']],
- tumDays:[3,5,7,10,14].map(x=>[x,x+' days']),slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
+ tumChk:[['auto','Best for each rock'],...[1,2,3,5,7,10,14].map(x=>[x,x===1?'1 day':x+' days'])],slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
 // home page pieces: key, name in Settings, width, on to start with
 const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
-const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumDays:7,slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
+const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
 function cleanPrefs(x){
   const o=x&&typeof x==='object'?x:{},p={};
   for(const k in DEF){const v=o[k],d=DEF[k];p[k]=k==='fav'?(Array.isArray(v)?v.filter((y,i)=>typeof y==='string'&&v.indexOf(y)===i).slice(0,20):[...d]):k==='home'?null:PICKS[k]?(PICKS[k].some(y=>y[0]===v)?v:d):k==='acc'||k==='band'?(/^#[0-9a-f]{6}$/i.test(v)?v:''):typeof v===typeof d?(typeof v==='string'?v.slice(0,120):v):d}
@@ -837,7 +838,7 @@ const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);retu
 const daysFrom=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const stepOf=t=>t.steps[t.steps.length-1],dueOf=t=>addDays(stepOf(t).at,stepOf(t).days),isDue=t=>dueOf(t)<=today();
 const inTum=()=>rocks.filter(r=>r.tumble?.on&&r.tumble.steps?.length).sort((a,b)=>dueOf(a.tumble)<dueOf(b.tumble)?-1:dueOf(a.tumble)>dueOf(b.tumble)?1:norm(a.name).localeCompare(norm(b.name)));
-const plusStep=(t,s,days)=>({...plain(t),steps:[...plain(t.steps),{s,at:today(),days}]});
+const plusStep=(t,s,p)=>({...plain(t),b:p.b,steps:[...plain(t.steps),{s,at:today(),days:p.days(),b:p.b}]});
 const daysOk=x=>Math.min(90,Math.max(1,parseInt(x)||7));
 function keepTumble(upd,t,from){ // when entries are joined, no before and after gets lost
   const past=[...(t.tumbled||[]),...from.flatMap(r=>r.tumbled||[])],on=t.tumble?.on?null:from.find(r=>r.tumble?.on)?.tumble;
@@ -861,9 +862,11 @@ function drawTumbler(){
   box.append(btn('Add a rock to the tumbler','pri',pickTumble));box.lastChild.style.width='100%';
   if(!a.length)box.append(el('p','msg','When you add one, you take a before photo. The app then tracks each step, and asks for an after photo when it comes out.'));
   // a barrel moves on together
-  const by={};a.forEach(r=>(by[stepOf(r.tumble).s]=by[stepOf(r.tumble).s]||[]).push(r));
-  for(const[s,l]of Object.entries(by))if(l.length>1&&+s<3){const b=btn(`Move all ${l.length} in ${TSTEPS[s][0].toLowerCase()} to ${TSTEPS[+s+1][0].toLowerCase()}`,'',()=>nextTumble(l));b.style.cssText='width:100%;margin-top:10px';box.append(b)}
-  a.forEach(r=>{
+  let at=null;const byB=r=>r.tumble.b||9;
+  [...a].sort((x,y)=>byB(x)-byB(y)).forEach(r=>{
+    if(at!==byB(r)){at=byB(r);const same=a.filter(x=>byB(x)===at),h=el('h4','bh',barrelName(at)||'No barrel picked yet');box.append(h);
+      const s=stepOf(r.tumble).s,l=same.filter(x=>stepOf(x.tumble).s===s);if(at<9&&l.length>1&&s<3){const b=btn(`Move all ${l.length} on to ${TSTEPS[s+1][0].toLowerCase()}`,'',()=>nextTumble(l));b.style.width='100%';box.append(b)}
+      if(at===9)box.append(el('p','msg','Tap More time or Next step to choose its barrel.'))}
     const t=r.tumble,s=stepOf(t).s,c=el('div','tum'+(isDue(t)?' due':''));c.dataset.id=r.id;const top=btn('','top',()=>openSheet(rocks.find(x=>x.id===r.id)||r)),ph=picOf(r,t.before)||(r.photos||[])[0];
     if(ph){const i=el('img','thumb');i.src='/_blob/'+ph;i.alt='';top.append(i)}else top.append(el('span','thumb','🪨'));
     const x=el('div');x.append(el('b',null,r.name),el('span',null,`${t.n} piece${t.n===1?'':'s'}${t.n<r.count?` of ${r.count}`:''}, in since ${niceDate(t.start).replace(/,.*/,'')}`));top.append(x);
@@ -877,7 +880,7 @@ function drawTumbler(){
 }
 function tumbleView(r){ // on a find's own page
   const d=el('div'),t=r.tumble?.on?r.tumble:null,past=[...(r.tumbled||[])].reverse(),btn=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
-  if(t){d.append(el('h3',null,'In the tumbler'),el('p','nt',`${TSTEPS[stepOf(t).s][0]}. ${whenLine(t)}`),trackBar(t));if(picOf(r,t.before))d.append(baPair(r,t));const b=btn('Open the tumbler tracker','',()=>showTumbler(r.id));b.style.marginTop='10px';d.append(b)}
+  if(t){d.append(el('h3',null,'In the tumbler'),el('p','nt',`${t.b?barrelName(t.b)+', ':''}${TSTEPS[stepOf(t).s][0].toLowerCase()}. ${whenLine(t)}`),trackBar(t));if(picOf(r,t.before))d.append(baPair(r,t));const b=btn('Open the tumbler tracker','',()=>showTumbler(r.id));b.style.marginTop='10px';d.append(b)}
   past.forEach((x,i)=>{const w=el('div');w.style.marginTop=t||i?'16px':'0';w.append(el('h3',null,'Tumbled'),el('p','nt',`Finished ${niceDate(x.end)}`),baPair(r,x,()=>{const n=past.length-1-i;closeSheet();afterTumble(r,n)}));d.append(w)});
   if(!t){const b=btn(past.length?'Tumble it again':'Add to tumbler','',()=>{closeSheet();startTumble(rocks.find(x=>x.id===r.id)||r)});if(past.length)b.style.marginTop='12px';d.append(b)}
   return d;
@@ -893,7 +896,38 @@ function closeTum(){tum?.pics.forEach(p=>URL.revokeObjectURL(p.url));tum=null;$(
 $('tumOv').addEventListener('click',e=>{if(e.target===$('tumOv')&&!tum?.busy&&!tum?.pics.length)closeTum()});
 $('tumOv').addEventListener('keydown',e=>{if(e.key==='Escape'&&!tum?.busy)closeTum()});
 function tumQ(s,t){const d=el('div','gapq');d.append(el('b',null,t));s.append(d);return d}
-function tumDays(s){const d=tumQ(s,'Check on it in how many days?'),i=el('input');i.type='number';i.min=1;i.max=90;i.inputMode='numeric';i.value=P.tumDays;i.setAttribute('aria-label','Days until you check');d.append(i,el('p','msg','A barrel (rotary) tumbler usually takes about a week for each step. A vibrating one is faster.'));return i}
+// barrels 1 to 4 are the two rotary tumblers, 5 is the vibratory one
+const BARRELS=[[1,'Barrel 1'],[2,'Barrel 2'],[3,'Barrel 3'],[4,'Barrel 4'],[5,'Raytech vibe']],barrelName=b=>BARRELS.find(x=>x[0]===b)?.[1]||'';
+// days until a check for coarse, medium, pre-polish and polish, by how hard the stone is
+const TIMES={rotary:{hard:[7,7,7,7],mid:[3,4,7,7],soft:[3,3,4,2]},vibe:{hard:[1,2,2,3],mid:[1,2,2,2],soft:[1,1,1,1]}};
+const MOHS=[[/petrified|fossil wood/,7],[/obsidian|glass|sodalite|lapis|turquoise|apatite|kyanite|opal/,5.5],[/fluorite|rhodochrosite|peacock|bornite|chalcopyrite|malachite|azurite|chrysocolla|serpentine/,4],[/calcite|onyx|marble|limestone|dolomite|selenite|gypsum|celestite|barite/,3],[/ruby|sapphire|corundum/,9],[/topaz|beryl|emerald|aquamarine/,8],[/quartz|agate|jasper|chalcedony|carnelian|amethyst|citrine|tiger|aventurine|flint|chert|garnet|tourmaline/,7],[/feldspar|labradorite|moonstone|amazonite|sunstone|pyrite|hematite|epidote|unakite|rhodonite|jade|nephrite|granite|basalt/,6.3]];
+function hardOf(r){ // care guide, then the photo ID, then the name
+  const g=parseFloat(r.guide?.hardness);if(g>0)return g;const x=parseFloat((r.ids?.guesses||[]).find(y=>norm(y.name)===norm(r.name))?.hardness);if(x>0)return x;
+  const s=+r.sheet?.hardness;if(s>0)return s;const m=MOHS.find(y=>y[0].test(norm(r.name)));return m?m[1]:r.type==='Fossil'?3.5:0;
+}
+const softness=h=>!h||h>=6?'hard':h>4.5?'mid':'soft';
+function checkDays(list,b,s){
+  const kind=b===5?'vibe':'rotary',one=list.map(r=>{const h=hardOf(r),c=softness(h);return{h,c,d:TIMES[kind][c][s]}}).sort((a,z)=>a.d-z.d)[0];
+  const what={hard:'hard stone, like quartz',mid:'medium-hard stone, like obsidian',soft:'soft stone, like fluorite'}[one.c];
+  return{days:one.d,why:`${one.h?`Suggested for ${what}`:'The app doesn’t know how hard this one is, so this is the usual time for quartz'}, ${kind==='vibe'?'in the vibe':'in a rotary barrel'}, at this step.${kind==='vibe'&&s<2?' Rinse it and add fresh grit about once a day until it’s smooth.':''}`};
+}
+// asks which barrel, then fills in when to check
+function tumPlan(s,list,step,start,picked){
+  const me={b:start||0},d=tumQ(s,'Which barrel number?'),g=el('div','barrels'),w=el('div'),q=tumQ(s,'Check on it in how many days?'),i=el('input'),tip=el('p','msg');
+  const others=k=>inTum().filter(r=>r.tumble.b===k&&!list.some(x=>x.id===r.id));
+  BARRELS.forEach(([k,n])=>{const b=el('button'),o=others(k);b.type='button';b.dataset.b=k;b.append(el('b',null,n),el('span',null,o.length?`${TSTEPS[stepOf(o[0].tumble).s][0]}: ${o.map(r=>r.name).join(', ')}`:'Empty'));b.addEventListener('click',()=>{me.b=k;picked?.(k,others(k));me.draw()});g.append(b)});
+  d.append(el('p','msg','1 and 2 are the first Harbor Freight tumbler, and 3 and 4 are the second.'),g,w);i.type='number';i.min=1;i.max=90;i.inputMode='numeric';i.setAttribute('aria-label','Days until you check');q.append(i,tip);
+  me.draw=()=>{
+    const n=step(),c=checkDays(list,me.b,n),o=others(me.b);g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===me.b));
+    i.value=P.tumChk==='auto'?c.days:P.tumChk;tip.textContent=P.tumChk==='auto'?c.why:'This is the number you chose in Settings.';w.innerHTML='';
+    const warn=(t,x)=>{const y=el('div','warnbox');y.append(el('b',null,t));y.append(x);w.append(y)};
+    const step2=o.filter(r=>stepOf(r.tumble).s!==n);if(step2.length)warn(`${barrelName(me.b)} is on a different step.`,`It’s running ${TSTEPS[stepOf(step2[0].tumble).s][0].toLowerCase()}. Mixing grits scratches everything in the barrel.`);
+    const mine=list.map(hardOf).filter(Boolean),odd=mine.length?o.filter(r=>hardOf(r)&&mine.some(h=>Math.abs(hardOf(r)-h)>1)):[];if(odd.length)warn('Not a good match for this barrel.',`${odd.map(r=>r.name).join(', ')} ${odd.length===1?'is':'are'} a lot harder or softer. The harder stone can grind down the softer one.`);
+    if(me.b===5&&n===0)warn('Coarse grind works better in barrels 1 to 4.','A vibe doesn’t round stones the way a rotary does, and coarse grit wears out the bowl. It’s great from medium on.');
+    else if(n===0&&list.some(r=>hardOf(r)&&softness(hardOf(r))!=='hard'))warn('Go easy on this one.','It’s softer than quartz, so a full week of coarse grit can grind it away. Many people start stones like this at medium.');
+  };
+  me.days=()=>daysOk(i.value);me.draw();return me;
+}
 function tumPhotos(s,title,r,have){
   const d=tumQ(s,title),me=tum;if(assets){const w=el('div','snap'),pics=el('div','pics'),m=el('p','msg');m.setAttribute('role','status');
     for(const[lab,cam]of[['📷 Take a photo',1],['🖼 Choose photos',0]]){const l=el('label',null,lab),f=el('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
@@ -921,31 +955,30 @@ function pickTumble(){
   const draw=()=>{list.innerHTML='';const v=norm(i.value),l=rocks.filter(r=>!r.tumble?.on&&(!v||norm(r.name).includes(v))).sort((a,b)=>(v?norm(b.name).startsWith(v)-norm(a.name).startsWith(v):0)||norm(a.name).localeCompare(norm(b.name)));l.forEach(r=>{const o=sameCard(r,'button');o.type='button';o.addEventListener('click',()=>startTumble(r));list.append(o)});if(!l.length)list.append(el('p','msg','No rocks match that.'))};
   i.addEventListener('input',draw);draw();const c=el('button',null,'Cancel');c.type='button';c.style.cssText='width:100%;margin-top:14px';c.addEventListener('click',closeTum);s.append(w,list,c);
 }
-const hardOf=r=>{const n=parseFloat(r.guide?.hardness);return n>0?n:0};
 function startTumble(r){
   const s=tumSheet('Add to tumbler',r),g=r.guide||{},warn=(t,x)=>{const d=el('div','warnbox');d.append(el('b',null,t));if(x)d.append(x);s.append(d)};
   if(/never|don|wait|^no\b/i.test(g.tumbleVerdict||''))warn('Its care guide says not to tumble this one.',g.tumbleNote||'Tumbling could damage it.');
   else if(/only|care/i.test(g.tumbleVerdict||''))warn('Its care guide says to be careful with this one.',g.tumbleNote||'');
   else if(!g.tumbleVerdict&&r.type==='Fossil')warn('Most fossils should not be tumbled.','It can wear away the detail that makes them special.');
-  const h=hardOf(r),odd=h?inTum().filter(x=>x.id!==r.id&&hardOf(x)&&Math.abs(hardOf(x)-h)>1):[];if(odd.length)warn('Best not in the same barrel as:',`${odd.map(x=>x.name).join(', ')}. The harder stone can grind down the softer one.`);
   tumPhotos(s,'Take a before photo',r,true);
   let n=null;if((+r.count||1)>1){const d=tumQ(s,`How many of your ${r.count} are going in?`);n=el('input');n.type='number';n.min=1;n.max=r.count;n.inputMode='numeric';n.value=r.count;n.setAttribute('aria-label','How many pieces');d.append(n)}
-  const d=tumQ(s,'Which step are you starting with?'),st=el('select');st.setAttribute('aria-label','Starting step');TSTEPS.forEach((x,i)=>{const o=el('option',null,`${i+1}. ${x[0]} (${x[1]})`);o.value=i;st.append(o)});d.append(st);const days=tumDays(s);let sure=false;
+  const d=tumQ(s,'Which step are you starting with?'),st=el('select');st.setAttribute('aria-label','Starting step');TSTEPS.forEach((x,i)=>{const o=el('option',null,`${i+1}. ${x[0]} (${x[1]})`);o.value=i;st.append(o)});d.append(st);let set=false;const plan=tumPlan(s,[r],()=>+st.value,0,(k,o)=>{if(!set&&o.length)st.value=stepOf(o[0].tumble).s});st.addEventListener('change',()=>{set=true;plan.draw()});let sure=false;
   const y=tumActs(s,'Put it in the tumbler',async say=>{
+    if(!plan.b){say('Tap a barrel number first.');return false}
     if(!tum.pics.length&&!tum.use.size&&!sure){sure=true;y.textContent='Put it in anyway';say('No before photo yet, and you can’t take one later. Add one above, or tap again to skip it.');return false}
     const c=cur(r.id),used=[...tum.use],ids=await upPics();
-    const t={on:true,start:today(),n:n?Math.min(c.count,Math.max(1,parseInt(n.value)||1)):1,steps:[{s:+st.value,at:today(),days:daysOk(days.value)}],before:[...ids,...used],after:[]};
+    const t={on:true,start:today(),n:n?Math.min(c.count,Math.max(1,parseInt(n.value)||1)):1,b:plan.b,steps:[{s:+st.value,at:today(),days:plan.days(),b:plan.b}],before:[...ids,...used],after:[]};
     await saveTum(`Put ${c.name} in the tumbler`,[[c.id,{tumble:t,stage:'In tumbler',...(ids.length?{photos:[...(c.photos||[]),...ids]}:{})}]]);
   });
 }
 function nextTumble(l){
   const s0=stepOf(l[0].tumble).s,x=TSTEPS[s0+1],s=tumSheet(`On to ${x[0].toLowerCase()}`,l.length===1?l[0]:null);if(l.length>1)s.append(el('p',null,l.map(r=>r.name).join(', ')));
-  const w=el('div','warnbox');w.append(el('b',null,'Wash everything first'),'Rinse the rocks, barrel and lid until all the old grit is gone. Leftover grit scratches the next step. Don’t pour the sludge down a drain, because it can clog it.');s.append(el('p',null,`Next: ${x[1]}. ${x[2]}`),w);const days=tumDays(s);
-  tumActs(s,'Start this step',()=>saveTum(l.length===1?`Moved ${l[0].name} to ${x[0].toLowerCase()}`:`Moved ${l.length} rocks to ${x[0].toLowerCase()}`,l.map(r=>{const c=cur(r.id);return[c.id,{tumble:plusStep(c.tumble,s0+1,daysOk(days.value))}]})));
+  const w=el('div','warnbox');w.append(el('b',null,'Wash everything first'),'Rinse the rocks, barrel and lid until all the old grit is gone. Leftover grit scratches the next step. Don’t pour the sludge down a drain, because it can clog it.');s.append(el('p',null,`Next: ${x[1]}. ${x[2]}`),w);const plan=tumPlan(s,l,()=>s0+1,l[0].tumble.b);
+  tumActs(s,'Start this step',say=>{if(!plan.b){say('Tap a barrel number first.');return false}return saveTum(l.length===1?`Moved ${l[0].name} to ${x[0].toLowerCase()}`:`Moved ${l.length} rocks to ${x[0].toLowerCase()}`,l.map(r=>{const c=cur(r.id);return[c.id,{tumble:plusStep(c.tumble,s0+1,plan)}]}))});
 }
 function moreTumble(r){
-  const i=stepOf(r.tumble).s,s=tumSheet('Give it more time',r);s.append(el('p',null,`It stays in ${TSTEPS[i][0].toLowerCase()}. ${i===0?'Add fresh grit if you’re running a whole new round.':''}`));const days=tumDays(s);
-  tumActs(s,'Keep tumbling',()=>{const c=cur(r.id);return saveTum(`Gave ${c.name} more time`,[[c.id,{tumble:plusStep(c.tumble,i,daysOk(days.value))}]])});
+  const i=stepOf(r.tumble).s,s=tumSheet('Give it more time',r);s.append(el('p',null,`It stays in ${TSTEPS[i][0].toLowerCase()}. ${i===0?'Add fresh grit if you’re running a whole new round.':''}`));const plan=tumPlan(s,[r],()=>i,r.tumble.b);
+  tumActs(s,'Keep tumbling',say=>{if(!plan.b){say('Tap a barrel number first.');return false}const c=cur(r.id);return saveTum(`Gave ${c.name} more time`,[[c.id,{tumble:plusStep(c.tumble,i,plan)}]])});
 }
 function finishTumble(r){
   const s=tumSheet('How did it turn out?',r),done=stepOf(r.tumble).s===3;if(picOf(r,r.tumble.before)){const b=baPair(r,r.tumble);b.lastChild.remove();s.append(b)}
@@ -2437,7 +2470,7 @@ function drawSettings(){
   row('What’s on it, and where','Check what you want to see. Two half-width pieces in a row sit side by side, and the first one goes on the left. Auto is full width on phones and half on bigger screens.',list,true);blocks();
   sec('My Collection');pick('sort','Sort by');pick('filter','Show first');pick('th','Photo size');flip('meta','Show color and place');flip('pills','Show type and stage labels');flip('cnt','Show the − and ＋ buttons');
   sec('Adding rocks');text('where','Where found starts as','Leave it blank to fill it in each time. Most accurate ID always starts blank.','A mine, beach, shop or trip');pick('type','Type starts as');pick('stage','Stage starts as');flip('date','Fill in today as the date found','For Take your time, Most accurate ID and Identify.');pick('model','Most accurate ID uses','Stronger is slower and uses more of your Claude limit.');
-  sec('Tools');pick('tumDays','Check the tumbler after');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
+  sec('Tools');pick('tumChk','Check the tumbler after','Best for each rock goes by the barrel, the step and how hard the stone is.');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
   sec('Share or reset');const wrap=el('div');cur.append(wrap);const m=el('p','msg');m.setAttribute('role','status');
   const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.style.cssText='width:100%;margin-top:10px';b.addEventListener('click',()=>f(b));wrap.append(b);return b};
   wrap.append(el('p','msg','Your settings stay on this device, so everyone can set up their own. The shared setup is for your other devices, and for anyone who hasn’t changed theirs.'));
