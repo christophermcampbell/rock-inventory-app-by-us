@@ -32,10 +32,10 @@ header p{margin:0;opacity:.8}
 .stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
 </style>
-<nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a></div></nav>
+<nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a><a href="#tidy" data-v="tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.600-2.600l-2.700 2.700.4 2.300 2.300.4 2.700-2.700a4.500 4.500 0 0 1-6.300 5.200L8.300 20a2.300 2.300 0 0 1-3.300-3.300l8.200-8.200z" transform="translate(-1.500 .5)"/></svg><span>Utilities</span></a></div></nav>
 <style>
 .menu{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.mwrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1040px;margin:0 auto}
+.mwrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1040px;margin:0 auto}
 .menu a{display:grid;justify-items:center;align-content:start;gap:2px;min-height:60px;padding:6px 1px;font-size:12px;letter-spacing:-.01em;line-height:1.15;text-align:center;color:var(--mute);text-decoration:none;font-weight:500}
 .menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .menu a[aria-current=page]{color:var(--ink);font-weight:700}
@@ -85,7 +85,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 form:not(.idmode) .idonly{display:none!important}
 @media(min-width:800px){
  body{padding-bottom:0}.menu{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0}
- .menu a{display:flex;justify-content:center;align-items:center;gap:8px;font-size:16px;min-height:58px;border-bottom:3px solid transparent}
+ .menu a{display:flex;justify-content:center;align-items:center;gap:7px;font-size:15px;min-height:58px;border-bottom:3px solid transparent}
  .menu a[aria-current=page]{border-bottom-color:var(--acc)}.menu svg{width:22px;height:22px}
  .wrap{max-width:1040px}.tools{top:62px!important}#list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .recent{grid-template-columns:repeat(4,minmax(0,1fr))}.wform{grid-template-columns:1fr 1.4fr auto;align-items:end}.wish{grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -108,12 +108,13 @@ form:not(.idmode) .idonly{display:none!important}
     <a class="card pri" href="#add"><b>Add a find</b><span>Save something new, with photos</span></a>
     <a class="card" href="#identify"><b>What is this?</b><span>Take a photo and get Claude’s best guesses</span></a>
   </div>
+  <a class="card hidden" id="tumCard" href="#tidy" style="margin-top:12px"><b id="tumCount"></b><span>Open the tumbler tracker</span></a>
   <a class="card hidden" id="laterCard" href="#tidy" style="margin-top:12px"><b id="laterCount"></b><span>Answer a few questions when you have time</span></a>
   <button type="button" class="card" id="showBtn" style="margin-top:12px"><b>Show off my collection</b><span>A full-screen photo gallery, with a slideshow</span></button>
   <div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div>
   <div class="recent" id="recent"></div>
   <p class="msg hidden" id="homeMsg"></p>
-  <div class="cards" style="margin-top:22px"><a class="card" href="#tidy"><b>Tidy Up</b><span id="tidySub">Undo a change, merge duplicates, fill in what’s missing</span></a></div>
+  <div class="cards" style="margin-top:22px"><a class="card" href="#tidy"><b>Utilities</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a></div>
   <p style="margin:22px 0 0"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
 </div>
 </section>
@@ -174,16 +175,16 @@ form:not(.idmode) .idonly{display:none!important}
 </div></section>
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
-  <p style="margin:0 0 6px"><a href="#collection" style="color:inherit;display:inline-block;min-height:32px">‹ My Collection</a></p>
-  <h2>Tidy Up</h2><p class="lead">Back up your collection, undo a change, merge duplicates, and fill in what’s missing.</p>
+  <h2>Utilities</h2><p class="lead">Handy tools for your collection. Tap one to open it.</p>
+  <div class="tbox" id="tumBox"><h3>Tumbler tracker</h3><div id="tumBody"></div></div>
   <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
   <div class="tbox" id="backupBox"><h3>Backup</h3><p class="msg" id="bkInfo"></p>
     <button type="button" class="pri" id="bkBtn" style="width:100%;margin-top:12px">Back up my collection</button><p class="msg" id="bkMsg" role="status"></p>
     <div class="acts" style="margin-top:6px"><label class="addph" id="rsLabel" style="flex:1 1 150px;padding:0 10px;text-align:center">Restore from a backup<input type="file" id="rsFile" accept=".zip,application/zip"></label><button type="button" id="csvBtn" style="flex:1 1 150px">Spreadsheet only</button></div>
     <div id="rsBox"></div></div>
-  <div class="tbox"><h3>Undo</h3><p class="msg" id="undoInfo"></p><ol id="undoList"></ol><div class="acts" id="undoActs"></div><p class="msg" id="undoMsg" role="status"></p></div>
-  <div class="tbox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
-  <div class="tbox"><h3>Missing info</h3><div id="gapBox"></div></div>
+  <div class="tbox" id="undoBox"><h3>Undo</h3><p class="msg" id="undoInfo"></p><ol id="undoList"></ol><div class="acts" id="undoActs"></div><p class="msg" id="undoMsg" role="status"></p></div>
+  <div class="tbox" id="dupBox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
+  <div class="tbox" id="gapTbox"><h3>Missing info</h3><div id="gapBox"></div></div>
 </div></section>
 
 <section data-page="collection" class="hidden">
@@ -257,13 +258,26 @@ form:not(.idmode) .idonly{display:none!important}
 .sbox .z{position:absolute;display:none;place-items:center;right:-34px;bottom:-34px;width:40px;height:40px;border-radius:999px;border:2px solid #fff;font-size:20px;line-height:1;font-weight:700;background:var(--acc);color:var(--acc-ink);touch-action:none;cursor:nwse-resize}
 .sbox.on .z{display:grid}.sbox.on::before{content:"";position:absolute;inset:-14px}@media(max-width:600px){.sbox{border-width:2px}.sbox>b{min-width:18px;padding:0 4px;font-size:12px}}
 .folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
-.cnt{display:grid;justify-items:center;gap:2px}
+.cnt{display:grid;grid-template-columns:40px 40px;gap:4px;align-items:center;justify-items:center}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
-.cnt div{display:flex;gap:4px}
 .cnt button{width:40px;min-height:40px;padding:0;font-size:20px;border-radius:10px}
-.ibtns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ibtns button{background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px}
-.ibtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cnt .dots{background:none;border-color:transparent;display:grid;place-items:center}.dots svg{width:24px;height:24px;fill:currentColor}
+.pop{position:fixed;z-index:25;min-width:220px;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 10px 34px rgba(10,6,16,.32)}
+.pop button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:11px;background:none;text-align:left;font-size:17px;font-weight:500}
+.pop button:hover,.pop button:focus-visible{background:var(--card)}.pop button.danger{color:light-dark(#b3261e,#ff8a80)}
+.pop svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbox .uh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left;min-height:44px;color:inherit}
+.uh b{font-size:20px;font-weight:800;line-height:1.2}.uh span{grid-column:1;font-size:15px;font-weight:400;color:var(--mute);overflow-wrap:anywhere}.uh.hot span{color:var(--ink);font-weight:700}.uh i{grid-column:2;grid-row:1/3;width:12px;height:12px;border-right:3px solid;border-bottom:3px solid;transform:rotate(45deg);margin:0 6px 6px 0;color:var(--mute)}.uh[aria-expanded=true] i{transform:rotate(-135deg);margin:6px 6px 0 0}
+.ubody{margin-top:12px}
+.tum{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:12px;margin-top:10px}.tum.due{border:2px solid var(--acc)}
+.tum .top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left;min-height:0;color:inherit}.tum .thumb{width:64px;height:64px}.tum .top b{display:block;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.tum .top span:not(.thumb){display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:2px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px;font-size:12px;line-height:1.2;color:var(--mute)}.track div::before{content:"";display:block;height:8px;border-radius:4px;background:var(--line);margin-bottom:4px}.track .did::before{background:var(--acc);opacity:.5}.track .now::before{background:var(--acc)}.track .now{color:var(--ink);font-weight:700}
+.tum .when{margin:10px 0 0;font-size:15px}.tum .acts{display:flex;flex-wrap:wrap;gap:8px}.tum .acts button{white-space:nowrap;flex:1 0 auto;padding:0 10px;font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ba figure{margin:0}.ba img,.ba .none2{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--rock);color:var(--mute);font-size:14px;text-align:center;padding:0}.ba .none2{padding:8px;border:2px dashed var(--line);background:none}.ba figcaption{font-size:14px;font-weight:700;margin-bottom:4px}
+.ba{max-width:460px}
+#tumSheet .gapq input[type=number],#tumSheet select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px;color:inherit}
+.warnbox{border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:12px;font-size:15px}.warnbox b{display:block}
+.have{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:3px}.have button{flex:none;width:76px;height:76px;min-height:0;padding:0;border-radius:12px;overflow:hidden;border:0}.have img{width:100%;height:100%;object-fit:cover;display:block}.have button[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:-1px}
 .sheet.ask{text-align:center;align-self:center;max-width:420px;border-radius:22px;margin:16px;padding:22px 18px}
 .ask img,.ask i{width:110px;height:110px;border-radius:16px;object-fit:cover;background:var(--rock);display:grid;place-items:center;margin:0 auto 12px;font-style:normal;font-size:38px}
 .ask h2{font-size:22px;line-height:1.2;overflow-wrap:anywhere}.ask p{margin:0}
@@ -271,7 +285,7 @@ form:not(.idmode) .idonly{display:none!important}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 </style>
 <main class="wrap">
-  <div class="bar"><span id="shown" role="status">Loading your collection…</span><button type="button" class="hidden" id="clearBtn">Clear</button><button type="button" id="tidyBtn" style="margin-left:auto">Tidy Up</button><button type="button" id="toBackup" class="hidden">Back up</button></div>
+  <div class="bar"><span id="shown" role="status">Loading your collection…</span><button type="button" class="hidden" id="clearBtn">Clear</button><button type="button" id="toBackup" class="hidden" style="margin-left:auto">Back up</button></div>
   <button type="button" class="dupBtn hidden" id="dupBtn"></button>
   <div id="list"></div>
   <div class="empty hidden" id="empty"></div>
@@ -417,6 +431,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="msg" id="saveMsg"></div>
   </form>
 </div>
+<div class="ov hidden" id="tumOv" role="dialog" aria-modal="true" aria-labelledby="tumTitle"><div class="sheet" id="tumSheet"></div></div>
 <div class="ov hidden" id="askOv" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
   <div class="sheet ask"><div id="askPic"></div><h2 id="askTitle"></h2><p id="askText"></p><p class="msg" id="askMsg" role="status"></p>
     <div class="acts"><button type="button" id="askNo">Keep it</button><button type="button" class="del" id="askYes">Yes, delete</button></div></div>
@@ -470,8 +485,9 @@ let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='tidy'?'collection':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
+  if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
 }
 function go(p){if(location.hash!=='#'+p){try{location.hash=p}catch{}}showPage(p)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#'+page)scrollTo(0,0);else go(a.getAttribute('href').slice(1))});
@@ -544,6 +560,7 @@ async function undoLast(){
 }
 const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':new Date(t).toLocaleDateString()};
 function drawUndo(){
+  drawUtil();
   const l=$('undoList'),a=$('undoActs');l.innerHTML='';a.innerHTML='';
   $('undoInfo').textContent=undos.length?'Your last changes, newest first. Undo takes them back one at a time.':'Nothing to undo yet. Your last 4 changes will show up here.';
   undos.forEach(u=>{const li=el('li',null,u.label+' ');li.append(el('span',null,ago(u.at)));l.append(li)});
@@ -646,7 +663,7 @@ function render(){
   $('shown').textContent=narrowed?`${rs.length} of ${rocks.length} shown`:`${rs.length} ${rs.length===1?'entry':'entries'}, ${pcs} piece${pcs===1?'':'s'}`;
   $('clearBtn').classList.toggle('hidden',!narrowed);
   $('empty').innerHTML=rocks.length?(query?`Nothing matches “${esc($('q').value.trim())}” here.`:'Nothing fits those filters.')+' Tap <b>Clear</b> to see everything.':'Nothing here yet. Tap <b>Add a Find</b> in the menu.';
-  drawRecent();drawWaiting();
+  drawRecent();drawWaiting();drawTumbler();drawUtil();
   if(db)drawDupBtn();
   $('empty').classList.toggle('hidden',rs.length>0);
   $('list').innerHTML=rs.map(r=>{
@@ -657,8 +674,7 @@ function render(){
       <button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button>
       <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
         <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span>${r.later?'<span class="pill later">Finish later</span>':''}</div></div>
-      <div class="cnt"><b>${esc(r.count||0)}</b><div><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div></div>
-      <div class="ibtns"><button type="button" data-edit aria-label="Edit ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>Edit</button><button type="button" class="danger" data-del aria-label="Delete ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete</button></div>
+      <div class="cnt"><b>${esc(r.count||0)}</b><button type="button" class="dots" data-menu aria-haspopup="menu" aria-label="More for ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div>
     </div>`}).join('');
 }
 $('list').addEventListener('click',async e=>{
@@ -670,10 +686,179 @@ $('list').addEventListener('click',async e=>{
       const work=()=>db.doc('rocks/'+r.id).update({count:n,updated:Date.now()});
       if(same)await work();else await change(`Changed the count of ${r.name}`,[{p:'rocks/'+r.id,k:'upd',was:{count:was},none:[]}],work,{tag:'count:'+r.id})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
     return}
-  if(e.target.closest('[data-edit]')){openSheet(r,true);openSec('details');return}
-  if(e.target.closest('[data-del]')){askDelete(r,e.target.closest('[data-del]'));return}
+  const mb=e.target.closest('[data-menu]');if(mb){openMenu(r,mb);return}
   if(e.target.closest('[data-open]'))openSheet(r);
 });
+
+// ---------- the ⋯ menu on each find ----------
+const ICON={edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',tumble:'<path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/><circle cx="10" cy="13" r="1.600"/><circle cx="14" cy="11" r="1.200"/>',del:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'};
+let pop=null;
+function closeMenu(back){if(!pop)return;const f=pop.from;pop.box.remove();pop=null;f.setAttribute('aria-expanded','false');if(back&&f.isConnected)f.focus()}
+function openMenu(r,from){
+  const again=pop?.from===from;closeMenu();if(again)return;
+  const box=el('div','pop');box.setAttribute('role','menu');box.setAttribute('aria-label',r.name||'This find');
+  const now=()=>rocks.find(x=>x.id===r.id)||r;
+  const add=(k,t,f,c)=>{const b=el('button',c);b.type='button';b.setAttribute('role','menuitem');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;b.append(t);b.addEventListener('click',()=>{closeMenu();f()});box.append(b)};
+  add('edit','Edit',()=>{openSheet(now(),true);openSec('details')});
+  if(r.tumble?.on)add('tumble','See it in the tumbler',()=>showTumbler(r.id));else add('tumble','Add to tumbler',()=>startTumble(now()));
+  add('del','Delete',()=>askDelete(now(),from),'danger');
+  document.body.append(box);from.setAttribute('aria-expanded','true');pop={box,from};
+  const a=from.getBoundingClientRect(),nav=$('menu').getBoundingClientRect(),floor=nav.top>innerHeight/2?nav.top:innerHeight;
+  box.style.left=Math.max(12,Math.min(innerWidth-box.offsetWidth-12,a.right-box.offsetWidth))+'px';
+  box.style.top=(a.bottom+6+box.offsetHeight<floor-6?a.bottom+6:Math.max(8,a.top-6-box.offsetHeight))+'px';
+  box.firstChild.focus({preventScroll:true});
+  box.addEventListener('keydown',e=>{const bs=[...box.children],i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}else if(e.key==='Escape'){e.stopPropagation();closeMenu(true)}else if(e.key==='Tab')closeMenu()});
+}
+document.addEventListener('pointerdown',e=>{if(pop&&!pop.box.contains(e.target)&&!pop.from.contains(e.target))closeMenu()},true);
+addEventListener('scroll',()=>closeMenu(),{passive:true});addEventListener('resize',()=>closeMenu());
+
+// ---------- utilities: each tool folds up, with a line saying how it stands ----------
+const utilLine={};
+for(const b of document.querySelectorAll('[data-page=tidy] .tbox')){
+  const t=b.querySelector('h3'),body=el('div','ubody hidden'),u=el('button','uh'),s=el('span');u.type='button';u.setAttribute('aria-expanded','false');body.id=b.id+'Body';u.setAttribute('aria-controls',body.id);u.append(el('b',null,t.textContent),el('i'),s);
+  while(t.nextSibling)body.append(t.nextSibling);t.replaceWith(u);b.append(body);utilLine[b.id]=s;u.addEventListener('click',()=>openUtil(b.id,u.getAttribute('aria-expanded')!=='true'));
+}
+function openUtil(id,on=true){const b=$(id);b.querySelector('.uh').setAttribute('aria-expanded',on);b.querySelector('.ubody').classList.toggle('hidden',!on)}
+function say2(id,t,hot){const s=utilLine[id];if(s){s.textContent=t;s.parentNode.classList.toggle('hot',!!hot)}}
+function drawUtil(){
+  const n=rocks.filter(r=>r.later).length,g=rocks.filter(r=>gapsOf(r).length).length,d=dupGroups().length,days=lastBackup?Math.floor((Date.now()-lastBackup)/864e5):-1;
+  say2('laterTbox',`${n} waiting for your answers`);say2('gapTbox',g?`${g} find${g===1?' is':'s are'} missing something`:'Nothing is missing');say2('dupBox',d?`${d} possible duplicate${d===1?'':'s'}`:'None right now',d);
+  say2('undoBox',undos.length?'Last change: '+undos[0].label:'Nothing to undo yet');say2('backupBox',days<0?'You haven’t made one yet':days<1?'Last backup: today':days===1?'Last backup: yesterday':`Last backup: ${days} days ago`,days<0||days>30);
+}
+$('laterCard').addEventListener('click',()=>openUtil('laterTbox'));$('tumCard').addEventListener('click',()=>openUtil('tumBox'));
+
+// ---------- tumbler: what is in it, which step, and before and after ----------
+// tumble = {on,start,n,steps:[{s,at,days}],before:[photo],after:[photo]} while it is in; finished runs move to tumbled[]
+const TSTEPS=[['Coarse grind','60/90 grit','Rounds off sharp edges. Repeat it until the shape looks right.'],['Medium grind','120/220 grit','Smooths out the coarse scratches.'],['Pre-polish','500 grit','Gets the surface ready to shine.'],['Polish','polish powder','Brings out the shine.']];
+const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const daysFrom=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const stepOf=t=>t.steps[t.steps.length-1],dueOf=t=>addDays(stepOf(t).at,stepOf(t).days),isDue=t=>dueOf(t)<=today();
+const inTum=()=>rocks.filter(r=>r.tumble?.on&&r.tumble.steps?.length).sort((a,b)=>dueOf(a.tumble)<dueOf(b.tumble)?-1:dueOf(a.tumble)>dueOf(b.tumble)?1:norm(a.name).localeCompare(norm(b.name)));
+const plusStep=(t,s,days)=>({...plain(t),steps:[...plain(t.steps),{s,at:today(),days}]});
+const daysOk=x=>Math.min(90,Math.max(1,parseInt(x)||7));
+function keepTumble(upd,t,from){ // when entries are joined, no before and after gets lost
+  const past=[...(t.tumbled||[]),...from.flatMap(r=>r.tumbled||[])],on=t.tumble?.on?null:from.find(r=>r.tumble?.on)?.tumble;
+  if(on){upd.tumble=plain(on);upd.stage='In tumbler'}if(past.length>(t.tumbled||[]).length)upd.tumbled=plain(past);
+}
+const picOf=(r,ids)=>(ids||[]).find(x=>(r.photos||[]).includes(x));
+function baPair(r,t,addAfter){
+  const d=el('div','ba');for(const[k,lab]of[['before','Before'],['after','After']]){const f=el('figure'),id=picOf(r,t[k]);f.append(el('figcaption',null,lab));
+    if(id){const i=el('img');i.src='/_blob/'+id;i.alt=`${r.name}, ${lab.toLowerCase()} tumbling`;i.loading='lazy';f.append(i)}else if(k==='after'&&addAfter){const b=el('button','none2','Add an after photo');b.type='button';b.addEventListener('click',addAfter);f.append(b)}else f.append(el('div','none2',k==='after'&&t.on?'Still tumbling':'No photo'));d.append(f)}
+  return d;
+}
+function whenLine(t){const s=stepOf(t),day=daysFrom(s.at,today())+1,left=daysFrom(today(),dueOf(t));return left>0?`Day ${Math.max(1,day)} of ${s.days}. Check it ${niceDate(dueOf(t)).replace(/,.*/,'')}.`:left===0?'Ready to check today.':`Ready to check. It was due ${-left} day${left===-1?'':'s'} ago.`}
+function trackBar(t){const s=stepOf(t).s,d=el('div','track');TSTEPS.forEach((x,i)=>d.append(el('div',i===s?'now':i<s?'did':'',x[0])));return d}
+function showTumbler(id){closeSheet2();go('tidy');openUtil('tumBox');drawTumbler();const c=id&&document.querySelector(`.tum[data-id="${CSS.escape(id)}"]`);(c||$('tumBox')).scrollIntoView({block:'center'})}
+const closeSheet2=()=>{if(edit)closeSheet()};
+function drawTumbler(){
+  const box=$('tumBody'),a=inTum(),due=a.filter(r=>isDue(r.tumble)),loose=rocks.filter(r=>r.stage==='In tumbler'&&!r.tumble?.on);box.innerHTML='';
+  const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b};
+  say2('tumBox',a.length?`${a.length} in the tumbler${due.length?`, ${due.length} ready to check`:''}`:'Nothing in the tumbler',due.length);
+  $('tumCard').classList.toggle('hidden',!a.length);$('tumCount').textContent=due.length?`${due.length} tumbling rock${due.length===1?' is':'s are'} ready to check`:`${a.length} rock${a.length===1?'':'s'} in the tumbler`;
+  box.append(btn('Add a rock to the tumbler','pri',pickTumble));box.lastChild.style.width='100%';
+  if(!a.length)box.append(el('p','msg','When you add one, you take a before photo. The app then tracks each step, and asks for an after photo when it comes out.'));
+  // a barrel moves on together
+  const by={};a.forEach(r=>(by[stepOf(r.tumble).s]=by[stepOf(r.tumble).s]||[]).push(r));
+  for(const[s,l]of Object.entries(by))if(l.length>1&&+s<3){const b=btn(`Move all ${l.length} in ${TSTEPS[s][0].toLowerCase()} to ${TSTEPS[+s+1][0].toLowerCase()}`,'',()=>nextTumble(l));b.style.cssText='width:100%;margin-top:10px';box.append(b)}
+  a.forEach(r=>{
+    const t=r.tumble,s=stepOf(t).s,c=el('div','tum'+(isDue(t)?' due':''));c.dataset.id=r.id;const top=btn('','top',()=>openSheet(rocks.find(x=>x.id===r.id)||r)),ph=picOf(r,t.before)||(r.photos||[])[0];
+    if(ph){const i=el('img','thumb');i.src='/_blob/'+ph;i.alt='';top.append(i)}else top.append(el('span','thumb','🪨'));
+    const x=el('div');x.append(el('b',null,r.name),el('span',null,`${t.n} piece${t.n===1?'':'s'}${t.n<r.count?` of ${r.count}`:''}, in since ${niceDate(t.start).replace(/,.*/,'')}`));top.append(x);
+    const reps=t.steps.filter((z,i)=>i&&z.s===t.steps[i-1].s&&z.s===s).length;
+    c.append(top,trackBar(t),el('p','when',`${TSTEPS[s][0]}, ${TSTEPS[s][1]}${reps?`, round ${reps+1}`:''}. ${whenLine(t)}`));
+    const row=el('div','acts');row.append(btn('More time','',()=>moreTumble(r)),btn('Take it out','',()=>finishTumble(r)));row.append(s<3?btn('Next step','pri',()=>nextTumble([r])):btn('Finished!','pri',()=>finishTumble(r)));if(s===3)row.children[1].remove();c.append(row);box.append(c)});
+  loose.forEach(r=>{const c=el('div','tum');c.append(el('b',null,r.name),el('p','when','Marked “In tumbler”, but not being tracked yet.'));const row=el('div','acts');row.append(btn('Start tracking','',()=>startTumble(r)));c.append(row);box.append(c)});
+  const past=rocks.flatMap(r=>(r.tumbled||[]).map((t,i)=>({r,t,i}))).sort((x,y)=>(x.t.end<y.t.end?1:-1));
+  if(past.length){const h=el('h3',null,'Before and after');h.style.marginTop='20px';box.append(h);
+    past.slice(0,30).forEach(({r,t,i})=>{const c=el('div','tum'),b=btn('','top',()=>openSheet(rocks.find(x=>x.id===r.id)||r));b.style.gridTemplateColumns='minmax(0,1fr)';const x=el('div'),n=daysFrom(t.start,t.end);x.append(el('b',null,r.name),el('span',null,`Finished ${niceDate(t.end)}, ${n} day${n===1?'':'s'} in all`));b.append(x);c.append(b,baPair(r,t,()=>afterTumble(r,i)));box.append(c)})}
+}
+function tumbleView(r){ // on a find's own page
+  const d=el('div'),t=r.tumble?.on?r.tumble:null,past=[...(r.tumbled||[])].reverse(),btn=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
+  if(t){d.append(el('h3',null,'In the tumbler'),el('p','nt',`${TSTEPS[stepOf(t).s][0]}. ${whenLine(t)}`),trackBar(t));if(picOf(r,t.before))d.append(baPair(r,t));const b=btn('Open the tumbler tracker','',()=>showTumbler(r.id));b.style.marginTop='10px';d.append(b)}
+  past.forEach((x,i)=>{const w=el('div');w.style.marginTop=t||i?'16px':'0';w.append(el('h3',null,'Tumbled'),el('p','nt',`Finished ${niceDate(x.end)}`),baPair(r,x,()=>{const n=past.length-1-i;closeSheet();afterTumble(r,n)}));d.append(w)});
+  if(!t){const b=btn(past.length?'Tumble it again':'Add to tumbler','',()=>{closeSheet();startTumble(rocks.find(x=>x.id===r.id)||r)});if(past.length)b.style.marginTop='12px';d.append(b)}
+  return d;
+}
+// the pop-up used for every tumbler question
+let tum=null;
+function tumSheet(title,r){
+  closeTum();const s=$('tumSheet');s.innerHTML='';tum={pics:[],use:new Set()};const h=el('h2',null,title);h.id='tumTitle';s.append(h);
+  if(r){const c=el('div','same'),ph=(r.photos||[])[0];if(ph){const i=el('img','thumb');i.src='/_blob/'+ph;i.alt='';c.append(i)}else c.append(el('span','thumb','🪨'));const x=el('div');x.append(el('b',null,r.name),el('span',null,[r.stage||'Raw','× '+(r.count||1)].join(' · ')));c.append(x);c.style.marginTop='0';s.append(c)}
+  $('tumOv').classList.remove('hidden');document.body.style.overflow='hidden';s.scrollTop=0;return s;
+}
+function closeTum(){tum?.pics.forEach(p=>URL.revokeObjectURL(p.url));tum=null;$('tumOv').classList.add('hidden');document.body.style.overflow=''}
+$('tumOv').addEventListener('click',e=>{if(e.target===$('tumOv')&&!tum?.busy&&!tum?.pics.length)closeTum()});
+$('tumOv').addEventListener('keydown',e=>{if(e.key==='Escape'&&!tum?.busy)closeTum()});
+function tumQ(s,t){const d=el('div','gapq');d.append(el('b',null,t));s.append(d);return d}
+function tumDays(s){const d=tumQ(s,'Check on it in how many days?'),i=el('input');i.type='number';i.min=1;i.max=90;i.inputMode='numeric';i.value=7;i.setAttribute('aria-label','Days until you check');d.append(i,el('p','msg','A barrel (rotary) tumbler usually takes about a week for each step. A vibrating one is faster.'));return i}
+function tumPhotos(s,title,r,have){
+  const d=tumQ(s,title),me=tum;if(assets){const w=el('div','snap'),pics=el('div','pics'),m=el('p','msg');m.setAttribute('role','status');
+    for(const[lab,cam]of[['📷 Take a photo',1],['🖼 Choose photos',0]]){const l=el('label',null,lab),f=el('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
+      f.addEventListener('change',async()=>{const files=[...f.files];f.value='';me.reading=(me.reading||0)+1;for(const x of files)try{const blob=await shrink(x,1600,.85);if(tum!==me)return;const url=URL.createObjectURL(blob);me.pics.push({blob,url});const i=el('img');i.src=url;i.alt='New photo '+me.pics.length;pics.append(i);m.textContent=''}catch{m.textContent='One photo could not be read. Try another.'}me.reading--});l.append(f);w.append(l)}
+    d.append(w,pics,m)}
+  if(have&&(r.photos||[]).length){d.append(el('p','msg','Or tap one you already have:'));const row=el('div','have');r.photos.forEach((id,n)=>{const b=el('button'),i=el('img');b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Use photo '+(n+1));i.src='/_blob/'+id;i.alt='';b.append(i);b.addEventListener('click',()=>{const on=!me.use.has(id);me.use[on?'add':'delete'](id);b.setAttribute('aria-pressed',on)});row.append(b)});d.append(row)}
+}
+const upPics=async()=>{for(const p of tum.pics)if(!p.id)p.id=(await assets.upload(p.blob)).id;return tum.pics.map(p=>p.id)};
+function tumActs(s,yes,work,no='Cancel'){
+  const m=el('p','msg');m.setAttribute('role','status');const a=el('div','acts'),n=el('button',null,no),y=el('button','pri',yes);n.type=y.type='button';n.addEventListener('click',closeTum);
+  y.addEventListener('click',async()=>{const me=tum;if(me.busy)return;if(me.reading){m.textContent='Still getting your photo ready. Try again in a second.';return}if(!db){m.textContent='Still connecting. Try again in a moment.';return}
+    me.busy=true;n.disabled=y.disabled=true;m.textContent='Saving…';
+    try{if(await work(x=>{m.textContent=x;m.scrollIntoView({block:'nearest'})})!==false&&tum===me)closeTum()}catch{m.textContent='Could not save. Check your connection and try again.'}
+    me.busy=false;n.disabled=y.disabled=false});
+  a.append(n,y);s.append(m,a);return y;
+}
+const cur=id=>{const r=rocks.find(x=>x.id===id);if(!r)throw new Error('gone');return r};
+async function saveTum(label,list){ // [[id,fields]], one step to undo
+  const up=list.map(([id,f])=>[id,{...f,updated:Date.now()}]);
+  await change(label,up.map(([id,f])=>wasUpd('rocks/'+id,Object.keys(f))),async()=>{for(const[id,f]of up)await db.doc('rocks/'+id).update(f)},{keep:up.length>1});
+  for(const[id,f]of up){const r=rocks.find(x=>x.id===id);if(r)Object.assign(r,f)}render();
+}
+function pickTumble(){
+  const s=tumSheet('Which rock is going in?'),i=el('input');i.type='search';i.placeholder='Search your rocks';i.setAttribute('aria-label','Search your rocks');const w=el('div','gapq');w.style.marginTop='0';w.append(i);const list=el('div');list.id='pickBody';
+  const draw=()=>{list.innerHTML='';const v=norm(i.value),l=rocks.filter(r=>!r.tumble?.on&&(!v||norm(r.name).includes(v))).sort((a,b)=>(v?norm(b.name).startsWith(v)-norm(a.name).startsWith(v):0)||norm(a.name).localeCompare(norm(b.name)));l.forEach(r=>{const o=sameCard(r,'button');o.type='button';o.addEventListener('click',()=>startTumble(r));list.append(o)});if(!l.length)list.append(el('p','msg','No rocks match that.'))};
+  i.addEventListener('input',draw);draw();const c=el('button',null,'Cancel');c.type='button';c.style.cssText='width:100%;margin-top:14px';c.addEventListener('click',closeTum);s.append(w,list,c);
+}
+const hardOf=r=>{const n=parseFloat(r.guide?.hardness);return n>0?n:0};
+function startTumble(r){
+  const s=tumSheet('Add to tumbler',r),g=r.guide||{},warn=(t,x)=>{const d=el('div','warnbox');d.append(el('b',null,t));if(x)d.append(x);s.append(d)};
+  if(/never|don|wait|^no\b/i.test(g.tumbleVerdict||''))warn('Its care guide says not to tumble this one.',g.tumbleNote||'Tumbling could damage it.');
+  else if(/only|care/i.test(g.tumbleVerdict||''))warn('Its care guide says to be careful with this one.',g.tumbleNote||'');
+  else if(!g.tumbleVerdict&&r.type==='Fossil')warn('Most fossils should not be tumbled.','It can wear away the detail that makes them special.');
+  const h=hardOf(r),odd=h?inTum().filter(x=>x.id!==r.id&&hardOf(x)&&Math.abs(hardOf(x)-h)>1):[];if(odd.length)warn('Best not in the same barrel as:',`${odd.map(x=>x.name).join(', ')}. The harder stone can grind down the softer one.`);
+  tumPhotos(s,'Take a before photo',r,true);
+  let n=null;if((+r.count||1)>1){const d=tumQ(s,`How many of your ${r.count} are going in?`);n=el('input');n.type='number';n.min=1;n.max=r.count;n.inputMode='numeric';n.value=r.count;n.setAttribute('aria-label','How many pieces');d.append(n)}
+  const d=tumQ(s,'Which step are you starting with?'),st=el('select');st.setAttribute('aria-label','Starting step');TSTEPS.forEach((x,i)=>{const o=el('option',null,`${i+1}. ${x[0]} (${x[1]})`);o.value=i;st.append(o)});d.append(st);const days=tumDays(s);let sure=false;
+  const y=tumActs(s,'Put it in the tumbler',async say=>{
+    if(!tum.pics.length&&!tum.use.size&&!sure){sure=true;y.textContent='Put it in anyway';say('No before photo yet, and you can’t take one later. Add one above, or tap again to skip it.');return false}
+    const c=cur(r.id),used=[...tum.use],ids=await upPics();
+    const t={on:true,start:today(),n:n?Math.min(c.count,Math.max(1,parseInt(n.value)||1)):1,steps:[{s:+st.value,at:today(),days:daysOk(days.value)}],before:[...ids,...used],after:[]};
+    await saveTum(`Put ${c.name} in the tumbler`,[[c.id,{tumble:t,stage:'In tumbler',...(ids.length?{photos:[...(c.photos||[]),...ids]}:{})}]]);
+  });
+}
+function nextTumble(l){
+  const s0=stepOf(l[0].tumble).s,x=TSTEPS[s0+1],s=tumSheet(`On to ${x[0].toLowerCase()}`,l.length===1?l[0]:null);if(l.length>1)s.append(el('p',null,l.map(r=>r.name).join(', ')));
+  const w=el('div','warnbox');w.append(el('b',null,'Wash everything first'),'Rinse the rocks, barrel and lid until all the old grit is gone. Leftover grit scratches the next step. Don’t pour the sludge down a drain, because it can clog it.');s.append(el('p',null,`Next: ${x[1]}. ${x[2]}`),w);const days=tumDays(s);
+  tumActs(s,'Start this step',()=>saveTum(l.length===1?`Moved ${l[0].name} to ${x[0].toLowerCase()}`:`Moved ${l.length} rocks to ${x[0].toLowerCase()}`,l.map(r=>{const c=cur(r.id);return[c.id,{tumble:plusStep(c.tumble,s0+1,daysOk(days.value))}]})));
+}
+function moreTumble(r){
+  const i=stepOf(r.tumble).s,s=tumSheet('Give it more time',r);s.append(el('p',null,`It stays in ${TSTEPS[i][0].toLowerCase()}. ${i===0?'Add fresh grit if you’re running a whole new round.':''}`));const days=tumDays(s);
+  tumActs(s,'Keep tumbling',()=>{const c=cur(r.id);return saveTum(`Gave ${c.name} more time`,[[c.id,{tumble:plusStep(c.tumble,i,daysOk(days.value))}]])});
+}
+function finishTumble(r){
+  const s=tumSheet('How did it turn out?',r),done=stepOf(r.tumble).s===3;if(picOf(r,r.tumble.before)){const b=baPair(r,r.tumble);b.lastChild.remove();s.append(b)}
+  tumPhotos(s,'Take an after photo',r,false);
+  const d=tumQ(s,'What is it now?'),st=el('select');st.setAttribute('aria-label','Stage now');for(const x of['Polished','Sanded / shaped','Raw']){const o=el('option',null,x==='Raw'?'Raw (needs more work)':x);o.value=x;st.append(o)}st.value=done?'Polished':'Sanded / shaped';d.append(st);let sure=false;
+  const y=tumActs(s,'Save',async say=>{
+    if(!tum.pics.length&&!sure){sure=true;y.textContent='Save without a photo';say('No after photo yet. Add one above, or tap again to skip it. You can add one later.');return false}
+    const c=cur(r.id),ids=await upPics(),t=plain(c.tumble);delete t.on;t.end=today();t.after=ids;
+    await saveTum(`Took ${c.name} out of the tumbler`,[[c.id,{tumble:null,tumbled:[...(c.tumbled||[]),t],stage:st.value,...(ids.length?{photos:[...ids,...(c.photos||[])]}:{})}]]);
+  });
+}
+function afterTumble(r,i){
+  const s=tumSheet('Add an after photo',r);tumPhotos(s,'Take an after photo',r,true);
+  tumActs(s,'Save',async say=>{if(!tum.pics.length&&!tum.use.size){say('Add or tap a photo first.');return false}
+    const c=cur(r.id),used=[...tum.use],ids=await upPics(),l=plain(c.tumbled||[]);if(!l[i])throw new Error('gone');l[i].after=[...ids,...used];await saveTum(`Added an after photo to ${c.name}`,[[c.id,{tumbled:l,...(ids.length?{photos:[...ids,...(c.photos||[])]}:{})}]])});
+}
 
 // ---------- are you sure? ----------
 let asking=null;
@@ -745,6 +930,7 @@ function drawView(){
   g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
   const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));a.append(p);
   const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
+  a.append(tumbleView(r));
   if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));a.append(d)}
 }
 function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.back=true;$('form').scrollTop=0}
@@ -1093,7 +1279,7 @@ async function doSave(o,mergeInto){
     }else{
       const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
-      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
+      const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later','tumble','tumbled'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(testText(edit.tests).length)keep.testResults=edit.tests;
       const next={...o,...keep,id,photos,photoKinds,created:old?.created||Date.now(),updated:Date.now()};
       await change(old?`Edited ${old.name}`:`Added ${o.name}`,[...wi,old?wasUpd('rocks/'+id,[...new Set([...Object.keys(next),...Object.keys(old)])].filter(k=>JSON.stringify(old[k])!==JSON.stringify(next[k])||(norm(old.name)!==norm(o.name)&&(k==='guide'||k==='facts')))):wasAdd('rocks/'+id)],()=>db.doc('rocks/'+id).set(next));
       const renamed=old&&norm(old.name)!==norm(o.name);
@@ -1436,7 +1622,7 @@ function toast(t,ms,canUndo){
   if(!canUndo&&Date.now()<quietUntil&&/^(Looking|Filling|Care guide added|Fact card added|Finding)/.test(t))return; // don't cover the Undo button
   quietUntil=canUndo?Date.now()+7000:0;
   const e=$('toast');e.textContent=t;
-  if(canUndo){const b=el('button',null,'Undo');b.type='button';b.addEventListener('click',()=>{e.classList.add('hidden');quietUntil=0;const u=undos[0];if(u?.items.some(i=>i.k==='add'&&(find(i.p)?.photos||[]).length)){go('tidy');$('undoActs').querySelector('button')?.click()}else undoLast()});e.append(b)}
+  if(canUndo){const b=el('button',null,'Undo');b.type='button';b.addEventListener('click',()=>{e.classList.add('hidden');quietUntil=0;const u=undos[0];if(u?.items.some(i=>i.k==='add'&&(find(i.p)?.photos||[]).length)){go('tidy');openUtil('undoBox');$('undoActs').querySelector('button')?.click()}else undoLast()});e.append(b)}
   e.classList.remove('hidden');clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.classList.add('hidden'),ms)}
 function queueGuide(r,manual){
   if(!sample||!db)return;
@@ -1542,6 +1728,7 @@ async function combine(src,toId){
   const n=Math.max(1,+src.count||1),upd={count:(+t.count||0)+n,photos:[...new Set([...(t.photos||[]),...(src.photos||[])])],photoKinds:{...kindsOf(t),...kindsOf(src)},updated:Date.now()};
   for(const k of['color','where','date','stored'])if(!t[k]&&src[k])upd[k]=src[k];
   if(!t.ids&&src.ids)upd.ids=src.ids;
+  keepTumble(upd,t,[src]);
   const tests=testText(src.testResults),add=[src.notes&&(sameKind(src.name,t.name)||!src.name?src.notes:`From “${src.name}”: ${src.notes}`)];
   if(tests.length){if(testText(t.testResults).length)add.push('Tests on an added piece: '+tests.join('; '));else upd.testResults=src.testResults}
   const notes=[...new Set([t.notes,...add].filter(Boolean))].join('\n');if(notes!==(t.notes||''))upd.notes=notes;
@@ -1630,7 +1817,6 @@ function dupGroups(){
 }
 function drawDupBtn(){const n=dupGroups().length;for(const id of['dupBtn','dupBtn2']){const b=$(id);b.classList.toggle('hidden',!n);b.textContent=n?`⚠︎ ${n} possible duplicate${n>1?'s':''} found. Tap to review and merge.`:''}$('dupNone').classList.toggle('hidden',!!n);drawTidy()}
 $('dupBtn2').addEventListener('click',()=>$('dupBtn').click());
-$('tidyBtn').addEventListener('click',()=>go('tidy'));
 $('dupBtn').addEventListener('click',()=>{drawDupList();$('dupOv').classList.remove('hidden');document.body.style.overflow='hidden'});
 $('dupClose').addEventListener('click',()=>{$('dupOv').classList.add('hidden');document.body.style.overflow=''});
 $('dupOv').addEventListener('click',e=>{if(e.target===$('dupOv'))$('dupClose').click()});
@@ -1667,6 +1853,7 @@ async function mergeGroup(g,keepId){
   if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
   if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
   if(!keep.testResults){const x=others.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
+  keepTumble(upd,keep,others);
   const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
   await change(`Merged ${g.length} entries into ${keep.name}`,[wasUpd('rocks/'+keep.id,Object.keys(upd)),...others.map(r=>wasDel('rocks/'+r.id))],async()=>{
     await db.doc('rocks/'+keep.id).update(upd);
@@ -1681,7 +1868,7 @@ const gapsOf=r=>GAPS.map(g=>g[0]).filter(k=>!(r.unknown||[]).includes(k)&&(k==='
 let gapRun=null,skipped=new Set(); // gapRun={id,pics,f,unk} while she is filling one in
 function drawTidy(fresh){
   const todo=rocks.filter(r=>gapsOf(r).length);
-  $('tidySub').textContent=todo.length?`${todo.length} find${todo.length>1?'s are':' is'} missing a photo or details`:'Undo a change, merge duplicates, fill in what’s missing';
+  $('tidySub').textContent=todo.length?`${todo.length} find${todo.length>1?'s are':' is'} missing a photo or details`:'Tumbler tracker, undo, duplicates, backup and more';
   if(fresh)drawUndo();
   if(gapRun&&!fresh)return; // never redraw under her fingers
   if(gapRun&&fresh)return;
@@ -1822,7 +2009,7 @@ $('csvBtn').addEventListener('click',async()=>{
   const csv=collectionCsv();if(!downloads){showExport(csv);return}
   try{await downloads.save({filename:'rock-inventory.csv',data:csv})}catch(err){if(err?.code!=='declined')showExport(csv)}
 });
-$('toBackup').addEventListener('click',()=>{go('tidy');$('backupBox').scrollIntoView({block:'start'})});
+$('toBackup').addEventListener('click',()=>{go('tidy');openUtil('backupBox');$('backupBox').scrollIntoView({block:'start'})});
 
 // ---------- backup: one zip with every entry, every photo and a spreadsheet ----------
 let lastBackup=0,bkBusy=false;
@@ -1850,6 +2037,7 @@ async function readZip(blob){
 }
 async function getPhoto(id){for(let t=0;;t++)try{const r=await fetch('/_blob/'+id);if(!r.ok)throw new Error('photo');const b=await r.blob();return{data:new Uint8Array(await b.arrayBuffer()),type:/png|webp|gif/.exec(b.type)?.[0]||'jpeg'}}catch(e){if(t)throw e;await new Promise(z=>setTimeout(z,600))}}
 function drawBackup(){
+  drawUtil();
   const n=rocks.reduce((a,r)=>a+(r.photos||[]).length,0),days=lastBackup?Math.floor((Date.now()-lastBackup)/864e5):-1;
   $('bkInfo').textContent=`Saves one file with all ${rocks.length} entries and ${n} photos. ${days<0?'You haven’t made one yet.':days<1?'Last backup: today.':days===1?'Last backup: yesterday.':`Last backup: ${days} days ago.`}`;
 }
@@ -1862,7 +2050,7 @@ $('bkBtn').addEventListener('click',async()=>{
     for(const r of all){let k=0;for(const id of r.photos||[]){if(photoFiles[id])continue;k++;say(`Gathering photo ${++i} of ${total}…`);
       try{const f=await getPhoto(id),name=`photos/${String(r.name||'find').normalize('NFD').replace(/[^A-Za-z0-9 -]+/g,'').replace(/\s+/g,' ').trim().slice(0,60)||'find'} ${k} ${id.slice(0,6)}.${f.type==='jpeg'?'jpg':f.type}`;files.push({name,data:f.data});photoFiles[id]=name}catch{missing.push(r.name||'a find')}}}
     const made=Date.now(),json={what:'rock-collection-backup',version:1,made,rocks:all,wishlist:plain(wishes),home:home||'',photoFiles};
-    const readme=`My rock collection, saved ${new Date(made).toLocaleString()}\n\n${all.length} entries and ${files.length} photos.\n\nphotos: every picture, named after its rock.\nmy-collection.csv: opens in Excel, Numbers or Google Sheets.\nbackup.json: what the app reads to put everything back. Please don't change it.\n\nTo restore: open the rock app, go to Tidy Up, tap Restore from a backup, and pick this zip file.\n`;
+    const readme=`My rock collection, saved ${new Date(made).toLocaleString()}\n\n${all.length} entries and ${files.length} photos.\n\nphotos: every picture, named after its rock.\nmy-collection.csv: opens in Excel, Numbers or Google Sheets.\nbackup.json: what the app reads to put everything back. Please don't change it.\n\nTo restore: open the rock app, go to Utilities, open Backup, tap Restore from a backup, and pick this zip file.\n`;
     const zip=makeZip([{name:'READ ME.txt',data:enc.encode(readme)},{name:'backup.json',data:enc.encode(JSON.stringify(json))},{name:'my-collection.csv',data:enc.encode('\ufeff'+collectionCsv())},...files]);
     say('Ready. Choose where to save it.');
     await downloads.save({filename:`rock-collection-backup-${today()}.zip`,data:zip});

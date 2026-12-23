@@ -4,6 +4,12 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 23, 2026
 
+- **1:54 AM: Menu button on each rock, Utilities tab and tumbler tracker.**
+  - The big Edit and Delete buttons in My Collection are now one "..." menu with Edit, Add to tumbler and Delete.
+  - "Tidy Up" is now the Utilities tab. Tumbler tracker, Finish later, Backup, Undo, Duplicates and Missing info each fold up, with a line showing how they stand.
+  - Tumbler tracker: asks for a before photo, tracks coarse, medium, pre-polish and polish with a date to check, and asks for an after photo at the end. Rocks on the same step can move on together.
+  - It warns when a care guide says not to tumble, or when hardness doesn't match what is already in the barrel.
+  - Before and after pictures show in the tracker and on each rock's page.
 - **1:34 AM: Quick add: many rocks in one photo.**
   - Lay 6 to 8 rocks on white paper and take one picture. The app finds each rock, numbers it with a box, and cuts the picture into one photo per rock.
   - Boxes can be moved, resized, removed or added before cutting. "Have Claude find them" is there if the app gets it wrong.
