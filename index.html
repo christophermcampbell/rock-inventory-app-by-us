@@ -34,7 +34,7 @@ header p{margin:0;opacity:.8}
 </style>
 <nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a><a href="#tidy" data-v="tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.600-2.600l-2.700 2.700.4 2.300 2.300.4 2.700-2.700a4.500 4.500 0 0 1-6.300 5.200L8.300 20a2.300 2.300 0 0 1-3.300-3.300l8.200-8.200z" transform="translate(-1.500 .5)"/></svg><span>Utilities</span></a></div></nav>
 <style>
-.menu{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.menu{position:fixed;left:0;right:0;bottom:var(--lift,0px);z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .mwrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1040px;margin:0 auto}
 .menu a{display:grid;justify-items:center;align-content:start;gap:2px;min-height:60px;padding:6px 1px;font-size:12px;letter-spacing:-.01em;line-height:1.15;text-align:center;color:var(--mute);text-decoration:none;font-weight:500}
 .menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -384,7 +384,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .links a b{display:block}.links a span{font-size:13px;color:var(--mute)}
 .guide details{margin-top:10px}.guide summary{cursor:pointer;font-weight:700;min-height:32px}
 #gBtn{width:100%;margin-top:10px}
-.toast{display:flex;align-items:center;width:max-content;position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
+.toast{display:flex;align-items:center;width:max-content;position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom) + var(--lift,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:92vw}
 .dupBtn{width:100%;margin-bottom:10px;background:light-dark(#fff1e4,#3a2310);border-color:var(--acc);font-weight:700;text-align:left}
 .dgroup{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;background:var(--card)}
 .dopt{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-radius:12px;cursor:pointer}
@@ -626,6 +626,15 @@ function showPage(p){
 function go(p){if(location.hash!=='#'+p){try{location.hash=p}catch{}}showPage(p)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#'+page)scrollTo(0,0);else go(a.getAttribute('href').slice(1))});
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)));
+// Keep the phone menu on screen. iPhones can leave things pinned to the bottom out of place after the keyboard closes,
+// so watch how much of the page can really be seen and lift the menu by whatever is cut off.
+{const probe=el('div'),root=document.documentElement,typing=()=>{const a=document.activeElement;return!!a?.matches('textarea,input:not([type=checkbox],[type=radio],[type=file],[type=color])')&&a.getClientRects().length>0};let cut=0,t=[];
+  probe.setAttribute('aria-hidden','true');probe.style.cssText='position:fixed;inset:40% 0 0;visibility:hidden;pointer-events:none;z-index:-1';document.body.append(probe);
+  const lift=()=>{const v=window.visualViewport,h=innerHeight,gap=v&&Math.abs(v.scale-1)<.02?h-v.offsetTop-v.height:0;let n=innerWidth>=800||typing()?0:Math.round(Math.max(cut,gap));if(n<4||n>h*.6)n=0;root.style.setProperty('--lift',n+'px')};
+  if(window.IntersectionObserver)new IntersectionObserver(l=>{const e=l[l.length-1];cut=e.isIntersecting?Math.max(0,e.boundingClientRect.bottom-e.intersectionRect.bottom):0;lift()},{threshold:Array.from({length:201},(_,i)=>i/200)}).observe(probe);
+  const settle=()=>{t.forEach(clearTimeout);t=[60,350,900].map((ms,i)=>setTimeout(()=>{if(i===1&&!typing()&&innerWidth<800){const y=scrollY;scrollTo(0,y+1);scrollTo(0,y)}lift()},ms))}; // the tiny scroll makes the phone put pinned things back
+  addEventListener('focusin',lift);addEventListener('click',()=>setTimeout(lift,60));addEventListener('focusout',settle);addEventListener('resize',settle);window.visualViewport?.addEventListener('resize',settle);window.visualViewport?.addEventListener('scroll',lift);
+}
 showPage(location.hash.slice(1)||P.start);
 
 function drawWaiting(){

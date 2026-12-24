@@ -2,6 +2,13 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 24, 2026
+
+- **4:51 PM: Keep the phone menu on screen.**
+  - Fixes the bottom menu dropping out of sight on a phone, so it only showed after scrolling all the way down.
+  - The likely cause is an iPhone bug: after typing, like in the title box in Home settings, the phone can leave the bottom menu in the wrong place when the keyboard closes.
+  - The app now checks how much of the screen can really be seen and lifts the menu and the Undo message back into view.
+
 ## December 23, 2026
 
 - **6:09 PM: Read the size from calipers in the photo.**
