@@ -4,6 +4,12 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 24, 2026
 
+- **8:16 PM: Workshop and the Bit guide.**
+  - Utilities is now called Workshop. The tools and tumbler are at the top, and everything else is under Collection upkeep.
+  - New Bit guide: tap a picture of a bit to see what it is, what it is good for, how to use it, speed, wet or dry, what to keep it away from, and when it is worn out. The pictures are of the real bits.
+  - "What are you trying to do?" picks the bits for a job, in order, and says what is missing from the drawer.
+  - A color guide explains what pink, orange, green and sparkly mean, and a shape guide covers the diamond bits.
+  - My tools and the Bit guide link to each other and share the same safe on stone labels.
 - **8:01 PM: My tools: what you have and what is safe on stone.**
   - A new My tools page lists the bits, wheels and Dremels, with a picture, how many there are, and whether each one is safe on stone. It opens from Utilities, or from the Home page if you turn it on in Settings.
   - You can change counts, edit or remove a tool, and add your own.

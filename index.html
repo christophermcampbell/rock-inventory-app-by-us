@@ -32,7 +32,7 @@ header p{margin:0;opacity:.8}
 .stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
 .stat span{font-size:13px;opacity:.8}
 </style>
-<nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a><a href="#tidy" data-v="tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.600-2.600l-2.700 2.700.4 2.300 2.300.4 2.700-2.700a4.500 4.500 0 0 1-6.300 5.200L8.300 20a2.300 2.300 0 0 1-3.300-3.300l8.200-8.200z" transform="translate(-1.500 .5)"/></svg><span>Utilities</span></a></div></nav>
+<nav class="menu" id="menu" aria-label="Main menu"><div class="mwrap"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span>Home</span></a><a href="#collection" data-v="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>My Collection</span></a><a href="#add" data-v="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Add a Find</span></a><a href="#identify" data-v="identify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Identify</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5L12 16.600l-4.900 2.600.9-5.500-4-3.900 5.600-.8z"/></svg><span>Wishlist</span></a><a href="#tidy" data-v="tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.600-2.600l-2.700 2.700.4 2.300 2.300.4 2.700-2.700a4.500 4.500 0 0 1-6.300 5.200L8.300 20a2.300 2.300 0 0 1-3.300-3.300l8.200-8.200z" transform="translate(-1.500 .5)"/></svg><span>Workshop</span></a></div></nav>
 <style>
 .menu{position:fixed;left:0;right:0;bottom:var(--lift,0px);z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .mwrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1040px;margin:0 auto}
@@ -117,7 +117,7 @@ form:not(.idmode) .idonly{display:none!important}
     <div data-h="new"><div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div><div class="recent" id="recent"></div></div>
     <div data-h="rocks"></div><div data-h="gems"></div><div data-h="fossils"></div><div data-h="latew"></div><div data-h="tumw"></div><div data-h="wish"></div>
     <a class="card" data-h="tools" href="#tools"><b>My tools</b><span>What you have, how many, and what’s safe on stone</span></a>
-    <a class="card" data-h="utils" href="#tidy"><b>Utilities</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a>
+    <a class="card" data-h="utils" href="#tidy"><b>Workshop</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a>
     <p data-h="link"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
   </div>
 </div>
@@ -197,10 +197,11 @@ form:not(.idmode) .idonly{display:none!important}
 </div></section>
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
-  <h2>Utilities</h2><p class="lead">Handy tools for your collection. Tap one to open it.</p>
+  <h2>Workshop</h2><p class="lead">Your tools and tumbler, plus the jobs that keep your collection tidy.</p>
+  <a class="card" href="#bits" style="margin-bottom:14px"><b>Bit guide</b><span>Tap a picture to see what a bit is and how to use it</span></a>
   <a class="card" href="#tools" style="margin-bottom:14px"><b>My tools</b><span>Your bits, wheels and Dremels, how many you have, and which ones are safe on stone</span></a>
-  <a class="card" href="#setup" style="margin-bottom:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
   <div class="tbox" id="tumBox"><h3>Tumbler tracker</h3><div id="tumBody"></div></div>
+  <h3 style="font-size:19px;font-weight:800;margin:24px 0 10px">Collection upkeep</h3>
   <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
   <div class="tbox" id="backupBox"><h3>Backup</h3><p class="msg" id="bkInfo"></p>
     <button type="button" class="pri" id="bkBtn" style="width:100%;margin-top:12px">Back up my collection</button><p class="msg" id="bkMsg" role="status"></p>
@@ -209,7 +210,10 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="tbox" id="undoBox"><h3>Undo</h3><p class="msg" id="undoInfo"></p><ol id="undoList"></ol><div class="acts" id="undoActs"></div><p class="msg" id="undoMsg" role="status"></p></div>
   <div class="tbox" id="dupBox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
   <div class="tbox" id="gapTbox"><h3>Missing info</h3><div id="gapBox"></div></div>
+  <a class="card" href="#setup" style="margin-top:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
 </div></section>
+
+<section data-page="bits" class="hidden"><div class="wrap page" id="bgx"></div></section>
 
 <section data-page="tools" class="hidden"><div class="wrap page"><h2>My tools</h2><div id="tbx"></div></div></section>
 
@@ -516,6 +520,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <div class="big hidden" id="big" role="dialog" aria-modal="true" aria-label="Photo, full screen"></div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <script src="toolbox.js"></script>
+<script src="bitguide.js"></script>
 
 <script>
 {
@@ -551,14 +556,14 @@ const catName=k=>CATS.find(c=>c[0]===k)?.[1].replace(/ \(.*/,'')||'',mainCat=r=>
 const PICKS={
  mode:[['auto','Match my device'],['light','Light'],['dark','Dark']],font:[['app','App font'],['device','My device’s font'],['serif','Book style']],
  fs:[[.9,'Small'],[1,'Normal'],[1.15,'Large'],[1.3,'Extra large']],th:[[56,'Small'],[72,'Normal'],[96,'Large'],[120,'Extra large']],
- start:[['home','Home'],['collection','My Collection'],['add','Add a Find'],['identify','Identify'],['wishlist','Wishlist'],['tidy','Utilities']],
+ start:[['home','Home'],['collection','My Collection'],['add','Add a Find'],['identify','Identify'],['wishlist','Wishlist'],['tidy','Workshop']],
  sort:[['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['most','Most pieces']],filter:[['All','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],['Finish later','Finish later']],
  type:TYPES.map(x=>[x,x]),stage:STAGES.map(x=>[x,x]),model:[['complex','Stronger'],['default','Quicker']],
  showSort:[['photos','Most photos first'],['az','Name, A to Z'],['new','Newest first'],['old','Oldest first'],['type','In groups by type'],['cat','In groups by category'],['place','In groups by place'],['color','In groups by color'],['shuffle','Mix them up'],['mine','My own order']],
  showOnly:[['all','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],...CATS.map(c=>['c:'+c[0],c[1]])],
  tumChk:[['auto','Best for each rock'],...[1,2,3,5,7,10,14].map(x=>[x,x===1?'1 day':x+' days'])],slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
 // home page pieces: key, name in Settings, width, on to start with
-const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['tools','My tools','full',1],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
+const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['tools','My tools','full',1],['utils','Workshop','full',1],['link','Big-screen showcase link','full',1]];
 const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',showSort:'photos',showOnly:'all',showIds:[],slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
 function cleanPrefs(x){
   const o=x&&typeof x==='object'?x:{},p={};
@@ -618,13 +623,14 @@ function placeSel(i,keep){
 }
 
 // ---------- menu ----------
-const PAGES=['home','collection','add','identify','wishlist','tidy','setup','tools'];
+const PAGES=['home','collection','add','identify','wishlist','tidy','setup','tools','bits'];
 let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'||p==='tools'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'||p==='tools'||p==='bits'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
+  if(p==='bits')try{window.bitguide?.show()}catch{}
   if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
   if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
 }
@@ -2503,7 +2509,7 @@ $('bkBtn').addEventListener('click',async()=>{
     for(const r of all){let k=0;for(const id of r.photos||[]){if(photoFiles[id])continue;k++;say(`Gathering photo ${++i} of ${total}…`);
       try{const f=await getPhoto(id),name=`photos/${String(r.name||'find').normalize('NFD').replace(/[^A-Za-z0-9 -]+/g,'').replace(/\s+/g,' ').trim().slice(0,60)||'find'} ${k} ${id.slice(0,6)}.${f.type==='jpeg'?'jpg':f.type}`;files.push({name,data:f.data});photoFiles[id]=name}catch{missing.push(r.name||'a find')}}}
     const made=Date.now(),json={what:'rock-collection-backup',version:1,made,rocks:all,wishlist:plain(wishes),home:home||'',photoFiles};
-    const readme=`My rock collection, saved ${new Date(made).toLocaleString()}\n\n${all.length} entries and ${files.length} photos.\n\nphotos: every picture, named after its rock.\nmy-collection.csv: opens in Excel, Numbers or Google Sheets.\nbackup.json: what the app reads to put everything back. Please don't change it.\n\nTo restore: open the rock app, go to Utilities, open Backup, tap Restore from a backup, and pick this zip file.\n`;
+    const readme=`My rock collection, saved ${new Date(made).toLocaleString()}\n\n${all.length} entries and ${files.length} photos.\n\nphotos: every picture, named after its rock.\nmy-collection.csv: opens in Excel, Numbers or Google Sheets.\nbackup.json: what the app reads to put everything back. Please don't change it.\n\nTo restore: open the rock app, go to Workshop, open Backup, tap Restore from a backup, and pick this zip file.\n`;
     const zip=makeZip([{name:'READ ME.txt',data:enc.encode(readme)},{name:'backup.json',data:enc.encode(JSON.stringify(json))},{name:'my-collection.csv',data:enc.encode('\ufeff'+collectionCsv())},...files]);
     say('Ready. Choose where to save it.');
     await downloads.save({filename:`rock-collection-backup-${today()}.zip`,data:zip});
@@ -2777,6 +2783,7 @@ usePrefs();if(page==='setup')drawSettings();
 
 // ---------- my tools (toolbox.js) ----------
 try{window.toolbox?.init({box:$('tbx'),uid})}catch{}
+try{window.bitguide?.init($('bgx'))}catch{} // bitguide.js
 
 // ---------- boot ----------
 render();

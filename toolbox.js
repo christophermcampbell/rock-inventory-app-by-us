@@ -49,7 +49,7 @@ const css=`#tbx .tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;ma
 #tbx .tname{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;border-radius:8px}#tbx .tname b{display:block;font-size:17px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}#tbx .tname span{font-size:14px;color:var(--mute);font-weight:400}
 #tbx .verdict{margin:4px 0 0}#tbx .tcnt{display:grid;grid-template-columns:44px 44px;gap:4px;justify-items:center;align-items:center}#tbx .tcnt b{grid-column:1/-1;font-size:20px;line-height:1.1;font-weight:800;text-align:center}#tbx .tcnt b small{display:block;font-size:12px;font-weight:500;color:var(--mute)}#tbx .tcnt button{width:44px;padding:0;font-size:20px;border-radius:10px}
 #tbx .tmore{padding:2px 14px 14px;border-top:1px solid var(--line)}#tbx .tmore p{margin:8px 0 0;font-size:16px;overflow-wrap:anywhere}#tbx .tform{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0}#tbx .tool .tform{border:0;margin:0;border-top:1px solid var(--line);border-radius:0}
-#tbx .f input,#tbx .f select,#tbx .f textarea{background:var(--bg)}#tbx .f label{font-size:14px}#tbx .acts{margin-top:4px}#tbx .cred{font-size:13px;color:var(--mute);margin-top:24px}#tbx .cred a{color:inherit}`;
+#tbx .f input,#tbx .f select,#tbx .f textarea{background:var(--bg)}#tbx .f label{font-size:14px}#tbx .acts{margin-top:4px}#tbx .tmore>button{width:100%;margin-top:12px}#tbx .cred{font-size:13px;color:var(--mute);margin-top:24px}#tbx .cred a{color:inherit}`;
 let box=null,db=null,uid=()=>Date.now().toString(36),saved={},show='all',open='',editing=null,ask='',msg='';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(t,c,f,label)=>{const b=el('button',c,t);b.type='button';if(label)b.setAttribute('aria-label',label);b.addEventListener('click',f);return b};
@@ -93,7 +93,7 @@ function row(x){
   if(on){const m=el('div','tmore'),line=(h,v)=>{if(!v)return;const q=el('p');q.append(el('b',null,h+' '),v);m.append(q)};
     line('How to spot it:',x.spot);line('What it’s for:',x.what);line('Good to know:',x.tip);line('Your notes:',x.notes);
     const a=el('div','acts');if(ask===x.id){m.append(el('p',null,`Take ${x.name} off the list?`));a.append(btn('Keep it','',()=>{ask='';draw()}),btn('Yes, remove','danger',async()=>{ask='';open='';const w=save(x.id,{gone:true});draw();await w}))}
-    else a.append(btn('Remove','',()=>{ask=x.id;draw()}),btn('Edit','pri',()=>{editing=x.id;draw();box.querySelector('.tform input')?.focus()}));
+    else{if(window.bitguide?.has(x.id))m.append(btn('How to use it','',()=>window.bitguide.open(x.id)));a.append(btn('Remove','',()=>{ask=x.id;draw()}),btn('Edit','pri',()=>{editing=x.id;draw();box.querySelector('.tform input')?.focus()}))}
     m.append(a);d.append(m)}
   return d;
 }
@@ -120,6 +120,8 @@ return{
     box=o.box;if(o.uid)uid=o.uid;draw();
   },
   connect(d){db=d;d.collection('tools').onSnapshot(s=>{const n={};s.docs.forEach(x=>{n[x.id]=x.data()});saved=n;msg='';if(!editing)draw()},()=>{msg='Could not load your tool changes. Reopen the page to try again.';if(!editing)draw()})},
+  get:id=>items().find(x=>x.id===id), // for the bit guide
+  open(id){open=id;show='all';editing=null;draw();location.hash='tools';setTimeout(()=>box.querySelector(`[data-t="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center'}),120)},
   owns:k=>!!COVERS[k]&&items().some(x=>COVERS[k].includes(x.id)&&has(x)),
   prompt(){const l=items().filter(x=>(x.use==='yes'||x.use==='care')&&x.sec!=='power'&&has(x)).map(x=>x.name).join('; ');return l?` Rotary pieces she already owns that suit stone: ${l}. Prefer these when they fit, and say plainly when the job needs something she doesn't have (she has no sandpaper finer than P240 listed).`:''}
 };
