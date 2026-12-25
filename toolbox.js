@@ -66,7 +66,9 @@ const RACK={dsm:'Small rack: DIAMOND',
   hex:'Spares rack: TOOLS',
   dcs:'Spares rack: DRILL KIT',
   tub:'Spares rack: DRILL KIT'};
-const SEED=L.map(([id,sec,name,n,est,use,pic,spot,what,tip])=>({id,sec,name,n,est:!!est,use,pic,spot,what,tip,where:RACK[id]||'',notes:''}));
+// Taken out of the racks because they aren't safe on stone (Dec 25, 2026). They start off the list, and "Put back" in the app brings them back.
+const OFF=['pst','cut','drl','sdr','flp','bru','cof','sdi','saw','buf','wbd','slv','dcs','tub'];
+const SEED=L.map(([id,sec,name,n,est,use,pic,spot,what,tip])=>({id,sec,name,n,est:!!est,use,pic,spot,what,tip,where:RACK[id]||'',notes:'',gone:OFF.includes(id)}));
 // which drawings in a rock's "Tools and materials" list these cover
 const COVERS={rotary:['p4300','p8150'],burrs:['dsm','dmd','dwd'],cutoff:['ddi'],rubber:['rub'],felt:['flt']};
 const css=`#tbx .tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}#tbx .tbar button{flex:1 1 150px}#tbx .chips{padding:8px 3px}#tbx h3.sec{font-size:19px;font-weight:800;margin:22px 0 8px}
@@ -80,7 +82,7 @@ let box=null,db=null,uid=()=>Date.now().toString(36),saved={},show='all',open=''
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(t,c,f,label)=>{const b=el('button',c,t);b.type='button';if(label)b.setAttribute('aria-label',label);b.addEventListener('click',f);return b};
 const txt=(x,n)=>String(x??'').trim().slice(0,n),count=x=>x===''||x==null||!Number.isFinite(+x)?null:Math.max(0,Math.min(9999,Math.round(+x)));
-function clean(d){const o={};for(const[k,n]of[['name',120],['where',120],['notes',600],['spot',300],['what',300],['tip',400]])if(typeof d[k]==='string')o[k]=txt(d[k],n);if('n'in d)o.n=count(d.n);if(typeof d.est==='boolean')o.est=d.est;if(typeof d.use==='string'&&Object.hasOwn(USES,d.use))o.use=d.use;if(d.gone===true)o.gone=true;return o}
+function clean(d){const o={};for(const[k,n]of[['name',120],['where',120],['notes',600],['spot',300],['what',300],['tip',400]])if(typeof d[k]==='string')o[k]=txt(d[k],n);if('n'in d)o.n=count(d.n);if(typeof d.est==='boolean')o.est=d.est;if(typeof d.use==='string'&&Object.hasOwn(USES,d.use))o.use=d.use;if(typeof d.gone==='boolean')o.gone=d.gone;return o}
 function items(){
   const s=SEED.map(x=>({...x,...(saved[x.id]?clean(saved[x.id]):{})})),ids=new Set(SEED.map(x=>x.id));
   const own=Object.keys(saved).filter(id=>!ids.has(id)).map(id=>({sec:'mine',name:'Unnamed',n:null,est:false,use:'',pic:0,spot:'',what:'',tip:'',where:'',notes:'',...clean(saved[id]),id})).sort((a,b)=>a.name.localeCompare(b.name));
@@ -126,7 +128,7 @@ function row(x){
 function draw(){
   if(!box)return;const all=items(),kinds=[['all','All',()=>true],['stone','For stone',x=>x.use==='yes'||x.use==='care'],['no','Not for stone',x=>x.use==='no'],['unk','Check these',x=>x.use==='unk'],['out','None left',x=>x.n===0]].filter(k=>k[0]==='all'||k[0]===show||all.some(k[2]));
   const y=scrollY,cx=box.querySelector('.chips')?.scrollLeft||0;box.innerHTML='';
-  const bits=all.filter(x=>x.sec==='bits'||x.sec==='check'),n=bits.reduce((a,x)=>a+(x.n||0),0),gone=SEED.filter(x=>saved[x.id]?.gone===true);
+  const bits=all.filter(x=>x.sec==='bits'||x.sec==='check'),n=bits.reduce((a,x)=>a+(x.n||0),0),gone=SEED.filter(x=>saved[x.id]?.gone??x.gone);
   box.append(el('p','lead',`${bits.some(x=>x.est)?'About ':''}${n} rotary bits so far. Counts marked “about” came from photos, so fix any that are off.`));
   const bar=el('div','tbar');bar.append(btn('Add a tool','pri',()=>{editing='new';draw();box.querySelector('.tform input')?.focus()}));
   if(gone.length)bar.append(btn(`Put back ${gone.length} removed`,'',async()=>{const w=gone.map(x=>save(x.id,{gone:false}));draw();await Promise.all(w)}));box.append(bar);
@@ -147,6 +149,7 @@ return{
   },
   connect(d){db=d;d.collection('tools').onSnapshot(s=>{const n={};s.docs.forEach(x=>{n[x.id]=x.data()});saved=n;msg='';if(!editing)draw()},()=>{msg='Could not load your tool changes. Reopen the page to try again.';if(!editing)draw()})},
   get:id=>items().find(x=>x.id===id), // for the bit guide
+  use:id=>{const d=saved[id]&&clean(saved[id]);return d?.use??SEED.find(x=>x.id===id)?.use}, // also answers for removed tools, so the bit guide keeps its warnings
   open(id){open=id;show='all';editing=null;draw();location.hash='tools';setTimeout(()=>box.querySelector(`[data-t="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center'}),120)},
   owns:k=>!!COVERS[k]&&items().some(x=>COVERS[k].includes(x.id)&&has(x)),
   prompt(){const l=items().filter(x=>(x.use==='yes'||x.use==='care')&&x.sec!=='power'&&has(x)).map(x=>x.name).join('; ');return l?` Rotary pieces she already owns that suit stone: ${l}. Prefer these when they fit, and say plainly when the job needs something she doesn't have (she has no sandpaper finer than P240 listed).`:''}
