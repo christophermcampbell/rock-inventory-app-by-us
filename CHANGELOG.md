@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 24, 2026
 
+- **9:15 PM: Wishlist: tools and supplies to buy.**
+  - The Wishlist has a new section at the bottom for tools and supplies, each with a note, a link to the shop, and a Got it button.
+  - Claude does not go looking for tools in the wild. Lookups are only for rocks, gems and fossils.
 - **8:16 PM: Workshop and the Bit guide.**
   - Utilities is now called Workshop. The tools and tumbler are at the top, and everything else is under Collection upkeep.
   - New Bit guide: tap a picture of a bit to see what it is, what it is good for, how to use it, speed, wet or dry, what to keep it away from, and when it is worn out. The pictures are of the real bits.

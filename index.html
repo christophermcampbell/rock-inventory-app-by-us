@@ -62,7 +62,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .wish{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-bottom:10px}
 .wish h3{margin:0;font-size:18px;overflow-wrap:anywhere}.wish p{margin:2px 0 0;color:var(--mute);overflow-wrap:anywhere;white-space:pre-line}
 .wish .acts{margin-top:0}.wish .acts button{white-space:nowrap;flex:1 0 auto}
-.wish.got h3::after{content:" ✓ Found";color:var(--mute);font-weight:500;font-size:15px}
+.wish a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700}.wish.buy.got h3::after{content:" ✓ Got it"!important}.wish.got h3::after{content:" ✓ Found";color:var(--mute);font-weight:500;font-size:15px}
 .tbox{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;margin-bottom:14px}
 .tbox h3{margin:0;font-size:20px;font-weight:800}.tbox .msg{margin-top:4px;font-size:15px}.tbox .dupBtn{margin:10px 0 0}.tbox .pri,.tbox .dupBtn{padding:9px 16px;line-height:1.3}
 #undoList{margin:8px 0 0;padding-left:22px}#undoList li{margin:4px 0;overflow-wrap:anywhere}#undoList li:first-child{font-weight:700}#undoList span{color:var(--mute);font-weight:400;font-size:14px}
@@ -185,7 +185,7 @@ form:not(.idmode) .idonly{display:none!important}
 </div></section>
 
 <section data-page="wishlist" class="hidden"><div class="wrap page">
-  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day. Claude looks up each one and where to hunt for it near you.</p>
+  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day. Claude looks up each one and where to hunt for it near you. Tools to buy are at the bottom.</p>
   <div class="home" id="homeBox"></div>
   <form class="wform" id="wForm">
     <div class="f"><label for="wName">What would you love to find?</label><input id="wName" maxlength="120" autocomplete="off" placeholder="e.g. Herkimer diamond"></div>
@@ -734,21 +734,24 @@ function drawWishes(){
   if(wishEdit&&wishes.some(w=>w.id===wishEdit))return; // don't redraw while she is typing
   const box=$('wList');box.innerHTML='';
   if(!wishes.length){box.append(el('p','empty','Your wishlist is empty. Add the first thing you’d love to find.'));drawHome();return}
-  [...wishes].sort((a,b)=>(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
-    const d=el('div','wish'+(w.found?' got':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
+  const isTool=w=>w.kind==='tool';let head=false;
+  [...wishes].sort((a,b)=>(isTool(a)-isTool(b))||(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
+    const tool=isTool(w);if(tool&&!head){head=true;const h=el('h2',null,'Tools and supplies to buy');h.style.margin='26px 0 10px';box.append(h)}
+    const d=el('div','wish'+(w.found?' got':'')+(tool?' buy':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
+    if(tool&&safeUrl(w.url)){const p=el('p'),a=el('a',null,`${w.shop?'Buy at '+str(w.shop,60):'Buy it'} ↗`);a.href=safeUrl(w.url);a.target='_blank';a.rel='noopener';p.append(a);t.append(p)}
     const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
-    const normal=()=>{acts.innerHTML='';if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
+    const normal=()=>{acts.innerHTML='';if(tool)acts.append(mk(w.found?'Still need it':'Got it',w.found?'':'pri',async()=>{const f=!w.found;try{await change(f?`Got ${w.name}`:`Put ${w.name} back on the list`,[wasUpd('wishlist/'+w.id,['found'])],()=>db.doc('wishlist/'+w.id).update({found:f}))}catch{$('wMsg').textContent='Could not save that. Try again.'}}));else if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
       acts.append(mk('Edit','',()=>{acts.innerHTML='';t.innerHTML='';
         const f=(lab,v,max)=>{const d=el('div','f'),l=el('label',null,lab),i=document.createElement('input');i.value=v||'';i.maxLength=max;i.autocomplete='off';i.setAttribute('aria-label',lab);d.append(l,i);t.append(d);return i};
-        const a=f('What you’d love to find',w.name,120),b=f('Notes',w.note,500);b.parentNode.style.marginTop='8px';a.focus();wishEdit=w.id;
+        const a=f(tool?'What to buy':'What you’d love to find',w.name,120),b=f('Notes',w.note,500);b.parentNode.style.marginTop='8px';a.focus();wishEdit=w.id;
         const done=()=>{wishEdit=null;drawWishes()};
         const save=mk('Save','pri',async()=>{const name=a.value.trim(),note=b.value.trim();if(!name){a.focus();return}
           if(name===w.name&&note===(w.note||'')){done();return}save.disabled=true;
-          try{const ren=norm(name)!==norm(w.name);await change(`Edited ${w.name} on the wishlist`,[wasUpd('wishlist/'+w.id,ren?['name','note','info']:['name','note'])],()=>db.doc('wishlist/'+w.id).update(ren?{name,note,info:null}:{name,note}));
+          try{const ren=!tool&&norm(name)!==norm(w.name);await change(`Edited ${w.name} on the wishlist`,[wasUpd('wishlist/'+w.id,ren?['name','note','info']:['name','note'])],()=>db.doc('wishlist/'+w.id).update(ren?{name,note,info:null}:{name,note}));
             Object.assign(w,{name,note});if(ren)w.info=null;done();if(ren)queueWish({...w})}catch{$('wMsg').textContent='Could not save that. Try again.';save.disabled=false}});
         acts.append(mk('Cancel','',done),save)}));
       acts.append(mk('Remove','',()=>{acts.innerHTML='';acts.append(mk('Keep it','',normal),mk('Yes, remove','danger',async()=>{try{await change(`Removed ${w.name} from the wishlist`,[wasDel('wishlist/'+w.id)],()=>db.doc('wishlist/'+w.id).delete())}catch{$('wMsg').textContent='Could not remove that. Try again.';normal()}}))}))};
-    normal();d.append(t,acts,wishInfo(w));box.append(d)});
+    normal();d.append(t,acts);if(!tool)d.append(wishInfo(w));box.append(d)});
   drawHome();
 }
 $('wForm').addEventListener('submit',async e=>{
@@ -2393,7 +2396,7 @@ function gapForm(r,n){
 
 // ---------- wishlist: what it is and where to hunt near home ----------
 let home=null,homeKnown=false,homeEdit=false;const RADIUS=150,wishBusy=new Set();
-const wishStale=w=>!w.info||(home&&norm(w.info.near)!==norm(home));
+const wishStale=w=>w.kind!=='tool'&&(!w.info||(home&&norm(w.info.near)!==norm(home))); // tools are bought, not hunted for
 function drawHome(){
   const b=$('homeBox');if(homeEdit&&b.querySelector('form'))return;b.innerHTML='';
   if(!homeKnown){b.append(el('span',null,'Loading…'));return}
@@ -2423,7 +2426,7 @@ function cleanWish(v){
     sources:(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:str(x.t,160),u:safeUrl(x.u)})),near:home,searched:canSearch,updated:today()};
 }
 function queueWish(w){
-  if(!sample||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
+  if(w.kind==='tool'||!sample||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
   gChain=gChain.then(async()=>{
     try{
       for(let n=0;n<20&&!wishes.some(x=>x.id===w.id);n++)await new Promise(r=>setTimeout(r,250)); // a new wish may still be saving
@@ -2732,7 +2735,7 @@ function drawHomeW(){
   const fv=at('fav');fv.innerHTML='';if(on('fav'))P.fav.filter(k=>Object.hasOwn(FAVS,k)).forEach(k=>{const b=el('button',null,FAVS[k][0]);b.type='button';b.addEventListener('click',FAVS[k][1]);fv.append(b)});
   for(const k in WIDGETS){const n=at(k),[t,fit,f]=WIDGETS[k];n.innerHTML='';if(!on(k))continue;const l=rocks.filter(fit).sort((a,b)=>(+b.created||0)-(+a.created||0));
     top(n,`${t} (${l.length})`,()=>f?showKind(f):showTumbler());if(!l.length){n.append(el('p','msg','Nothing here right now.'));continue}const g=el('div','recent');l.slice(0,P.homeN).forEach(r=>g.append(mini(r)));n.append(g)}
-  const w=at('wish');w.innerHTML='';if(on('wish')){const l=wishes.filter(x=>!x.found);top(w,`Wishlist (${l.length})`,()=>go('wishlist'));if(l.length){const u=el('ul','wl');l.slice(0,P.homeN).forEach(x=>u.append(el('li',null,x.name)));w.append(u)}else w.append(el('p','msg','Nothing here right now.'))}
+  const w=at('wish');w.innerHTML='';if(on('wish')){const l=wishes.filter(x=>!x.found&&x.kind!=='tool');top(w,`Wishlist (${l.length})`,()=>go('wishlist'));if(l.length){const u=el('ul','wl');l.slice(0,P.homeN).forEach(x=>u.append(el('li',null,x.name)));w.append(u)}else w.append(el('p','msg','Nothing here right now.'))}
   const d=at('day');d.innerHTML='';if(on('day')){const l=showable().sort((a,b)=>a.id<b.id?-1:1),t=new Date(),r=l[Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)%(l.length||1)];const h=el('div','rhead');h.append(el('h2',null,'Rock of the day'));d.append(h);
     if(r){const b=el('button','day'),i=el('img'),x=el('div');b.type='button';i.src='/_blob/'+r.photos[0];i.alt='';x.append(el('b',null,r.name),el('span',null,funFact(r)||r.where||''));b.append(i,x);b.addEventListener('click',()=>openSheet(rocks.find(y=>y.id===r.id)||r));d.append(b)}else d.append(el('p','msg','Add a photo to a rock and one will show up here each day.'))}
 }
