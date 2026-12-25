@@ -2,6 +2,13 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 25, 2026
+
+- **10:08 AM: My tools: where each tool goes.**
+  - 25 tools now show their spot on the racks, using the names on the 3D printed rack strips, like "Small rack: DIAMOND".
+  - "My tools" can be picked as a quick button for the Home page.
+  - Added in another chat, and copied here afterward.
+
 ## December 24, 2026
 
 - **9:16 PM: Bit guide: corrected pink stones and buffs.**

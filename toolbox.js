@@ -40,7 +40,33 @@ const L=[
 ['qd','check','Smooth black disc on a mandrel',1,0,'unk',30,'It could be a thin cutoff wheel or a rubber polishing wheel.','Treat it as a cutoff wheel for now.',''],
 ['qe','check','Thin point with a purple tip',1,0,'unk',31,'It looks like a diamond needle. The purple may be a coating or a cap.','Probably fine lines in stone, once you’re sure.','']
 ];
-const SEED=L.map(([id,sec,name,n,est,use,pic,spot,what,tip])=>({id,sec,name,n,est:!!est,use,pic,spot,what,tip,where:'',notes:''}));
+// Where each tool goes, using the names on the rack strips
+const RACK={dsm:'Small rack: DIAMOND',
+  dmd:'Small rack: MED DIAMOND',
+  dwd:'Big rack: BIG DIAMOND',
+  bgs:'Small rack: MANDRELS',
+  pst:'Big rack: STONES',
+  cut:'Small rack: CUT + DRILL',
+  drl:'Small rack: CUT + DRILL',
+  sdr:'Big rack: SAND',
+  flp:'Big rack: WHEELS',
+  bru:'Big rack: BRUSHES',
+  cof:'Spares rack: CUT 38 or CUT 33',
+  sdi:'Spares rack: SAND',
+  ddi:'Spares rack: SAW',
+  saw:'Spares rack: SAW',
+  rub:'Spares rack: RUBBER',
+  flt:'Spares rack: FELT',
+  buf:'Spares rack: BUFF',
+  wbd:'Spares rack: RUBBER or BUFF',
+  slv:'Spares rack: SLEEVE 6, 8.7 or 12',
+  man:'Small rack: MANDRELS',
+  col:'Spares rack: COLLETS',
+  wre:'Spares rack: TOOLS',
+  hex:'Spares rack: TOOLS',
+  dcs:'Spares rack: DRILL KIT',
+  tub:'Spares rack: DRILL KIT'};
+const SEED=L.map(([id,sec,name,n,est,use,pic,spot,what,tip])=>({id,sec,name,n,est:!!est,use,pic,spot,what,tip,where:RACK[id]||'',notes:''}));
 // which drawings in a rock's "Tools and materials" list these cover
 const COVERS={rotary:['p4300','p8150'],burrs:['dsm','dmd','dwd'],cutoff:['ddi'],rubber:['rub'],felt:['flt']};
 const css=`#tbx .tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}#tbx .tbar button{flex:1 1 150px}#tbx .chips{padding:8px 3px}#tbx h3.sec{font-size:19px;font-weight:800;margin:22px 0 8px}
