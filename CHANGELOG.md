@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 24, 2026
 
+- **9:16 PM: Bit guide: corrected pink stones and buffs.**
+  - The guide said pink stones are too soft for quartz. That was wrong. The grit is hard enough, but the stone wears down and glazes over instead of cutting.
+  - The scrubby buffs page now explains why they leave polished stone dull, and when they are fine to use.
 - **9:15 PM: Wishlist: tools and supplies to buy.**
   - The Wishlist has a new section at the bottom for tools and supplies, each with a note, a link to the shop, and a Got it button.
   - Claude does not go looking for tools in the wild. Lookups are only for rocks, gems and fossils.
