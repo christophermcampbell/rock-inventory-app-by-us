@@ -491,6 +491,24 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <div class="msg" id="saveMsg"></div>
   </form>
 </div>
+<style>
+.foot{display:flex;justify-content:flex-end;padding-bottom:14px}.foot:empty{display:none}
+[data-h=link]{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+#fbOpen{min-height:44px;white-space:nowrap;margin-left:auto;padding:0;border:0;background:none;color:var(--mute);font-size:14px;font-weight:400;text-decoration:underline}
+#fbKind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}#fbKind button{padding:6px 4px;line-height:1.2;font-size:15px}
+#fbKind button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="wrap foot" id="foot"><button type="button" id="fbOpen">Bug or idea?</button></div>
+<div class="ov hidden" id="fbOv" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <form class="sheet" id="fbForm" novalidate>
+    <h2 id="fbTitle">What’s on your mind?</h2>
+    <div id="fbKind" role="group" aria-label="What kind"><button type="button" data-k="bug" aria-pressed="true">It’s broken</button><button type="button" data-k="idea" aria-pressed="false">New idea</button><button type="button" data-k="change" aria-pressed="false">Change this</button></div>
+    <div class="f"><label for="fbText">Tell it like you’d say it. One sentence is plenty.</label><textarea id="fbText" maxlength="2000"></textarea></div>
+    <p class="msg">This gets posted on GitHub, where anyone can read it. Leave out names, your town and anything private.</p>
+    <p class="msg" id="fbMsg" role="status"></p>
+    <div class="acts"><button type="button" id="fbNo">Cancel</button><button type="submit" class="pri" id="fbSend">Send</button></div>
+  </form>
+</div>
 <div class="ov hidden" id="tumOv" role="dialog" aria-modal="true" aria-labelledby="tumTitle"><div class="sheet" id="tumSheet"></div></div>
 <div class="ov hidden" id="askOv" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
   <div class="sheet ask"><div id="askPic"></div><h2 id="askTitle"></h2><p id="askText"></p><p class="msg" id="askMsg" role="status"></p>
@@ -587,6 +605,7 @@ function applyPrefs(){
   for(const[c,on]of[['nometa',!P.meta],['nopills',!P.pills],['nocnt',!P.cnt],['nostats',!P.stats]])b.classList.toggle(c,on);
   $('hTitle').textContent=P.title||DEF.title;$('hSub').textContent=P.sub;
   const g=$('hgrid');P.home.forEach(x=>{const n=g.querySelector(`[data-h=${x.k}]`);n.classList.toggle('hoff',!x.on);n.classList.toggle('half',x.w==='half');n.classList.toggle('auto',x.w==='auto');g.append(n)});
+  placeFb();
 }
 applyPrefs();
 
@@ -622,6 +641,32 @@ function placeSel(i,keep){
   if(keep)placeDraw.push(()=>{if(document.activeElement!==s&&document.activeElement!==i)draw()});draw();return s;
 }
 
+// ---------- report a bug or idea: saved in the app's feedback list, then filed as GitHub issues by a scheduled Claude task ----------
+// The link sits at the bottom of every page. On Home it shares a row with the big-screen link when that link is last.
+function placeFb(){
+  const last=P.home.filter(b=>b.on).at(-1),home=!document.querySelector('[data-page=home]').classList.contains('hidden');
+  (home&&last?.k==='link'?$('hgrid').querySelector('[data-h=link]'):$('foot')).append($('fbOpen'));
+}
+{let kind='bug',busy=false;const ov=$('fbOv'),t=$('fbText'),m=$('fbMsg'),send=$('fbSend'),kinds=[...$('fbKind').children];
+  const close=()=>{if(busy)return;ov.classList.add('hidden');document.body.style.overflow='';$('fbOpen').focus({preventScroll:true})};
+  $('fbOpen').addEventListener('click',()=>{m.textContent='';ov.classList.remove('hidden');document.body.style.overflow='hidden';t.focus()});
+  kinds.forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;kinds.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  $('fbNo').addEventListener('click',close);t.addEventListener('input',()=>{m.textContent=''});
+  ov.addEventListener('click',e=>{if(e.target===ov)close()}); // what was typed stays for next time
+  ov.addEventListener('keydown',e=>{
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,textarea')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+  $('fbForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;const text=t.value.trim();
+    if(!text){m.textContent='Type a few words first.';t.focus();return}
+    if(!db){m.textContent='Still connecting. Try again in a moment.';return}
+    busy=true;send.disabled=true;send.textContent='Sending…';m.textContent='';let ok=false;
+    try{await db.doc('feedback/'+uid()).set({kind,text,page,at:Date.now()});ok=true}catch{m.textContent='That didn’t send. Your words are still here, so try again.'}
+    busy=false;send.disabled=false;send.textContent='Send';
+    if(ok){t.value='';close();toast('Got it. It goes to GitHub within a few hours.',4000)}
+  });
+}
+
 // ---------- menu ----------
 const PAGES=['home','collection','add','identify','wishlist','tidy','setup','tools','bits'];
 let page='';
@@ -629,7 +674,7 @@ function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
   document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'||p==='tools'||p==='bits'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
+  placeFb();scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
   if(p==='bits')try{window.bitguide?.show()}catch{}
   if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
   if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}

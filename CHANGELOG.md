@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 25, 2026
 
+- **12:04 PM: Bug or idea? link on every page.**
+  - A small link at the bottom right of every page opens a quick form: pick broken, new idea or change, type a sentence, and hit Send. You never leave the app.
+  - On the Home page it sits to the right of the big-screen showcase link.
+  - A scheduled Claude task turns the notes into GitHub issues four times a day. GitHub is public, and the form says so.
 - **11:32 AM: My tools: took off the pieces that aren't for stone.**
   - The 14 bits and wheels marked "Not for stone" came out of the racks, so they no longer show in My tools. "Put back" at the top of the page brings them back.
   - The rack spots for everything else were checked against the labels on the 3D printed racks, and they all match.
