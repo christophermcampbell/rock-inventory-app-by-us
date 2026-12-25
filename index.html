@@ -116,6 +116,7 @@ form:not(.idmode) .idonly{display:none!important}
     <div data-h="day"></div>
     <div data-h="new"><div class="rhead"><h2>Newest finds</h2><a href="#collection">See them all</a></div><div class="recent" id="recent"></div></div>
     <div data-h="rocks"></div><div data-h="gems"></div><div data-h="fossils"></div><div data-h="latew"></div><div data-h="tumw"></div><div data-h="wish"></div>
+    <a class="card" data-h="tools" href="#tools"><b>My tools</b><span>What you have, how many, and what’s safe on stone</span></a>
     <a class="card" data-h="utils" href="#tidy"><b>Utilities</b><span id="tidySub">Tumbler tracker, undo, duplicates, backup and more</span></a>
     <p data-h="link"><a style="color:inherit" id="showLink" href="https://claude.ai/artifact/7DWbri2SjY4xHtxLesBRjX" target="_blank" rel="noopener">Open the big-screen showcase ↗</a></p>
   </div>
@@ -197,6 +198,7 @@ form:not(.idmode) .idonly{display:none!important}
 
 <section data-page="tidy" class="hidden"><div class="wrap page">
   <h2>Utilities</h2><p class="lead">Handy tools for your collection. Tap one to open it.</p>
+  <a class="card" href="#tools" style="margin-bottom:14px"><b>My tools</b><span>Your bits, wheels and Dremels, how many you have, and which ones are safe on stone</span></a>
   <a class="card" href="#setup" style="margin-bottom:14px"><b>Settings</b><span>Colors, text size, sorting, and what’s on your home page</span></a>
   <div class="tbox" id="tumBox"><h3>Tumbler tracker</h3><div id="tumBody"></div></div>
   <div class="tbox hidden" id="laterTbox"><h3>Finish later</h3><p class="msg">Quick adds waiting for your answers. Tap one to finish it.</p><div class="recent" id="laterList" style="margin-top:12px"></div></div>
@@ -208,6 +210,8 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="tbox" id="dupBox"><h3>Duplicates</h3><p class="msg" id="dupNone">No possible duplicates right now.</p><button type="button" class="dupBtn hidden" id="dupBtn2"></button></div>
   <div class="tbox" id="gapTbox"><h3>Missing info</h3><div id="gapBox"></div></div>
 </div></section>
+
+<section data-page="tools" class="hidden"><div class="wrap page"><h2>My tools</h2><div id="tbx"></div></div></section>
 
 <section data-page="collection" class="hidden">
 <div class="wrap page" style="padding-bottom:0"><h2>My Collection</h2></div>
@@ -511,6 +515,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <div class="show hidden" id="show" role="dialog" aria-modal="true" aria-label="My rock collection, photo gallery"></div>
 <div class="big hidden" id="big" role="dialog" aria-modal="true" aria-label="Photo, full screen"></div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<script src="toolbox.js"></script>
 
 <script>
 {
@@ -553,7 +558,7 @@ const PICKS={
  showOnly:[['all','Everything'],['Rock','Rocks'],['Mineral / crystal','Gems'],['Fossil','Fossils'],...CATS.map(c=>['c:'+c[0],c[1]])],
  tumChk:[['auto','Best for each rock'],...[1,2,3,5,7,10,14].map(x=>[x,x===1?'1 day':x+' days'])],slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
 // home page pieces: key, name in Settings, width, on to start with
-const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
+const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['tools','My tools','full',1],['utils','Utilities','full',1],['link','Big-screen showcase link','full',1]];
 const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',showSort:'photos',showOnly:'all',showIds:[],slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
 function cleanPrefs(x){
   const o=x&&typeof x==='object'?x:{},p={};
@@ -613,12 +618,12 @@ function placeSel(i,keep){
 }
 
 // ---------- menu ----------
-const PAGES=['home','collection','add','identify','wishlist','tidy','setup'];
+const PAGES=['home','collection','add','identify','wishlist','tidy','setup','tools'];
 let page='';
 function showPage(p){
   if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
-  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'||p==='tools'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
   if(p==='tidy'||p==='home')try{drawTumbler()}catch{}
   if(p==='tidy'&&typeof drawTidy==='function')try{drawTidy(true)}catch{}
@@ -1949,7 +1954,7 @@ function planOf(r){
 }
 function needList(tools){
   const d=el('div','need');tools.forEach(({k,why})=>{const[n,q,def,art]=TOOLS[k],a=el('a');a.href='https://www.amazon.com/s?k='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';
-    a.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;const t=el('div');t.append(el('b',null,n),el('span',null,why||def));if(OWNED.includes(k))t.append(el('em',null,'You have one'));a.append(t,el('i',null,'Amazon ↗'));d.append(a)});return d;
+    a.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;const t=el('div');t.append(el('b',null,n),el('span',null,why||def));if(OWNED.includes(k)||window.toolbox?.owns(k))t.append(el('em',null,'You have one'));a.append(t,el('i',null,'Amazon ↗'));d.append(a)});return d;
 }
 // ---------- photos of the same kind of rock, free to use, three side by side in one picture file. First match wins, so exact kinds come before broad ones ----------
 {const s=el('style');s.textContent='.simrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}.simrow a{display:block;min-width:0;text-decoration:none;color:inherit}.simpic{display:block;width:100%;aspect-ratio:1;border-radius:10px;background-size:300% 100%;background-repeat:no-repeat;background-color:rgba(128,128,128,.18);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}.simby{display:block;margin-top:4px;font-size:.72rem;line-height:1.3;opacity:.75;overflow-wrap:anywhere}';document.head.append(s)}
@@ -2055,7 +2060,7 @@ function drawGuide(r){
 }
 function guidePrompt(r){
   const mine=[...new Set(rocks.map(x=>x.name).filter(Boolean))].slice(0,80).join('; ');
-  return `You are a careful expert in rocks, minerals, fossils and lapidary work, helping a hobby rockhound. Her favorite way to shape and polish is a rotary tool (Dremel); she also has a rotary tumbler.
+  return `You are a careful expert in rocks, minerals, fossils and lapidary work, helping a hobby rockhound. Her favorite way to shape and polish is a rotary tool (Dremel); she also has a rotary tumbler.${window.toolbox?.prompt()||''}
 Specimen: "${r.name}" (type: ${r.type||'unknown'}). Her notes: "${String(r.notes||'').slice(0,500)}".
 Her collection includes: ${mine}.
 Search the web for current, reliable advice (museums, geological surveys, established lapidary and fossil-collecting sources) and for real YouTube videos showing how to clean this kind of specimen and how to shape or polish this material with a rotary tool.
@@ -2770,6 +2775,9 @@ for(const[v,t]of[['','Not set'],...PSIZE]){const o=el('option',null,t);o.value=v
 placeSel($('fWhere'),true);placeSel($('bWhere'),true);
 usePrefs();if(page==='setup')drawSettings();
 
+// ---------- my tools (toolbox.js) ----------
+try{window.toolbox?.init({box:$('tbx'),uid})}catch{}
+
 // ---------- boot ----------
 render();
 const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… your collection will appear in a moment.'},10000);
@@ -2780,6 +2788,7 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
   $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
   if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
+  try{window.toolbox?.connect(db)}catch{}
   db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes();takeShared(s.docs.find(x=>x.id==='look')?.data())},()=>{homeKnown=true;drawHome()});
   db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
   db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes();drawHomeW()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});

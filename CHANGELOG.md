@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 24, 2026
 
+- **8:01 PM: My tools: what you have and what is safe on stone.**
+  - A new My tools page lists the bits, wheels and Dremels, with a picture, how many there are, and whether each one is safe on stone. It opens from Utilities, or from the Home page if you turn it on in Settings.
+  - You can change counts, edit or remove a tool, and add your own.
+  - Care guides now know which tools you own, and say when you already have one.
+  - Added in another chat. Its picture file, toolbox.jpg, stays in the app because photos are not stored here.
 - **4:51 PM: Keep the phone menu on screen.**
   - Fixes the bottom menu dropping out of sight on a phone, so it only showed after scrolling all the way down.
   - The likely cause is an iPhone bug: after typing, like in the title box in Home settings, the phone can leave the bottom menu in the wrong place when the keyboard closes.
