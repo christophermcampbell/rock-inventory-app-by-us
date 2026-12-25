@@ -115,7 +115,7 @@ let box=null,cur='',job=-1,keep=false,y0=0;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(t,c,f)=>{const b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b};
 const pic=k=>{const i=TILES.indexOf(k),p=el('span','bp');p.setAttribute('aria-hidden','true');p.style.backgroundImage=`url("${PIC}")`;p.style.backgroundPosition=`${i%COLS*100/(COLS-1)}% ${Math.floor(i/COLS)*100/(ROWS-1)}%`;return p};
-const mine=b=>window.toolbox?.get?.(b.t),useOf=b=>USES[mine(b)?.use]?mine(b).use:b.use||'';
+const mine=b=>window.toolbox?.get?.(b.t),useOf=b=>{const u=window.toolbox?.use?.(b.t)??mine(b)?.use;return USES[u]?u:b.use||''};
 const list=(tag,a)=>{const u=el(tag);a.forEach(x=>u.append(el('li',null,x)));return u};
 function go(id){if(!cur)y0=scrollY;cur=id;draw();scrollTo(0,0);box.querySelector('h2')?.focus({preventScroll:true})}
 function tile(b){const t=btn('','bt',()=>go(b.id)),u=useOf(b);t.append(pic(b.id),el('b',null,b.n));if(u)t.append(el('small',{yes:'y',no:'n'}[u]||'c',USES[u][0]));return t}
