@@ -87,7 +87,7 @@ form:not(.idmode) .idonly{display:none!important}
  body{padding-bottom:0}.menu{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0}
  .menu a{display:flex;justify-content:center;align-items:center;gap:7px;font-size:15px;min-height:58px;border-bottom:3px solid transparent}
  .menu a[aria-current=page]{border-bottom-color:var(--acc)}.menu svg{width:22px;height:22px}
- .wrap{max-width:1040px}.tools{top:62px!important}#list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mbar{bottom:14px!important}.wrap{max-width:1040px}.tools{top:62px!important}#list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .recent{grid-template-columns:repeat(4,minmax(0,1fr))}.wform{grid-template-columns:1fr 1.4fr auto;align-items:end}.wish{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 }
 </style>
@@ -299,6 +299,8 @@ form:not(.idmode) .idonly{display:none!important}
 .sbox.on .z{display:grid}.sbox.on::before{content:"";position:absolute;inset:-14px}@media(max-width:600px){.sbox{border-width:2px}.sbox>b{min-width:18px;padding:0 4px;font-size:12px}}
 .folds #laterBox{margin-top:0;border:2px solid var(--acc)}.pill.s-Polished{background:var(--ok)}.pill.s-In{background:var(--blue)}.pill.s-Sanded{background:var(--yel)}
 .cnt{display:grid;grid-template-columns:40px 40px;gap:4px;align-items:center;justify-items:center}
+.tk{position:relative}.tick{position:absolute;top:-6px;left:-6px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.tick input{width:26px;height:26px;margin:0;accent-color:var(--acc);cursor:pointer;border-radius:5px;box-shadow:0 0 0 2px rgba(10,6,16,.45)}.item.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.mbar{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom) + var(--lift,0px));z-index:6;display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:8px 8px 8px 14px;border:2px solid var(--acc);border-radius:16px;background:var(--bg);box-shadow:0 6px 24px rgba(10,6,16,.28)}.mbar span{flex:1;font-size:15px;line-height:1.25;font-weight:700}.mbar button:disabled{opacity:.45}
 .cnt b{font-size:22px;font-weight:800;line-height:1}
 .cnt button{width:40px;min-height:40px;padding:0;font-size:20px;border-radius:10px}
 .cnt .dots{background:none;border-color:transparent;display:grid;place-items:center}.dots svg{width:24px;height:24px;fill:currentColor}
@@ -329,6 +331,7 @@ form:not(.idmode) .idonly{display:none!important}
   <div class="bar"><span id="shown" role="status">Loading your collection…</span><button type="button" class="hidden" id="clearBtn">Clear</button><button type="button" id="toBackup" class="hidden" style="margin-left:auto">Back up</button></div>
   <button type="button" class="dupBtn hidden" id="dupBtn"></button>
   <div id="list"></div>
+  <div class="mbar hidden" id="mBar"><span id="mBarText" role="status"></span><button type="button" id="mClear">Clear</button><button type="button" class="pri" id="mGo">Merge</button></div>
   <div class="empty hidden" id="empty"></div>
 </main>
 </section>
@@ -525,6 +528,16 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <div class="acts"><button type="button" id="dupClose">Done</button></div>
   </div>
 </div>
+<div class="ov hidden" id="mOv" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <h2 id="mTitle">Merge these into one?</h2>
+    <p class="msg" style="margin-top:-6px">Pick the entry to keep. It keeps its name and details. The counts are added together, every photo and note moves over, and anything different about the others is written in its notes.</p>
+    <div id="mList"></div>
+    <div id="mWarn"></div>
+    <p class="msg" id="mMsg" role="status"></p>
+    <div class="acts"><button type="button" id="mNo">Cancel</button><button type="button" class="pri" id="mYes"></button></div>
+  </div>
+</div>
 <div class="ov hidden" id="expOv" role="dialog" aria-modal="true" aria-labelledby="expTitle">
   <div class="sheet">
     <h2 id="expTitle">Export my collection</h2>
@@ -613,6 +626,7 @@ let db=null,assets=null,sample=null,downloads=null,canImg=false,maxImg=4;
 let rocks=[],filter='All',query='';
 let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
 let pendingMerge=null;
+let ticked=new Set(); // entries with their box checked in My Collection, waiting to be merged
 
 // ---------- where found: gem mines with buckets and flumes within about 120 miles, or type your own ----------
 const PLACES=[['Asheville and Hendersonville','Asheville Gem Mine, Asheville NC|Asheville’s Best Gem Mine, Asheville NC|Chimney Rock Gemstone Mine, Chimney Rock NC|Elijah Mountain Gem Mine, Hendersonville NC|Pisgah Forest Gem Mine, Hendersonville NC'],
@@ -874,12 +888,13 @@ function render(){
     const p=(r.photos||[])[0];
     const img=p?`<img class="thumb" src="${esc('/_blob/'+p)}" alt="">`:`<span class="thumb">🪨</span>`;
     const meta=[r.color,r.where,r.stored&&('in '+r.stored)].filter(Boolean).join(' · ');
-    return `<div class="item" data-id="${esc(r.id)}">
-      <button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button>
+    return `<div class="item${ticked.has(r.id)?' on':''}" data-id="${esc(r.id)}">
+      <div class="tk"><button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button><label class="tick"><input type="checkbox" data-tick aria-label="Pick ${esc(r.name||'Unnamed')} to merge"${ticked.has(r.id)?' checked':''}></label></div>
       <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
         <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span>${r.later?'<span class="pill later">Finish later</span>':''}</div></div>
       <div class="cnt"><b>${esc(r.count||0)}</b><button type="button" class="dots" data-menu aria-haspopup="menu" aria-label="More for ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div>
     </div>`}).join('');
+  drawMergeBar();
 }
 $('list').addEventListener('click',async e=>{
   const it=e.target.closest('.item');if(!it)return;
@@ -2325,16 +2340,19 @@ $('dupBtn2').addEventListener('click',()=>$('dupBtn').click());
 $('dupBtn').addEventListener('click',()=>{drawDupList();$('dupOv').classList.remove('hidden');document.body.style.overflow='hidden'});
 $('dupClose').addEventListener('click',()=>{$('dupOv').classList.add('hidden');document.body.style.overflow=''});
 $('dupOv').addEventListener('click',e=>{if(e.target===$('dupOv'))$('dupClose').click()});
+function keepRow(r,name,on){ // one entry to pick from when entries are merged
+  const lab=el('label','dopt'),rb=document.createElement('input');rb.type='radio';rb.name=name;rb.value=r.id;rb.checked=on;
+  const p=(r.photos||[])[0];let im;if(p){im=el('img');im.src='/_blob/'+p;im.alt=''}else im=el('span','ph0','🪨');
+  const t=el('div');t.append(el('b',null,r.name||'Unnamed'),el('span',null,`${r.type||'Rock'} · ${r.stage||'Raw'} · × ${r.count||0} · ${(r.photos||[]).length} photo${(r.photos||[]).length===1?'':'s'}`));
+  if(r.notes)t.append(el('span',null,' · '+String(r.notes).slice(0,90)+(String(r.notes).length>90?'…':'')));
+  lab.append(rb,im,t);return lab;
+}
 function drawDupList(){
   const box=$('dupList');box.innerHTML='';const groups=dupGroups();
   if(!groups.length){box.append(el('p','msg','No possible duplicates left.'));return}
   groups.forEach((g,gi)=>{
     const d=el('div','dgroup');
-    g.forEach((r,i)=>{const lab=el('label','dopt');const rb=document.createElement('input');rb.type='radio';rb.name='keep'+gi;rb.value=r.id;rb.checked=i===0;
-      const p=(r.photos||[])[0];let im;if(p){im=el('img');im.src='/_blob/'+p;im.alt=''}else im=el('span','ph0','🪨');
-      const t=el('div');t.append(el('b',null,r.name||'Unnamed'),el('span',null,`${r.type||'Rock'} · ${r.stage||'Raw'} · × ${r.count||0} · ${(r.photos||[]).length} photo${(r.photos||[]).length===1?'':'s'}`));
-      if(r.notes)t.append(el('span',null,' · '+String(r.notes).slice(0,90)+(String(r.notes).length>90?'…':'')));
-      lab.append(rb,im,t);d.append(lab)});
+    g.forEach((r,i)=>d.append(keepRow(r,'keep'+gi,i===0)));
     const total=g.reduce((a,r)=>a+(+r.count||0),0);
     const msg=el('div','msg');const acts=el('div','acts');
     const no=el('button',null,'Not duplicates');no.type='button';
@@ -2347,24 +2365,83 @@ function drawDupList(){
     acts.append(no,yes);d.append(acts,msg);box.append(d);
   });
 }
-async function mergeGroup(g,keepId){
+// what the kept entry can't hold about another one, as a line for its notes
+function mergeNote(r,keep,upd){
+  const has=k=>upd[k]??keep[k],off=k=>r[k]&&norm(r[k])!==norm(has(k)),d=[];
+  if((r.type||'Rock')!==(keep.type||'Rock'))d.push(r.type||'Rock');if((r.stage||'Raw')!==(keep.stage||'Raw'))d.push(r.stage||'Raw');
+  if(r.cat&&r.cat!==keep.cat)d.push(catName(r.cat));if(off('color'))d.push('color: '+r.color);if(off('where'))d.push('found at '+r.where);if(off('date'))d.push('found '+(niceDate(r.date)||r.date));if(off('stored'))d.push('kept in '+r.stored);
+  if(off('psize'))d.push(sizeOf(r)?`about ${sizeOf(r)} in`:'size '+r.psize);if(off('pwt'))d.push(r.pwt+' oz');
+  const t=testText(r.testResults),mine=testText(has('testResults'));if(t.length&&t.join()!==mine.join())d.push('tests: '+t.join('; '));
+  if(!d.length&&norm(r.name)===norm(keep.name))return r.notes||'';
+  const n=+r.count||0;return `From “${r.name||'Unnamed'}” (${[`${n} piece${n===1?'':'s'}`,...d].join(', ')})${r.notes?': '+r.notes:''}`;
+}
+const mergeGroup=(g,keepId)=>mergePlan(g,keepId)();
+// works everything out once, so running it again after a lost connection finishes the job and never counts anything twice
+function mergePlan(g,keepId){
   const keep=g.find(r=>r.id===keepId)||g[0];const others=g.filter(r=>r!==keep);
   const upd={count:g.reduce((a,r)=>a+(+r.count||0),0),photos:[...new Set([...(keep.photos||[]),...others.flatMap(r=>r.photos||[])])],photoKinds:Object.assign({},...g.map(kindsOf)),updated:Date.now()};
-  const notes=[keep.notes,...others.map(r=>r.notes?(norm(r.name)!==norm(keep.name)?`From “${r.name}”: ${r.notes}`:r.notes):'')].filter(Boolean);
-  upd.notes=[...new Set(notes)].join('\n');
-  for(const k of['color','where','date','stored','psize','pwt'])if(!keep[k]){const v=others.find(r=>r[k])?.[k];if(v)upd[k]=v}
-  if(!keep.guide){const gd=others.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
-  if(!keep.facts){const fa=others.find(r=>r.facts)?.facts;if(fa)upd.facts=fa}
-  if(!keep.sheet){const sh=others.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
-  if(!keep.ids){const x=others.find(r=>r.ids)?.ids;if(x)upd.ids=x}
-  if(!keep.testResults){const x=others.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
+  const kin=others.filter(r=>sameKind(r.name,keep.name)); // blanks are only filled in from the same kind of stone; anything else goes in the notes
+  for(const k of['color','where','date','stored','psize','pwt'])if(!keep[k]){const v=kin.find(r=>r[k])?.[k];if(v)upd[k]=v}
+  if(!keep.guide){const gd=kin.find(r=>r.guide)?.guide;if(gd)upd.guide=gd}
+  if(!keep.facts){const fa=kin.find(r=>r.facts)?.facts;if(fa)upd.facts=fa}
+  if(!keep.sheet){const sh=kin.find(r=>r.sheet)?.sheet;if(sh)upd.sheet=sh}
+  if(!keep.ids){const x=kin.find(r=>r.ids)?.ids;if(x)upd.ids=x}
+  if(!keep.testResults){const x=kin.find(r=>r.testResults)?.testResults;if(x)upd.testResults=x}
+  upd.notes=[...new Set([keep.notes,...others.map(r=>mergeNote(r,keep,upd))].filter(Boolean))].join('\n');
   keepTumble(upd,keep,others);
   const nd=[...new Set(g.flatMap(r=>r.notDup||[]))].filter(id=>!g.some(r=>r.id===id));upd.notDup=nd;
-  await change(`Merged ${g.length} entries into ${keep.name}`,[wasUpd('rocks/'+keep.id,Object.keys(upd)),...others.map(r=>wasDel('rocks/'+r.id))],async()=>{
-    await db.doc('rocks/'+keep.id).update(upd);
-    for(const r of others)await db.doc('rocks/'+r.id).delete();
-  },{keep:true});
-  Object.assign(keep,upd);rocks=rocks.filter(r=>!others.includes(r));render();
+  const items=[wasUpd('rocks/'+keep.id,Object.keys(upd)),...others.map(r=>wasDel('rocks/'+r.id))],id=Date.now().toString(36).padStart(10,'0')+uid().slice(0,6),gone=new Set(others.map(r=>r.id));
+  const run=async()=>{
+    await change(`Merged ${g.length} entries into ${keep.name}`,items,async()=>{
+      await db.doc('rocks/'+keep.id).update(upd);
+      for(const r of others)await db.doc('rocks/'+r.id).delete();
+    },{keep:true,id});
+    const k=rocks.find(r=>r.id===keep.id);if(k)Object.assign(k,upd);rocks=rocks.filter(r=>!gone.has(r.id));render();
+  };
+  run.id=id;return run;
+}
+
+// ---------- merge by hand: check the box on two or more entries in My Collection ----------
+const tickedRocks=()=>[...ticked].map(id=>rocks.find(r=>r.id===id)).filter(Boolean);
+function drawMergeBar(){
+  if(loaded)for(const id of ticked)if(!rocks.some(r=>r.id===id))ticked.delete(id);
+  const n=ticked.size,seen=new Set([...document.querySelectorAll('#list .item')].map(x=>x.dataset.id)),off=[...ticked].filter(id=>!seen.has(id)).length;
+  $('mBar').classList.toggle('hidden',!n);if(!n)return;
+  $('mBarText').textContent=(n===1?'1 picked. Pick another to merge.':`${n} picked`)+(off?` (${off} not showing)`:'');$('mGo').disabled=n<2;
+}
+$('list').addEventListener('change',e=>{
+  const c=e.target.closest('[data-tick]');if(!c)return;const it=c.closest('.item');
+  ticked[c.checked?'add':'delete'](it.dataset.id);it.classList.toggle('on',c.checked);drawMergeBar();
+});
+$('mClear').addEventListener('click',()=>{ticked.clear();render()});
+{let g=[],plan=null,busy=false;const ov=$('mOv'),msg=$('mMsg'),yes=$('mYes'),no=$('mNo');
+  const close=()=>{if(busy)return;const half=plan&&undos[0]?.id===plan.id;if(plan){plan=null;ticked.clear();render();if(half)undoLast()} // backed out after a merge that only partly saved, so put it all back
+    ov.classList.add('hidden');document.body.style.overflow='';if(!$('mBar').classList.contains('hidden'))$('mGo').focus({preventScroll:true})};
+  const draw=()=>{
+    g=tickedRocks();plan=null;if(g.length<2){close();return}
+    const box=$('mList'),w=$('mWarn'),d=el('div','dgroup'),tum=g.filter(r=>r.tumble?.on),warn=t=>w.append(el('div','warn',t));box.innerHTML=w.innerHTML=msg.textContent='';
+    g.forEach((r,i)=>d.append(keepRow(r,'mKeep',i===0)));box.append(d);
+    if(new Set(g.map(r=>r.type||'Rock')).size>1)warn('These aren’t all the same type. Cleaning, shaping and tumbling advice will only fit the one you keep, and it could damage the others. Fossils are the easiest to ruin.');
+    if(tum.length>1)warn(`${tum.map(r=>r.name).join(' and ')} are both in the tumbler. Finish or stop one first, so its tumbling record isn’t lost.`);
+    else if(tum.length)warn(`${tum[0].name} is in the tumbler. After merging, the app will show all of these as in the tumbler.`);
+    yes.textContent=`Merge (× ${g.reduce((a,r)=>a+(+r.count||0),0)})`;yes.disabled=tum.length>1;no.disabled=false;
+  };
+  $('mGo').addEventListener('click',()=>{draw();if(g.length<2)return;ov.classList.remove('hidden');document.body.style.overflow='hidden';ov.querySelector('input').focus()});
+  no.addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  ov.addEventListener('keydown',e=>{
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){const f=[...ov.querySelectorAll('input:checked,button:not(:disabled)')],i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0]?.focus()}}});
+  yes.addEventListener('click',async()=>{
+    if(busy)return;if(!db){msg.textContent='Still connecting. Try again in a moment.';return}
+    if(!plan){
+      const now=tickedRocks(),same=now.length===g.length&&now.every((r,i)=>r.updated===g[i].updated&&r.count===g[i].count);
+      if(!same){draw();msg.textContent='Something here just changed on another device. Take another look, then merge.';return}
+      plan=mergePlan(now,ov.querySelector('input:checked').value);
+    }
+    busy=true;yes.disabled=no.disabled=true;ov.querySelectorAll('input').forEach(i=>i.disabled=true);msg.textContent='Merging…';
+    try{await plan();plan=null;ticked.clear();busy=false;close();render()}
+    catch{busy=false;yes.disabled=no.disabled=false;yes.textContent='Try again';msg.textContent='That didn’t all save. Check your connection, then tap Try again to finish.'}
+  });
 }
 
 // ---------- missing info: walk through the gaps one find at a time ----------

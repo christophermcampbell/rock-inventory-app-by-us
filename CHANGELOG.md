@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 25, 2026
 
+- **10:12 PM: Checkboxes to merge rocks and fossils.**
+  - Every entry in My Collection has a checkbox on its photo. Check two or more, tap Merge, and pick which one to keep.
+  - Counts are added together and every photo and note moves over. Anything different about the others, like where they were found, is written in the notes. Undo puts it all back.
+  - It warns before mixing rocks with fossils, and won't merge two entries that are both in the tumbler.
+  - The Duplicates tool now saves those differences in the notes too.
 - **12:04 PM: Bug or idea? link on every page.**
   - A small link at the bottom right of every page opens a quick form: pick broken, new idea or change, type a sentence, and hit Send. You never leave the app.
   - On the Home page it sits to the right of the big-screen showcase link.
