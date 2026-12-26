@@ -251,6 +251,7 @@ form:not(.idmode) .idonly{display:none!important}
 .thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--rock);display:grid;place-items:center;color:var(--mute);font-size:26px;border:0;padding:0;min-height:0}
 .item h3{margin:0;font-size:17px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.say{font-size:14px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--rock)}
 .pill.Mineral{background:var(--min)}.pill.Fossil{background:var(--fos)}
@@ -268,7 +269,7 @@ form:not(.idmode) .idonly{display:none!important}
 .gal .rnd,.big .rnd{position:absolute;width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:rgba(10,6,16,.62);color:#fff;font-size:24px;line-height:1;z-index:2}
 .rnd.x{top:12px;right:12px}.gal .rnd.ed{top:12px;left:12px;width:auto;padding:0 18px;font-size:16px;font-weight:700}.rnd.pv{left:10px;top:calc(50% - 22px)}.rnd.nx{right:10px;top:calc(50% - 22px)}.big .rnd.x{top:calc(12px + env(safe-area-inset-top))}
 .num{position:absolute;left:12px;bottom:12px;background:rgba(10,6,16,.62);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:#fff}
-.view #sheetTitle{font-size:28px;line-height:1.15;overflow-wrap:anywhere}.about{flex-direction:column;gap:14px;margin-bottom:8px}.about .pills{margin:0}.about .pill{font-size:14px;padding:4px 12px}
+.view #sheetTitle{margin-bottom:4px}#sayLine{margin:0 0 12px;white-space:pre-line;font-size:17px;color:var(--mute);overflow-wrap:anywhere}.view #sheetTitle{font-size:28px;line-height:1.15;overflow-wrap:anywhere}.about{flex-direction:column;gap:14px;margin-bottom:8px}.about .pills{margin:0}.about .pill{font-size:14px;padding:4px 12px}
 .about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:17px}.about dt{color:var(--mute)}.about dd{margin:0;overflow-wrap:anywhere}.about .nt{margin:0;font-size:17px;white-space:pre-line;overflow-wrap:anywhere}.about h3{margin:0 0 4px;font-size:18px}
 .big{position:fixed;inset:0;z-index:40;background:#0c0912;overflow:auto;display:grid;overscroll-behavior:contain}.big img{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:zoom-in}.big.zoom img{width:250vw;height:auto;max-width:none;cursor:zoom-out}.big .rnd,.big .num{position:fixed}
 .show{position:fixed;inset:0;z-index:35;background:#0f0b15;color:#f6f0ff;overflow-y:auto;overscroll-behavior:contain;color-scheme:dark}
@@ -416,7 +417,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .showcase{display:inline-block;margin-top:10px;color:var(--band-ink);font-size:14px}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 .item{grid-template-columns:var(--th,72px) minmax(0,1fr) auto}.item .thumb{width:var(--th,72px);height:var(--th,72px)}
-.nometa .item .meta,.nopills .item .pills,.nocnt .item [data-d],.nostats .stats,.hoff{display:none!important}
+.nosay .item .say,.nometa .item .meta,.nopills .item .pills,.nocnt .item [data-d],.nostats .stats,.hoff{display:none!important}
 header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhere}.gear{position:absolute;right:16px;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;background:rgba(255,255,255,.14);color:inherit}.gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hgrid>*{grid-column:1/-1;margin:0}.hgrid>.half{grid-column:span 1}.hgrid .rhead{margin:8px 0}
 .half .recent{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.half .rhead{flex-wrap:wrap;gap:0 10px}.half .rhead h2{font-size:18px}.half .mini b{font-size:13px;padding:6px 8px 8px}.half.card{padding:14px}
@@ -434,6 +435,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
   <form class="sheet" id="form" novalidate>
     <div class="gal" id="gal"></div>
     <h2 id="sheetTitle">Add a find</h2>
+    <p class="viewonly hidden" id="sayLine"></p>
     <div class="read hidden" id="read"><p id="readNow" role="status"></p><div class="acts" id="readBtns"></div><div class="chips hidden" id="readVoices" role="group" aria-label="Voice"></div></div>
     <div class="idbox walk hidden" id="laterBox"></div>
     <div class="about viewonly" id="about"></div>
@@ -567,6 +569,17 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 
+// ---------- how to say it: the loud part is in capitals; a name with none of these words uses what Claude put on its fact card ----------
+const SAY=new Map(`quartz KWORTS|quartzite KWORT-site|amethyst AM-uh-thist|ametrine AM-uh-treen|citrine sih-TREEN|prasiolite PRAY-zee-uh-lite|herkimer HUR-kih-mer|aventurine uh-VEN-chuh-reen|tigers eye TY-gurz eye|tiger eye TY-gur eye|agate AG-it|jasper JAS-per|chalcedony kal-SED-uh-nee|carnelian kar-NEEL-yun|sardonyx sar-DON-iks|onyx ON-iks|chrysoprase KRIS-uh-prayz|chert CHURT|geode JEE-ode|thunderegg THUN-der-eg|septarian sep-TAIR-ee-un|druzy DROO-zee|drusy DROO-zee|orbicular or-BIK-yuh-ler|polychrome POL-ee-krome|mookaite MOO-kite|corundum kuh-RUN-dum|sapphire SAF-ire|ruby ROO-bee|beryl BAIR-ul|emerald EM-uh-ruld|aquamarine ak-wuh-muh-REEN|morganite MOR-guh-nite|garnet GAR-nit|almandine AL-mun-deen|tourmaline TOOR-muh-leen|schorl SHORL|topaz TOH-paz|peridot PAIR-uh-doe|olivine OL-uh-veen|spinel spih-NEL|zircon ZUR-kon|kyanite KY-uh-nite|opal OH-pul|iolite EYE-uh-lite|tanzanite TAN-zuh-nite|zoisite ZOY-site|jadeite JAY-dite|nephrite NEF-rite|jade JAYD|diamond DY-mund|feldspar FELD-spar|moonstone MOON-stone|sunstone SUN-stone|labradorite LAB-ruh-dor-ite|amazonite AM-uh-zuh-nite|orthoclase OR-thuh-klayss|microcline MY-kruh-kline|albite AL-bite|plagioclase PLAY-jee-uh-klayss|fluorite FLOR-ite|calcite KAL-site|aragonite uh-RAG-uh-nite|selenite SEL-uh-nite|gypsum JIP-sum|celestite SEL-uh-stite|barite BAIR-ite|halite HAL-ite|apatite AP-uh-tite|howlite HOW-lite|magnesite MAG-nuh-site|dolomite DOH-luh-mite|rhodochrosite roh-duh-KROH-site|rhodonite ROH-duh-nite|serpentine SUR-pun-teen|soapstone SOHP-stone|talc TALK|limestone LIME-stone|travertine TRAV-er-teen|marble MAR-bul|alabaster AL-uh-bas-ter|sulfur SUL-fer|pyrite PY-rite|chalcopyrite kal-kuh-PY-rite|marcasite MAR-kuh-site|bornite BOR-nite|galena guh-LEE-nuh|hematite HEE-muh-tite|magnetite MAG-nuh-tite|goethite GUR-tite|limonite LY-muh-nite|sphalerite SFAL-uh-rite|bismuth BIZ-muth|stibnite STIB-nite|cinnabar SIN-uh-bar|ilmenite IL-muh-nite|rutile ROO-teel|copper KOP-er|malachite MAL-uh-kite|azurite AZH-uh-rite|chrysocolla kris-uh-KOL-uh|turquoise TUR-kwoyz|cuprite KOO-prite|variscite VAIR-uh-site|larimar LAIR-uh-mar|lapis lazuli LAP-iss LAZ-uh-lee|lapis LAP-iss|sodalite SOH-duh-lite|lazurite LAZ-uh-rite|prehnite PRAY-nite|epidote EP-uh-dote|unakite YOO-nuh-kite|fuchsite FYOOK-site|dumortierite doo-MOR-tee-uh-rite|actinolite ak-TIN-uh-lite|amphibole AM-fuh-bole|hornblende HORN-blend|augite AW-jite|pyroxene py-ROK-seen|diopside dy-OP-side|mica MY-kuh|muscovite MUS-kuh-vite|biotite BY-uh-tite|phlogopite FLOG-uh-pite|lepidolite lih-PID-uh-lite|chlorite KLOR-ite|staurolite STOR-uh-lite|andalusite an-duh-LOO-site|chiastolite ky-AS-tuh-lite|sillimanite SIL-uh-muh-nite|charoite CHAR-oh-ite|sugilite SOO-guh-lite|stilbite STIL-bite|apophyllite uh-POF-uh-lite|zeolite ZEE-uh-lite|seraphinite SAIR-uh-fuh-nite|bronzite BRON-zite|vesuvianite vuh-SOO-vee-uh-nite|obsidian ub-SID-ee-un|basalt buh-SALT|pumice PUM-iss|scoria SKOR-ee-uh|rhyolite RY-uh-lite|andesite AN-duh-zite|granite GRAN-it|diorite DY-uh-rite|gabbro GAB-roh|peridotite puh-RID-uh-tite|dunite DUN-ite|pegmatite PEG-muh-tite|porphyry POR-fuh-ree|gneiss NICE|schist SHIST|phyllite FIL-ite|slate SLAYT|breccia BRETCH-ee-uh|conglomerate kun-GLOM-er-it|stromatolite stroh-MAT-uh-lite|concretion kun-KREE-shun|moldavite MOL-duh-vite|tektite TEK-tite|meteorite MEE-tee-uh-rite|fulgurite FUL-gyuh-rite|matrix MAY-triks|petrified PET-ruh-fide|megalodon MEG-uh-luh-don|vertebra VUR-tuh-bruh|vertebrae VUR-tuh-bray|centrum SEN-trum|trilobite TRY-luh-bite|ammonite AM-uh-nite|belemnite BEL-um-nite|orthoceras or-THOSS-er-us|nautilus NAW-tuh-lus|nautiloid NAW-tuh-loyd|crinoid CRY-noyd|columnal kuh-LUM-nul|coral KOR-ul|bryozoan bry-uh-ZOH-un|gastropod GAS-truh-pod|turritella tur-ih-TEL-uh|brachiopod BRAY-kee-uh-pod|bivalve BY-valv|echinoid ih-KY-noyd|coprolite KOP-ruh-lite|mosasaur MOH-suh-sor|dinosaur DY-nuh-sor|stegosaurus steg-uh-SOR-us|ichthyosaur IK-thee-uh-sor|plesiosaur PLEE-see-uh-sor|mastodon MAS-tuh-don|amber AM-ber|projectile pruh-JEK-tul`.split('|').map(x=>{const m=x.match(/^([a-z ]+?) (?=[A-Z]|[a-z]+-)(.+)$/);return[m[1],m[2]]}));
+const SAY_RE=new RegExp('\\b('+[...SAY.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?:e?s)?\\b','g');
+function sayParts(name){return[...new Set([...String(name||'').toLowerCase().replace(/['’]/g,'').matchAll(SAY_RE)].map(m=>m[1]))].map(w=>[w,SAY.get(w)])}
+const whole=t=>t.replace(/-/g,'-\u2060'); // keeps a word from splitting across two lines
+function sayIt(name,facts,full){ // full adds which word is which, one to a line, when there is more than one
+  const p=sayParts(name),own=facts?.say&&norm(facts.forName)===norm(name)?String(facts.say).slice(0,120):'';
+  if(own&&!p.some(x=>x[0]!=='quartz'))return whole(own);
+  return whole(p.map(x=>full&&p.length>1?`${x[0]}: ${x[1]}`:x[1]).join(full?'\n':' · '));
+}
+
 // ---------- categories: worked out from the name, unless one is picked in My details ----------
 const CATS=[['quartz','Quartz, all kinds',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert|geode/],
  ['crystal','Crystal quartz (amethyst, rose, citrine)',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|geode/],
@@ -595,7 +608,7 @@ const PICKS={
  tumChk:[['auto','Best for each rock'],...[1,2,3,5,7,10,14].map(x=>[x,x===1?'1 day':x+' days'])],slide:[4,7,12,20].map(x=>[x,x+' seconds']),bk:[[7,'1 week'],[14,'2 weeks'],[30,'30 days'],[60,'60 days'],[0,'Never']],homeN:[2,4,6,8].map(x=>[x,String(x)])};
 // home page pieces: key, name in Settings, width, on to start with
 const HOME_BLOCKS=[['add','Add a find','auto',1],['ident','What is this?','auto',1],['fav','My quick buttons','full',0],['tum','Tumbler reminder','full',1],['later','Finish later reminder','full',1],['show','Show off my collection','full',1],['day','Rock of the day','full',0],['new','Newest finds','full',1],['rocks','Rocks','half',0],['gems','Gems','half',0],['fossils','Fossils','half',0],['latew','Finish later photos','half',0],['tumw','In the tumbler','half',0],['wish','Wishlist','half',0],['tools','My tools','full',1],['utils','Workshop','full',1],['link','Big-screen showcase link','full',1]];
-const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',showSort:'photos',showOnly:'all',showIds:[],slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
+const DEF={mode:'auto',acc:'',band:'',font:'app',fs:1,th:72,meta:true,say:true,pills:true,cnt:true,start:'home',sort:'az',filter:'All',where:DEFAULT_WHERE,type:'Rock',stage:'Raw',date:true,model:'complex',tumChk:'auto',showSort:'photos',showOnly:'all',showIds:[],slide:7,bk:30,homeN:4,stats:true,title:'My rock collection',sub:'Everything you’ve found, in one place.',fav:['rocks','gems','fossils','later'],home:HOME_BLOCKS.map(([k,,w,on])=>({k,w,on:!!on}))};
 function cleanPrefs(x){
   const o=x&&typeof x==='object'?x:{},p={};
   for(const k in DEF){const v=o[k],d=DEF[k];p[k]=k==='fav'||k==='showIds'?(Array.isArray(v)?v.filter((y,i)=>typeof y==='string'&&v.indexOf(y)===i).slice(0,k==='fav'?20:2000):[...d]):k==='home'?null:PICKS[k]?(PICKS[k].some(y=>y[0]===v)?v:d):k==='acc'||k==='band'?(/^#[0-9a-f]{6}$/i.test(v)?v:''):typeof v===typeof d?(typeof v==='string'?v.slice(0,120):v):d}
@@ -616,6 +629,7 @@ function applyPrefs(){
   set('--acc',P.acc);set('--acc-ink',P.acc&&inkOn(P.acc));set('--band',P.band);set('--th',P.th+'px');set('--fs',String(P.fs));if(P.fs!==1)scaleFonts();
   b.style.fontFamily={device:'system-ui,sans-serif',serif:'Georgia,"Times New Roman",serif'}[P.font]||'';
   for(const[c,on]of[['nometa',!P.meta],['nopills',!P.pills],['nocnt',!P.cnt],['nostats',!P.stats]])b.classList.toggle(c,on);
+  b.classList.toggle('nosay',!P.say);
   $('hTitle').textContent=P.title||DEF.title;$('hSub').textContent=P.sub;
   const g=$('hgrid');P.home.forEach(x=>{const n=g.querySelector(`[data-h=${x.k}]`);n.classList.toggle('hoff',!x.on);n.classList.toggle('half',x.w==='half');n.classList.toggle('auto',x.w==='auto');g.append(n)});
   placeFb();
@@ -796,7 +810,7 @@ function drawWishes(){
   const isTool=w=>w.kind==='tool';let head=false;
   [...wishes].sort((a,b)=>(isTool(a)-isTool(b))||(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
     const tool=isTool(w);if(tool&&!head){head=true;const h=el('h2',null,'Tools and supplies to buy');h.style.margin='26px 0 10px';box.append(h)}
-    const d=el('div','wish'+(w.found?' got':'')+(tool?' buy':''));const t=el('div');t.append(el('h3',null,w.name));if(w.note)t.append(el('p',null,w.note));
+    const d=el('div','wish'+(w.found?' got':'')+(tool?' buy':''));const t=el('div');t.append(el('h3',null,w.name));{const say=!tool&&sayIt(w.name);if(say)t.append(el('div','say',say))}if(w.note)t.append(el('p',null,w.note));
     if(tool&&safeUrl(w.url)){const p=el('p'),a=el('a',null,`${w.shop?'Buy at '+str(w.shop,60):'Buy it'} ↗`);a.href=safeUrl(w.url);a.target='_blank';a.rel='noopener';p.append(a);t.append(p)}
     const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
     const normal=()=>{acts.innerHTML='';if(tool)acts.append(mk(w.found?'Still need it':'Got it',w.found?'':'pri',async()=>{const f=!w.found;try{await change(f?`Got ${w.name}`:`Put ${w.name} back on the list`,[wasUpd('wishlist/'+w.id,['found'])],()=>db.doc('wishlist/'+w.id).update({found:f}))}catch{$('wMsg').textContent='Could not save that. Try again.'}}));else if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
@@ -887,10 +901,11 @@ function render(){
   $('list').innerHTML=rs.map(r=>{
     const p=(r.photos||[])[0];
     const img=p?`<img class="thumb" src="${esc('/_blob/'+p)}" alt="">`:`<span class="thumb">🪨</span>`;
+    const say=sayIt(r.name,r.facts);
     const meta=[r.color,r.where,r.stored&&('in '+r.stored)].filter(Boolean).join(' · ');
     return `<div class="item${ticked.has(r.id)?' on':''}" data-id="${esc(r.id)}">
       <div class="tk"><button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button><label class="tick"><input type="checkbox" data-tick aria-label="Pick ${esc(r.name||'Unnamed')} to merge"${ticked.has(r.id)?' checked':''}></label></div>
-      <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}
+      <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${say?`<div class="say">${esc(say)}</div>`:''}${meta?`<div class="meta">${esc(meta)}</div>`:''}
         <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span>${r.later?'<span class="pill later">Finish later</span>':''}</div></div>
       <div class="cnt"><b>${esc(r.count||0)}</b><button type="button" class="dots" data-menu aria-haspopup="menu" aria-label="More for ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div>
     </div>`}).join('');
@@ -1357,12 +1372,12 @@ function drawSlide(){
   if(!s){
     s=el('div','slide');const pic=el('div','pic'),ctl=(c,t,l,f)=>{const b=el('button','ctl '+c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);pic.append(b)};
     pic.append(el('img'));ctl('bk','All photos','',()=>{stopShow();slideAt=-1;s.remove()});ctl('pp','','',()=>{playing?stopShow():startShow();drawSlide()});
-    ctl('pv','‹','Previous',()=>stepShow(-1));ctl('nx','›','Next',()=>stepShow(1));const c=el('div','cap');c.append(el('h3'),el('p','pl'),el('p','fx'));s.append(pic,c);box.append(s);
+    ctl('pv','‹','Previous',()=>stepShow(-1));ctl('nx','›','Next',()=>stepShow(1));const c=el('div','cap');c.append(el('h3'),el('p','pl sy'),el('p','pl wh'),el('p','fx'));s.append(pic,c);box.append(s);
     let t0=null;s.addEventListener('touchstart',e=>{t0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
     s.addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)stepShow(dx<0?1:-1)},{passive:true});
   }
   const im=s.querySelector('img');im.src='/_blob/'+x.p;im.alt=r.name;s.querySelector('h3').textContent=r.name+(+r.count>1?` × ${r.count}`:'');
-  s.querySelector('.pl').textContent=[r.where,niceDate(r.date)].filter(Boolean).join(' · ');s.querySelector('.fx').textContent=funFact(r);s.querySelector('.pp').textContent=playing?'❚❚ Pause':'▶ Play';
+  s.querySelector('.sy').textContent=sayIt(r.name,r.facts);s.querySelector('.wh').textContent=[r.where,niceDate(r.date)].filter(Boolean).join(' · ');s.querySelector('.fx').textContent=funFact(r);s.querySelector('.pp').textContent=playing?'❚❚ Pause':'▶ Play';
   const nx=slides[(slideAt+1)%slides.length];new Image().src='/_blob/'+nx.p;
 }
 function stepShow(n){slideAt=(slideAt+n+slides.length)%slides.length;if(playing)startShow();else drawSlide()}
@@ -1554,7 +1569,7 @@ function showId(v,saved){
   if(v.changed)box.append(el('p',null,v.changed));
   v.guesses.forEach((g,i)=>{
     const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`+(v.prev.length?(p=>p?(p.sure===g.sure?' (same)':` (was ${p.sure}%)`):' (new)')(v.prev.find(x=>norm(x.name)===norm(g.name))):'')));
-    const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top,bar);
+    const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top);{const say=sayIt(g.name);if(say)d.append(el('div','say',say))}d.append(bar);
     if(g.why)d.append(el('p',null,g.why));
     const extra=[g.hardness&&'Hardness '+g.hardness+'.',g.tumbling].filter(Boolean).join(' ');if(extra)d.append(el('p','sub2',extra));
     const b=el('button',i?'':'pri',i?'It’s this one':'Use this ID');b.type='button';b.setAttribute('aria-label','Use '+g.name);b.addEventListener('click',()=>applyId(v,g));d.append(b);box.append(d);
@@ -2176,7 +2191,7 @@ function queueGuide(r,manual){
 // ---------- fact card ----------
 const FACT_ROWS=[['made','What it’s made of'],['forms','How it forms'],['found','Where it’s usually found'],['age','How old it is'],['critter','What it was in life']];
 function drawFacts(r){
-  const box=$('fcard');box.innerHTML='';
+  const box=$('fcard');box.innerHTML='';const say=r?sayIt(r.name,r.facts,true):'';$('sayLine').textContent=say&&!say.includes(': ')?'Say it: '+say:say;$('sayLine').classList.toggle('hidden',!say);
   if(!r){box.classList.add('hidden');return}
   box.classList.remove('hidden');const f=r.facts;
   box.append(el('h3',null,'Fact card'));
@@ -2196,13 +2211,14 @@ function factPrompt(r){
 Fact card for: "${r.name}" (type: ${r.type||'unknown'}). Color: "${String(r.color||'').slice(0,200)}". Where she got it: "${String(r.where||'').slice(0,200)}". Her notes: "${String(r.notes||'').slice(0,500)}".${g?` Photo guesses: ${g}.`:''}${t.length?` Home tests: ${[].concat(t).join('; ')}.`:''}
 Search the web for reliable sources (museums, geological surveys, universities) before answering.
 Reply with JSON only, exactly this shape:
-{"idu":"if the identification itself is uncertain, one sentence saying so, else empty","made":{"t":"what it is made of","u":""},"forms":{"t":"how it forms","u":""},"found":{"t":"where this kind is usually found","u":""},"age":{"t":"","u":""},"critter":{"t":"","u":""},"sources":[{"t":"page title","u":"https://..."}]}
-Rules: "t" is one to three short, plain sentences. "u" is empty when the fact is well established for this specimen; otherwise it is one short sentence saying what you are unsure about and why. Anything that depends on an uncertain identification, or that you could not find a source for, must have "u". Fill in "age" and "critter" only for fossils (for petrified wood, say what kind of plant it was); leave their "t" empty for rocks and minerals. A stone from a gem-mining bucket was brought in from elsewhere, so its real source and exact age are unknown: say so in "u" for a fossil's age. Never invent a URL; only list pages from your search results.`;
+{"idu":"if the identification itself is uncertain, one sentence saying so, else empty","say":"how to say the hard words in the name","made":{"t":"what it is made of","u":""},"forms":{"t":"how it forms","u":""},"found":{"t":"where this kind is usually found","u":""},"age":{"t":"","u":""},"critter":{"t":"","u":""},"sources":[{"t":"page title","u":"https://..."}]}
+Rules: "say" respells only the words in the name that are hard to pronounce, in plain letters with the stressed part in capitals, like "AM-uh-thist"; leave it empty if every word is an everyday one. "t" is one to three short, plain sentences. "u" is empty when the fact is well established for this specimen; otherwise it is one short sentence saying what you are unsure about and why. Anything that depends on an uncertain identification, or that you could not find a source for, must have "u". Fill in "age" and "critter" only for fossils (for petrified wood, say what kind of plant it was); leave their "t" empty for rocks and minerals. A stone from a gem-mining bucket was brought in from elsewhere, so its real source and exact age are unknown: say so in "u" for a fossil's age. Never invent a URL; only list pages from your search results.`;
 }
 function cleanFacts(v,name){
   if(!v||typeof v!=='object')throw new Error('empty');
   const c=x=>{const t=String(x?.t||'').trim().slice(0,600);return t?{t,u:String(x?.u||'').trim().slice(0,300)}:null};
   const f={forName:name,idu:String(v.idu||'').trim().slice(0,300)};
+  {const say=str(v.say,120);if(say)f.say=say}
   for(const[k]of FACT_ROWS){const x=c(v[k]);if(x)f[k]=x}
   if(!f.made&&!f.forms&&!f.found)throw new Error('empty');
   f.sources=(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u)}));
@@ -2891,7 +2907,7 @@ function drawSettings(){
     if(focus){const f=[...list.querySelectorAll('[data-m]')].find(x=>x.dataset.m===focus);(f&&!f.disabled?f:f?.parentNode.querySelector('button:not(:disabled)'))?.focus()}
   }
   row('What’s on it, and where','Check what you want to see. Two half-width pieces in a row sit side by side, and the first one goes on the left. Auto is full width on phones and half on bigger screens.',list,true);blocks();
-  sec('My Collection');pick('sort','Sort by');pick('filter','Show first');pick('th','Photo size');flip('meta','Show color and place');flip('pills','Show type and stage labels');flip('cnt','Show the − and ＋ buttons');
+  sec('My Collection');pick('sort','Sort by');pick('filter','Show first');pick('th','Photo size');flip('say','Show how to say the name');flip('meta','Show color and place');flip('pills','Show type and stage labels');flip('cnt','Show the − and ＋ buttons');
   sec('Adding rocks');text('where','Where found starts as','Leave it blank to fill it in each time. Most accurate ID always starts blank.','A mine, beach, shop or trip');pick('type','Type starts as');pick('stage','Stage starts as');flip('date','Fill in today as the date found','For Take your time, Most accurate ID and Identify.');pick('model','Most accurate ID uses','Stronger is slower and uses more of your Claude limit.');
   sec('Tools');pick('tumChk','Check the tumbler after','Best for each rock goes by the barrel, the step and how hard the stone is.');pick('showSort','Photo gallery order','To move rocks around by hand, open the gallery and tap Arrange.');pick('showOnly','Photo gallery shows');pick('slide','Slideshow time per photo');pick('bk','Remind me to back up after');
   sec('Share or reset');const wrap=el('div');cur.append(wrap);const m=el('p','msg');m.setAttribute('role','status');
