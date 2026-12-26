@@ -4,6 +4,12 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **12:27 PM: Speakers on each rock's page.**
+  - The basics, your notes, the top guesses, the tests, every fact and every care and shaping part each have their own speaker. Each one reads only its own part, even when that part is closed. Tap it again to stop.
+  - Lists of links, videos and photos don't have one. It uses your device's own voice.
+  - Long labels, like a tumbling tip, now wrap instead of running off the edge.
+- **12:26 PM: Emerald Hollow Mine is first in the list of places.**
+  - It was already there, but tucked inside a group named for Boone and Banner Elk. It now has its own Hiddenite group, right after the places you've used.
 - **12:22 PM: Keep It or Toss It reads each section out loud.**
   - A speaker sits next to the instructions, the verdict, the warning, the likely names and the quick check. Each one reads only its own part. Tap it again to stop.
   - It uses your device's own voice, because Claude writes these answers on the spot and the Michael recordings only cover rock names.
