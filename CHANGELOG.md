@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **1:18 AM: The speaker icon has a better voice.**
+  - Tapping the speaker now plays recorded names in a natural-sounding voice called Michael, instead of the phone's robotic one. All 193 built-in words are recorded, in the new file `sayvoice.js`.
+  - A name that isn't recorded yet still uses your device's own voice.
 - **12:14 AM: See and hear how to say each rock's name.**
   - A line under the name spells it out, like "BRAY-kee-uh-pod", with the loud part in capitals. It shows in My Collection, on each rock's page, in the slideshow, on photo guesses and on the wishlist.
   - Tap the small speaker next to it and your device's own voice says the name. Tap again to stop.
