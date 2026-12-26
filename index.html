@@ -181,6 +181,13 @@ form:not(.idmode) .idonly{display:none!important}
 <section data-page="identify" class="hidden"><div class="wrap page">
   <h2>Identify</h2><p class="lead">Not sure what you’ve got? Claude gives its top three guesses, how sure it is, and a test to tell them apart. Nothing is saved unless you choose to add it.</p>
   <div class="cards"><button type="button" class="card pri" id="identBtn"><b>Start with a photo</b><span>One photo works. A few different ones work better</span></button></div>
+  <div class="tbox" id="kot" style="margin-top:14px"><h3>Keep It or Toss It</h3>
+    <p class="msg">Out digging? Snap one rock and Claude says what it probably is, and whether it’s worth hauling home. Rinse off loose mud if the rock is solid, use daylight, and put a coin beside it if you have one.</p>
+    <div class="f" style="margin-top:12px"><label for="kWhere">Where are you digging?</label><input id="kWhere" maxlength="200" autocomplete="off"></div>
+    <div class="snap" id="kSnap" style="margin-top:12px"><label>📷 Take a photo<input type="file" id="kShot" accept="image/*" capture="environment"></label><label>🖼 Choose a photo<input type="file" id="kPick" accept="image/*"></label></div>
+    <p class="msg" id="kMsg" role="status"></p>
+    <div class="hidden" id="kOut"></div>
+  </div>
   <p class="msg hidden" id="identMsg">Photo identification isn’t available in this view. Open the app while signed in to Claude.</p>
 </div></section>
 
@@ -377,6 +384,8 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.acts button{flex:1}
 .warn{background:light-dark(#fff1e4,#3a2310);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:12px}
 .warn .acts{margin-top:10px}
+.kpic{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--rock);margin-top:12px}
+.kv{border-radius:14px;padding:14px;margin-top:12px;color:#fff;background:#5b4a1f}.kv.keep{background:#1f5c38}.kv.toss{background:#7a2e22}.kv b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kv span{display:block;margin-top:6px;font-size:16px}
 .msg{font-size:14px;color:var(--mute);margin-top:8px}
 .danger{color:light-dark(#b3261e,#ff8a80)}
 .guide{margin:14px 0 4px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
@@ -1630,6 +1639,60 @@ function applyId(v,g,quiet){
   if(!edit?.id&&v.count>1&&$('fCount').value==='1')$('fCount').value=v.count;
   if(!quiet){$('idMsg').textContent=`Set to ${g.name}. Tap Save to keep it.`;if($('form').classList.contains('idmode'))keepFind();drawSame(true)}
 }
+
+// ---------- Keep It or Toss It: one photo in the field, a likely name and a verdict. Nothing is saved unless they add it ----------
+const KOT={keep:'Keep it',toss:'Toss it',check:'Hang on to it'};
+const kotPrompt=where=>`You are an expert in rocks, minerals and fossils helping a hobby rockhound who is out digging right now and can only carry so much. The photo shows one find. It may be rough, wet or muddy.
+Where they are digging (may be empty): "${where}". Use it as a clue to what is likely, not as proof. Buckets sold at gem mines often have stones added from other parts of the world.
+Decide if it is worth carrying home to collect, display, tumble, cut or polish.
+Reply with JSON only, exactly this shape:
+{"guesses":[{"name":"common specific name","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 short sentence: what you can see that fits","keeper":true if a piece like this would be worth keeping if this guess is right, else false}],"verdict":"keep" or "toss" or "check","reason":"1-2 short plain sentences: why","look":"1 quick, harmless thing to look at on the spot that would settle it, or empty","care":"1 short sentence if it could be damaged by washing, water, sun, knocks or carrying it loose, or if it could be harmful to handle, else empty","count":number of separate pieces clearly visible,"color":"short color description"}
+Guesses: give 2 or 3 different, realistic IDs, most likely first. "sure" is your honest chance that it is right from this photo alone. Rough stones fool people, so do not inflate it. If a valuable look-alike is a real possibility, include it.
+Verdict: "keep" for good crystals, gem material, fossils, or solid pieces with color or pattern that would polish well. "toss" only for plainly ordinary material, such as plain gneiss, schist, gravel, slag, concrete or crumbling rock, when you are confident. "check" when the photo can't settle it. A blurry or muddy photo is "check", never "toss".
+Never state a dollar value. Never suggest breaking, scratching, licking, heating or using acid on it.
+If the photo does not show a rock, mineral or fossil, return {"guesses":[],"verdict":"check","reason":"what you see instead"}.`;
+// Claude's answer, made safe: a toss has to be confident, with no real chance that it's something good
+function cleanKot(o){
+  o=o&&typeof o==='object'?o:{};const v=cleanIds(o),good=new Set((Array.isArray(o.guesses)?o.guesses:[]).filter(g=>g&&g.keeper!==false).map(g=>norm(str(g.name,120))));
+  let k=Object.hasOwn(KOT,o.verdict)?o.verdict:'check',held=false;
+  if(!v.guesses.length)k='check';
+  else if(k==='toss'&&(v.guesses[0].sure<60||v.guesses.some(g=>g.sure>=10&&good.has(norm(g.name))))){k='check';held=true}
+  return{v,k,held,reason:str(o.reason,400),look:str(o.look,300),care:str(o.care,300)};
+}
+let kot=null; // {blob,small,url,where,res,busy}
+const kWait=(p,ms)=>{let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no({code:'slow'}),ms)})]).finally(()=>clearTimeout(t))};
+async function kotPhoto(e){
+  const f=e.target.files[0];e.target.value='';if(!f)return;$('kMsg').textContent='';
+  let blob,small;try{blob=await shrink(f,1600,.85);small=await shrink(f,1024,.8)}catch{$('kMsg').textContent='That photo could not be read. Try a JPEG or PNG.';return}
+  if(kot)URL.revokeObjectURL(kot.url);kot={blob,small,url:URL.createObjectURL(blob)};askKot();
+}
+async function askKot(){
+  const me=kot;if(!me||me.busy)return;
+  if(!sample||!canImg){$('kMsg').textContent='Still connecting to Claude. Your photo is here, so try again in a moment.';drawKot();return}
+  me.busy=true;me.where=$('kWhere').value.trim();$('kMsg').textContent='Claude is looking at it…';drawKot();let say='';
+  try{const res=cleanKot(await kWait(sample.json(kotPrompt(me.where),{images:[me.small],modelTier:'default'}),90000));me.res=res}
+  catch(err){say=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'No answer. The signal may be weak. Your photo stays here while the app is open, so try again, or hang on to the rock and check it later.'}
+  me.busy=false;if(kot!==me)return;$('kMsg').textContent=say;drawKot();if(me.res)$('kOut').scrollIntoView({block:'nearest'});
+}
+function drawKot(){
+  const box=$('kOut'),c=kot;box.innerHTML='';box.classList.toggle('hidden',!c);if(!c)return;
+  const btn=(t,cls,f)=>{const b=el('button',cls,t);b.type='button';b.addEventListener('click',f);return b},im=el('img','kpic');im.src=c.url;im.alt='Your find';box.append(im);
+  if(c.busy)return;
+  if(!c.res){const a=el('div','acts');a.append(btn('Try again','pri',askKot));box.append(a);return}
+  const{v,k,held,reason,look,care}=c.res,d=el('div','kv '+k);d.append(el('b',null,KOT[k]));
+  d.append(el('span',null,held?'It looks ordinary, but the photo can’t rule out something better. Check it before you toss it.':reason||(k==='check'?'The photo can’t settle this one.':'')));box.append(d);
+  if(care){const w=el('div','warnbox');w.append(el('b',null,'Careful'),document.createTextNode(care));box.append(w)}
+  if(v.guesses.length){box.append(el('p','bh','Probably'));v.guesses.forEach((g,i)=>{const p=el('p','msg');p.append(el(i?'span':'b',null,`${g.name}, ${g.sure}% sure`));if(!i&&g.why)p.append(document.createTextNode('. '+g.why));box.append(p)})}
+  if(look)box.append(el('p','bh','Quick check'),el('p','msg',look));
+  box.append(el('p','msg','This is a best guess from one photo. If you like it, keep it.'));
+  const a=el('div','acts');if(v.guesses.length)a.append(btn('Add it to my collection',k==='toss'?'':'pri',addKot));a.append(btn('Next rock','',()=>{URL.revokeObjectURL(c.url);kot=null;$('kMsg').textContent='';drawKot();$('kot').scrollIntoView({block:'start'})}));box.append(a);
+}
+function addKot(){ // opens the usual form, filled in. Nothing is saved until they tap Save
+  const c=kot;if(!c?.res)return;openSheet(null);edit.photos.push({blob:c.blob,small:c.small,kind:'',url:URL.createObjectURL(c.blob)});
+  $('fWhere').value=c.where||'';edit.ids=c.res.v;drawPhotos();showId(c.res.v);drawSame();$('idMsg').textContent='Check the details, then tap Save to keep it.';
+}
+for(const k of['kShot','kPick'])$(k).addEventListener('change',kotPhoto);
+$('kWhere').addEventListener('change',()=>{try{localStorage.setItem('kotWhere',$('kWhere').value.trim())}catch{}});
 
 // ---------- walk through the tests ----------
 const TESTS=[
@@ -2902,7 +2965,7 @@ try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 
 // ---------- home page widgets, quick buttons and the settings page ----------
 const showKind=k=>{clearFilters();filter=k;render();go('collection')},toUtil=id=>{go('tidy');openUtil(id);$(id).scrollIntoView({block:'start'})};
-const FAVS={add:['Add a find',()=>go('add')],batch:['Add a batch',()=>{go('add');if($('batchBox').classList.contains('hidden'))$('batchBtn').click()}],best:['Most accurate ID',()=>{go('add');openBest()}],ident:['Identify',()=>go('identify')],search:['Search',()=>{go('collection');$('q').focus()}],rocks:['Rocks',()=>showKind('Rock')],gems:['Gems',()=>showKind('Mineral / crystal')],fossils:['Fossils',()=>showKind('Fossil')],later:['Finish later',()=>showKind('Finish later')],tum:['Tumbler',()=>showTumbler()],wish:['Wishlist',()=>go('wishlist')],show:['Photo gallery',()=>openShow()],backup:['Backup',()=>toUtil('backupBox')],dup:['Duplicates',()=>toUtil('dupBox')],gap:['Missing info',()=>toUtil('gapTbox')],undo:['Undo',()=>toUtil('undoBox')],tools:['My tools',()=>go('tools')]};
+const FAVS={add:['Add a find',()=>go('add')],batch:['Add a batch',()=>{go('add');if($('batchBox').classList.contains('hidden'))$('batchBtn').click()}],best:['Most accurate ID',()=>{go('add');openBest()}],ident:['Identify',()=>go('identify')],kot:['Keep It or Toss It',()=>{go('identify');$('kot').scrollIntoView({block:'start'})}],search:['Search',()=>{go('collection');$('q').focus()}],rocks:['Rocks',()=>showKind('Rock')],gems:['Gems',()=>showKind('Mineral / crystal')],fossils:['Fossils',()=>showKind('Fossil')],later:['Finish later',()=>showKind('Finish later')],tum:['Tumbler',()=>showTumbler()],wish:['Wishlist',()=>go('wishlist')],show:['Photo gallery',()=>openShow()],backup:['Backup',()=>toUtil('backupBox')],dup:['Duplicates',()=>toUtil('dupBox')],gap:['Missing info',()=>toUtil('gapTbox')],undo:['Undo',()=>toUtil('undoBox')],tools:['My tools',()=>go('tools')]};
 const WIDGETS={rocks:['Rocks',r=>(r.type||'Rock')==='Rock','Rock'],gems:['Gems',r=>r.type==='Mineral / crystal','Mineral / crystal'],fossils:['Fossils',r=>r.type==='Fossil','Fossil'],latew:['Finish later',r=>r.later,'Finish later'],tumw:['In the tumbler',r=>r.tumble?.on,'']};
 function drawHomeW(){
   const at=k=>$('hgrid').querySelector(`[data-h=${k}]`),on=k=>P.home.find(b=>b.k===k)?.on;
@@ -2956,7 +3019,7 @@ function drawSettings(){
 }
 for(const[v,t]of[['','Work it out from the name'],...CATS.map(c=>[c[0],c[1]])]){const o=el('option',null,t);o.value=v;$('fCat').append(o)}
 for(const[v,t]of[['','Not set'],...PSIZE]){const o=el('option',null,t);o.value=v;$('fSize').append(o)}
-placeSel($('fWhere'),true);placeSel($('bWhere'),true);
+placeSel($('fWhere'),true);placeSel($('bWhere'),true);placeSel($('kWhere'),true);try{$('kWhere').value=localStorage.getItem('kotWhere')||''}catch{}
 usePrefs();if(page==='setup')drawSettings();
 
 // ---------- my tools (toolbox.js) ----------
@@ -2971,7 +3034,7 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   if(READ_ON)ttsWait=use('tts').catch(()=>null).then(startTts);
   [db,assets,sample,downloads]=await Promise.all(['db','assets','sample','downloads'].map(n=>use(n).catch(()=>null)));
   if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
-  $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
+  $('idBtn').classList.toggle('hidden',!(sample&&canImg));$('identBtn').classList.toggle('hidden',!(sample&&canImg));$('kot').classList.toggle('hidden',!(sample&&canImg));$('identMsg').classList.toggle('hidden',!!(sample&&canImg));
   if(!db){clearTimeout(timer);$('homeMsg').textContent='Sign in to Claude to see your collection.';$('homeMsg').classList.remove('hidden');$('shown').textContent='Sign in to Claude to see your collection.';return}
   try{window.toolbox?.connect(db)}catch{}
   db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes();takeShared(s.docs.find(x=>x.id==='look')?.data())},()=>{homeKnown=true;drawHome()});
