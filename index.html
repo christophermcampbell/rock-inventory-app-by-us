@@ -575,7 +575,7 @@ const SAY=new Map(`quartz KWORTS|quartzite KWORT-site|amethyst AM-uh-thist|ametr
 const SAY_RE=new RegExp('\\b('+[...SAY.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?:e?s)?\\b','g');
 function sayParts(name){return[...new Set([...String(name||'').toLowerCase().replace(/['’]/g,'').matchAll(SAY_RE)].map(m=>m[1]))].map(w=>[w,SAY.get(w)])}
 function sayIt(name,facts,full){ // full adds which word is which, one to a line, when there is more than one
-  const p=sayParts(name),own=facts?.say&&norm(facts.forName)===norm(name)?String(facts.say).slice(0,120):'';
+  const p=sayParts(name),own=facts?.say&&norm(facts.forName)===norm(name)?String(facts.say).replace(/\s+/g,' ').slice(0,120):'';
   if(own&&!p.some(x=>x[0]!=='quartz'))return own;
   return p.map(x=>full&&p.length>1?`${x[0]}: ${x[1]}`:x[1]).join(full?'\n':' · ');
 }
