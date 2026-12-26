@@ -2,6 +2,13 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 26, 2026
+
+- **12:14 AM: See and hear how to say each rock's name.**
+  - A line under the name spells it out, like "BRAY-kee-uh-pod", with the loud part in capitals. It shows in My Collection, on each rock's page, in the slideshow, on photo guesses and on the wishlist.
+  - Tap the small speaker next to it and your device's own voice says the name. Tap again to stop.
+  - About 190 words are built in. For other names, Claude adds it with the fact card. Settings can hide the line in the My Collection list.
+
 ## December 25, 2026
 
 - **10:12 PM: Checkboxes to merge rocks and fossils.**
