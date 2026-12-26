@@ -252,6 +252,7 @@ form:not(.idmode) .idonly{display:none!important}
 .item h3{margin:0;font-size:17px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
 .meta{font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
 .say{font-size:14px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.sayrow{display:flex;align-items:center;gap:2px}.sayw{display:inline-block;max-width:100%}.spk{flex:none;position:relative;width:28px;min-height:28px;height:28px;margin:-3px 0;padding:0;border:0;background:none!important;color:inherit;display:grid;place-items:center}.spk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spk path:first-child{fill:currentColor}.spk::after{content:"";position:absolute;inset:-8px}.spk.on{color:var(--acc)}#sayLine .sayrow{min-height:36px}#sayLine .spk,.slide .spk{width:36px;height:36px}#sayLine .spk svg,.slide .spk svg{width:24px;height:24px}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--rock)}
 .pill.Mineral{background:var(--min)}.pill.Fossil{background:var(--fos)}
@@ -269,7 +270,7 @@ form:not(.idmode) .idonly{display:none!important}
 .gal .rnd,.big .rnd{position:absolute;width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:rgba(10,6,16,.62);color:#fff;font-size:24px;line-height:1;z-index:2}
 .rnd.x{top:12px;right:12px}.gal .rnd.ed{top:12px;left:12px;width:auto;padding:0 18px;font-size:16px;font-weight:700}.rnd.pv{left:10px;top:calc(50% - 22px)}.rnd.nx{right:10px;top:calc(50% - 22px)}.big .rnd.x{top:calc(12px + env(safe-area-inset-top))}
 .num{position:absolute;left:12px;bottom:12px;background:rgba(10,6,16,.62);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;color:#fff}
-.view #sheetTitle{margin-bottom:4px}#sayLine{margin:0 0 12px;white-space:pre-line;font-size:17px;color:var(--mute);overflow-wrap:anywhere}.view #sheetTitle{font-size:28px;line-height:1.15;overflow-wrap:anywhere}.about{flex-direction:column;gap:14px;margin-bottom:8px}.about .pills{margin:0}.about .pill{font-size:14px;padding:4px 12px}
+.view #sheetTitle{margin-bottom:4px}#sayLine{flex-direction:column;margin:0 0 12px;font-size:17px;color:var(--mute);overflow-wrap:anywhere}.view #sheetTitle{font-size:28px;line-height:1.15;overflow-wrap:anywhere}.about{flex-direction:column;gap:14px;margin-bottom:8px}.about .pills{margin:0}.about .pill{font-size:14px;padding:4px 12px}
 .about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:17px}.about dt{color:var(--mute)}.about dd{margin:0;overflow-wrap:anywhere}.about .nt{margin:0;font-size:17px;white-space:pre-line;overflow-wrap:anywhere}.about h3{margin:0 0 4px;font-size:18px}
 .big{position:fixed;inset:0;z-index:40;background:#0c0912;overflow:auto;display:grid;overscroll-behavior:contain}.big img{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:zoom-in}.big.zoom img{width:250vw;height:auto;max-width:none;cursor:zoom-out}.big .rnd,.big .num{position:fixed}
 .show{position:fixed;inset:0;z-index:35;background:#0f0b15;color:#f6f0ff;overflow-y:auto;overscroll-behavior:contain;color-scheme:dark}
@@ -354,7 +355,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .guess{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
 .gtop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:17px}.gtop span{flex:none;font-weight:700;font-size:15px}.gtop b{overflow-wrap:anywhere}
 .gbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.gbar i{display:block;height:100%;background:var(--acc)}
-.guess button{margin-top:10px;width:100%}
+.guess button:not(.spk){margin-top:10px;width:100%}
 .idbox .sub2{font-size:14px;color:var(--mute)}
 .idbox .thead{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:18px}
 .walk .opts{display:grid;gap:8px;margin-top:12px}
@@ -435,7 +436,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
   <form class="sheet" id="form" novalidate>
     <div class="gal" id="gal"></div>
     <h2 id="sheetTitle">Add a find</h2>
-    <p class="viewonly hidden" id="sayLine"></p>
+    <div class="viewonly hidden" id="sayLine"></div>
     <div class="read hidden" id="read"><p id="readNow" role="status"></p><div class="acts" id="readBtns"></div><div class="chips hidden" id="readVoices" role="group" aria-label="Voice"></div></div>
     <div class="idbox walk hidden" id="laterBox"></div>
     <div class="about viewonly" id="about"></div>
@@ -573,12 +574,34 @@ const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 const SAY=new Map(`quartz KWORTS|quartzite KWORT-site|amethyst AM-uh-thist|ametrine AM-uh-treen|citrine sih-TREEN|prasiolite PRAY-zee-uh-lite|herkimer HUR-kih-mer|aventurine uh-VEN-chuh-reen|tigers eye TY-gurz eye|tiger eye TY-gur eye|agate AG-it|jasper JAS-per|chalcedony kal-SED-uh-nee|carnelian kar-NEEL-yun|sardonyx sar-DON-iks|onyx ON-iks|chrysoprase KRIS-uh-prayz|chert CHURT|geode JEE-ode|thunderegg THUN-der-eg|septarian sep-TAIR-ee-un|druzy DROO-zee|drusy DROO-zee|orbicular or-BIK-yuh-ler|polychrome POL-ee-krome|mookaite MOO-kite|corundum kuh-RUN-dum|sapphire SAF-ire|ruby ROO-bee|beryl BAIR-ul|emerald EM-uh-ruld|aquamarine ak-wuh-muh-REEN|morganite MOR-guh-nite|garnet GAR-nit|almandine AL-mun-deen|tourmaline TOOR-muh-leen|schorl SHORL|topaz TOH-paz|peridot PAIR-uh-doe|olivine OL-uh-veen|spinel spih-NEL|zircon ZUR-kon|kyanite KY-uh-nite|opal OH-pul|iolite EYE-uh-lite|tanzanite TAN-zuh-nite|zoisite ZOY-site|jadeite JAY-dite|nephrite NEF-rite|jade JAYD|diamond DY-mund|feldspar FELD-spar|moonstone MOON-stone|sunstone SUN-stone|labradorite LAB-ruh-dor-ite|amazonite AM-uh-zuh-nite|orthoclase OR-thuh-klayss|microcline MY-kruh-kline|albite AL-bite|plagioclase PLAY-jee-uh-klayss|fluorite FLOR-ite|calcite KAL-site|aragonite uh-RAG-uh-nite|selenite SEL-uh-nite|gypsum JIP-sum|celestite SEL-uh-stite|barite BAIR-ite|halite HAL-ite|apatite AP-uh-tite|howlite HOW-lite|magnesite MAG-nuh-site|dolomite DOH-luh-mite|rhodochrosite roh-duh-KROH-site|rhodonite ROH-duh-nite|serpentine SUR-pun-teen|soapstone SOHP-stone|talc TALK|limestone LIME-stone|travertine TRAV-er-teen|marble MAR-bul|alabaster AL-uh-bas-ter|sulfur SUL-fer|pyrite PY-rite|chalcopyrite kal-kuh-PY-rite|marcasite MAR-kuh-site|bornite BOR-nite|galena guh-LEE-nuh|hematite HEE-muh-tite|magnetite MAG-nuh-tite|goethite GUR-tite|limonite LY-muh-nite|sphalerite SFAL-uh-rite|bismuth BIZ-muth|stibnite STIB-nite|cinnabar SIN-uh-bar|ilmenite IL-muh-nite|rutile ROO-teel|copper KOP-er|malachite MAL-uh-kite|azurite AZH-uh-rite|chrysocolla kris-uh-KOL-uh|turquoise TUR-kwoyz|cuprite KOO-prite|variscite VAIR-uh-site|larimar LAIR-uh-mar|lapis lazuli LAP-iss LAZ-uh-lee|lapis LAP-iss|sodalite SOH-duh-lite|lazurite LAZ-uh-rite|prehnite PRAY-nite|epidote EP-uh-dote|unakite YOO-nuh-kite|fuchsite FYOOK-site|dumortierite doo-MOR-tee-uh-rite|actinolite ak-TIN-uh-lite|amphibole AM-fuh-bole|hornblende HORN-blend|augite AW-jite|pyroxene py-ROK-seen|diopside dy-OP-side|mica MY-kuh|muscovite MUS-kuh-vite|biotite BY-uh-tite|phlogopite FLOG-uh-pite|lepidolite lih-PID-uh-lite|chlorite KLOR-ite|staurolite STOR-uh-lite|andalusite an-duh-LOO-site|chiastolite ky-AS-tuh-lite|sillimanite SIL-uh-muh-nite|charoite CHAR-oh-ite|sugilite SOO-guh-lite|stilbite STIL-bite|apophyllite uh-POF-uh-lite|zeolite ZEE-uh-lite|seraphinite SAIR-uh-fuh-nite|bronzite BRON-zite|vesuvianite vuh-SOO-vee-uh-nite|obsidian ub-SID-ee-un|basalt buh-SALT|pumice PUM-iss|scoria SKOR-ee-uh|rhyolite RY-uh-lite|andesite AN-duh-zite|granite GRAN-it|diorite DY-uh-rite|gabbro GAB-roh|peridotite puh-RID-uh-tite|dunite DUN-ite|pegmatite PEG-muh-tite|porphyry POR-fuh-ree|gneiss NICE|schist SHIST|phyllite FIL-ite|slate SLAYT|breccia BRETCH-ee-uh|conglomerate kun-GLOM-er-it|stromatolite stroh-MAT-uh-lite|concretion kun-KREE-shun|moldavite MOL-duh-vite|tektite TEK-tite|meteorite MEE-tee-uh-rite|fulgurite FUL-gyuh-rite|matrix MAY-triks|petrified PET-ruh-fide|megalodon MEG-uh-luh-don|vertebra VUR-tuh-bruh|vertebrae VUR-tuh-bray|centrum SEN-trum|trilobite TRY-luh-bite|ammonite AM-uh-nite|belemnite BEL-um-nite|orthoceras or-THOSS-er-us|nautilus NAW-tuh-lus|nautiloid NAW-tuh-loyd|crinoid CRY-noyd|columnal kuh-LUM-nul|coral KOR-ul|bryozoan bry-uh-ZOH-un|gastropod GAS-truh-pod|turritella tur-ih-TEL-uh|brachiopod BRAY-kee-uh-pod|bivalve BY-valv|echinoid ih-KY-noyd|coprolite KOP-ruh-lite|mosasaur MOH-suh-sor|dinosaur DY-nuh-sor|stegosaurus steg-uh-SOR-us|ichthyosaur IK-thee-uh-sor|plesiosaur PLEE-see-uh-sor|mastodon MAS-tuh-don|amber AM-ber|projectile pruh-JEK-tul`.split('|').map(x=>{const m=x.match(/^([a-z ]+?) (?=[A-Z]|[a-z]+-)(.+)$/);return[m[1],m[2]]}));
 const SAY_RE=new RegExp('\\b('+[...SAY.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?:e?s)?\\b','g');
 function sayParts(name){return[...new Set([...String(name||'').toLowerCase().replace(/['’]/g,'').matchAll(SAY_RE)].map(m=>m[1]))].map(w=>[w,SAY.get(w)])}
-const whole=t=>t.replace(/-/g,'-\u2060'); // keeps a word from splitting across two lines
 function sayIt(name,facts,full){ // full adds which word is which, one to a line, when there is more than one
   const p=sayParts(name),own=facts?.say&&norm(facts.forName)===norm(name)?String(facts.say).slice(0,120):'';
-  if(own&&!p.some(x=>x[0]!=='quartz'))return whole(own);
-  return whole(p.map(x=>full&&p.length>1?`${x[0]}: ${x[1]}`:x[1]).join(full?'\n':' · '));
+  if(own&&!p.some(x=>x[0]!=='quartz'))return own;
+  return p.map(x=>full&&p.length>1?`${x[0]}: ${x[1]}`:x[1]).join(full?'\n':' · ');
 }
+// the speaker icon: the device's own voice says the real words, one after another
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>';
+function sayWords(name,facts){ // the same words the line spells out
+  const p=sayParts(name).map(x=>x[0]),own=facts?.say&&norm(facts.forName)===norm(name)&&!p.some(x=>x!=='quartz');
+  return p.length&&!own?p.join(', ').replace('tigers eye','tiger’s eye'):String(name||'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+}
+function sayBtn(words){return synth?`<button type="button" class="spk" data-say="${esc(words)}" aria-label="Hear ${esc(words)}" title="Hear it">${SPK}</button>`:''}
+function sayHtml(name,facts,full){ // the spelled-out line with its speaker; full gives every word its own
+  const t=sayIt(name,facts,full);if(!t)return'';const lines=t.split('\n'),p=sayParts(name);
+  return lines.map((x,i)=>`<span class="sayrow"><span>${lines.length<2&&full?'Say it: ':''}${x.split(' · ').map(y=>`<span class="sayw">${esc(y)}</span>`).join(' · ')}</span>${sayBtn(lines.length>1?sayWords(p[i][0]):sayWords(name,facts))}</span>`).join('');
+}
+let sayNow=null;
+function speakName(b){
+  const again=sayNow?.b===b;hushName();if(again)return; // a second tap stops it
+  if(reading)stopRead();
+  const n=new SpeechSynthesisUtterance(b.dataset.say),v=devVoices.find(x=>x.voiceURI===devPick)||bestVoice(),me=sayNow={b,n};
+  n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.8;
+  const done=bad=>{if(sayNow!==me)return;hushName();if(bad)toast('Your device wouldn’t say that one. Try again, or check that its voice is turned on.',5000)};
+  me.t=setTimeout(()=>done(true),5000);n.onstart=()=>clearTimeout(me.t);n.onend=()=>done();n.onerror=()=>done(true);
+  b.classList.add('on');synth.cancel();synth.speak(n);
+}
+function hushName(){const x=sayNow;sayNow=null;if(!x)return;clearTimeout(x.t);x.b.classList.remove('on');synth.cancel()}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();speakName(b)},true);
 
 // ---------- categories: worked out from the name, unless one is picked in My details ----------
 const CATS=[['quartz','Quartz, all kinds',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert|geode/],
@@ -810,7 +833,7 @@ function drawWishes(){
   const isTool=w=>w.kind==='tool';let head=false;
   [...wishes].sort((a,b)=>(isTool(a)-isTool(b))||(!!a.found-!!b.found)||(+b.created||0)-(+a.created||0)).forEach(w=>{
     const tool=isTool(w);if(tool&&!head){head=true;const h=el('h2',null,'Tools and supplies to buy');h.style.margin='26px 0 10px';box.append(h)}
-    const d=el('div','wish'+(w.found?' got':'')+(tool?' buy':''));const t=el('div');t.append(el('h3',null,w.name));{const say=!tool&&sayIt(w.name);if(say)t.append(el('div','say',say))}if(w.note)t.append(el('p',null,w.note));
+    const d=el('div','wish'+(w.found?' got':'')+(tool?' buy':''));const t=el('div');t.append(el('h3',null,w.name));{const say=!tool&&sayHtml(w.name);if(say){const x=el('div','say');x.innerHTML=say;t.append(x)}}if(w.note)t.append(el('p',null,w.note));
     if(tool&&safeUrl(w.url)){const p=el('p'),a=el('a',null,`${w.shop?'Buy at '+str(w.shop,60):'Buy it'} ↗`);a.href=safeUrl(w.url);a.target='_blank';a.rel='noopener';p.append(a);t.append(p)}
     const acts=el('div','acts');const mk=(x,c,f)=>{const b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b};
     const normal=()=>{acts.innerHTML='';if(tool)acts.append(mk(w.found?'Still need it':'Got it',w.found?'':'pri',async()=>{const f=!w.found;try{await change(f?`Got ${w.name}`:`Put ${w.name} back on the list`,[wasUpd('wishlist/'+w.id,['found'])],()=>db.doc('wishlist/'+w.id).update({found:f}))}catch{$('wMsg').textContent='Could not save that. Try again.'}}));else if(!w.found)acts.append(mk('I found one!','pri',()=>{openSheet(null);$('fName').value=w.name;edit.wish=w.id}));
@@ -901,11 +924,11 @@ function render(){
   $('list').innerHTML=rs.map(r=>{
     const p=(r.photos||[])[0];
     const img=p?`<img class="thumb" src="${esc('/_blob/'+p)}" alt="">`:`<span class="thumb">🪨</span>`;
-    const say=sayIt(r.name,r.facts);
+    const say=sayHtml(r.name,r.facts);
     const meta=[r.color,r.where,r.stored&&('in '+r.stored)].filter(Boolean).join(' · ');
     return `<div class="item${ticked.has(r.id)?' on':''}" data-id="${esc(r.id)}">
       <div class="tk"><button type="button" class="thumb" data-open aria-label="Open ${esc(r.name)}">${img}</button><label class="tick"><input type="checkbox" data-tick aria-label="Pick ${esc(r.name||'Unnamed')} to merge"${ticked.has(r.id)?' checked':''}></label></div>
-      <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${say?`<div class="say">${esc(say)}</div>`:''}${meta?`<div class="meta">${esc(meta)}</div>`:''}
+      <div data-open style="cursor:pointer"><h3>${esc(r.name||'Unnamed')}</h3>${say?`<div class="say">${say}</div>`:''}${meta?`<div class="meta">${esc(meta)}</div>`:''}
         <div class="pills"><span class="pill ${esc((r.type||'Rock').split(' ')[0])}">${esc(r.type||'Rock')}</span><span class="pill s-${esc((r.stage||'Raw').split(' ')[0])}">${esc(r.stage||'Raw')}</span>${r.later?'<span class="pill later">Finish later</span>':''}</div></div>
       <div class="cnt"><b>${esc(r.count||0)}</b><button type="button" class="dots" data-menu aria-haspopup="menu" aria-label="More for ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><button type="button" data-d="-1" aria-label="One fewer">−</button><button type="button" data-d="1" aria-label="One more">＋</button></div>
     </div>`}).join('');
@@ -1358,7 +1381,7 @@ function openShow(){
   try{document.documentElement.requestFullscreen?.()?.catch(()=>{})}catch{}
   drawWall();
 }
-function closeShow(){stopShow();$('show').classList.add('hidden');$('show').innerHTML='';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}}
+function closeShow(){stopShow();hushName();$('show').classList.add('hidden');$('show').innerHTML='';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch{}}
 function drawWall(){
   const box=$('show');box.innerHTML='';const btn=(c,t,l,f)=>{const b=el('button',c,t);b.type='button';if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b};
   const top=el('div','top');top.append(el('h2',null,P.title||DEF.title));if(slides.length>1)top.append(btn('pri','▶ Slideshow','',()=>{slideAt=0;startShow()}));top.append(btn('sq','×','Close the gallery',closeShow));box.append(top);
@@ -1377,7 +1400,7 @@ function drawSlide(){
     s.addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],dx=t.clientX-t0[0],dy=t.clientY-t0[1];t0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)stepShow(dx<0?1:-1)},{passive:true});
   }
   const im=s.querySelector('img');im.src='/_blob/'+x.p;im.alt=r.name;s.querySelector('h3').textContent=r.name+(+r.count>1?` × ${r.count}`:'');
-  s.querySelector('.sy').textContent=sayIt(r.name,r.facts);s.querySelector('.wh').textContent=[r.where,niceDate(r.date)].filter(Boolean).join(' · ');s.querySelector('.fx').textContent=funFact(r);s.querySelector('.pp').textContent=playing?'❚❚ Pause':'▶ Play';
+  hushName();s.querySelector('.sy').innerHTML=sayHtml(r.name,r.facts);s.querySelector('.wh').textContent=[r.where,niceDate(r.date)].filter(Boolean).join(' · ');s.querySelector('.fx').textContent=funFact(r);s.querySelector('.pp').textContent=playing?'❚❚ Pause':'▶ Play';
   const nx=slides[(slideAt+1)%slides.length];new Image().src='/_blob/'+nx.p;
 }
 function stepShow(n){slideAt=(slideAt+n+slides.length)%slides.length;if(playing)startShow();else drawSlide()}
@@ -1422,7 +1445,7 @@ function openSheet(r,editing){
   $('save').disabled=false;$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
 }
 function closeSheet(){
-  stopRead();
+  stopRead();hushName();
   edit?.photos.forEach(p=>p.url&&URL.revokeObjectURL(p.url));
   edit=null;later=null;pendingMerge=null;$('ov').classList.add('hidden');document.body.style.overflow='';$('file').value='';
 }
@@ -1569,7 +1592,7 @@ function showId(v,saved){
   if(v.changed)box.append(el('p',null,v.changed));
   v.guesses.forEach((g,i)=>{
     const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`+(v.prev.length?(p=>p?(p.sure===g.sure?' (same)':` (was ${p.sure}%)`):' (new)')(v.prev.find(x=>norm(x.name)===norm(g.name))):'')));
-    const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top);{const say=sayIt(g.name);if(say)d.append(el('div','say',say))}d.append(bar);
+    const bar=el('div','gbar');const fillEl=el('i');fillEl.style.width=g.sure+'%';bar.append(fillEl);d.append(top);{const say=sayHtml(g.name);if(say){const x=el('div','say');x.innerHTML=say;d.append(x)}}d.append(bar);
     if(g.why)d.append(el('p',null,g.why));
     const extra=[g.hardness&&'Hardness '+g.hardness+'.',g.tumbling].filter(Boolean).join(' ');if(extra)d.append(el('p','sub2',extra));
     const b=el('button',i?'':'pri',i?'It’s this one':'Use this ID');b.type='button';b.setAttribute('aria-label','Use '+g.name);b.addEventListener('click',()=>applyId(v,g));d.append(b);box.append(d);
@@ -2191,7 +2214,7 @@ function queueGuide(r,manual){
 // ---------- fact card ----------
 const FACT_ROWS=[['made','What it’s made of'],['forms','How it forms'],['found','Where it’s usually found'],['age','How old it is'],['critter','What it was in life']];
 function drawFacts(r){
-  const box=$('fcard');box.innerHTML='';const say=r?sayIt(r.name,r.facts,true):'';$('sayLine').textContent=say&&!say.includes(': ')?'Say it: '+say:say;$('sayLine').classList.toggle('hidden',!say);
+  const box=$('fcard');box.innerHTML='';const say=r?sayHtml(r.name,r.facts,true):'';$('sayLine').innerHTML=say;$('sayLine').classList.toggle('hidden',!say);
   if(!r){box.classList.add('hidden');return}
   box.classList.remove('hidden');const f=r.facts;
   box.append(el('h3',null,'Fact card'));
