@@ -700,11 +700,12 @@ let pendingMerge=null;
 let ticked=new Set(); // entries with their box checked in My Collection, waiting to be merged
 
 // ---------- where found: gem mines with buckets and flumes within about 120 miles, or type your own ----------
-const PLACES=[['Asheville and Hendersonville','Asheville Gem Mine, Asheville NC|Asheville’s Best Gem Mine, Asheville NC|Chimney Rock Gemstone Mine, Chimney Rock NC|Elijah Mountain Gem Mine, Hendersonville NC|Pisgah Forest Gem Mine, Hendersonville NC'],
+const PLACES=[['Hiddenite','Emerald Hollow Mine, Hiddenite NC'],
+ ['Asheville and Hendersonville','Asheville Gem Mine, Asheville NC|Asheville’s Best Gem Mine, Asheville NC|Chimney Rock Gemstone Mine, Chimney Rock NC|Elijah Mountain Gem Mine, Hendersonville NC|Pisgah Forest Gem Mine, Hendersonville NC'],
  ['Spruce Pine and Marion','Emerald Village, Little Switzerland NC|Gem Mountain, Spruce Pine NC|Lucky Strike Gold and Gem Mine, Marion NC|Rio Dòce Gem Mine, Spruce Pine NC|Thermal City Gold and Gem Mine, Union Mills NC'],
  ['Franklin and Highlands','Cherokee Ruby and Sapphire Mine, Franklin NC (not salted)|Cowee Mountain Ruby Mine, Franklin NC|Gold City Gem Mine, Franklin NC|Highlands Road Gem Mine, Franklin NC|Jackson Hole Gem Mine, Highlands NC|Mason Mountain Mine, Franklin NC|Mason’s Ruby and Sapphire Mine, Franklin NC|Old Cardinal Gem Mine, Franklin NC|Rose Creek Mine, Franklin NC|Sheffield Mine, Franklin NC'],
  ['Cherokee, Sylva and Bryson City','Nantahala River Gem Mine, Bryson City NC|Rockhound Ridge Gem Mine, Sylva NC|Smoky Mountain Gold and Ruby Mine, Cherokee NC'],
- ['Boone, Banner Elk and Hiddenite','Doc’s Rocks Gem Mine, Blowing Rock NC|Emerald Hollow Mine, Hiddenite NC|Foggy Mountain Gem Mine, Boone NC|Greater Foscoe Mining Company, Banner Elk NC|Prospector Hill Gem Mining, Blowing Rock NC|Sugar Creek Gem Mine, Banner Elk NC'],
+ ['Boone and Banner Elk','Doc’s Rocks Gem Mine, Blowing Rock NC|Foggy Mountain Gem Mine, Boone NC|Greater Foscoe Mining Company, Banner Elk NC|Prospector Hill Gem Mining, Blowing Rock NC|Sugar Creek Gem Mine, Banner Elk NC'],
  ['East Tennessee','Cooper’s Gem Mine, Blountville TN|Gatlinburg Adventure Mining, Gatlinburg TN|Little River Gem Mine, Sevierville TN|Lucky 7 Mine, Pigeon Forge TN|Old Smoky Gem Mine, Gatlinburg TN|Pigeon Forge Gem Mine, Pigeon Forge TN'],
  ['Upstate South Carolina','Greenville Gemstone Mine, Greenville SC|Heritage Gold Mine Park, McCormick SC'],
  ['North Georgia','Consolidated Gold Mine, Dahlonega GA|Crisson Gold Mine, Dahlonega GA|Dukes Creek Gold and Ruby Mines, Helen GA|Huck’s Lost Mine, Blue Ridge GA|Outpost Gold and Gem Mining, Helen GA']].map(([t,l])=>[t,l.split('|')]);
