@@ -385,6 +385,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .warn{background:light-dark(#fff1e4,#3a2310);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:12px}
 .warn .acts{margin-top:10px}
 .kpic{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--rock);margin-top:12px}
+.kh{display:flex;align-items:center;justify-content:space-between;gap:8px}.kh .spk{width:36px;height:36px;margin:0!important}.kh .bh{margin:0}.kh:has(.bh){margin:14px 0 2px}.kv .spk.on{color:#ffc98f}
 .kv{border-radius:14px;padding:14px;margin-top:12px;color:#fff;background:#5b4a1f}.kv.keep{background:#1f5c38}.kv.toss{background:#7a2e22}.kv b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kv span{display:block;margin-top:6px;font-size:16px}
 .msg{font-size:14px;color:var(--mute);margin-top:8px}
 .danger{color:light-dark(#b3261e,#ff8a80)}
@@ -600,12 +601,14 @@ function sayHtml(name,facts,full){ // the spelled-out line with its speaker; ful
   const t=sayIt(name,facts,full);if(!t)return'';const lines=t.split('\n'),p=sayParts(name);
   return lines.map((x,i)=>`<span class="sayrow"><span>${lines.length<2&&full?'Say it: ':''}${x.split(' · ').map(y=>`<span class="sayw">${esc(y)}</span>`).join(' · ')}</span>${sayBtn(lines.length>1?sayWords(p[i][0]):sayWords(name,facts))}</span>`).join('');
 }
+// a speaker that reads one section out loud in the device's own voice, for text Claude writes on the spot
+function readBtn(what,text){const b=el('button','spk');b.type='button';b.dataset.read=text;b.innerHTML=SPK;b.setAttribute('aria-label','Read out loud: '+what);b.title='Read it out loud';b.classList.toggle('hidden',!synth);return b}
 let sayNow=null;
 function speakName(b){
   const again=sayNow?.b===b;hushName();if(again)return; // a second tap stops it
   if(reading)stopRead();
   const me=sayNow={b},done=bad=>{if(sayNow!==me)return;hushName();if(bad)toast('That one wouldn’t play. Try again, or check your volume.',5000)};
-  b.classList.add('on');
+  b.classList.add('on');if(b.dataset.read){speakText(me,done);return}
   const own=b.dataset.say.split(', ').map(w=>sayParts(w)[0]?.[0]),clips=own.map(k=>k&&window.sayVoice?.[k]);
   if(clips.every(Boolean))playClips(clips,me,done,()=>speakDevice(me,done));else speakDevice(me,done);
 }
@@ -623,8 +626,16 @@ function speakDevice(me,done){
   me.t=setTimeout(()=>done(true),5000);n.onstart=()=>clearTimeout(me.t);n.onend=()=>done();n.onerror=()=>done(true);
   synth.cancel();synth.speak(n);
 }
+function speakText(me,done){ // a sentence or two at a time, because some browsers cut long ones short
+  if(!synth){done(true);return}
+  const bits=cut(spoken(me.b.dataset.read),220),v=devVoices.find(x=>x.voiceURI===devPick)||bestVoice();synth.cancel();
+  const go=i=>{const n=me.n=new SpeechSynthesisUtterance(bits[i]),live=()=>sayNow===me&&me.n===n;n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.98;
+    me.t=setTimeout(()=>done(true),5000);n.onstart=()=>{if(live())clearTimeout(me.t)};n.onerror=()=>{if(live())done(true)};
+    n.onend=()=>{if(!live())return;clearTimeout(me.t);if(i+1<bits.length)go(i+1);else done()};synth.speak(n)};
+  if(bits.length)go(0);else done();
+}
 function hushName(){const x=sayNow;sayNow=null;if(!x)return;clearTimeout(x.t);x.b.classList.remove('on');clipEl?.pause();if(x.n)synth?.cancel()}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();speakName(b)},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-say],[data-read]');if(!b)return;e.preventDefault();e.stopPropagation();speakName(b)},true);
 
 // ---------- categories: worked out from the name, unless one is picked in My details ----------
 const CATS=[['quartz','Quartz, all kinds',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert|geode/],
@@ -745,7 +756,7 @@ function placeFb(){
 const PAGES=['home','collection','add','identify','wishlist','tidy','setup','tools','bits'];
 let page='';
 function showPage(p){
-  if(!PAGES.includes(p))p='home';if(p===page)return;page=p;
+  if(!PAGES.includes(p))p='home';if(p===page)return;page=p;hushName();
   document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('hidden',s.dataset.page!==p));
   document.querySelectorAll('#menu a').forEach(a=>a.dataset.v===(p==='setup'||p==='tools'||p==='bits'?'tidy':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   placeFb();scrollTo(0,0);if(p==='setup')try{drawSettings()}catch{}
@@ -1675,15 +1686,15 @@ async function askKot(){
   me.busy=false;if(kot!==me)return;$('kMsg').textContent=say;drawKot();if(me.res)$('kOut').scrollIntoView({block:'nearest'});
 }
 function drawKot(){
-  const box=$('kOut'),c=kot;box.innerHTML='';box.classList.toggle('hidden',!c);if(!c)return;
+  hushName();const box=$('kOut'),c=kot,top=(n,what,text)=>{const h=el('div','kh');h.append(n,readBtn(what,text));return h};box.innerHTML='';box.classList.toggle('hidden',!c);if(!c)return;
   const btn=(t,cls,f)=>{const b=el('button',cls,t);b.type='button';b.addEventListener('click',f);return b},im=el('img','kpic');im.src=c.url;im.alt='Your find';box.append(im);
   if(c.busy)return;
   if(!c.res){const a=el('div','acts');a.append(btn('Try again','pri',askKot));box.append(a);return}
-  const{v,k,held,reason,look,care}=c.res,d=el('div','kv '+k);d.append(el('b',null,KOT[k]));
-  d.append(el('span',null,held?'It looks ordinary, but the photo can’t rule out something better. Check it before you toss it.':reason||(k==='check'?'The photo can’t settle this one.':'')));box.append(d);
-  if(care){const w=el('div','warnbox');w.append(el('b',null,'Careful'),document.createTextNode(care));box.append(w)}
-  if(v.guesses.length){box.append(el('p','bh','Probably'));v.guesses.forEach((g,i)=>{const p=el('p','msg');p.append(el(i?'span':'b',null,`${g.name}, ${g.sure}% sure`));if(!i&&g.why)p.append(document.createTextNode('. '+g.why));box.append(p)})}
-  if(look)box.append(el('p','bh','Quick check'),el('p','msg',look));
+  const{v,k,held,reason,look,care}=c.res,d=el('div','kv '+k),why=held?'It looks ordinary, but the photo can’t rule out something better. Check it before you toss it.':reason||(k==='check'?'The photo can’t settle this one.':'');
+  d.append(top(el('b',null,KOT[k]),'the verdict',`${KOT[k]}. ${why}`),el('span',null,why));box.append(d);
+  if(care){const w=el('div','warnbox');w.append(top(el('b',null,'Careful'),'the warning','Careful. '+care),document.createTextNode(care));box.append(w)}
+  if(v.guesses.length){box.append(top(el('p','bh','Probably'),'what it probably is','Probably '+v.guesses.map((g,i)=>`${g.name}, ${g.sure} percent sure.${!i&&g.why?' '+g.why.replace(/[.!?]*$/,'.'):''}`).join(' Or maybe ')));v.guesses.forEach((g,i)=>{const p=el('p','msg');p.append(el(i?'span':'b',null,`${g.name}, ${g.sure}% sure`));if(!i&&g.why)p.append(document.createTextNode('. '+g.why));box.append(p)})}
+  if(look)box.append(top(el('p','bh','Quick check'),'the quick check','Quick check. '+look),el('p','msg',look));
   box.append(el('p','msg','This is a best guess from one photo. If you like it, keep it.'));
   const a=el('div','acts');if(v.guesses.length)a.append(btn('Add it to my collection',k==='toss'?'':'pri',addKot));a.append(btn('Next rock','',()=>{URL.revokeObjectURL(c.url);kot=null;$('kMsg').textContent='';drawKot();$('kot').scrollIntoView({block:'start'})}));box.append(a);
 }
@@ -3020,6 +3031,7 @@ function drawSettings(){
 for(const[v,t]of[['','Work it out from the name'],...CATS.map(c=>[c[0],c[1]])]){const o=el('option',null,t);o.value=v;$('fCat').append(o)}
 for(const[v,t]of[['','Not set'],...PSIZE]){const o=el('option',null,t);o.value=v;$('fSize').append(o)}
 placeSel($('fWhere'),true);placeSel($('bWhere'),true);placeSel($('kWhere'),true);try{$('kWhere').value=localStorage.getItem('kotWhere')||''}catch{}
+{const h=$('kot').querySelector('h3'),d=el('div','kh');h.before(d);d.append(h,readBtn('how Keep It or Toss It works',h.nextElementSibling?.textContent||$('kot').querySelector('.msg').textContent))}
 usePrefs();if(page==='setup')drawSettings();
 
 // ---------- my tools (toolbox.js) ----------
