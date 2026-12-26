@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **12:22 PM: Keep It or Toss It reads each section out loud.**
+  - A speaker sits next to the instructions, the verdict, the warning, the likely names and the quick check. Each one reads only its own part. Tap it again to stop.
+  - It uses your device's own voice, because Claude writes these answers on the spot and the Michael recordings only cover rock names.
 - **11:11 AM: Keep It or Toss It.**
   - On the Identify page: snap one rock while you're digging and Claude says what it probably is, and whether to keep it, toss it or hang on to it until you can check. It also warns you if the rock is easy to damage.
   - It only says toss when Claude is fairly sure and nothing good is a real possibility. A blurry or muddy photo should come back as hang on to it.
