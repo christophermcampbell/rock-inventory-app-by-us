@@ -385,6 +385,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .warn{background:light-dark(#fff1e4,#3a2310);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:12px}
 .warn .acts{margin-top:10px}
 .kpic{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--rock);margin-top:12px}
+h4:has(>.spk),h3:has(>.spk){display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}h4:has(>.spk) .verdict{white-space:normal!important;margin-left:0}h4>.spk,h3>.spk,.pills>.spk{width:36px;height:36px;margin:-6px 0!important}.pills>.spk{margin-left:auto!important}
 .kh{display:flex;align-items:center;justify-content:space-between;gap:8px}.kh .spk{width:36px;height:36px;margin:0!important}.kh .bh{margin:0}.kh:has(.bh){margin:14px 0 2px}.kv .spk.on{color:#ffc98f}
 .kv{border-radius:14px;padding:14px;margin-top:12px;color:#fff;background:#5b4a1f}.kv.keep{background:#1f5c38}.kv.toss{background:#7a2e22}.kv b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kv span{display:block;margin-top:6px;font-size:16px}
 .msg{font-size:14px;color:var(--mute);margin-top:8px}
@@ -603,12 +604,19 @@ function sayHtml(name,facts,full){ // the spelled-out line with its speaker; ful
 }
 // a speaker that reads one section out loud in the device's own voice, for text Claude writes on the spot
 function readBtn(what,text){const b=el('button','spk');b.type='button';b.dataset.read=text;b.innerHTML=SPK;b.setAttribute('aria-label','Read out loud: '+what);b.title='Read it out loud';b.classList.toggle('hidden',!synth);return b}
+// the same speaker for one section of a rock's page; the words are looked up when it's tapped, so they are never out of date
+function partBtn(what,part=what){const b=readBtn(what,'');delete b.dataset.read;b.dataset.part=part;return b}
+function partText(k){
+  if(!edit)return'';const end=x=>/[.!?]$/.test(x)?x:x+'.';
+  if(k==='ways'){const r=rocks.find(x=>x.id===edit.id);return r?planOf(r).ways.map(w=>`${w.n}. ${w.s.map(x=>end(spoken(x))).join(' ')}`).join(' '):''}
+  return readParts().filter(p=>p.t===k||k.startsWith('Shaping')&&p.t==='Best bits for this one').map(p=>p.t==='The basics'?p.b:`${p.t}. ${p.b}`).join(' ');
+}
 let sayNow=null;
 function speakName(b){
   const again=sayNow?.b===b;hushName();if(again)return; // a second tap stops it
   if(reading)stopRead();
   const me=sayNow={b},done=bad=>{if(sayNow!==me)return;hushName();if(bad)toast('That one wouldn’t play. Try again, or check your volume.',5000)};
-  b.classList.add('on');if(b.dataset.read){speakText(me,done);return}
+  b.classList.add('on');if(b.dataset.read||b.dataset.part){speakText(me,done);return}
   const own=b.dataset.say.split(', ').map(w=>sayParts(w)[0]?.[0]),clips=own.map(k=>k&&window.sayVoice?.[k]);
   if(clips.every(Boolean))playClips(clips,me,done,()=>speakDevice(me,done));else speakDevice(me,done);
 }
@@ -628,14 +636,14 @@ function speakDevice(me,done){
 }
 function speakText(me,done){ // a sentence or two at a time, because some browsers cut long ones short
   if(!synth){done(true);return}
-  const bits=cut(spoken(me.b.dataset.read),220),v=devVoices.find(x=>x.voiceURI===devPick)||bestVoice();synth.cancel();
+  const bits=cut(spoken(me.b.dataset.read||partText(me.b.dataset.part)),220),v=devVoices.find(x=>x.voiceURI===devPick)||bestVoice();synth.cancel();
   const go=i=>{const n=me.n=new SpeechSynthesisUtterance(bits[i]),live=()=>sayNow===me&&me.n===n;n.lang=v?v.lang:'en-US';if(v)n.voice=v;n.rate=.98;
     me.t=setTimeout(()=>done(true),5000);n.onstart=()=>{if(live())clearTimeout(me.t)};n.onerror=()=>{if(live())done(true)};
     n.onend=()=>{if(!live())return;clearTimeout(me.t);if(i+1<bits.length)go(i+1);else done()};synth.speak(n)};
-  if(bits.length)go(0);else done();
+  if(bits.length)go(0);else done(true);
 }
 function hushName(){const x=sayNow;sayNow=null;if(!x)return;clearTimeout(x.t);x.b.classList.remove('on');clipEl?.pause();if(x.n)synth?.cancel()}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-say],[data-read]');if(!b)return;e.preventDefault();e.stopPropagation();speakName(b)},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-say],[data-read],[data-part]');if(!b)return;e.preventDefault();e.stopPropagation();speakName(b)},true);
 
 // ---------- categories: worked out from the name, unless one is picked in My details ----------
 const CATS=[['quartz','Quartz, all kinds',/quartz(?!ite)|amethyst|citrine|herkimer|prasiolite|ametrine|tiger.?s? ?eye|aventurine|agate|jasper|chalcedony|carnelian|sardonyx|black onyx|bloodstone|chrysoprase|flint|chert|geode/],
@@ -1370,10 +1378,10 @@ function drawView(){
     }
   }else{const d=el('div','none');d.append(el('span',null,'🪨'),el('div',null,'No photo yet'));const b=el('button',null,'Add a photo');b.type='button';b.style.color='var(--ink)';b.addEventListener('click',()=>{toEdit();openSec('photos');$('photoLabel').scrollIntoView({block:'center'})});d.append(b);g.append(d)}
   g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
-  const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));a.append(p);
+  const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));p.append(partBtn('the basics','The basics'));a.append(p);
   const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Category',catName(mainCat(r))],['Size',sizeOf(r)&&`About ${sizeOf(r)} in`],['Weight',+r.pwt>0&&`${r.pwt} oz`],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
   a.append(tumbleView(r));
-  if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));a.append(d)}
+  if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));d.firstChild.append(partBtn('your notes','Your notes'));a.append(d)}
 }
 function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.back=true;$('form').scrollTop=0}
 // ---------- show-off mode: photos only, nothing to edit ----------
@@ -1623,7 +1631,7 @@ function showId(v,saved){
   drawRead();
   const box=$('idbox');box.innerHTML='';box.classList.remove('hidden');$('idAdd').classList.toggle('hidden',!v.guesses.length);
   if(!v.guesses.length){box.append(el('h4',null,'Not sure'),el('p',null,v.note||'Claude couldn’t match this to a rock, mineral or fossil. Try a closer photo in daylight.'));return}
-  box.append(el('h4',null,v.tested?'Top guesses after your tests':saved?'Claude’s top guesses from the photo':'Top guesses'));
+  box.append(el('h4',null,v.tested?'Top guesses after your tests':saved?'Claude’s top guesses from the photo':'Top guesses'));box.lastChild.append(partBtn('the guesses','Claude’s guesses'));
   if(v.changed)box.append(el('p',null,v.changed));
   v.guesses.forEach((g,i)=>{
     const d=el('div','guess');const top=el('div','gtop');top.append(el('b',null,`${i+1}. ${g.name}`),el('span',null,`${g.sure}% sure`+(v.prev.length?(p=>p?(p.sure===g.sure?' (same)':` (was ${p.sure}%)`):' (new)')(v.prev.find(x=>norm(x.name)===norm(g.name))):'')));
@@ -1638,7 +1646,7 @@ function showId(v,saved){
   if(rest>=5)box.append(el('p','sub2',`About ${rest}% chance it’s something else.`));
   const gone=v.prev.filter(p=>!v.guesses.some(g=>norm(g.name)===norm(p.name)));if(gone.length)box.append(el('p','sub2','No longer in the top three: '+gone.map(p=>p.name).join(', ')+'.'));
   if(v.tests.length){
-    box.append(el('h4','thead',v.tested?'What would settle it':v.tests.length>1?'Tests that tell them apart':'Test that tells them apart'));
+    box.append(el('h4','thead',v.tested?'What would settle it':v.tests.length>1?'Tests that tell them apart':'Test that tells them apart'));box.lastChild.append(partBtn('the tests','Tests that tell them apart'));
     v.tests.forEach(t=>{const d=el('div','test');d.append(el('p',null,t.do));const ul=el('ul');t.results.forEach(r=>{const li=el('li');li.append(el('b',null,r.name+': '),document.createTextNode(r.expect));ul.append(li)});d.append(ul);box.append(d)});
   }
   box.append(el('p','sub2','The percentages are Claude’s estimates, not measurements. Trust the tests over the number.'));
@@ -2252,6 +2260,8 @@ function drawGuide(r){
   }
   const kit=el('details');kit.append(el('summary',null,'Rotary tool kit for stones (general)'),list(ROTARY_KIT));box.append(kit);
   if(sample){const b=el('button',null,g?'Look it up again online':'Look up the care guide online');b.type='button';b.id='gBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is searching the web…';queueGuide(r,true)});box.append(b)}
+  if(g){const say={'Avoid':'Things to avoid','Other ways to do it':'ways'},has=new Set(['Care and storage','Cleaning','Avoid','Shaping and polishing with your rotary tool','Other ways to do it','Tools and materials','Tumbling']); // not the links or photos
+    for(const h of[...box.children].filter(x=>x.tagName==='H4')){const t=h.firstChild.textContent;if(has.has(t))h.append(partBtn(t,say[t]||t))}}
   foldGuide();drawSecs();
 }
 function guidePrompt(r){
@@ -2310,8 +2320,8 @@ function drawFacts(r){
   if(!f)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then Claude can fill in the card.':'No fact card yet. Tap the button below and Claude will look it up.'));
   else{
     if(f.forName&&norm(f.forName)!==norm(r.name))box.append(el('p','why',`This card was written for “${f.forName}”. Tap the button below to redo it for the new name.`));
-    if(f.idu){const h=el('h4',null,'What it is');h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','why',f.idu))}
-    for(const[k,t]of FACT_ROWS){const x=f[k];if(!x?.t)continue;const h=el('h4',null,t);if(x.u)h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','ft',x.t));if(x.u)box.append(el('p','why',x.u))}
+    if(f.idu){const h=el('h4',null,'What it is');h.append(el('span','verdict v-Careful','Not sure'),partBtn('What it is'));box.append(h,el('p','why',f.idu))}
+    for(const[k,t]of FACT_ROWS){const x=f[k];if(!x?.t)continue;const h=el('h4',null,t);if(x.u)h.append(el('span','verdict v-Careful','Not sure'));h.append(partBtn(t));box.append(h,el('p','ft',x.t));if(x.u)box.append(el('p','why',x.u))}
     if(f.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(f.sources));box.append(d)}
     box.append(el('p','sub',`Filled in ${f.updated||''}${f.by?' · '+f.by:''}`));
   }
