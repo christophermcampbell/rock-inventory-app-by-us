@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **11:11 AM: Keep It or Toss It.**
+  - On the Identify page: snap one rock while you're digging and Claude says what it probably is, and whether to keep it, toss it or hang on to it until you can check. It also warns you if the rock is easy to damage.
+  - It only says toss when Claude is fairly sure and nothing good is a real possibility. A blurry or muddy photo should come back as hang on to it.
+  - Pick where you're digging once and it remembers on that device. If the signal drops, the photo stays while the app is open so you can try again.
+  - Nothing is saved unless you tap Add it to my collection, then Save. You can also put it in your quick buttons in Settings.
 - **1:18 AM: The speaker icon has a better voice.**
   - Tapping the speaker now plays recorded names in a natural-sounding voice called Michael, instead of the phone's robotic one. All 193 built-in words are recorded, in the new file `sayvoice.js`.
   - A name that isn't recorded yet still uses your device's own voice.
