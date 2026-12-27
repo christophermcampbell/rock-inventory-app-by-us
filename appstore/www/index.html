@@ -72,8 +72,8 @@ body[data-page]:not([data-page=home],[data-page=welcome]){padding-top:env(safe-a
 .card.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.card.pri span{color:var(--acc-ink)}
 .card input{position:absolute;opacity:0;width:1px;height:1px}
 .card:focus-within{outline:3px solid var(--acc);outline-offset:2px}
-.batch{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
-.batch div{padding:3px 0;overflow-wrap:anywhere}
+.batch{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px}
+.batch div{padding:3px 0;overflow-wrap:anywhere}.batch .okd{font-weight:800;font-size:18px;color:light-dark(#1f7a45,#7ddba4)}.item.fresh{outline:3px solid light-dark(#1f7a45,#7ddba4);outline-offset:-1px}.card.busy{opacity:.55;pointer-events:none}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:26px 0 10px}.rhead a{color:inherit;min-height:32px}
 .recent{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .mini{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
@@ -161,11 +161,11 @@ form:not(.idmode) .idonly{display:none!important}
 <section data-page="add" class="hidden"><div class="wrap page">
   <h2>Add a find</h2>
   <div class="prewhere hidden" id="preWhere"></div>
+  <div id="batch" class="batch hidden"></div>
   <div class="cards two">
-    <label class="card pri bigc" id="quickLabel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-3h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Snap one rock</b><span>Saves right away. Name it now or later<span class="ai inl">. If you allow it, Claude suggests one from the photo</span></span><input type="file" id="quickFile" accept="image/*" multiple></label>
+    <label class="card pri bigc" id="quickLabel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-3h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b id="quickText">Snap one rock</b><span>Saves right away. Name it now or later<span class="ai inl">. If you allow it, Claude suggests one from the photo</span></span><input type="file" id="quickFile" accept="image/*" multiple></label>
     <button type="button" class="card bigc" id="addBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM13 8l3 3M12 20h8"/></svg><b>Type one in</b><span>No photo needed. Name, place, color, where you keep it</span></button>
   </div>
-  <div id="batch" class="batch hidden"></div>
   <details class="tbox moreadd" id="moreAdd"><summary><h3>More ways to add</h3></summary>
     <div class="addway"><h4>Got a pile?</h4>
     <div class="cards">
@@ -494,7 +494,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <button type="button" class="sech" data-sec="photos" aria-controls="sec-photos">Photos</button>
     <div class="secb" id="sec-photos">
     <div class="hidden" id="bestBox"></div>
-    <div class="photos" id="photos"></div>
+    <div class="photos" id="photos"></div><p class="msg" id="photoMsg" role="status"></p>
     <label class="addph" id="photoLabel">Add photos<input type="file" id="file" accept="image/*" multiple></label>
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
     </div>
@@ -522,7 +522,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <button type="button" class="sech" data-sec="details" aria-controls="sec-details">My details</button>
     <div class="secb" id="sec-details">
     <div class="grid formonly" id="fields" style="margin-top:12px">
-      <div class="f full"><label for="fName">What is it?</label><div class="namerow"><input id="fName" autocomplete="off" placeholder="e.g. Banded agate"><button type="button" id="nameHelp">Help me name it</button></div></div>
+      <div class="f full"><label for="fName">What is it?</label><div class="namerow"><input id="fName" autocomplete="off" placeholder="e.g. Banded agate"><button type="button" id="nameHelp">Help me name it</button></div><p class="msg bad hidden" id="nameMsg" role="alert">It isn’t saved yet. Give it a name first, or tap Help me name it.</p></div>
       <div class="f"><label for="fType">Type</label><select id="fType"><option>Rock</option><option>Mineral / crystal</option><option>Fossil</option></select></div>
       <div class="f"><label for="fCount">Count</label><div class="step"><button type="button" id="minus" aria-label="Fewer">−</button><input id="fCount" type="number" inputmode="numeric" min="1" value="1"><button type="button" id="plus" aria-label="More">＋</button></div></div>
       <div class="f"><label for="fStage">Stage</label><select id="fStage"><option>Raw</option><option>In tumbler</option><option>Sanded / shaped</option><option>Polished</option></select></div>
@@ -914,7 +914,7 @@ $('list').addEventListener('click',async e=>{
   const it=e.target.closest('.item');if(!it)return;
   const r=rocks.find(x=>x.id===it.dataset.id);if(!r)return;
   const d=e.target.closest('[data-d]');
-  if(d){const was=+r.count||0,n=Math.max(0,was+(+d.dataset.d));if(n===was)return;r.count=n;render();
+  if(d){const was=+r.count||0,n=was+(+d.dataset.d);if(n<1){askDelete(r,d,true);return}r.count=n;render();
     try{const top=undos[0],same=top&&top.tag==='count:'+r.id&&Date.now()-top.at<60000;
       const work=()=>db.doc('rocks/'+r.id).update({count:n,updated:Date.now()});
       if(same)await work();else await change(`Changed the count of ${r.name}`,[{p:'rocks/'+r.id,k:'upd',was:{count:was},none:[]}],work,{tag:'count:'+r.id})}catch(err){$('shown').textContent='Could not save the count. Try again.'}
@@ -1256,11 +1256,11 @@ function afterTumble(r,i){
 
 // ---------- are you sure? ----------
 let asking=null;
-function askDelete(r,from){
-  asking={id:r.id,from};const pic=$('askPic');pic.innerHTML='';const ph=(r.photos||[])[0];
-  if(ph){const i=el('img');i.src=pic(ph);i.alt='';pic.append(i)}else pic.append(el('i','norock'));
+function askDelete(r,from,last){
+  asking={id:r.id,from};const box=$('askPic');box.innerHTML='';const ph=(r.photos||[])[0];
+  if(ph){const i=el('img');i.src=pic(ph);i.alt='';box.append(i)}else box.append(el('i','norock'));
   const n=+r.count||0,k=(r.photos||[]).length;
-  $('askTitle').textContent=`Are you sure you want to delete ${r.name||'this find'}?`;
+  $('askTitle').textContent=last?`That’s the last one. Delete ${r.name||'this find'}?`:`Are you sure you want to delete ${r.name||'this find'}?`;
   $('askText').textContent=`This removes the whole entry: ${n} piece${n===1?'':'s'}, ${k?`${k} photo${k===1?'':'s'}`:'no photos'} and its notes. You can bring it back with Undo until you’ve made 4 more changes.`;
   $('askMsg').textContent='';$('askYes').disabled=$('askNo').disabled=false;$('askYes').textContent='Yes, delete';
   $('askOv').classList.remove('hidden');document.body.style.overflow='hidden';$('askNo').focus();
@@ -1425,13 +1425,13 @@ function openSheet(r,editing){
   $('sheetTitle').textContent=r?'Edit find':'Add a find';setIdMode(false);$('idAdd').classList.add('hidden');
   fill(r||{type:P.type,stage:P.stage,count:1,date:P.date?today():'',where:whereNow()});
   if(r)edit.was=plain(r);edit.form0=readForm();edit.freeType=!r||!!r.later;$('intoBtn').classList.toggle('hidden',!!r?.demo);
-  $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';
+  $('idbox').classList.add('hidden');$('idMsg').textContent='';$('saveMsg').textContent='';$('nameMsg').classList.add('hidden');
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('bestBox').classList.add('hidden');$('bestBox').innerHTML='';$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
   drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
-  $('save').disabled=false;$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
+  $('save').disabled=false;$('save').textContent='Save';$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
 }
 // true when closing the form would lose something the person typed or added
 function unsaved(){
@@ -1486,21 +1486,23 @@ function keepFind(){setIdMode(false);$('sheetTitle').textContent='Add a find';if
 $('idAdd').addEventListener('click',keepFind);
 $('cancel').addEventListener('click',leaveForm);
 $('fType').addEventListener('change',()=>{if(edit)edit.freeType=false});
-$('fName').addEventListener('input',()=>{const t=edit?.freeType&&safe.type($('fName').value);if(t)$('fType').value=t}); // the kind follows the name until they pick one
+$('fName').addEventListener('input',()=>{$('nameMsg').classList.add('hidden');const t=edit?.freeType&&safe.type($('fName').value);if(t)$('fType').value=t}); // the kind follows the name until they pick one
 $('editBtn').addEventListener('click',toEdit);
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))leaveForm()});
 $('ov').addEventListener('keydown',e=>{if(e.key==='Escape'&&edit&&!edit.view&&$('pickOv').classList.contains('hidden')){e.preventDefault();e.stopPropagation();leaveForm()}});
-$('minus').addEventListener('click',()=>{$('fCount').value=Math.max(1,(parseInt($('fCount').value)||1)-1)});
+$('minus').addEventListener('click',()=>{if(edit?.id&&(parseInt($('fCount').value)||1)<=1){$('del').click();return}$('fCount').value=Math.max(1,(parseInt($('fCount').value)||1)-1)});
 $('plus').addEventListener('click',()=>{$('fCount').value=(parseInt($('fCount').value)||0)+1});
 
+function photoMsg(t){$('photoMsg').textContent=t}
 function drawPhotos(){
+  photoMsg('');
   const box=$('photos');
   box.querySelectorAll('.ph').forEach(n=>n.remove());
   edit.photos.forEach((p,i)=>{
     const d=document.createElement('div');d.className='ph';
     const im=document.createElement('img');im.src=photoUrl(p);im.alt='Rock photo '+(i+1);
     const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove photo '+(i+1));
-    b.addEventListener('click',()=>{const[x]=edit.photos.splice(i,1);x.url&&URL.revokeObjectURL(x.url);drawPhotos()});
+    b.addEventListener('click',()=>{const[x]=edit.photos.splice(i,1);x.url&&URL.revokeObjectURL(x.url);drawPhotos();if(x.id&&edit.id)photoMsg('Photo taken off. Tap Save to make it stick.')});
     d.append(im,b);box.append(d);
   });
   drawShots();
@@ -1725,7 +1727,7 @@ async function uploadNew(){
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const o=readForm();
-  if(!o.name){$('saveMsg').textContent='Give it a name first. Not sure? Tap Help me name it.';openSec('details');$('fName').focus();return}
+  if(!o.name){$('nameMsg').classList.remove('hidden');openSec('details');$('fName').focus({preventScroll:true});$('fName').closest('.f').scrollIntoView({block:'center'});return}
   if(!db){$('saveMsg').textContent='Saving is not available right now.';return}
   if(!edit.id&&!pendingMerge){
     const m=mine().find(r=>sameKind(r.name,o.name)&&r.stage===o.stage)||mine().find(r=>sameKind(r.name,o.name))||alike(o.name)[0];
@@ -1735,11 +1737,12 @@ $('form').addEventListener('submit',async e=>{
   doSave(o,null);
 });
 async function doSave(o,mergeInto){
-  $('save').disabled=true;$('saveMsg').textContent='Saving…';
+  $('save').disabled=true;$('save').textContent='Saving…';$('saveMsg').textContent='';
   try{
     const photos=await uploadNew();
     const photoKinds=Object.fromEntries(edit.photos.filter(p=>p.kind&&p.id).map(p=>[p.id,p.kind]));
     const wi=edit.wish&&find('wishlist/'+edit.wish)?[wasUpd('wishlist/'+edit.wish,['found'])]:[];
+    let id=edit.id||mergeInto?.id||uid();
     if(mergeInto){
       const m=mergeInto;
       const upd={count:(+m.count||0)+o.count,photos:[...(m.photos||[]),...photos],photoKinds:{...kindsOf(m),...photoKinds},updated:Date.now()};
@@ -1749,7 +1752,6 @@ async function doSave(o,mergeInto){
       if(o.notes)upd.notes=[m.notes,o.notes].filter(Boolean).join('\n');
       await change(`Added ${o.count} to ${m.name}`,[...wi,wasUpd('rocks/'+m.id,[...Object.keys(upd),'facts','guide'])],()=>db.doc('rocks/'+m.id).update(upd));refreshInfo(m);
     }else{
-      const id=edit.id||uid();
       const old=rocks.find(r=>r.id===id);
       const keep={};if(old)for(const k of['guide','facts','sheet','notDup','ids','unknown','later','tumble','tumbled','demo','care'])if(old[k]!=null)keep[k]=old[k];if(edit.finish&&o.name!=='Not sure')delete keep.later;if(edit.ids)keep.ids=edit.ids;if(edit.care)keep.care=edit.care;if(testText(edit.tests).length)keep.testResults=edit.tests;
       if(old&&edit.was&&old.updated!==edit.was.updated){ // changed somewhere else, like another tab, while this form was open: keep both sets of changes
@@ -1764,10 +1766,10 @@ async function doSave(o,mergeInto){
       if(!next.later&&(!old||!old.facts||renamed))queueFacts({...o,id,ids:keep.ids});
       if(!next.later&&o.name!=='Not sure'&&(!old||!old.guide||renamed))queueGuide({...o,id});
     }
-    const wish=edit.wish,isNew=!edit.id;if(isNew)passport.savedAt(o.where);closeSheet();
-    if(isNew){clearFilters();go('collection')}
+    const wish=edit.wish,isNew=!edit.id,field=edit.field;if(isNew)passport.savedAt(o.where);closeSheet();
+    if(isNew)showSaved(id,field);
     if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});
-  }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Try again.';$('save').disabled=false}
+  }catch(err){$('saveMsg').textContent=err?.message==='no-assets'?'Photos can’t be stored here. Remove them to save without photos.':'Could not save. Try again.';$('save').disabled=false;$('save').textContent='Save';$('saveMsg').scrollIntoView({block:'nearest'})}
 }
 $('del').addEventListener('click',()=>{$('delConfirm').classList.remove('hidden');$('delConfirm').scrollIntoView({block:'nearest'})});
 $('delNo').addEventListener('click',()=>$('delConfirm').classList.add('hidden'));
@@ -1789,15 +1791,20 @@ $('quickFile').addEventListener('change',e=>{
   const box=$('batch'),q=el('div','howmany');box.classList.remove('hidden');q.append(...howMany(files.length,one=>{q.remove();if(one)quickAdd(files);else(async()=>{for(const f of files)await quickAdd([f])})()}));box.prepend(q);q.scrollIntoView({block:'nearest'});q.querySelector('button').focus({preventScroll:true});
 });
 const howMany=(n,pick)=>{const b=(t,one)=>{const x=el('button',one?'':'pri',t);x.type='button';x.addEventListener('click',()=>pick(one));return x},a=el('div','acts');a.append(b('All one rock',true),b(`${n} different rocks`,false));return[el('b',null,`${n} photos. Is that one rock, or ${n}?`),a]};
+let quickN=0;
+function quickBusy(n){quickN+=n;$('quickLabel').classList.toggle('busy',quickN>0);$('quickFile').disabled=quickN>0;$('quickText').textContent=quickN>0?'Saving…':'Snap another rock'}
+// a rock that was deleted leaves this list too, and comes back if that's undone
+function drawQuick(){const l=[...$('batch').querySelectorAll('[data-rock]')];if(!l.length)return;l.forEach(n=>n.classList.toggle('hidden',!rocks.some(r=>r.id===n.dataset.rock)));$('batch').classList.toggle('hidden',![...$('batch').querySelectorAll('.qline,.howmany')].some(n=>!n.closest('.hidden:not(#batch)')))}
 async function quickAdd(files){
-  const box=$('batch');box.classList.remove('hidden');const d=quickLine(box,'Saving your rock…',URL.createObjectURL(files[0]),true);
+  const box=$('batch'),one=el('div'),ok=el('div','okd hidden','✓ Added to My finds');box.classList.remove('hidden');box.prepend(one);one.append(ok);ok.setAttribute('role','status');
+  const d=quickLine(one,'Saving your rock…',URL.createObjectURL(files[0]));
   if(!db||!assets){d.textContent='Still connecting, so nothing was saved. Try again in a moment.';return}
-  const blobs=[],small=[];let id;
+  const blobs=[],small=[];let id;quickBusy(1);scrollTo(0,0);
   try{
     for(const f of files)try{const b=await shrink(f,1600,.85);if(small.length<maxImg)small.push(await shrink(f,1024,.8));blobs.push(b)}catch{}
     if(!blobs.length){d.textContent='That photo could not be read. Try another one.';return}
-    id=await saveQuick(blobs,(it,work)=>change('Quick added a find',it,work),passport.where());passport.quickSaved(d,id);
-  }catch{d.textContent='Could not save that one. Try again.';return}
+    id=await saveQuick(blobs,(it,work)=>change('Quick added a find',it,work),passport.where());one.dataset.rock=id;ok.classList.remove('hidden');passport.quickSaved(d,id);
+  }catch{d.textContent='Could not save that one, so nothing was added. Try again.';return}finally{quickBusy(-1)}
   const z=el('div','qsize'),zb=sizeBox({},async v=>{try{await db.doc('rocks/'+id).update({psize:v.psize||0,pwt:v.pwt||0});zm.textContent='Size saved.'}catch{zm.textContent='That didn’t save. Try it again.'}},'Pick a size'),zm=el('span','msg','While it’s in your hand, how big is it?');zm.setAttribute('role','status');z.append(zm,zb);d.after(z);
   nameQuick(d,id,small,'the same specimen or the same kind of specimen','You can add another one now.','',{on:(c,set)=>{zm.textContent=calText(c)+(set?' Not right? Change it here.':'');if(set)zb.put(c.in)}});
 }
@@ -1829,7 +1836,7 @@ $('bSave').addEventListener('click',async()=>{
   const save=(it,work)=>{const l=[...items,...it];return change(`Quick added ${ok+1} rock${ok?'s':''}`,l,work,{id:bid,keep:items.length>0,silent:true}).then(()=>{items=l})};
   for(let i=0;i<set.length;i++){
     const p=set[i],said=`Rock ${i+1}: `;head.textContent=`Saving ${i+1} of ${set.length}…`;const d=quickLine(grp,said+'saving…',p.url);
-    try{const id=await saveQuick([p.blob],save,where,{psize:p.psize||most.psize||0,pwt:p.pwt||0});ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said,p.cut||p.psize?{skip:true}:{pile:most.psize||0})}
+    try{const id=await saveQuick([p.blob],save,where,{psize:p.psize||most.psize||0,pwt:p.pwt||0});d.parentNode.dataset.rock=id;ok++;nameQuick(d,id,[p.small],'one kind of rock, mineral or fossil, possibly several pieces of it','',said,p.cut||p.psize?{skip:true}:{pile:most.psize||0})}
     catch{failed.push(p);d.textContent=said+'did not save. The photo is back in your batch.'}
   }
   head.textContent=`Saved ${ok} of ${set.length}.${ok&&sample&&canImg?' Keep the app open while Claude names them.':''}`;
@@ -2266,14 +2273,20 @@ async function combine(src,toId){
   const notes=[...new Set([t.notes,...add].filter(Boolean))].join('\n');if(notes!==(t.notes||''))upd.notes=notes;
   const items=[wasUpd('rocks/'+t.id,[...Object.keys(upd),'facts','guide'])];if(src.id)items.push(wasDel('rocks/'+src.id));
   await change(`Added ${n} to ${t.name}`,items,async()=>{await db.doc('rocks/'+t.id).update(upd);if(src.id)await db.doc('rocks/'+src.id).delete()},{keep:true});
-  Object.assign(t,upd);if(src.id)rocks=rocks.filter(r=>r.id!==src.id);render();refreshInfo(t);return t;
+  Object.assign(t,upd);if(src.id)rocks=rocks.filter(r=>r.id!==src.id);try{render();refreshInfo(t)}catch{} // it's saved by now, so trouble here must not ask them to add it again
+  return t;
 }
 async function sheetSrc(){const o=readForm(),r=rocks.find(x=>x.id===edit.id)||{},photos=await uploadNew();return{...r,...o,id:edit.id,photos,photoKinds:Object.fromEntries(edit.photos.filter(p=>p.kind&&p.id).map(p=>[p.id,p.kind])),ids:edit.ids||r.ids,testResults:edit.tests}}
+// after a rock is added, go and show it, so nobody taps again because nothing seemed to happen
+function showSaved(id,field){
+  if(field)toss.done();clearFilters();go('collection');
+  setTimeout(()=>{const n=document.querySelector(`#list .item[data-id="${CSS.escape(id)}"]`);if(!n)return;n.scrollIntoView({block:'center'});n.classList.add('fresh');setTimeout(()=>n.classList.remove('fresh'),2500)},60);
+}
 async function sheetInto(toId,say,fills={}){
   if(!db){say('Still connecting. Try again in a moment.');return false}
-  const wish=edit.wish;say('Adding…');
+  const wish=edit.wish,isNew=!edit.id,field=edit.field;say('Adding…');
   try{await combine({...await sheetSrc(),...fills},toId)}catch{say('Could not add it. Try again.');return false}
-  closeSheet();if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});return true;
+  closeSheet();if(isNew)showSaved(toId,field);if(wish)db.doc('wishlist/'+wish).update({found:true}).catch(()=>{});return true;
 }
 // one question for every way of adding: add to the entry they has? then ask only for what that entry is missing
 const ASK_MISSING=[['where','Where did you find it?'],['date','When did you find it?'],['color','What color is it?'],['stored','Where do you keep it?']];
@@ -2869,7 +2882,7 @@ try{window.bitguide?.init($('bgx'))}catch{} // bitguide.js
 // ---------- Keep It or Toss It (toss.js) ----------
 toss.init({$,el,shrink,cleanIds,toast,whereNow,detective:()=>passport.detective(),addFirst:o=>finds.addFirst(o),
   // opens the usual form, filled in. Nothing is saved until they tap Save
-  addFind(blob,v){openSheet(null);edit.photos.push({blob,small:blob,kind:'',url:URL.createObjectURL(blob)});edit.ids=v;drawPhotos();showId(v);drawSame();$('idMsg').textContent='Pick a name below, then tap Save to keep it.'}
+  addFind(blob,v){openSheet(null);edit.field=true;edit.photos.push({blob,small:blob,kind:'',url:URL.createObjectURL(blob)});edit.ids=v;drawPhotos();showId(v);drawSame();$('idMsg').textContent='Pick a name below, then tap Save to keep it.'}
 });
 
 // ---------- the passport (passport.js): stamps, missions, places, the welcome and the sign ----------
@@ -2877,7 +2890,7 @@ const finds={
   $,el,esc,norm,go,toast,pic,openSheet,openSec,openUtil,toUtil,showTumbler,startTumble,pickTumble,openShow,mini,shrink,uid,today,niceDate,openBest,keepPrefs,
   rocks:()=>rocks,mine,wishes:()=>wishes,lastBackup:()=>lastBackup,ready:()=>loaded&&!!db,ai:()=>!!(sample&&canImg),page:()=>page,edit:()=>edit,busy:()=>!!edit||!!tum,
   colors:l=>COLORS.filter(([,re])=>l.some(r=>r.color&&re.test(r.color))).length,tests:TESTS.map(x=>x.k),
-  dodge,howMany,unsaved,
+  dodge,howMany,unsaved,askDelete,
   toEdit:()=>{toEdit();setView(false)},startTests(){openSec('tests');wStep=0;drawWalk();$('walk').scrollIntoView({block:'start'})},
   fillName(v){$('fName').value=v.name;if(edit&&v.care)edit.care={t:String(v.care).slice(0,600),for:v.name};if(v.notes&&!$('fNotes').value.trim())$('fNotes').value=v.notes;if(TYPES.includes(v.type))$('fType').value=v.type;if(edit?.id&&v.name!=='Not sure'){edit.finish=true;later=null;drawLater()}$('sameBox').classList.add('hidden')},
   search(){go('collection');$('q').focus()},where(w){clearFilters();more.where=w;render();go('collection')},
@@ -2927,7 +2940,7 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes();takeShared(s.docs.find(x=>x.id==='look')?.data());passport.saved(s.docs.find(x=>x.id==='passport')?.data())},()=>{homeKnown=true;drawHome()});
   db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
   db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes();drawHomeW();passport.draw()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
-  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;if(!appStore.temporary()&&!appStore.unread())$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!mine().length);drawBackup();render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;if(!appStore.temporary()&&!appStore.unread())$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!mine().length);drawBackup();render();drawQuick();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
     ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
 }

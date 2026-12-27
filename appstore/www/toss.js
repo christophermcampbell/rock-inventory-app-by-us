@@ -49,5 +49,6 @@ function draw(){
   if(v.guesses.length){const p=el('p','msg');p.append(el('b',null,'Planning to keep it? Add it now.'),' The photo and guesses are saved with it. If you come back for a name later, that uses another photo check.');box.append(p)}
   acts.append(v.guesses.length?btn('Add it to my finds',k==='toss'?'':'pri',()=>A.addFind(c.blob,v)):btn('Save it for later','',later),btn('Next rock','',next));box.append(acts);
 }
-return{clean,init(api){A=api;({$,el}=A);for(const i of['tossShot','tossPick'])$(i).addEventListener('change',take)}};
+const done=()=>{drop();$('tossMsg').textContent='Added to My finds. Ready for the next one.';draw()}; // it's saved, so the same photo can't be added twice
+return{clean,done,init(api){A=api;({$,el}=A);for(const i of['tossShot','tossPick'])$(i).addEventListener('change',take)}};
 })();

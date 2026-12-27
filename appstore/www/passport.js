@@ -139,7 +139,7 @@ function nameIt(id){ // id: a saved rock that needs a name, and the answer goes 
       A.openSheet(null);A.fillName(v);setTimeout(()=>{A.openSec('details');$('fName').scrollIntoView({block:'center'});$('saveMsg').textContent=(v.name==='Not sure'?'A mystery rock is worth keeping. ':'')+'This isn’t saved yet. Tap Save to keep it.'},40)});
   },true);
 }
-const quickSaved=(line,id)=>{const row=el('div','acts qname');row.append(btn('Help me name it','',()=>nameIt(id)),btn('Open it','',()=>{const r=A.rocks().find(x=>x.id===id);if(r)A.openSheet(r)}));line.parentNode.after(row);row.firstChild.dataset.main=1};
+const quickSaved=(line,id)=>{const row=el('div','acts qname');row.append(btn('Help me name it','',()=>nameIt(id)),btn('Open it','',()=>{const r=A.rocks().find(x=>x.id===id);if(r)A.openSheet(r)}),btn('Remove it','danger',e=>{const r=A.rocks().find(x=>x.id===id);if(r)A.askDelete(r,e.currentTarget)}));line.parentNode.after(row);row.firstChild.dataset.main=1};
 
 // ---------- the sign they scanned ----------
 // "at-copper-creek" -> "Copper Creek". Letters, digits and hyphens only, and always shown as text. Anything else gets the plain greeting.

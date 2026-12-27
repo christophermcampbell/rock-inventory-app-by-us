@@ -4,6 +4,10 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **3:43 PM: Pocket of Rocks deletes rocks that have a photo, and shows when a rock was added.**
+  - Delete in a rock's menu did nothing if the rock had a photo. Now it works, and tapping minus on the last piece asks if you want to delete the rock.
+  - Adding to a rock you already had raised the count but left you where you were, so it looked like nothing happened. Now the app takes you to the rock and outlines it, and the same photo can't be added twice. The live app didn't change.
+
 - **1:27 PM: Pocket of Rocks keeps page titles and messages out from under the iPhone's clock.**
   - Found on the first run in a pretend iPhone, where a saved rock and its photo were still there after the app was closed and opened again. The live app didn't change.
 
