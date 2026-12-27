@@ -1,0 +1,18 @@
+# The photo naming helper, as a Cloudflare Worker. The Claude key is never written here.
+# It's added once with: npx wrangler secret put ANTHROPIC_API_KEY
+name = "pocket-of-rocks-naming"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MODEL = "claude-opus-5-6"
+PER_PHONE = "30"     # photo checks each phone gets a month
+EVERYONE = "1000"    # photo checks for all phones together each month. Nothing gets past this
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

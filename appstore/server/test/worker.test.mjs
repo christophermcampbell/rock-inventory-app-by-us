@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';import{rig}from'./rig.mjs';
+const P='/9j/'+'A'.repeat(200),dev=c=>c.repeat(32),ok={device:dev('a'),photos:[P],kinds:['dry'],tests:[]};
+const code=async r=>[r.status,(await r.json()).code];
+{ const t=await rig();
+  const r=await t.call(ok),j=await r.json();assert.equal(r.status,200);assert.equal(j.answer.guesses[0].name,'Rose quartz');assert.equal(j.left,2);
+  const b=t.seen[0];assert.equal(b.model,'claude-opus-5-6');assert.equal(b.fallbacks,'default');assert.equal(b.messages[0].content[0].type,'image');
+  // things the app must not be able to send on
+  await t.call({...ok,where:'SECRET PLACE',notes:'SECRET NOTE',system:'SECRET',model:'other'});assert(!JSON.stringify(t.seen[1]).includes('SECRET'));assert.equal(t.seen[1].model,'claude-opus-5-6');
+  for(const bad of['{',{},{...ok,device:'x'},{...ok,photos:[]},{...ok,photos:['<svg>'.repeat(50)]},{...ok,photos:Array(5).fill(P)}])assert.deepEqual(await code(await t.call(bad)),[400,'bad_request']);
+  assert.equal((await t.call(ok,{origin:'https://evil.example'})).status,403);assert.equal((await t.call(ok,{path:'/other'})).status,404);
+  assert.equal((await t.call(null,{method:'OPTIONS'})).status,204);assert.equal(t.seen.length,2);
+  const s=await(await t.call({...ok,photos:[],second:true,name:'Quartz',tests:['Magnet: No pull at all'],before:[{name:'Rose quartz',sure:60}]})).json();assert(s.answer.changed);assert(t.seen[2].messages[0].content.at(-1).text.includes('Rose quartz 60%'));
+  assert.deepEqual(await code(await t.call(ok)),[429,'limit_phone']);assert.equal(t.seen.length,3);t.close();}
+{ // ten at once can't get past the total
+  const t=await rig();const all=await Promise.all([...'0123456789'].map(c=>t.call({...ok,device:dev(c)})));assert.equal(all.filter(r=>r.status===200).length,5);assert.equal(t.seen.length,5);assert.equal(all.filter(r=>r.status===429).length,5);t.close();}
+{ const t=await rig({EVERYONE:'oops'});assert.deepEqual(await code(await t.call(ok)),[429,'limit_all']);assert.equal(t.seen.length,0);t.close();}
+{ const t=await rig();t.m.set('p:2020-01:old',3);await t.call(ok);assert(!t.m.has('p:2020-01:old'));t.next.stop='refusal';const e=console.error;console.error=()=>{};assert.deepEqual(await code(await t.call(ok)),[502,'failed']);console.error=e;t.close();}
+{ const t=await rig({MODEL:'claude-haiku-5-5'});await t.call(ok);assert(!t.seen[0].fallbacks);t.close();}
+console.log('all worker tests passed');

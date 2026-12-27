@@ -174,7 +174,7 @@ form:not(.idmode) .idonly{display:none!important}
       <p class="msg" id="sMsg" role="status"></p>
       <div class="hidden" id="sEdit">
         <div id="sPic"><img id="sImg" alt="Your photo, with a box around each rock"></div>
-        <div class="acts"><button type="button" class="danger hidden" id="sDel"></button><button type="button" id="sAdd">Add a box</button><button type="button" id="sAsk" class="ai">Have Claude find them</button></div>
+        <div class="acts"><button type="button" class="danger hidden" id="sDel"></button><button type="button" id="sAdd">Add a box</button><button type="button" id="sAsk" class="hidden">Have Claude find them</button></div>
         <button type="button" class="pri" id="sGo" style="width:100%;margin-top:10px"></button>
       </div>
     </div>
@@ -223,8 +223,8 @@ form:not(.idmode) .idonly{display:none!important}
 </div></section>
 
 <section data-page="wishlist" class="hidden"><div class="wrap page">
-  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day.<span class="ai"> Claude can look up each one and where to hunt for it near you.</span> Tools to buy are at the bottom.</p>
-  <div class="home ai" id="homeBox"></div>
+  <h2>Wishlist</h2><p class="lead">Rocks, gems and fossils you hope to find one day. Tools to buy are at the bottom.</p>
+  <div class="home hidden" id="homeBox"></div>
   <form class="wform" id="wForm">
     <div class="f"><label for="wName">What would you love to find?</label><input id="wName" maxlength="120" autocomplete="off" placeholder="e.g. Herkimer diamond"></div>
     <div class="f"><label for="wNote">Notes, if you like</label><input id="wNote" maxlength="500" autocomplete="off" placeholder="Where to look, why you want it…"></div>
@@ -571,7 +571,8 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <div class="show hidden" id="show" role="dialog" aria-modal="true" aria-label="My rock collection, photo gallery"></div>
 <div class="big hidden" id="big" role="dialog" aria-modal="true" aria-label="Photo, full screen"></div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-<script>window.APP_ID="pocketofrocks"</script>
+<script>window.APP_ID="pocketofrocks";window.NAMING_SERVER=""</script><!-- the photo naming server's address goes here once it exists -->
+<script src="naming.js"></script>
 <script src="store.js"></script>
 <script src="hazards.js"></script>
 <script src="safe.js"></script>
@@ -651,7 +652,7 @@ function applyPrefs(){
 }
 applyPrefs();
 
-let db=null,assets=null,sample=null,downloads=null,canImg=false,maxImg=4;
+let db=null,assets=null,sample=null,lookup=null,downloads=null,canImg=false,maxImg=4;
 let rocks=[],filter='All',query='';
 const mine=()=>rocks.filter(r=>!r.demo); // the real ones, without the samples
 let edit=null; // {id|null, photos:[{id}|{blob,url,small}]}
@@ -1530,8 +1531,7 @@ async function identify(){
   $('idBtn').disabled=true;$('idMsg').textContent='Claude is looking at your rock…';$('idbox').classList.add('hidden');
   try{
     const cur=edit,used=pickForId(),images=await Promise.all(used.map(smallBlob));
-    const ctx=readForm();
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),testText(edit.tests).length?`\nHome test results from the collector: ${testText(edit.tests).join('; ')}. Weigh them in, and do not suggest tests already done.`:''),{images,modelTier:cur.tier||'default'}));
+    const v=cleanIds(await sample.ask({images,kinds:used.map(p=>p.kind||''),tests:testText(edit.tests)}));
     if(edit===cur&&v.cal?.in&&!$('fSize').value)putSize($('fSize'),v.cal.in);
     if(testText(cur.tests).length)v.tested=true;
     if(edit!==cur)return;
@@ -1539,21 +1539,8 @@ async function identify(){
     showId(v);drawSame();
     $('idMsg').textContent=cur.best&&v.guesses.length&&!v.tested?'Step 4: Scroll down to Home tests, do the ones that are safe for this rock, then tap Update the guess.':'';
   }catch(err){
-    $('idMsg').textContent=err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude identification was not allowed.':'Could not identify this one. Try a clearer, closer photo in daylight.';
+    $('idMsg').textContent=naming.why(err,'Could not identify this one. Try a clearer, closer photo in daylight.');
   }finally{$('idBtn').disabled=false}
-}
-function idPrompt(ctx,what,kinds,extra=''){
-  const label={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin or calipers for scale',light:'lit from behind'};
-  const views=(kinds||[]).some(k=>label[k])?`\nThe photos, in order: ${kinds.map((k,i)=>`${i+1} = ${label[k]||'unlabeled'}`).join('; ')}. The collector chose these labels, so if a photo plainly shows something else, trust the photo. Combine the evidence: use dry for true luster and surface, wet for color, banding and translucency (ignore shine that is only water), close-up for grain, crystals, cleavage or fossil structure, the coin for size, and the backlit one for translucency and internal banding.`:'';
-  return `You are an expert in rocks, minerals and fossils helping a hobby rockhound who collects, tumbles, sands and polishes specimens. Identify what is in the attached photo(s) (they show ${what}). Pieces may sit in a clear plastic box; ignore reflections and the background.
-Context from the collector (may be empty): where found: "${ctx.where||''}"; their notes: "${ctx.notes||''}".${views}${extra}
-Reply with JSON only, exactly this shape:
-{"guesses":[{"name":"common specific name, e.g. Banded agate, Trilobite (partial), Pyrite","type":"Rock" or "Mineral / crystal" or "Fossil","sure":whole number 0-100,"why":"1 sentence: visible features that fit, and anything that doesn't","hardness":"Mohs hardness or range, or empty","tumbling":"1 sentence: does it tumble/polish well and any care tips"}],"tests":[{"do":"1-2 sentences: how to do the test at home","results":[{"name":"guess name, spelled exactly as above","expect":"what you would see if it is this one"}]}],"count":number of separate pieces clearly visible (not reflections),"color":"short color description","size":"approximate longest side in inches and mm, only if a coin is visible for scale, else empty","calipers":null or {"shown":"digits on the screen","unit":"mm" or "in" or "","looks":number}}
-Calipers: the collector may measure the piece with digital calipers, then lay them beside it with the measurement still on the screen. They are a tool, not a specimen, so never count or identify them. If no calipers are in any photo, use null. If they are, copy the screen into "shown" exactly, with the decimal point or fraction, and the unit printed on the screen. Read it digit by digit. If any digit or the decimal point is blurred, hidden by glare or cut off, make "shown" empty instead of guessing. "looks" is your own rough estimate of the piece's longest side in inches, judged only by eye against the caliper jaws and body, not from the screen; 0 if you can't tell.
-Size: identify the coin if you can (US quarter 24 mm, nickel 21 mm, dime 18 mm, penny 19 mm across). If you can't tell which coin it is, leave size empty.
-Guesses: give exactly 3 different, realistic IDs, most likely first. "sure" is your honest chance that this guess is right from the photo alone; the three may add up to less than 100 when it could be something else. Do not inflate: look-alikes, blur, glare, wet or polished surfaces and dyed or man-made material should lower it.
-Tests: give 1 test, or 2 if one can't separate all three, chosen because the three guesses would give DIFFERENT results. Each test lists a result for every guess. If two guesses would look the same, say so plainly. Use household items (steel knife, glass, unglazed tile, magnet, kitchen scale and water, flashlight, magnifier). Put gentle tests first. For fossils, artifacts and crystals prefer looking, weighing or light over scratching; any scratch or vinegar test goes on a small hidden spot. Never suggest tasting, heating, burning, strong acids, or making dry dust.
-If the photo does not show a rock, mineral or fossil, return {"guesses":[],"tests":[],"note":"what you see instead"}.`;
 }
 // calipers in a photo: {in, mm} when the number can be trusted, {bad} when it can't, null when there are none
 function calOf(c){
@@ -1698,17 +1685,13 @@ async function updateGuess(){
   const cur=edit,u=$('wUpd')||{},say=x=>{const m=$('tMsg');if(m)m.textContent=x};u.disabled=true;say('Claude is weighing your test results…');
   try{
     const used=canImg?pickForId():[],images=await Promise.all(used.map(smallBlob)),ctx=readForm(),before=cur.ids?.guesses||[];
-    const extra=`\nThis is a SECOND look, after the collector ran home tests.
-${ctx.name?`Current name in their collection (may be wrong): "${ctx.name}".\n`:''}${before.length?`Earlier guesses: ${before.map(g=>`${g.name} ${g.sure}%`).join('; ')}.`:'There are no earlier guesses.'}
-Test results: ${testText(cur.tests).join('; ')}. Tests not listed were not done, so draw nothing from them.
-${images.length?'':'No photos are attached: go by the name, notes and test results, keep "sure" modest, and do not return empty guesses.\n'}Weigh the results against known properties of each candidate. Drop or replace guesses that the tests rule out, and raise or lower "sure" honestly. Beginners can misread a test (metal rubbed onto a hard rock looks like a scratch; coatings and weathering change streak and luster), so if a result conflicts with the photos or another result, say which test to repeat. In "tests" suggest only what would still separate the remaining guesses, not tests already done. Add one more key to the JSON: "changed":"1-3 plain sentences: which results moved the guess and how, or why it stayed the same".`;
-    const v=cleanIds(await sample.json(idPrompt(ctx,'the same specimen or the same kind of specimen',used.map(p=>p.kind),extra),{...(images.length?{images}:{}),modelTier:cur.tier||'default'}));
+    const v=cleanIds(await sample.ask({images,kinds:used.map(p=>p.kind||''),tests:testText(cur.tests),second:true,name:ctx.name||'',before:before.map(g=>({name:g.name,sure:g.sure}))}));
     if(edit!==cur)return;
     if(!v.guesses.length){say('Claude couldn’t settle on a guess. Add a photo or another test and try again.');return}
     v.prev=before.map(g=>({name:g.name,sure:g.sure}));v.tested=true;if(!v.cal?.in&&cur.ids?.cal?.in)v.cal=cur.ids.cal;if((!v.size||v.cal?.in)&&cur.ids?.size)v.size=cur.ids.size;
     cur.ids=v;showId(v);drawSame();say('');if(!later)$('idbox').scrollIntoView({block:'start'});
     const top=v.guesses[0].name;$('idMsg').textContent=$('fName').value===top?'Guess updated. Tap Save to keep it.':`Top guess is now ${top}. Tap “Use this ID” if you agree, then Save.`;
-  }catch(err){if(edit===cur)say(err?.code==='rate_limited'?'Claude is busy right now. Wait a minute and try again.':err?.code==='not_granted'?'Claude was not allowed to help here.':'Couldn’t update the guess. Your results are still here, so try again.')}
+  }catch(err){if(edit===cur)say(naming.why(err,'Couldn’t update the guess. Your results are still here, so try again.'))}
   finally{u.disabled=false}
 }
 
@@ -1918,7 +1901,7 @@ function drawBoxes(){
       d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up)});
     d.addEventListener('keydown',e=>{const s={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[e.key];if(e.target!==d)return;if(s){e.preventDefault();(e.shiftKey?size:move)(...s);put()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();gone()}else if(e.key==='Enter'){onBox=b;drawBoxes()}});
     pic.append(d)});
-  const n=boxes.length,at=boxes.indexOf(onBox);$('sDel').classList.toggle('hidden',at<0||cutting);$('sDel').textContent='Remove box '+(at+1);$('sGo').disabled=!n||cutting;$('sGo').textContent=cutting?'Cutting it up…':n?`Make ${n} photo${n===1?'':'s'}`:'Add a box around a rock';$('sAdd').disabled=cutting||n>=MAX_BOX;$('sAsk').classList.toggle('hidden',!(sample&&canImg));$('sAsk').disabled=cutting;
+  const n=boxes.length,at=boxes.indexOf(onBox);$('sDel').classList.toggle('hidden',at<0||cutting);$('sDel').textContent='Remove box '+(at+1);$('sGo').disabled=!n||cutting;$('sGo').textContent=cutting?'Cutting it up…':n?`Make ${n} photo${n===1?'':'s'}`:'Add a box around a rock';$('sAdd').disabled=cutting||n>=MAX_BOX;$('sAsk').classList.toggle('hidden',!lookup);$('sAsk').disabled=cutting;
 }
 const CUT_HELP='To fix one, tap it. Then drag it, pull its corner, or remove it.';
 const cutCanvas=(b,max)=>{const w=cutImg.naturalWidth*b.w,h=cutImg.naturalHeight*b.h,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(cutImg,cutImg.naturalWidth*b.x,cutImg.naturalHeight*b.y,w,h,0,0,c.width,c.height);return c};
@@ -1931,14 +1914,14 @@ async function openCut(file){
   try{const c=cutCanvas({x:0,y:0,w:1,h:1},480);boxes=inOrder(findRocks(c.getContext('2d').getImageData(0,0,c.width,c.height))).slice(0,MAX_BOX)}catch{boxes=[]}
   drawBoxes();
   if(boxes.length>1)$('sMsg').textContent=`Found ${boxes.length} rocks. Is there one box around each? ${CUT_HELP}`;
-  else if(sample&&canImg)await askBoxes();
+  else if(lookup)await askBoxes();
   else $('sMsg').textContent=`The app couldn’t pick them out on its own. Tap “Add a box” for each rock. ${CUT_HELP}`;
   $('sPic').scrollIntoView({block:'nearest'});
 }
 async function askBoxes(){
   const im=cutImg;if(!im||cutting)return;cutting=true;onBox=null;drawBoxes();$('sGo').textContent='Claude is looking…';$('sMsg').textContent='Claude is finding each rock. This can take a few seconds.';let msg;
   try{
-    const v=await sample.json(`This photo shows several separate rocks, minerals or fossils laid out on paper. Find every separate specimen and give a tight box around each whole one. Do not box shadows, paper edges, coins, rulers, calipers, hands or writing. Touching specimens get one box each.
+    const v=await lookup.json(`This photo shows several separate rocks, minerals or fossils laid out on paper. Find every separate specimen and give a tight box around each whole one. Do not box shadows, paper edges, coins, rulers, calipers, hands or writing. Touching specimens get one box each.
 Reply with JSON only: {"boxes":[[left,top,right,bottom],...]} where each number runs from 0 to 1000 across the full width (left, right) or the full height (top, bottom) of the picture.`,{images:[await toJpg(cutCanvas({x:0,y:0,w:1,h:1},1280),.85)],modelTier:'default'});
     if(cutImg!==im)return;
     const got=(Array.isArray(v?.boxes)?v.boxes:[]).map(a=>Array.isArray(a)?a.map(n=>Math.min(1,Math.max(0,+n/1000))):[]).filter(a=>a.length===4&&a.every(Number.isFinite)&&a[2]-a[0]>.015&&a[3]-a[1]>.015).map(([l,t,r,b])=>padBox({x:l,y:t,w:r-l,h:b-t}));
@@ -1968,11 +1951,11 @@ $('sGo').addEventListener('click',async()=>{
 // first guess at the name, in the background, then ask about one they already has
 // cal: pile is the size the whole batch got, on hears about a reading, skip means leave the size alone
 function nameQuick(d,id,small,what,tip='',said='',cal={}){
-  if(!sample||!canImg){d.textContent=said+'Saved. No name yet, so it’s waiting under Finish later.';return}
+  if(!sample||!canImg||naming.said()==='no'){d.textContent=said+'Saved. No name yet, so it’s waiting under Finish later.';return}
   d.textContent=`${said}Saved! ${tip?tip+' ':''}Claude is taking a quick look…`;
   qChain=qChain.then(async()=>{
     try{
-      const v=cleanIds(await sample.json(idPrompt({},what),{images:small,modelTier:'default'})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
+      const v=cleanIds(await sample.ask({images:small,pile:/^one kind/.test(what)})),g=v.guesses[0],r=rocks.find(x=>x.id===id);
       if(!r){d.textContent=said+'This entry was removed.';return}
       const c=cal.skip?null:v.cal,set=!!c?.in&&(!r.psize||r.psize===cal.pile),sz=set?{psize:c.in}:{},ct=c&&(set||c.bad)&&!cal.on?' '+calText(c):'';if(!c&&v.cal){if(v.cal.in)v.size='';delete v.cal}
       if(!g){if(set)await db.doc('rocks/'+id).update(sz);d.textContent=said+'Saved, but Claude couldn’t name it from the photo. It’s on your Finish later list.'+ct;if(c&&(set||c.bad))cal.on?.(c,set);return}
@@ -1980,7 +1963,7 @@ function nameQuick(d,id,small,what,tip='',said='',cal={}){
       await db.doc('rocks/'+id).update(upd);
       if(edit?.id===id){edit.ids=v;edit.auto='Not sure';showId(v);if(later!=='tests')drawLater()}
       d.textContent=`${said}Saved: maybe ${g.name}, ${g.sure}% sure. It’s on your Finish later list.${ct}`;if(c&&(set&&c.in||c.bad&&!r.psize))cal.on?.(c,set);if(set&&edit?.id===id&&!$('fSize').value)putSize($('fSize'),c.in);setTimeout(()=>offerSame(d,id,said),60);
-    }catch(err){d.textContent=`${said}Saved, but ${err?.code==='rate_limited'?'Claude is busy right now':'the quick ID didn’t work'}. You can ID it when you finish it later.`}
+    }catch(err){d.textContent=`${said}Saved. ${naming.why(err,'The quick ID didn’t work. You can ID it when you finish it later.')}`}
   });
 }
 
@@ -2092,7 +2075,7 @@ function drawGuide(r){
   box.append(el('h3',null,'Care, shaping and polishing'),hazardBox(r));
   const H=safe.of(r),T=tumbleSay(r),noShape=H?.shape==='no';if(helperCare(r))box.append(el('p','ft hc','From the question helper: '+helperCare(r)));
   if(!g){
-    box.append(el('p','sub',sample?'Here’s the general advice for this kind of rock. For a guide to this exact one, tap the button at the bottom and Claude will look it up online.':planKind(r)==='leave'?'Until you’re sure what it is, less is more.':'General advice for this kind of rock.'));
+    box.append(el('p','sub',lookup?'Here’s the general advice for this kind of rock. For a guide to this exact one, tap the button at the bottom and Claude will look it up online.':planKind(r)==='leave'?'Until you’re sure what it is, less is more.':'General advice for this kind of rock.'));
     const B=basicsOf(r),P=planOf(r),k=planKind(r);for(const[t,l]of[['Clean it',B.clean],['Keep it',B.keep],['Never',B.never]])box.append(el('p','way'+(t==='Never'?' nev':''),t),list(l));box.append(el('p','way','In a tumbler?'),el('p','ft',B.tum));
     const quiet=k==='leave'||k==='metal'||k==='fossil'||k==='matrix';
     if(noShape){const x=el('h4',null,'Shaping and polishing');x.append(el('span','verdict v-No','No'));box.append(x,el('p','ft',H.shapeSay))}
@@ -2125,7 +2108,7 @@ function drawGuide(r){
     if(g.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(g.sources));box.append(d)}
   }
   if(!noShape&&planKind(r)!=='leave'){const kit=el('details');kit.append(el('summary',null,'Rotary tool kit for stones (general)'),list(ROTARY_KIT));box.append(kit)}
-  if(sample){const b=el('button',null,g?'Look it up again online':'Look up the care guide online');b.type='button';b.id='gBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is searching the web…';queueGuide(r,true)});box.append(b)}
+  if(lookup){const b=el('button',null,g?'Look it up again online':'Look up the care guide online');b.type='button';b.id='gBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is searching the web…';queueGuide(r,true)});box.append(b)}
   foldGuide();drawSecs();
 }
 function guidePrompt(r){
@@ -2155,11 +2138,11 @@ function toast(t,ms,canUndo){
   if(canUndo){const b=el('button',null,'Undo');b.type='button';b.addEventListener('click',()=>{e.classList.add('hidden');quietUntil=0;const u=undos[0];if(u?.items.some(i=>i.k==='add'&&(find(i.p)?.photos||[]).length)){go('tidy');openUtil('undoBox');$('undoActs').querySelector('button')?.click()}else undoLast()});e.append(b)}
   e.classList.remove('hidden');dodge(e,false);clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.classList.add('hidden'),ms)}
 function queueGuide(r,manual){
-  if(!sample||!db)return;
+  if(!lookup||!db)return;
   gChain=gChain.then(async()=>{
     toast(`Looking up care and shaping tips for ${r.name}…`);
     try{
-      const v=await sample.json(guidePrompt(r),{modelTier:'default',webSearch:canSearch});
+      const v=await lookup.json(guidePrompt(r),{modelTier:'default',webSearch:canSearch});
       if(!v||typeof v!=='object')throw new Error('empty');
       const arr=(a,n)=>(Array.isArray(a)?a:[]).map(x=>String(x).slice(0,400)).slice(0,n||12);
       const links=(a,n)=>(Array.isArray(a)?a:[]).filter(x=>safeUrl(x?.u)).slice(0,n).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u),n:String(x.n||'').slice(0,200)}));
@@ -2190,7 +2173,7 @@ function drawFacts(r){
   if(!r){box.classList.add('hidden');return}
   box.classList.remove('hidden');const f=r.facts;
   box.append(el('h3',null,'Fact card'));
-  if(!f){if(sample)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then Claude can fill in the card.':'No fact card yet. Tap the button below and Claude will look it up.'));
+  if(!f){if(lookup)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then Claude can fill in the card.':'No fact card yet. Tap the button below and Claude will look it up.'));
     else if(r.name==='Not sure')box.append(el('p','sub','Give this one a name first. Then you’ll find links here to read about it.'));
     else box.append(el('p','sub','Fact cards get filled in when the app is open inside Claude. Until then, these are good places to read about it.'),linkList(readLinks(r.name)))}
   else{
@@ -2200,7 +2183,7 @@ function drawFacts(r){
     if(f.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(f.sources));box.append(d)}
     box.append(el('p','sub',`Filled in ${f.updated||''}${f.by?' · '+f.by:''}`));
   }
-  if(sample&&r.name!=='Not sure'){const b=el('button',null,f?'Look the facts up again':'Fill in the fact card');b.type='button';b.id='fBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is looking it up…';queueFacts(r)});box.append(b)}
+  if(lookup&&r.name!=='Not sure'){const b=el('button',null,f?'Look the facts up again':'Fill in the fact card');b.type='button';b.id='fBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is looking it up…';queueFacts(r)});box.append(b)}
 }
 function factPrompt(r){
   const g=(r.ids?.guesses||[]).map(x=>`${x.name} ${x.sure}%`).join(', ');const t=testText(cleanTests(r.testResults));
@@ -2222,12 +2205,12 @@ function cleanFacts(v,name){
   return f;
 }
 function queueFacts(r){
-  if(!sample||!db||!r.name||r.name==='Not sure')return;
+  if(!lookup||!db||!r.name||r.name==='Not sure')return;
   gChain=gChain.then(async()=>{
     toast(`Filling in the fact card for ${r.name}…`);
     const show=f=>{if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id)||r;drawFacts(f?{...cur,facts:f}:cur)}};
     try{
-      const f=cleanFacts(await sample.json(factPrompt(r),{modelTier:'default',webSearch:canSearch}),r.name);
+      const f=cleanFacts(await lookup.json(factPrompt(r),{modelTier:'default',webSearch:canSearch}),r.name);
       const nowR=rocks.find(x=>x.id===r.id);if(!nowR||norm(nowR.name)!==norm(r.name))return;
       await db.doc('rocks/'+r.id).update({facts:f});
       toast(`Fact card added for ${r.name}.`,4000);show(f);
@@ -2477,7 +2460,7 @@ function drawHome(){
   if(home&&!homeEdit){
     b.append(el('span',null,`Looking within ${RADIUS} miles of ${home}`));const e=el('button',null,'Change');e.type='button';e.addEventListener('click',()=>{homeEdit=true;drawHome()});b.append(e);
     const old=wishes.filter(w=>!w.found&&wishStale(w)&&!wishBusy.has(w.id));
-    if(old.length&&sample){const a=el('button','pri',`Look up ${old.length} wish${old.length>1?'es':''}`);a.type='button';a.addEventListener('click',()=>old.forEach(queueWish));b.append(a)}
+    if(old.length&&lookup){const a=el('button','pri',`Look up ${old.length} wish${old.length>1?'es':''}`);a.type='button';a.addEventListener('click',()=>old.forEach(queueWish));b.append(a)}
     return}
   const f=el('form');const d=el('div','f'),l=el('label',null,`Where should Claude look around? It searches within ${RADIUS} miles.`),i=document.createElement('input');i.id='homeIn';l.htmlFor='homeIn';i.placeholder='Your town and state, or ZIP code';i.maxLength=80;i.autocomplete='off';i.value=home||'';d.append(l,i);
   const s=el('button','pri','Save');f.append(d,s);const m=el('p','msg','Use a town or ZIP, not your street address. It’s kept on this device, and sent to Claude only when you look places up.');m.style.margin='0';
@@ -2500,13 +2483,13 @@ function cleanWish(v){
     sources:(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:str(x.t,160),u:safeUrl(x.u)})),near:home,searched:canSearch,updated:today()};
 }
 function queueWish(w){
-  if(w.kind==='tool'||!sample||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
+  if(w.kind==='tool'||!lookup||!db||!home||wishBusy.has(w.id))return;wishBusy.add(w.id);drawWishes();
   gChain=gChain.then(async()=>{
     try{
       for(let n=0;n<20&&!wishes.some(x=>x.id===w.id);n++)await new Promise(r=>setTimeout(r,250)); // a new wish may still be saving
       if(!wishes.some(x=>x.id===w.id))return;
       toast(`Finding places to look for ${w.name}…`);
-      const info=cleanWish(await sample.json(wishPrompt(w),{modelTier:'default',webSearch:canSearch}));
+      const info=cleanWish(await lookup.json(wishPrompt(w),{modelTier:'default',webSearch:canSearch}));
       if(!wishes.some(x=>x.id===w.id&&norm(x.name)===norm(w.name)))return;
       await db.doc('wishlist/'+w.id).update({info});toast(`Finding done: ${w.name}.`,3000);
     }catch(err){toast(err?.code==='rate_limited'?'Claude is busy. Try again in a minute.':`Couldn’t look up ${w.name}. Tap “Look it up” to retry.`,6000)}
@@ -2529,7 +2512,7 @@ function wishInfo(w){
     if(i.sources?.length)det.append(el('h4',null,'Where this came from'),linkList(i.sources));
     det.append(el('p','sub',`Looked up ${i.updated} for ${i.near}${i.searched?'':', without web search'}. Distances are estimates. Rules change, so call or check before you go.`));d.append(det);
   }
-  if(sample&&!wishBusy.has(w.id)&&!w.found){const b=el('button',null,!home?'Add your town above to find places':i?(wishStale(w)?'Update for '+home:'Look it up again'):'Look it up');b.type='button';b.style.marginTop='10px';b.addEventListener('click',()=>home?queueWish(w):$('homeIn')?.focus());d.append(b)}
+  if(lookup&&!wishBusy.has(w.id)&&!w.found){const b=el('button',null,!home?'Add your town above to find places':i?(wishStale(w)?'Update for '+home:'Look it up again'):'Look it up');b.type='button';b.style.marginTop='10px';b.addEventListener('click',()=>home?queueWish(w):$('homeIn')?.focus());d.append(b)}
   return d;
 }
 const openWish=new Set();
@@ -2906,10 +2889,10 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
   const use=appStore.use;
   if(READ_ON)ttsWait=use('tts').catch(()=>null).then(startTts);
   [db,assets]=await Promise.all([use('db'),use('assets')]);
-  const asked=Promise.all([use('sample'),use('downloads')]); // these can be slow, so the collection doesn't wait for them
+  const asked=Promise.all([naming.on?naming:null,use('downloads')]);
   asked.then(async([a,b])=>{
     sample=a;downloads=b;
-    if(sample){try{const l=await sample.limits();canImg=!!l.images;maxImg=Math.max(1,+l.images?.maxCount||4);canSearch=!!l.webSearch}catch{}}
+    canImg=!!sample;maxImg=4;
     const ai=!!(sample&&canImg);document.body.classList.toggle('noai',!ai);document.dispatchEvent(new CustomEvent('ai-known',{detail:ai}));
     $('idBtn').classList.toggle('hidden',!ai);
     drawWishes();
