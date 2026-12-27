@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **8:54 AM: The Pocket of Rocks photo server installs itself on Cloudflare.**
+  - Changes to `appstore/server` go live from GitHub on their own. The live app didn't change.
+
 - **8:34 AM: Pocket of Rocks can name a rock from its photo.**
   - It asks before the first photo is sent, and saying no still leaves the question helper. The answer can be changed in Kit. Where a rock was found and your notes are never sent.
   - Photos go through a small server, in `appstore/server`, that limits checks per phone and for everyone together each month.
