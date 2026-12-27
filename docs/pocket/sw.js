@@ -10,11 +10,13 @@ self.addEventListener('fetch',e=>{
   const work=(async()=>{
     const c=await caches.open(NAME),key=font?e.request:u.origin+u.pathname,old=await c.match(key);
     if(font&&old)return old;
-    const net=(font?fetch(e.request):fetch(e.request.url,{cache:'no-cache'})).then(async r=>{if(r.ok||r.type==='opaque')await c.put(key,r.clone());return r});
+    const net=(font?fetch(e.request):fetch(e.request.url,{cache:'no-cache'})).then(async r=>{
+      if(r.redirected&&!font)return Response.redirect(r.url); // the site moved, so go there rather than keeping a copy
+      if(r.ok||r.type==='opaque')await c.put(key,r.clone());return r});
     if(!old)return net;
     net.catch(()=>{});
     // weak signal at a dig site shouldn't mean a blank page
-    return Promise.race([net.then(r=>r.ok?r:old).catch(()=>old),new Promise(ok=>setTimeout(ok,2500,old))]);
+    return Promise.race([net.then(r=>r.ok||r.status===302?r:old).catch(()=>old),new Promise(ok=>setTimeout(ok,2500,old))]);
   })();
   e.respondWith(work);
 });
