@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **11:32 AM: Pocket of Rocks will give 5 free photo checks a month instead of 10.**
+  - The test page keeps 30. The live app didn't change.
+
 - **11:27 AM: Pocket of Rocks now names rocks with Claude Sonnet 5.6 instead of Opus 5.6.**
   - In a test on 18 real specimens it was about as accurate and cost a little over half as much, 2.3 cents a check instead of 4.2. The live app didn't change.
 
