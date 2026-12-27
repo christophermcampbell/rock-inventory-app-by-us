@@ -90,7 +90,7 @@ export default{async fetch(req,env){
   let q;try{const t=await req.text();if(t.length>MAX_BODY)return say(413,{code:'too_big'});q=JSON.parse(t);q=path==='/left'?/^[a-f0-9]{32}$/.test(q?.device||'')?{device:q.device}:null:clean(q)}catch{q=null}
   if(!q)return say(400,{code:'bad_request'});
   // a missing or mistyped limit means zero checks, never unlimited
-  const per=Math.max(0,parseInt(env.PER_PHONE)||0),all=Math.max(0,parseInt(env.EVERYONE)||0),month=new Date().toISOString().slice(0,7);
+  const per=Math.max(0,parseInt(ORIGINS.has(origin)?env.PER_PHONE:env.TEST_PAGE||env.PER_PHONE)||0),all=Math.max(0,parseInt(env.EVERYONE)||0),month=new Date().toISOString().slice(0,7);
   const count=async(act,more)=>(await env.COUNTER.get(env.COUNTER.idFromName('all')).fetch('https://counter/',{method:'POST',body:JSON.stringify({act,device:q.device,month,per,all,...more})})).json();
   let used=false;
   try{

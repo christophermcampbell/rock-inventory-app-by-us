@@ -22,4 +22,5 @@ const code=async r=>[r.status,(await r.json()).code];
   t.next.status=400;assert.deepEqual(await code(await t.call(ok)),[502,'failed']);assert.equal((await left()).left,2);assert.equal([...t.m].find(([k])=>k.startsWith('all:'))[1],1);
   t.next.status=200;t.next.stop='refusal';await t.call(ok);assert.equal((await left()).left,1); // Claude was paid for this one
   assert.deepEqual(await code(await t.call({device:'x'},{path:'/left'})),[400,'bad_request']);console.error=e;t.close();}
+{ const t=await rig({TEST_PAGE:'4'}),per=async o=>(await(await t.call({device:dev('a')},{path:'/left',...o})).json()).per;assert.equal(await per(),3);assert.equal(await per({origin:'https://x'}),4);t.close();}
 console.log('all worker tests passed');

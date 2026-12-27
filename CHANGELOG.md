@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **10:28 AM: Pocket of Rocks will give 10 free photo checks a month.**
+  - The test page keeps 30 while we try things out. The live app didn't change.
+
 - **10:26 AM: Pocket of Rocks shows how many photo checks are left this month.**
   - A check that fails isn't counted against you. This is the groundwork for a free monthly amount plus paid packs. The live app didn't change.
 
