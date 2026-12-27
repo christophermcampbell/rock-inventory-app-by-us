@@ -61,6 +61,7 @@ header p{margin:0;opacity:.8}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .page{padding-top:18px;padding-bottom:28px}
 /* on an iPhone the page runs under the clock, so keep that strip clear */
+html{scroll-padding-top:env(safe-area-inset-top)}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:9;pointer-events:none}
 body:not([data-page]),body[data-page=home],body[data-page=welcome]:has(.w0){--strip:var(--band)}body::before{background:var(--strip,var(--bg))}
 body[data-page]:not([data-page=home],[data-page=welcome]){padding-top:env(safe-area-inset-top)}
