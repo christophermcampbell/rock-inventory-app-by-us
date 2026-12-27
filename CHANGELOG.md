@@ -2,6 +2,12 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 27, 2026
+
+- **8:35 AM: Pocket of Rocks, the App Store version, is started.**
+  - It's a copy of the Passport trial version with the new name, in the new `appstore` folder. The live app didn't change.
+  - It opens with no internet, because the fonts are now built in. The sign previews for rock spot owners are left out.
+
 ## December 26, 2026
 
 - **8:25 PM: Michael reads the facts and care.**
