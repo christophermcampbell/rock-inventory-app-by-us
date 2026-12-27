@@ -55,8 +55,22 @@ const assets={
 };
 const claude=n=>{const u=window.claude?.use;return u?Promise.race([u(n).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),20000))]):Promise.resolve(null)};
 // inside Claude, saving a file goes through Claude. Anywhere else the browser does it
+const drop=(data,filename)=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 const downloads={save:async({filename,data})=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+  const b=data instanceof Blob?data:new Blob([data]);
+  if(navigator.standalone!==true)return drop(b,filename);
+  // an iPhone Home Screen app can't download, so it opens the Share sheet, where Save to Files is
+  const f=new File([b],filename,{type:/zip$/.test(filename)?'application/zip':/csv$/.test(filename)?'text/csv':b.type});
+  if(!navigator.canShare?.({files:[f]}))return drop(b,filename);
+  const share=()=>navigator.share({files:[f]}).catch(e=>{throw e?.name==='AbortError'?Object.assign(new Error('declined'),{code:'declined'}):e});
+  try{return await share()}catch(e){if(e.name!=='NotAllowedError')throw e}
+  // making a big file can outlast the tap that asked for it, so this asks for one more
+  await new Promise((ok,no)=>{
+    const d=document.createElement('dialog');d.style.cssText='border:0;border-radius:18px;padding:20px;max-width:340px;font:17px/1.4 system-ui';
+    d.innerHTML='<p style="margin:0 0 14px">Your file is ready. On the next screen, tap Save to Files.</p><button type="button" style="min-height:48px;width:100%;font:inherit;font-weight:700">Save it</button>';
+    const end=(g,e)=>{d.remove();g(e)};d.addEventListener('cancel',()=>end(no,Object.assign(new Error('declined'),{code:'declined'})));
+    d.querySelector('button').addEventListener('click',()=>share().then(()=>end(ok),e=>end(no,e)));
+    document.body.append(d);d.showModal()})}};
 return{
   ready,url,
   blob:id=>urls.get(id)?.blob||null,
