@@ -1,0 +1,42 @@
+# Builds the iPhone app and checks, in a pretend iPhone, that a rock and its photo are still there after the app is closed and opened again.
+name: iPhone app
+on:
+  push:
+    paths: ['appstore/ios/**', 'appstore/www/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Which Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone | head -20
+      - name: Build
+        working-directory: appstore/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(RockStore|SelfTest|CapacitorView)|BUILD|resolved|Capacitor" | head -60
+      - name: Build the version people get, without test code
+        working-directory: appstore/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/release.log" | grep -E "error:|BUILD" | head -40
+          test -f "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/App.app/public/index.html"
+      - name: Try it in a pretend iPhone
+        run: sh appstore/ios/try.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-and-logs
+          path: |
+            ${{ runner.temp }}/shots
+            ${{ runner.temp }}/*.log

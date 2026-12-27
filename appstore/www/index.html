@@ -2916,13 +2916,14 @@ const timer=setTimeout(()=>{if(!db)$('shown').textContent='Still connecting… y
     $('idBtn').classList.toggle('hidden',!ai);
     drawWishes();
   });
-  if(appStore.temporary()){$('homeMsg').textContent='This browser isn’t keeping what you add, so your rocks will be gone when you close it. Private windows do this. Open the app in a normal window to keep them.';$('homeMsg').classList.remove('hidden')}
+  if(appStore.unread()){$('homeMsg').textContent=`${appStore.unread()} saved ${appStore.unread()===1?'file':'files'} couldn’t be opened. Nothing was deleted. Save a backup of the rest now.`;$('homeMsg').classList.remove('hidden')}
+  if(appStore.temporary()){$('homeMsg').textContent=appStore.inApp()?'The app couldn’t open its storage, so nothing can be saved right now. Close the app and open it again. Don’t delete it.':'This browser isn’t keeping what you add, so your rocks will be gone when you close it. Private windows do this. Open the app in a normal window to keep them.';$('homeMsg').classList.remove('hidden')}
   if(appStore.temporary())window.passport?.redraw?.();
   try{window.toolbox?.connect(db)}catch{}
   db.collection('settings').onSnapshot(s=>{homeKnown=true;const d=s.docs.find(x=>x.id==='home');home=str(d?.data().place,80)||null;lastBackup=+s.docs.find(x=>x.id==='backup')?.data().at||0;drawBackup();drawWishes();takeShared(s.docs.find(x=>x.id==='look')?.data());passport.saved(s.docs.find(x=>x.id==='passport')?.data())},()=>{homeKnown=true;drawHome()});
   db.collection('undo').onSnapshot(s=>{undos=s.docs.map(d=>({...d.data(),id:d.id})).filter(u=>!purging.has(u.id)&&Array.isArray(u.items)).sort((a,b)=>a.id<b.id?1:-1).slice(0,UNDO_MAX+1);drawUndo()},()=>{});
   db.collection('wishlist').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWishes();drawHomeW();passport.draw()},()=>{$('wMsg').textContent='Could not load your wishlist. Reopen the page to try again.'});
-  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;if(!appStore.temporary())$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!mine().length);drawBackup();render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
+  db.collection('rocks').onSnapshot(s=>{clearTimeout(timer);loaded=true;if(!appStore.temporary()&&!appStore.unread())$('homeMsg').classList.add('hidden');rocks=s.docs.map(d=>({...d.data(),id:d.id}));$('toBackup').classList.toggle('hidden',!mine().length);drawBackup();render();applyRestore();if(!$('dupOv').classList.contains('hidden'))drawDupList()},
     ()=>{clearTimeout(timer);$('shown').textContent=$('homeMsg').textContent='Could not load your collection. Reopen the page to try again.';$('homeMsg').classList.remove('hidden')});
 })();
 }

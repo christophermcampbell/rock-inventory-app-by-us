@@ -168,7 +168,7 @@ function leave(){if(!st.spot)return;st.spot.on=false;keep();A.whereChanged();dra
 const savedAt=w=>{if(st.spot?.on&&w!=null&&norm(w)!==norm(st.spot.name)){st.spot.on=false;keep();setTimeout(A.whereChanged,0)}};
 
 // the same true words about storage, wherever they're needed
-const KEPT=()=>window.appStore?.temporary?.()?'This browser isn’t keeping what you add, so it will all be gone when you close it. Open the app in a normal window instead.':'Your rocks are kept in this app, on this device. Deleting the app deletes them too, so save a backup copy now and then.';
+const KEPT=()=>window.appStore?.temporary?.()?window.appStore.inApp()?'The app couldn’t open its storage, so nothing can be saved right now. Close the app, open it again, and don’t delete it.':'This browser isn’t keeping what you add, so it will all be gone when you close it. Open the app in a normal window instead.':'Your rocks are kept in this app, on this device. Deleting the app deletes them too, so save a backup copy now and then.';
 const ASKS=()=>A?.ai()?' If you ask for a name from a photo, that photo is sent to Claude. The app asks you first.':'';
 function bring(){if(!st.done)st.skip=true;keep();A.toUtil('backupBox');A.toast('Pick the zip file named rock-collection-backup.',6000);$('rsFile').click()}
 
