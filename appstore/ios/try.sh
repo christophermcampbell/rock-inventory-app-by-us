@@ -23,6 +23,6 @@ A=$(ask 4-rock "document.querySelector('[data-page=collection] img')?.closest('b
 A=$(ask 5-identify "location.hash='#identify';await new Promise(r=>setTimeout(r,900));return 'ok'"); echo "$A"
 A=$(ask 6-share "const f=(await appStore.use('downloads')).save({filename:'rock-collection-backup-test.zip',data:new Blob([new Uint8Array(7000000)])});f.catch(()=>{});await new Promise(r=>setTimeout(r,5000));return 'opened'"); echo "$A"
 # asks the photo server how many checks are left. It sends no photo and costs nothing.
-A=$(ask 7-server "location.hash='#identify';const r=await fetch(NAMING_SERVER+'/left',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({device:crypto.randomUUID()})});return r.status+' '+(await r.text()).slice(0,200)"); echo "$A"
+A=$(ask 7-server "location.hash='#identify';const r=await fetch(NAMING_SERVER+'/left',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({device:crypto.randomUUID().replace(/-/g,'')})});return r.status+' '+(await r.text()).slice(0,200)"); echo "$A"
 case "$A" in 200*) ;; *) echo "the photo server didn't answer"; exit 1;; esac
 echo "all good"
