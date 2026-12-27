@@ -612,12 +612,29 @@ function partText(k){
   if(k==='ways'){const r=rocks.find(x=>x.id===edit.id);return r?planOf(r).ways.map(w=>`${w.n}. ${w.s.map(x=>end(spoken(x))).join(' ')}`).join(' '):''}
   return readParts().filter(p=>p.t===k||k.startsWith('Shaping')&&p.t==='Best bits for this one').map(p=>p.t==='The basics'?p.b:`${p.t}. ${p.b}`).join(' ');
 }
+// Michael reading the facts and care: one file of recordings for each saved rock (voice-<id>.js, kept out of the public repo),
+// each filed under a fingerprint of its exact words, so text that has changed since goes back to the device's voice
+const VOICED=['What it is',...'What it’s made of|How it forms|Where it’s usually found|How old it is|What it was in life|Care and storage|Cleaning|Things to avoid|Shaping and polishing with your rotary tool|ways|Tools and materials|Tumbling'.split('|')],voiceGot={};
+function voiceKey(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function loadVoiceOf(id){
+  if(!/^[\w-]{1,80}$/.test(id||''))return Promise.resolve();
+  return voiceGot[id]||=new Promise(ok=>{const x=document.createElement('script');x.src=`voice-${id}.js`;x.onload=()=>ok();x.onerror=()=>{ok();x.remove();if(!navigator.onLine)delete voiceGot[id]};document.head.append(x)});
+}
+const HUSH='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+async function speakPart(me,done){
+  const k=voiceKey(spoken(partText(me.b.dataset.part))),got=()=>window.sayPart?.[k],id=edit?.id;
+  if(!got()&&id&&VOICED.includes(me.b.dataset.part)){ // still loading: keep the tapped player awake, and wait a little
+    const a=clipEl||(clipEl=new Audio());a.onended=a.onerror=null;a.src=HUSH;a.play().catch(()=>{});
+    await Promise.race([loadVoiceOf(id),new Promise(z=>setTimeout(z,8000))]);if(sayNow!==me)return;
+  }
+  if(got())playClips([got()],me,done,()=>speakText(me,done));else speakText(me,done);
+}
 let sayNow=null;
 function speakName(b){
   const again=sayNow?.b===b;hushName();if(again)return; // a second tap stops it
   if(reading)stopRead();
   const me=sayNow={b},done=bad=>{if(sayNow!==me)return;hushName();if(bad)toast('That one wouldn’t play. Try again, or check your volume.',5000)};
-  b.classList.add('on');if(b.dataset.read||b.dataset.part){speakText(me,done);return}
+  b.classList.add('on');if(b.dataset.part){speakPart(me,done);return}if(b.dataset.read){speakText(me,done);return}
   const own=b.dataset.say.split(', ').map(w=>sayParts(w)[0]?.[0]),clips=own.map(k=>k&&window.sayVoice?.[k]);
   if(clips.every(Boolean))playClips(clips,me,done,()=>speakDevice(me,done));else speakDevice(me,done);
 }
@@ -1490,6 +1507,7 @@ function openSheet(r,editing){
   if(r?.ids?.guesses?.length){edit.ids=cleanIds(r.ids);showId(edit.ids,true)}
   $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('bestBox').classList.add('hidden');$('bestBox').innerHTML='';$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
+  if(r?.facts||r?.guide)loadVoiceOf(r.id);
   drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
   $('save').disabled=false;$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
@@ -2855,7 +2873,7 @@ const spoken=s=>String(s??'').replace(/https?:\/\/\S+/g,'').replace(/(\d)\s*[–
 function readParts(){
   const P=[],r=edit.id&&rocks.find(x=>x.id===edit.id)||{},o=readForm();
   const dot=x=>{x=spoken(x);return x&&!/[.!?]$/.test(x)?x+'.':x};
-  const add=(t,...x)=>{const b=x.flat().map(dot).filter(Boolean).join(' ');if(b)P.push({t,b})};
+  const add=(t,...x)=>{const b=x.flat().filter(Boolean).map(dot).filter(Boolean).join(' ');if(b)P.push({t,b})};
   if(edit.id){
     const d=o.date?new Date(o.date+'T12:00'):null,when=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
     add('The basics',o.name,`Type: ${o.type}`,`You have ${o.count}`,`Stage: ${o.stage}`,o.color&&`Color: ${o.color}`,o.where&&`Where found: ${o.where}`,when&&`Date found: ${when}`,o.stored&&`Stored in: ${o.stored}`);
