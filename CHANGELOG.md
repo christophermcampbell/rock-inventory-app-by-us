@@ -4,7 +4,7 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
-- **9:10 AM: Pocket of Rocks has a test page with photo naming switched on.**
+- **9:06 AM: Pocket of Rocks has a test page with photo naming switched on.**
   - It's served by the photo server itself. While testing, everyone together gets 100 photo checks a month. The live app didn't change.
 
 - **8:54 AM: The Pocket of Rocks photo server installs itself on Cloudflare.**
