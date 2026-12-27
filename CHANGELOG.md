@@ -4,13 +4,13 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
-- **8:50 AM: Pocket of Rocks can name a rock from its photo.**
+- **8:34 AM: Pocket of Rocks can name a rock from its photo.**
   - It asks before the first photo is sent, and saying no still leaves the question helper. The answer can be changed in Kit. Where a rock was found and your notes are never sent.
   - Photos go through a small server, in `appstore/server`, that limits checks per phone and for everyone together each month.
   - It's switched off until that server is set up. Tested with a pretend Claude, not the real one.
   - Care guides and fact cards written online are left out of this version. The live app didn't change.
 
-- **8:35 AM: Pocket of Rocks, the App Store version, is started.**
+- **8:31 AM: Pocket of Rocks, the App Store version, is started.**
   - It's a copy of the Passport trial version with the new name, in the new `appstore` folder. The live app didn't change.
   - It opens with no internet, because the fonts are now built in. The sign previews for rock spot owners are left out.
 
