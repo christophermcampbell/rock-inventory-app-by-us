@@ -218,6 +218,7 @@ form:not(.idmode) .idonly{display:none!important}
     <button type="button" class="card pri bigc ai" id="identBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-3h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Start with a photo</b><span>Claude gives its top three guesses, how sure it is, and a test to tell them apart</span></button>
     <button type="button" class="card bigc" id="detBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.5"/><circle cx="12" cy="12" r="9.500"/></svg><b>Answer a few questions</b><span>How it looks, how heavy, what scratches it. You get a short list of likely names</span></button>
   </div>
+  <p class="msg ai" data-left></p>
   <p class="msg nai" id="identMsg">Naming a rock from a photo needs the app to be open inside Claude. The questions work anywhere.</p>
   <div class="tbox idtips"><h3>Four quick clues before you start</h3><ol><li><b>Wet it, if it’s solid.</b> Water brings out color. Skip this for crumbly, metallic or salty ones.</li><li><b>Look for flat, shiny faces.</b> Lots of them means crystals. None at all often means quartz, glass or a rock made of many bits.</li><li><b>Feel the weight.</b> Heavy for its size often means metal inside.</li><li><b>Try a magnet.</b> Few rocks pull at one, so a yes tells you a lot.</li></ol></div>
 </div></section>
@@ -486,6 +487,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <button type="button" class="pri" id="idBtn" style="width:100%;margin-top:8px">Identify with Claude</button>
     </div>
     <div class="msg" id="idMsg"></div>
+    <div class="msg" data-left></div>
     <div class="warn hidden" id="sameBox"></div>
     <button type="button" class="sech" data-sec="guess" aria-controls="sec-guess">Best guesses</button>
     <div class="secb" id="sec-guess">

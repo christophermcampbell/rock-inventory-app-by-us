@@ -66,9 +66,11 @@ export async function ask(q,env){
 export class Counter{
   constructor(state){this.store=state.storage}
   async fetch(req){
-    const{device,month,per,all}=await req.json(),k='p:'+month+':'+device,t='all:'+month;
+    const{act,device,month,per,all,free}=await req.json(),k='p:'+month+':'+device,t='all:'+month;
     const said=await this.store.transaction(async s=>{
       const mine=await s.get(k)||0,total=await s.get(t)||0;
+      if(act==='left')return{left:total>=all?0:Math.max(0,per-mine)};
+      if(act==='back'){if(mine)await s.put(k,mine-1);if(free&&total)await s.put(t,total-1);return{}}
       if(total>=all)return{no:'everyone'};if(mine>=per)return{no:'phone'};
       await s.put(k,mine+1);await s.put(t,total+1);return{left:per-mine-1};
     });
@@ -83,18 +85,23 @@ export default{async fetch(req,env){
   const say=(status,body)=>Response.json(body,{status,headers:head});
   if(!ok)return say(403,{code:'not_here'});
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:head});
-  if(req.method!=='POST'||new URL(req.url).pathname!=='/name')return say(404,{code:'not_found'});
+  const path=new URL(req.url).pathname;if(req.method!=='POST'||path!=='/name'&&path!=='/left')return say(404,{code:'not_found'});
   if(+req.headers.get('content-length')>MAX_BODY)return say(413,{code:'too_big'});
-  let q;try{const t=await req.text();if(t.length>MAX_BODY)return say(413,{code:'too_big'});q=clean(JSON.parse(t))}catch{q=null}
+  let q;try{const t=await req.text();if(t.length>MAX_BODY)return say(413,{code:'too_big'});q=JSON.parse(t);q=path==='/left'?/^[a-f0-9]{32}$/.test(q?.device||'')?{device:q.device}:null:clean(q)}catch{q=null}
   if(!q)return say(400,{code:'bad_request'});
   // a missing or mistyped limit means zero checks, never unlimited
   const per=Math.max(0,parseInt(env.PER_PHONE)||0),all=Math.max(0,parseInt(env.EVERYONE)||0),month=new Date().toISOString().slice(0,7);
+  const count=async(act,more)=>(await env.COUNTER.get(env.COUNTER.idFromName('all')).fetch('https://counter/',{method:'POST',body:JSON.stringify({act,device:q.device,month,per,all,...more})})).json();
+  let used=false;
   try{
-    const c=await env.COUNTER.get(env.COUNTER.idFromName('all')).fetch('https://counter/',{method:'POST',body:JSON.stringify({device:q.device,month,per,all})}),took=await c.json();
+    if(path==='/left')return say(200,{...await count('left'),per});
+    const took=await count('take');
     if(took.no)return say(429,{code:took.no==='phone'?'limit_phone':'limit_all'});
     if(!(took.left>=0))throw new Error('counter');
-    return say(200,{answer:await ask(q,env),left:took.left});
+    used=true;return say(200,{answer:await ask(q,env),left:took.left,per});
   }catch(e){
+    // a check that failed isn't counted against the phone. The total only drops when Claude turned the request away, because then it cost nothing
+    if(used&&!e?.stop)await count('back',{free:e?.status>=400}).catch(()=>{});
     if(e instanceof Anthropic.RateLimitError)return say(503,{code:'rate_limited'});
     console.error('naming failed',e?.status||'',e?.stop?e.message:e?.name); // never the photos or the words
     return say(502,{code:'failed'});

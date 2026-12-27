@@ -16,4 +16,10 @@ const code=async r=>[r.status,(await r.json()).code];
 { const t=await rig({EVERYONE:'oops'});assert.deepEqual(await code(await t.call(ok)),[429,'limit_all']);assert.equal(t.seen.length,0);t.close();}
 { const t=await rig();t.m.set('p:2020-01:old',3);await t.call(ok);assert(!t.m.has('p:2020-01:old'));t.next.stop='refusal';const e=console.error;console.error=()=>{};assert.deepEqual(await code(await t.call(ok)),[502,'failed']);console.error=e;t.close();}
 { const t=await rig({MODEL:'claude-haiku-5-5'});await t.call(ok);assert(!t.seen[0].fallbacks);t.close();}
+{ // asking what's left uses nothing, and a failed check is given back
+  const t=await rig(),left=async()=>(await(await t.call({device:dev('a')},{path:'/left'})).json()),e=console.error;console.error=()=>{};
+  assert.deepEqual(await left(),{left:3,per:3});await t.call(ok);assert.deepEqual(await left(),{left:2,per:3});
+  t.next.status=400;assert.deepEqual(await code(await t.call(ok)),[502,'failed']);assert.equal((await left()).left,2);assert.equal([...t.m].find(([k])=>k.startsWith('all:'))[1],1);
+  t.next.status=200;t.next.stop='refusal';await t.call(ok);assert.equal((await left()).left,1); // Claude was paid for this one
+  assert.deepEqual(await code(await t.call({device:'x'},{path:'/left'})),[400,'bad_request']);console.error=e;t.close();}
 console.log('all worker tests passed');

@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **10:26 AM: Pocket of Rocks shows how many photo checks are left this month.**
+  - A check that fails isn't counted against you. This is the groundwork for a free monthly amount plus paid packs. The live app didn't change.
+
 - **9:14 AM: Pocket of Rocks can show ready-made care guides and fact cards.**
   - They come with the app, so they need no internet and no Claude call. The guides themselves are still being written. The live app didn't change.
 
