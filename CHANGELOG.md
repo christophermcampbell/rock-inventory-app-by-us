@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **11:48 AM: Pocket of Rocks has its first 10 ready-made care guides, all kinds of quartz.**
+  - They come with the app, so they work offline and use no photo checks. A “quartz point” gets no guide, because it could be an arrowhead. Any “quartz cluster” is told never to tumble. The live app didn't change.
+
 - **11:32 AM: Pocket of Rocks will give 5 free photo checks a month instead of 10.**
   - The test page keeps 30. The live app didn't change.
 
