@@ -7,7 +7,7 @@ const code=async r=>[r.status,(await r.json()).code];
   // things the app must not be able to send on
   await t.call({...ok,where:'SECRET PLACE',notes:'SECRET NOTE',system:'SECRET',model:'other'});assert(!JSON.stringify(t.seen[1]).includes('SECRET'));assert.equal(t.seen[1].model,'claude-opus-5-6');
   for(const bad of['{',{},{...ok,device:'x'},{...ok,photos:[]},{...ok,photos:['<svg>'.repeat(50)]},{...ok,photos:Array(5).fill(P)}])assert.deepEqual(await code(await t.call(bad)),[400,'bad_request']);
-  assert.equal((await t.call(ok,{origin:'https://evil.example'})).status,403);assert.equal((await t.call(ok,{path:'/other'})).status,404);
+  assert.equal((await t.call(ok,{origin:'https://evil.example'})).status,403);assert.equal((await t.call(ok,{path:'/other'})).status,404);assert.equal((await t.call({},{origin:'https://x'})).status,400); // the test page, at the server's own address
   assert.equal((await t.call(null,{method:'OPTIONS'})).status,204);assert.equal(t.seen.length,2);
   const s=await(await t.call({...ok,photos:[],second:true,name:'Quartz',tests:['Magnet: No pull at all'],before:[{name:'Rose quartz',sure:60}]})).json();assert(s.answer.changed);assert(t.seen[2].messages[0].content.at(-1).text.includes('Rose quartz 60%'));
   assert.deepEqual(await code(await t.call(ok)),[429,'limit_phone']);assert.equal(t.seen.length,3);t.close();}

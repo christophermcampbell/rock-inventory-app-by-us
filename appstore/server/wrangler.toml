@@ -7,7 +7,11 @@ compatibility_date = "2026-12-01"
 [vars]
 MODEL = "claude-opus-5-6"
 PER_PHONE = "30"     # photo checks each phone gets a month
-EVERYONE = "1000"    # photo checks for all phones together each month. Nothing gets past this
+EVERYONE = "100"     # photo checks for all phones together each month. Nothing gets past this. Raise it before launch
+
+# The app itself, so it can be tried in a browser at the server's own address before there's an iPhone version
+[assets]
+directory = "../www"
 
 [[durable_objects.bindings]]
 name = "COUNTER"

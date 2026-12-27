@@ -571,7 +571,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <div class="show hidden" id="show" role="dialog" aria-modal="true" aria-label="My rock collection, photo gallery"></div>
 <div class="big hidden" id="big" role="dialog" aria-modal="true" aria-label="Photo, full screen"></div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-<script>window.APP_ID="pocketofrocks";window.NAMING_SERVER=""</script><!-- the photo naming server's address goes here once it exists -->
+<script>window.APP_ID="pocketofrocks";window.NAMING_SERVER=location.protocol==="capacitor:"?"https://pocket-of-rocks-naming.christophermcampbell.workers.dev":location.hostname.endsWith(".workers.dev")?location.origin:""</script><!-- the iPhone app and the test page use the photo naming server. A copy opened anywhere else uses the question helper -->
 <script src="naming.js"></script>
 <script src="store.js"></script>
 <script src="hazards.js"></script>

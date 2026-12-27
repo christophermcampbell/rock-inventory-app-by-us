@@ -78,7 +78,7 @@ export class Counter{
 }
 
 export default{async fetch(req,env){
-  const origin=req.headers.get('origin')||'',ok=ORIGINS.has(origin)||(env.DEV_ORIGIN&&origin===env.DEV_ORIGIN);
+  const origin=req.headers.get('origin')||'',ok=ORIGINS.has(origin)||origin===new URL(req.url).origin||(env.DEV_ORIGIN&&origin===env.DEV_ORIGIN);
   const head={'cache-control':'no-store','vary':'origin',...(ok?{'access-control-allow-origin':origin,'access-control-allow-headers':'content-type','access-control-allow-methods':'POST'}:{})};
   const say=(status,body)=>Response.json(body,{status,headers:head});
   if(!ok)return say(403,{code:'not_here'});
