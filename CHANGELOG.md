@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **11:06 AM: The Pocket of Rocks test page can compare Claude models.**
+  - Only the test page can choose. The app always uses the one the server is set to. The live app didn't change.
+
 - **10:28 AM: Pocket of Rocks will give 10 free photo checks a month.**
   - The test page keeps 30 while we try things out. The live app didn't change.
 

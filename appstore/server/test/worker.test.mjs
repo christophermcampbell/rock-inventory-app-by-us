@@ -23,4 +23,9 @@ const code=async r=>[r.status,(await r.json()).code];
   t.next.status=200;t.next.stop='refusal';await t.call(ok);assert.equal((await left()).left,1); // Claude was paid for this one
   assert.deepEqual(await code(await t.call({device:'x'},{path:'/left'})),[400,'bad_request']);console.error=e;t.close();}
 { const t=await rig({TEST_PAGE:'4'}),per=async o=>(await(await t.call({device:dev('a')},{path:'/left',...o})).json()).per;assert.equal(await per(),3);assert.equal(await per({origin:'https://x'}),4);t.close();}
+{ // only the test page can choose the model, and only from the list
+  const t=await rig(),page={origin:'https://x'};
+  const j=await(await t.call({...ok,model:'claude-sonnet-5-6'},page)).json();assert.equal(t.seen[0].model,'claude-sonnet-5-6');assert.equal(j.tokens.out,1);
+  await t.call({...ok,model:'other'},page);assert.equal(t.seen[1].model,'claude-opus-5-6');
+  const a=await(await t.call({...ok,device:dev('b'),model:'claude-haiku-5-5'})).json();assert.equal(t.seen[2].model,'claude-opus-5-6');assert(!a.tokens);t.close();}
 console.log('all worker tests passed');

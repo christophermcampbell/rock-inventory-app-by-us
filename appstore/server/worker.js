@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk';
 
 const ORIGINS=new Set(['capacitor://localhost']); // the iPhone app's own address
 const MAX_PHOTOS=4,MAX_PHOTO=2_000_000,MAX_BODY=9_000_000; // sizes in characters of base64
+const MODELS=['claude-haiku-5-5','claude-sonnet-5-6','claude-opus-5-6']; // the test page can pick one, to compare them. The app can't
 const TYPES=['Rock','Mineral / crystal','Fossil'];
 const KINDS={dry:'dry, whole piece',wet:'wet surface',close:'close-up of the texture',coin:'next to a coin or calipers for scale',light:'lit from behind'};
 
@@ -50,16 +51,16 @@ export function clean(b){
     before:second?list(b.before).slice(0,3).map(g=>({name:str(g?.name,120),sure:Math.max(0,Math.min(100,Math.round(+g?.sure)||0))})).filter(g=>g.name):[]};
 }
 
-export async function ask(q,env){
+export async function ask(q,env,model=env.MODEL){
   const client=new Anthropic({apiKey:env.ANTHROPIC_API_KEY,baseURL:env.ANTHROPIC_BASE_URL||undefined,timeout:80_000,maxRetries:1});
   const r=await client.beta.messages.create({
-    model:env.MODEL,max_tokens:8000,system:RULES,
+    model,max_tokens:8000,system:RULES,
     output_config:{effort:'medium',format:{type:'json_schema',schema:schema(q.second)}},
-    ...(env.MODEL.includes('haiku')?{}:{betas:['server-side-fallback-2026-07-01'],fallbacks:'default'}), // Haiku has no fallback
+    ...(model.includes('haiku')?{}:{betas:['server-side-fallback-2026-07-01'],fallbacks:'default'}), // Haiku has no fallback
     messages:[{role:'user',content:[...q.photos.map(data=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data}})),{type:'text',text:question(q)}]}]
   });
   if(r.stop_reason!=='end_turn')throw Object.assign(new Error('stopped: '+r.stop_reason),{stop:true});
-  return JSON.parse(r.content.filter(b=>b.type==='text').map(b=>b.text).join(''));
+  return{answer:JSON.parse(r.content.filter(b=>b.type==='text').map(b=>b.text).join('')),tokens:{model:r.model,in:r.usage.input_tokens,out:r.usage.output_tokens}};
 }
 
 // One counter for everybody, so two requests at once can't both take the last check
@@ -87,7 +88,7 @@ export default{async fetch(req,env){
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:head});
   const path=new URL(req.url).pathname;if(req.method!=='POST'||path!=='/name'&&path!=='/left')return say(404,{code:'not_found'});
   if(+req.headers.get('content-length')>MAX_BODY)return say(413,{code:'too_big'});
-  let q;try{const t=await req.text();if(t.length>MAX_BODY)return say(413,{code:'too_big'});q=JSON.parse(t);q=path==='/left'?/^[a-f0-9]{32}$/.test(q?.device||'')?{device:q.device}:null:clean(q)}catch{q=null}
+  let q,model;const testPage=!ORIGINS.has(origin);try{const t=await req.text();if(t.length>MAX_BODY)return say(413,{code:'too_big'});q=JSON.parse(t);if(testPage&&MODELS.includes(q?.model))model=q.model;q=path==='/left'?/^[a-f0-9]{32}$/.test(q?.device||'')?{device:q.device}:null:clean(q)}catch{q=null}
   if(!q)return say(400,{code:'bad_request'});
   // a missing or mistyped limit means zero checks, never unlimited
   const per=Math.max(0,parseInt(ORIGINS.has(origin)?env.PER_PHONE:env.TEST_PAGE||env.PER_PHONE)||0),all=Math.max(0,parseInt(env.EVERYONE)||0),month=new Date().toISOString().slice(0,7);
@@ -98,7 +99,7 @@ export default{async fetch(req,env){
     const took=await count('take');
     if(took.no)return say(429,{code:took.no==='phone'?'limit_phone':'limit_all'});
     if(!(took.left>=0))throw new Error('counter');
-    used=true;return say(200,{answer:await ask(q,env),left:took.left,per});
+    used=true;const{answer,tokens}=await ask(q,env,model);return say(200,{answer,left:took.left,per,...(testPage?{tokens}:{})});
   }catch(e){
     // a check that failed isn't counted against the phone. The total only drops when Claude turned the request away, because then it cost nothing
     if(used&&!e?.stop)await count('back',{free:e?.status>=400}).catch(()=>{});
