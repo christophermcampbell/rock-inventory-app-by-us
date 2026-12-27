@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **12:49 PM: Pocket of Rocks has an iPhone project.**
+  - Rocks and photos are kept as files on the phone, and a backup opens the iPhone's Share menu. The steps for trying it on your own iPhone are in `appstore/README.md`. It hasn't been tried on a real iPhone yet. The live app didn't change.
+
 - **12:25 PM: Keep It or Toss It says plainly that it uses the free photo checks.**
   - It shows how many are left, and reminds you to add a rock right away if you're keeping it, so you don't spend a second check on it. The live app didn't change.
 
