@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **1:27 PM: Pocket of Rocks keeps page titles and messages out from under the iPhone's clock.**
+  - Found on the first run in a pretend iPhone, where a saved rock and its photo were still there after the app was closed and opened again. The live app didn't change.
+
 - **12:49 PM: Pocket of Rocks has an iPhone project.**
   - Rocks and photos are kept as files on the phone, and a backup opens the iPhone's Share menu. The steps for trying it on your own iPhone are in `appstore/README.md`. It hasn't been tried on a real iPhone yet. The live app didn't change.
 

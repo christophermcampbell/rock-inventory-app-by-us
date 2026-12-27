@@ -60,6 +60,10 @@ header p{margin:0;opacity:.8}
 .menu a:focus-visible,.card:focus-visible,.mini:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .page{padding-top:18px;padding-bottom:28px}
+/* on an iPhone the page runs under the clock, so keep that strip clear */
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:9;pointer-events:none}
+body:not([data-page]),body[data-page=home],body[data-page=welcome]:has(.w0){--strip:var(--band)}body::before{background:var(--strip,var(--bg))}
+body[data-page]:not([data-page=home],[data-page=welcome]){padding-top:env(safe-area-inset-top)}
 .page>h2,.rhead h2{font-size:22px;font-weight:800;margin:0}
 .lead{margin:4px 0 16px;color:var(--mute)}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
@@ -268,7 +272,7 @@ form:not(.idmode) .idonly{display:none!important}
 
 <style>
 @layer base{
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.tools{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
 #q{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.qrow button[data-on]{border:2px solid var(--acc);font-weight:700}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}.more .catf{grid-column:1/-1}@media(min-width:800px){.more{grid-template-columns:repeat(5,minmax(0,1fr))}.more .catf{grid-column:auto}}
@@ -387,7 +391,7 @@ form:not(.idmode) .idonly{display:none!important}
 <style>
 @layer base{
 .ov{position:fixed;inset:0;z-index:20;background:rgba(10,6,16,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:min(94vh,calc(100dvh - env(safe-area-inset-top) - 8px));overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet h2{font-size:24px;margin:0 0 12px;font-weight:800}
 .addph{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:14px;background:var(--card);font-weight:700;cursor:pointer}.addph:focus-within{outline:3px solid var(--acc);outline-offset:2px}.addph input{position:absolute;opacity:0;width:1px;height:1px}
 .photos{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
@@ -2139,7 +2143,7 @@ function dodge(e,fromTop){
   e.style.top=e.style.bottom='';const r=e.getBoundingClientRect(),H=innerHeight,home=r.top,w=!$('ov').classList.contains('hidden')?$('ov'):document,hit=[];
   w.querySelectorAll('button,a[href],input:not([type=file]),select,textarea,label.card,label.addph,.snap label,.warnbox').forEach(n=>{if(e.contains(n)||n.closest('.menu'))return;const q=n.getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<H&&q.left<r.right&&q.right>r.left)hit.push([q.top,q.bottom,n.matches('.warnbox')?25:n.matches('.pri,label.card,[data-main]')?30:n.matches('input,select,textarea')?6:3])});
   for(const o of document.querySelectorAll('.toast:not(.hidden),.stamppop:not(.hidden)'))if(o!==e){const q=o.getBoundingClientRect();hit.push([q.top,q.bottom,60])}
-  const low=fromTop?H-r.height-(innerWidth<800?98:20):home,at=[home,fromTop?low:12];for(let y=low-24;y>20;y-=24)at.push(y);
+  const low=fromTop?H-r.height-(innerWidth<800?98:20):home,clock=parseFloat(getComputedStyle(document.body,'::before').height)||0,at=[home,fromTop?low:clock+12];for(let y=low-24;y>clock+20;y-=24)at.push(y);
   let best=home,min=1e9;for(const y of at){const c=hit.reduce((s,[a,b,k])=>s+(a<y+r.height+4&&b>y-4?k:0),0);if(c<min){min=c;best=y}if(!c)break}
   if(best!==home){e.style.top=best+'px';e.style.bottom='auto'}
 }

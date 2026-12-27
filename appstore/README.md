@@ -11,7 +11,7 @@ The App Store version. It started as a copy of the Passport trial version, and i
 - Phones identify themselves with a random number, which can be faked, so the limit for everyone together is the one that protects the bill. Apple's App Attest would fix that in the iPhone project.
 - `ios/App/App.xcodeproj` is the iPhone app. It shows `www/`, and every build copies the latest `www/` in, so there's nothing else to install. It uses [Capacitor](https://capacitorjs.com), pinned to one version.
 - In the iPhone app, rocks and photos are kept as files (`ios/App/App/RockStore.swift`), because iPhones may clear a web page's own storage when space runs low. Phone backups include them.
-- `.github/workflows/ios.yml` builds the app on GitHub's Macs after each change, and checks that a rock and its photo survive closing the app.
+- `.github/workflows/ios.yml` builds the app on a GitHub Mac when you start it by hand, and checks that a rock and its photo survive closing the app.
 - The app's name is in `ios/App/App/Info.plist` (`CFBundleDisplayName`) and `www/`. Don't change the bundle ID, `com.christophermcampbell.rockapp`, once anyone has the app, because the phone would treat it as a different app with no rocks in it.
 - Not done yet: selling photo check packs, a new icon, and a rock expert's check of the safety warnings.
 

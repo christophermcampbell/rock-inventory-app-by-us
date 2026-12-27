@@ -1,9 +1,7 @@
 # Builds the iPhone app and checks, in a pretend iPhone, that a rock and its photo are still there after the app is closed and opened again.
 name: iPhone app
 on:
-  push:
-    paths: ['appstore/ios/**', 'appstore/www/**', '.github/workflows/ios.yml']
-  workflow_dispatch:
+  workflow_dispatch: # by hand only, because GitHub's free Macs often have no room
 permissions:
   contents: read
 concurrency:
