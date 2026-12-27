@@ -576,6 +576,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <script src="store.js"></script>
 <script src="hazards.js"></script>
 <script src="safe.js"></script>
+<script src="ready.js"></script>
 <script src="art.js"></script>
 <script src="demo.js"></script>
 <script src="toolbox.js"></script>
@@ -1016,7 +1017,7 @@ const TIMES={rotary:{hard:[7,7,7,7],mid:[3,4,7,7],soft:[3,3,4,2]},vibe:{hard:[1,
 const MOHS=[[/black onyx|sardonyx/,7],[/sulfur|sulphur|graphite|\bcoal\b|\bjet\b|alabaster|soapstone|\btalc\b/,2],[/\bmica\b|muscovite|biotite|lepidolite|\bchalk\b|travertine|\bshale|mudstone|\bslate|\bamber\b|galena|halite|\bgold\b|\bsilver\b|\bcopper\b/,2.8],[/howlite|magnesite|coral|\bshells?\b/,3.8],[/petrified|fossil wood/,7],[/obsidian|glass|sodalite|lapis|turquoise|apatite|kyanite|opal/,5.5],[/fluorite|rhodochrosite|peacock|bornite|chalcopyrite|malachite|azurite|chrysocolla|serpentine/,4],[/calcite|onyx|marble|limestone|dolomite|selenite|gypsum|celestite|barite/,3],[/ruby|sapphire|corundum/,9],[/topaz|beryl|emerald|aquamarine/,8],[/quartz|agate|jasper|chalcedony|carnelian|amethyst|citrine|tiger|aventurine|flint|chert|garnet|tourmaline/,7],[/feldspar|labradorite|moonstone|amazonite|sunstone|pyrite|hematite|epidote|unakite|rhodonite|jade|nephrite|granite|basalt|prehnite|peridot|staurolite|zircon|spinel|gneiss|rhyolite|gabbro|quartzite/,6.3]];
 const TESTED=[[/^Fingernail/,2.2],[/^Penny/,3],[/^Knife scratches/,4.3],[/^Close call/,5.5],[/^Knife can/,6.5]]; // the home scratch test, as a number
 function hardOf(r){ // care guide, then the photo ID, then the name
-  const g=parseFloat(r.guide?.hardness);if(g>0)return g;const x=parseFloat((r.ids?.guesses||[]).find(y=>norm(y.name)===norm(r.name))?.hardness);if(x>0)return x;
+  const g=parseFloat(ready.guide(r)?.hardness);if(g>0)return g;const x=parseFloat((r.ids?.guesses||[]).find(y=>norm(y.name)===norm(r.name))?.hardness);if(x>0)return x;
   const s=+r.sheet?.hardness;if(s>0)return s;const t=TESTED.find(y=>y[0].test(r.testResults?.hardness||''));if(t)return t[1];const m=MOHS.find(y=>y[0].test(safe.name(r.name)));return m?m[1]:r.type==='Fossil'?3.5:0;
 }
 const softness=h=>!h||h>=6?'hard':h>4.5?'mid':'soft';
@@ -1040,7 +1041,7 @@ function tumbleSay(r){
 }
 const isWood=r=>/petrified|fossil wood/.test(norm(r.name));
 function soloFlags(r){ // lv 2 is a red flag, 1 is a heads-up
-  const g=r.guide||{},v=g.tumbleVerdict||'',n=safe.name(r.name),o=[],h=safe.of(r),t=tumbleSay(r),easy=TUMEASY.find(x=>x[0].test(n));
+  const g=ready.guide(r)||{},v=g.tumbleVerdict||'',n=safe.name(r.name),o=[],h=safe.of(r),t=tumbleSay(r),easy=TUMEASY.find(x=>x[0].test(n));
   if(t?.lv===2)o.push({lv:2,t:'Keep this one out of the tumbler.',x:t.say+(h?.danger?' '+h.say:'')});
   else if(noTum(v))o.push({lv:2,t:'Its care guide says not to tumble this one.',x:g.tumbleNote||'Tumbling could damage it.'});
   else if(t)o.push({lv:1,t:'Take care with this one.',x:t.say});
@@ -1053,7 +1054,7 @@ function soloFlags(r){ // lv 2 is a red flag, 1 is a heads-up
 // does a's care guide say to keep it away from stones like b?
 const stoneWords=r=>[...new Set([...(safe.name(r.name).match(new RegExp(MOHS.map(m=>m[0].source).join('|'),'g'))||[]),...(r.type==='Fossil'&&!isWood(r)?['fossil']:[])])];
 function avoids(a,b){
-  const t=(a.guide?.dontTumbleWith||[]).join('; ').toLowerCase().replace(/\b(softer|harder|lower|higher|less|more)\b[^,.;()]*\bthan\b[^,.;()]*/g,' '),own=stoneWords(a);
+  const t=(ready.guide(a)?.dontTumbleWith||[]).join('; ').toLowerCase().replace(/\b(softer|harder|lower|higher|less|more)\b[^,.;()]*\bthan\b[^,.;()]*/g,' '),own=stoneWords(a);
   return stoneWords(b).some(w=>!own.includes(w)&&new RegExp('\\b'+w).test(t));
 }
 const gapOf=(a,b)=>{const x=hardOf(a),y=hardOf(b);return x&&y?Math.round(Math.abs(x-y)*10)/10:0};
@@ -1317,7 +1318,7 @@ function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.b
 let slides=[],slideAt=-1,playing=null,awake=null;
 const showOn=()=>!$('show').classList.contains('hidden');
 const showable=()=>rocks.filter(r=>(r.photos||[]).length&&!r.later&&norm(r.name)!=='not sure').sort((a,b)=>(b.photos.length-a.photos.length)||norm(a.name).localeCompare(norm(b.name)));
-function funFact(r){const f=r.facts||{};if(f.forName&&norm(f.forName)!==norm(r.name))return'';for(const k of['critter','forms','made','age']){const x=f[k];if(x?.t&&!x.u)return x.t}return''}
+function funFact(r){const f=ready.facts(r)||{};if(f.forName&&norm(f.forName)!==norm(r.name))return'';for(const k of['critter','forms','made','age']){const x=f[k];if(x?.t&&!x.u)return x.t}return''}
 // ---------- gallery order: sorted, in groups, or arranged by hand ----------
 let mixed=[];
 const onlyFit=(r,k)=>k==='all'||(k.startsWith('c:')?catsOf(r).includes(k.slice(2)):(r.type||'Rock')===k);
@@ -1999,9 +2000,9 @@ const PLANS={
 };
 const HAZ_KIND={pyrite:'metal',metallic:'metal',galena:'metal',fossil:'fossil',artifact:'leave',dissolves:'matrix',crumbly:'matrix',sulfur:'matrix',amber:'amber'};
 function planKind(r){
-  const n=safe.name(r.name),v=r.guide?.rotary?.verdict,h=safe.of(r);
+  const n=safe.name(r.name),v=ready.guide(r)?.rotary?.verdict,h=safe.of(r);
   if(/arrowhead|unidentified|not sure|mystery|unnamed|\(possible\)/.test(n)||!n)return'leave';
-  if(safe.puzzled(r)&&!r.guide)return'leave';
+  if(safe.puzzled(r)&&!ready.guide(r))return'leave';
   if(h&&HAZ_KIND[h.id])return HAZ_KIND[h.id];
   if(/petrified|fossil wood/.test(n))return'hard';
   if(/black onyx|sardonyx/.test(n))return'hard';
@@ -2039,7 +2040,7 @@ function basicsOf(r){
 // sanding, cutting and tumbling gear, left off the page when a rock shouldn't be shaped
 const GENTLE=new Set(['brush','blower','loupe','silica','putty','box','gloves','sticks','picks','pinvise','b72']);
 function planOf(r){
-  const g=r.guide||{},h=safe.of(r),P=PLANS[planKind(r)],bits=(g.rotary?.bits||[]).join(' '),not=h?.shape==='no',noTumble=tumbleSay(r)?.lv===2;
+  const g=ready.guide(r)||{},h=safe.of(r),P=PLANS[planKind(r)],bits=(g.rotary?.bits||[]).join(' '),not=h?.shape==='no',noTumble=tumbleSay(r)?.lv===2;
   const tame=o=>{ // the more careful answer wins, whoever wrote the plan
     if(not&&h.danger)return{ways:[],tools:o.tools.filter(x=>x.k==='box'||x.k==='gloves').concat(o.tools.some(x=>x.k==='box')?[]:[{k:'box',why:'A closed box with a label'}])};
     let{ways,tools}=o;
@@ -2056,7 +2057,7 @@ function planOf(r){
 function hazardBox(r){
   const h=safe.of(r),d=el('div');
   if(h){const w=el('div','warnbox haz'+(h.danger?' red':''));w.append(el('b',null,h.danger?'Careful with this one':'Know this first'),h.say);d.append(w)}
-  if(safe.puzzled(r)){const w=el('div','warnbox haz');w.append(el('b',null,'Is that spelled right?'),safe.unknown);d.append(w)}
+  if(safe.puzzled(r)&&!ready.match(r)){const w=el('div','warnbox haz');w.append(el('b',null,'Is that spelled right?'),safe.unknown);d.append(w)}
   return d;
 }
 const helperCare=r=>r.care?.t&&norm(r.care.for)===norm(r.name)?r.care.t:'';
@@ -2071,7 +2072,7 @@ function drawGuide(r){
   const box=$('guide');box.innerHTML='';
   if(!r){box.classList.add('hidden');return}
   box.classList.remove('hidden');
-  const g=r.guide;
+  const g=ready.guide(r);
   box.append(el('h3',null,'Care, shaping and polishing'),hazardBox(r));
   const H=safe.of(r),T=tumbleSay(r),noShape=H?.shape==='no';if(helperCare(r))box.append(el('p','ft hc','From the question helper: '+helperCare(r)));
   if(!g){
@@ -2085,7 +2086,7 @@ function drawGuide(r){
       P.ways.forEach(w=>box.append(el('p','way',w.n),list(w.s)))}
     if(P.tools.length)box.append(el('h4',null,'Tools and materials'),needList(P.tools),el('p','sub','Pictures are drawings, not the exact product. Links open an Amazon search.'))}
   else{
-    box.append(el('p','sub',`Looked up ${g.updated||''}${g.by?' · '+g.by:''}`));
+    box.append(el('p','sub',g.ready?`Written with Claude for ${g.ready} in general, not your exact piece.`:`Looked up ${g.updated||''}${g.by?' · '+g.by:''}`));
     const sec=(t,arr)=>{if(arr&&arr.length){box.append(el('h4',null,t),list(arr))}};
     const dry=l=>(l||[]).filter(x=>H?.wet!=='no'||!/\b(damp|water|rinse|soak|wash|wet|soap)/i.test(x)||/your hands/i.test(x)||/\b(no|never|don.t|avoid|without|dry)\b/i.test(x));
     sec('Care and storage',dry(g.care));sec('Cleaning',H?.clean?[H.clean,...(H.danger||H.wet?[]:g.cleaning||[])]:g.cleaning);sec('Avoid',g.avoid);
@@ -2171,17 +2172,17 @@ const FACT_ROWS=[['made','What it’s made of'],['forms','How it forms'],['found
 function drawFacts(r){
   const box=$('fcard');box.innerHTML='';
   if(!r){box.classList.add('hidden');return}
-  box.classList.remove('hidden');const f=r.facts;
+  box.classList.remove('hidden');const f=ready.facts(r);
   box.append(el('h3',null,'Fact card'));
   if(!f){if(lookup)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then Claude can fill in the card.':'No fact card yet. Tap the button below and Claude will look it up.'));
     else if(r.name==='Not sure')box.append(el('p','sub','Give this one a name first. Then you’ll find links here to read about it.'));
-    else box.append(el('p','sub','Fact cards get filled in when the app is open inside Claude. Until then, these are good places to read about it.'),linkList(readLinks(r.name)))}
+    else box.append(el('p','sub','There’s no fact card for this one yet. These are good places to read about it.'),linkList(readLinks(r.name)))}
   else{
     if(f.forName&&norm(f.forName)!==norm(r.name))box.append(el('p','why',`This card was written for “${f.forName}”. Tap the button below to redo it for the new name.`));
     if(f.idu){const h=el('h4',null,'What it is');h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','why',f.idu))}
     for(const[k,t]of FACT_ROWS){const x=f[k];if(!x?.t)continue;const h=el('h4',null,t);if(x.u)h.append(el('span','verdict v-Careful','Not sure'));box.append(h,el('p','ft',x.t));if(x.u)box.append(el('p','why',x.u))}
     if(f.sources?.length){const d=el('details');d.append(el('summary',null,'Where this came from'),linkList(f.sources));box.append(d)}
-    box.append(el('p','sub',`Filled in ${f.updated||''}${f.by?' · '+f.by:''}`));
+    box.append(el('p','sub',f.ready?`Written with Claude about ${f.ready} in general, not your exact piece.`:`Filled in ${f.updated||''}${f.by?' · '+f.by:''}`));
   }
   if(lookup&&r.name!=='Not sure'){const b=el('button',null,f?'Look the facts up again':'Fill in the fact card');b.type='button';b.id='fBtn';b.addEventListener('click',()=>{b.disabled=true;b.textContent='Claude is looking it up…';queueFacts(r)});box.append(b)}
 }
@@ -2662,9 +2663,9 @@ function readParts(){
     add('Tests that tell them apart',(v.tests||[]).flatMap(t=>[t.do,...t.results.map(x=>`${x.name}: ${x.expect}`)]));
   }
   add('Your test results',testText(edit.tests));
-  const f=r.facts;
+  const f=ready.facts(r);
   if(f){if(f.forName&&norm(f.forName)!==norm(r.name))add('About the fact card',`It was written for ${f.forName}, not the new name`);if(f.idu)add('What it is',`Not sure. ${f.idu}`);for(const[k,t]of FACT_ROWS)if(f[k]?.t)add(t,f[k].t,f[k].u&&`Not sure about this one. ${f[k].u}`)}
-  const g=r.guide;
+  const g=ready.guide(r);
   if(g){
     add('Care and storage',g.care);add('Cleaning',g.cleaning);add('Things to avoid',g.avoid);
     if(g.rotary){add('Shaping and polishing with your rotary tool',{Yes:'Good to go',No:'Not recommended'}[g.rotary.verdict]||'Be careful with this one',g.rotary.steps||[]);add('Best bits for this one',g.rotary.bits||[])}

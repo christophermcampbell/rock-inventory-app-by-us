@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **9:14 AM: Pocket of Rocks can show ready-made care guides and fact cards.**
+  - They come with the app, so they need no internet and no Claude call. The guides themselves are still being written. The live app didn't change.
+
 - **9:06 AM: Pocket of Rocks has a test page with photo naming switched on.**
   - It's served by the photo server itself. While testing, everyone together gets 100 photo checks a month. The live app didn't change.
 
