@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **7:53 PM: Cheat cards.**
+  - Every rock's page has a Cheat card button. It makes a two-sided 3 by 5 index card: how to spot it on the front, how to look after it on the back.
+  - The card uses the facts and care guide already saved for that rock, plus built-in spotting tips for about 60 common rocks and fossils. Hazards like asbestos or silica dust come first on the back.
+  - Save as a picture puts both sides in one image. Print it 6 inches wide and fold it on the dashed line.
+  - Where you found it, your notes and where you keep it are left off, so a card is safe to share. The code is in the new file `cheatcard.js`.
 - **12:27 PM: Speakers on each rock's page.**
   - The basics, your notes, the top guesses, the tests, every fact and every care and shaping part each have their own speaker. Each one reads only its own part, even when that part is closed. Tap it again to stop.
   - Lists of links, videos and photos don't have one. It uses your device's own voice.

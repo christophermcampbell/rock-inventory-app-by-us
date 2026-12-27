@@ -567,6 +567,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <script src="toolbox.js"></script>
 <script src="bitguide.js"></script>
 <script src="sayvoice.js" async></script>
+<script src="cheatcard.js"></script>
 
 <script>
 {
@@ -1380,8 +1381,14 @@ function drawView(){
   g.append(rnd('ed','Edit','Edit this find',toEdit),rnd('x','×','Close',closeSheet));
   const a=$('about');a.innerHTML='';const p=el('div','pills');p.append(el('span','pill '+(r.type||'Rock').split(' ')[0],r.type||'Rock'),el('span','pill s-'+(r.stage||'Raw').split(' ')[0],r.stage||'Raw'));if(r.later)p.append(el('span','pill later','Finish later'));p.append(partBtn('the basics','The basics'));a.append(p);
   const dl=el('dl');for(const[t,v]of[['How many',r.count||1],['Where found',r.where],['Date found',niceDate(r.date)],['Color',r.color],['Category',catName(mainCat(r))],['Size',sizeOf(r)&&`About ${sizeOf(r)} in`],['Weight',+r.pwt>0&&`${r.pwt} oz`],['Stored in',r.stored]])if(v)dl.append(el('dt',null,t),el('dd',null,v));a.append(dl);
+  if(window.cheatcard&&norm(r.name)!=='not sure'){const b=el('button',null,'Cheat card');b.type='button';b.addEventListener('click',()=>showCard(r.id,b));a.append(b)}
   a.append(tumbleView(r));
   if(r.notes){const d=el('div');d.append(el('h3',null,'Notes'),el('p','nt',r.notes));d.firstChild.append(partBtn('your notes','Your notes'));a.append(d)}
+}
+// the index card for this rock or fossil (cheatcard.js); hardOf keeps only the low end of a range and guesses for fossils, so the card asks for both ends and skips the guess
+function showCard(id,b){
+  const r=rocks.find(x=>x.id===id);if(!r)return;stopRead();hushName();const ends=x=>(String(x??'').match(/\d+(\.\d+)?/g)||[]).map(Number).filter(n=>n>0&&n<=10).sort((a,b)=>a-b).filter((n,i,a)=>!i||i===a.length-1),same=(r.ids?.guesses||[]).find(y=>norm(y.name)===norm(r.name)),h=hardOf({...r,type:'Rock'});
+  cheatcard.open(r,{hard:[r.guide?.hardness,same?.hardness,r.sheet?.hardness].map(ends).find(x=>x.length)||(h?[h]:[]),say:sayIt(r.name,r.facts),photo:(r.photos||[])[0]?'/_blob/'+r.photos[0]:'',noTumble:noTum,downloads},b);
 }
 function toEdit(){if(!edit?.view)return;setView(false);openSec('details');edit.back=true;$('form').scrollTop=0}
 // ---------- show-off mode: photos only, nothing to edit ----------
