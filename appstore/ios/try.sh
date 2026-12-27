@@ -19,7 +19,7 @@ LOOK="const d=await appStore.use('db'),l=(await d.collection('rocks').get()).doc
 A=$(ask 1-first-open "return document.title"); echo "$A"; CHECK "$A" "Pocket of Rocks"
 A=$(ask 2-saved "$SAVE"); echo "$A"; CHECK "$A" "inApp=true temporary=false"
 A=$(ask 3-after-reopening "$LOOK"); echo "$A"; CHECK "$A" "1 Amethyst 1600 true 0"
-A=$(ask 4-rock "document.querySelector('[data-page=collection] img')?.closest('button,.row,li,article,div')?.click();await new Promise(r=>setTimeout(r,900));return 'ok'"); echo "$A"
+A=$(ask 4-rock "location.hash='#collection';await new Promise(r=>setTimeout(r,900));document.querySelector('[data-page=collection] img')?.closest('button,.row,li,article,div')?.click();await new Promise(r=>setTimeout(r,900));return 'ok'"); echo "$A"
 A=$(ask 5-identify "location.hash='#identify';await new Promise(r=>setTimeout(r,900));return 'ok'"); echo "$A"
 A=$(ask 6-share "const f=(await appStore.use('downloads')).save({filename:'rock-collection-backup-test.zip',data:new Blob([new Uint8Array(7000000)])});f.catch(()=>{});await new Promise(r=>setTimeout(r,5000));return 'opened'"); echo "$A"
 # asks the photo server how many checks are left. It sends no photo and costs nothing.
