@@ -4,7 +4,7 @@ export const ANSWER={guesses:[{name:'Rose quartz',type:'Mineral / crystal',sure:
 export async function rig(vars={}){
   const seen=[],next={stop:'end_turn',status:200};
   const claude=http.createServer((q,r)=>{let t='';q.on('data',d=>t+=d);q.on('end',()=>{seen.push(JSON.parse(t));const b=seen.at(-1);r.writeHead(next.status,{'content-type':'application/json'});
-    r.end(JSON.stringify(next.status>299?{type:'error',error:{type:'x',message:'x'}}:{id:'m',type:'message',role:'assistant',model:b.model,stop_reason:next.stop,content:[{type:'text',text:JSON.stringify(b.output_config.format.schema.properties.changed?{...ANSWER,changed:'The hardness fits.'}:ANSWER)}],usage:{input_tokens:1,output_tokens:1}}))})});
+    r.end(JSON.stringify(next.status>299?{type:'error',error:{type:'x',message:'x'}}:{id:'m',type:'message',role:'assistant',model:b.model,stop_reason:next.stop,content:[{type:'text',text:JSON.stringify(next.answer?next.answer:b.output_config.format.schema.properties.changed?{...ANSWER,changed:'The hardness fits.'}:ANSWER)}],usage:{input_tokens:1,output_tokens:1}}))})});
   await new Promise(ok=>claude.listen(0,ok));
   const m=new Map(),store={get:async k=>m.get(k),put:async(k,v)=>void m.set(k,v),delete:async ks=>[ks].flat().forEach(k=>m.delete(k)),list:async({prefix,end})=>new Map([...m].filter(([k])=>k.startsWith(prefix)&&k<end)),transaction(f){return this.q=(this.q||Promise.resolve()).then(()=>f(this))}};
   const c=new Counter({storage:store}),env={ANTHROPIC_API_KEY:'pretend',ANTHROPIC_BASE_URL:`http://localhost:${claude.address().port}`,MODEL:'claude-opus-5-6',PER_PHONE:'3',EVERYONE:'5',COUNTER:{idFromName:n=>n,get:()=>({fetch:(u,o)=>c.fetch(new Request(u,o))})},...vars};

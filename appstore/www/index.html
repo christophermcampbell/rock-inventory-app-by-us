@@ -218,6 +218,12 @@ form:not(.idmode) .idonly{display:none!important}
     <button type="button" class="card pri bigc ai" id="identBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l1.500-3h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Start with a photo</b><span>Claude gives its top three guesses, how sure it is, and a test to tell them apart</span></button>
     <button type="button" class="card bigc" id="detBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.5"/><circle cx="12" cy="12" r="9.500"/></svg><b>Answer a few questions</b><span>How it looks, how heavy, what scratches it. You get a short list of likely names</span></button>
   </div>
+  <div class="tbox ai" id="toss" style="margin-top:14px"><h3>Keep It or Toss It</h3>
+    <p class="msg">Out digging? Snap one rock, and Claude says what it probably is and whether it’s worth hauling home. Rinse off loose mud if the rock is solid, use daylight, and put a coin beside it if you have one. Each photo uses one photo check.</p>
+    <div class="snap" id="tossSnap" style="margin-top:12px"><label>Take a photo<input type="file" id="tossShot" accept="image/*" capture="environment"></label><label>Choose a photo<input type="file" id="tossPick" accept="image/*"></label></div>
+    <p class="msg" id="tossMsg" role="status"></p>
+    <div class="hidden" id="tossOut" aria-live="polite"></div>
+  </div>
   <p class="msg ai" data-left></p>
   <p class="msg nai" id="identMsg">Naming a rock from a photo needs the app to be open inside Claude. The questions work anywhere.</p>
   <div class="tbox idtips"><h3>Four quick clues before you start</h3><ol><li><b>Wet it, if it’s solid.</b> Water brings out color. Skip this for crumbly, metallic or salty ones.</li><li><b>Look for flat, shiny faces.</b> Lots of them means crystals. None at all often means quartz, glass or a rock made of many bits.</li><li><b>Feel the weight.</b> Heavy for its size often means metal inside.</li><li><b>Try a magnet.</b> Few rocks pull at one, so a yes tells you a lot.</li></ol></div>
@@ -358,6 +364,7 @@ form:not(.idmode) .idonly{display:none!important}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ba figure{margin:0}.ba img,.ba .none2{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--rock);color:var(--mute);font-size:14px;text-align:center;padding:0}.ba .none2{padding:8px;border:2px dashed var(--line);background:none}.ba figcaption{font-size:14px;font-weight:700;margin-bottom:4px}
 .ba{max-width:460px}
 #tumSheet .gapq input[type=number],#tumSheet select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px;color:inherit}
+#tossOut .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}.kpic{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--bg);margin-top:12px}.kv{border-radius:14px;padding:14px;margin-top:12px;color:#fff;background:#5b4a1f}.kv.keep{background:#1f5c38}.kv.toss{background:#7a2e22}.kv b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kv span{display:block;margin-top:6px;font-size:16px}
 .warnbox{border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-top:12px;font-size:15px}.warnbox b{display:block}.bh{margin:20px 0 6px;font-size:18px;font-weight:800}
 .barrels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.barrels button{text-align:left;min-height:60px;padding:8px 12px}.barrels button:last-child{grid-column:1/-1}.barrels b{display:block;font-size:17px;line-height:1.2}.barrels span{display:block;font-size:13px;line-height:1.3;color:var(--mute);font-weight:400;overflow-wrap:anywhere}.barrels [aria-pressed=true]{background:var(--ink);color:var(--bg)}.barrels [aria-pressed=true] span{color:inherit}
 .have{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding:3px}.have button{flex:none;width:76px;height:76px;min-height:0;padding:0;border-radius:12px;overflow:hidden;border:0}.have img{width:100%;height:100%;object-fit:cover;display:block}.have button[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:-1px}
@@ -579,6 +586,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <script src="hazards.js"></script>
 <script src="safe.js"></script>
 <script src="ready.js"></script>
+<script src="toss.js"></script>
 <script src="art.js"></script>
 <script src="demo.js"></script>
 <script src="toolbox.js"></script>
@@ -2792,7 +2800,7 @@ try{hot?.ready?.(d=>{if(d?.open){restore=d;if(!d.id)applyRestore()}})}catch{}
 
 // ---------- home page widgets, quick buttons and the settings page ----------
 const showKind=k=>{clearFilters();filter=k;render();go('collection')},toUtil=id=>{go('tidy');openUtil(id);$(id).scrollIntoView({block:'start'})};
-const FAVS={add:['Add a find',()=>go('add')],batch:['Add a batch',()=>{go('add');$('moreAdd').open=true;if($('batchBox').classList.contains('hidden'))$('batchBtn').click()}],best:['Most accurate ID',()=>{go('add');openBest()}],ident:['Identify',()=>go('identify')],search:['Search',()=>{go('collection');$('q').focus()}],rocks:['Rocks',()=>showKind('Rock')],gems:['Gems',()=>showKind('Mineral / crystal')],fossils:['Fossils',()=>showKind('Fossil')],later:['Finish later',()=>showKind('Finish later')],tum:['Tumbler',()=>showTumbler()],wish:['Wishlist',()=>go('wishlist')],show:['Photo gallery',()=>openShow()],backup:['Backup',()=>toUtil('backupBox')],dup:['Duplicates',()=>toUtil('dupBox')],gap:['Missing info',()=>toUtil('gapTbox')],undo:['Undo',()=>toUtil('undoBox')],tools:['My tools',()=>go('tools')]};
+const FAVS={add:['Add a find',()=>go('add')],batch:['Add a batch',()=>{go('add');$('moreAdd').open=true;if($('batchBox').classList.contains('hidden'))$('batchBtn').click()}],best:['Most accurate ID',()=>{go('add');openBest()}],ident:['Identify',()=>go('identify')],toss:['Keep It or Toss It',()=>{go('identify');$('toss').scrollIntoView({block:'start'})}],search:['Search',()=>{go('collection');$('q').focus()}],rocks:['Rocks',()=>showKind('Rock')],gems:['Gems',()=>showKind('Mineral / crystal')],fossils:['Fossils',()=>showKind('Fossil')],later:['Finish later',()=>showKind('Finish later')],tum:['Tumbler',()=>showTumbler()],wish:['Wishlist',()=>go('wishlist')],show:['Photo gallery',()=>openShow()],backup:['Backup',()=>toUtil('backupBox')],dup:['Duplicates',()=>toUtil('dupBox')],gap:['Missing info',()=>toUtil('gapTbox')],undo:['Undo',()=>toUtil('undoBox')],tools:['My tools',()=>go('tools')]};
 const WIDGETS={rocks:['Rocks',r=>(r.type||'Rock')==='Rock','Rock'],gems:['Gems',r=>r.type==='Mineral / crystal','Mineral / crystal'],fossils:['Fossils',r=>r.type==='Fossil','Fossil'],latew:['Finish later',r=>r.later,'Finish later'],tumw:['In the tumbler',r=>r.tumble?.on,'']};
 function drawHomeW(){
   const at=k=>$('hgrid').querySelector(`[data-h=${k}]`),on=k=>P.home.find(b=>b.k===k)?.on;
@@ -2853,8 +2861,14 @@ usePrefs();if(page==='setup')drawSettings();
 try{window.toolbox?.init({box:$('tbx'),uid})}catch{}
 try{window.bitguide?.init($('bgx'))}catch{} // bitguide.js
 
+// ---------- Keep It or Toss It (toss.js) ----------
+toss.init({$,el,shrink,cleanIds,toast,whereNow,detective:()=>passport.detective(),addFirst:o=>finds.addFirst(o),
+  // opens the usual form, filled in. Nothing is saved until they tap Save
+  addFind(blob,v){openSheet(null);edit.photos.push({blob,small:blob,kind:'',url:URL.createObjectURL(blob)});edit.ids=v;drawPhotos();showId(v);drawSame();$('idMsg').textContent='Pick a name below, then tap Save to keep it.'}
+});
+
 // ---------- the passport (passport.js): stamps, missions, places, the welcome and the sign ----------
-passport.init({
+const finds={
   $,el,esc,norm,go,toast,pic,openSheet,openSec,openUtil,toUtil,showTumbler,startTumble,pickTumble,openShow,mini,shrink,uid,today,niceDate,openBest,keepPrefs,
   rocks:()=>rocks,mine,wishes:()=>wishes,lastBackup:()=>lastBackup,ready:()=>loaded&&!!db,ai:()=>!!(sample&&canImg),page:()=>page,edit:()=>edit,busy:()=>!!edit||!!tum,
   colors:l=>COLORS.filter(([,re])=>l.some(r=>r.color&&re.test(r.color))).length,tests:TESTS.map(x=>x.k),
@@ -2883,7 +2897,8 @@ passport.init({
     const work=()=>db.doc('rocks/'+id).set(n);if(undo)await change(was(o.name)?`Named it ${n.name}`:'Kept it as a mystery',[wasUpd('rocks/'+id,['name','type','later','care','notes','where'])],work);else await work();
     if(was(o.name)){queueFacts(n);queueGuide(n)}return n;
   }
-});
+};
+passport.init(finds);
 
 // ---------- boot ----------
 render();

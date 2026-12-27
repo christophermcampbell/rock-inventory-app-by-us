@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **12:15 PM: Pocket of Rocks has Keep It or Toss It.**
+  - One photo out in the field gets a likely name, a verdict and any warnings. It only says toss when it's confident, and never when the rock could be a fossil. Each photo uses one photo check, and where you're digging is never sent. If there's no signal, you can save the photo for later or answer questions instead. The live app didn't change.
+
 - **11:48 AM: Pocket of Rocks has its first 10 ready-made care guides, all kinds of quartz.**
   - They come with the app, so they work offline and use no photo checks. A “quartz point” gets no guide, because it could be an arrowhead. Any “quartz cluster” is told never to tumble. The live app didn't change.
 

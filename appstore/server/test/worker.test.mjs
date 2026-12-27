@@ -28,4 +28,9 @@ const code=async r=>[r.status,(await r.json()).code];
   const j=await(await t.call({...ok,model:'claude-sonnet-5-6'},page)).json();assert.equal(t.seen[0].model,'claude-sonnet-5-6');assert.equal(j.tokens.out,1);
   await t.call({...ok,model:'other'},page);assert.equal(t.seen[1].model,'claude-opus-5-6');
   const a=await(await t.call({...ok,device:dev('b'),model:'claude-haiku-5-5'})).json();assert.equal(t.seen[2].model,'claude-opus-5-6');assert(!a.tokens);t.close();}
+{ // Keep It or Toss It: exactly one photo, its own question, and it counts as one check
+  const t=await rig(),j=await(await t.call({device:dev('a'),photos:[P],toss:true,where:'SECRET PLACE'})).json(),b=t.seen[0];
+  assert.equal(j.left,2);assert(b.output_config.format.schema.properties.verdict);assert(b.system.includes('digging'));assert(!JSON.stringify(b).includes('SECRET'));
+  for(const photos of[[],[P,P]])assert.deepEqual(await code(await t.call({device:dev('a'),photos,toss:true})),[400,'bad_request']);
+  await t.call({...ok,toss:'yes'});assert(!t.seen[1].output_config.format.schema.properties.verdict);t.close();}
 console.log('all worker tests passed');
