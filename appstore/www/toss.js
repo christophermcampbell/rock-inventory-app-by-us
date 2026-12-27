@@ -46,6 +46,7 @@ function draw(){
   if(v.guesses.length){box.append(el('p','bh','Probably'));v.guesses.forEach((g,i)=>{const p=el('p','msg');p.append(el(i?'span':'b',null,`${g.name}, ${g.sure}% sure`));if(!i&&g.why)p.append('. '+g.why);box.append(p)})}
   if(look)box.append(el('p','bh','Quick check'),el('p','msg',look));
   box.append(el('p','msg','This is a best guess from one photo. If you like it, keep it.'));
+  if(v.guesses.length){const p=el('p','msg');p.append(el('b',null,'Planning to keep it? Add it now.'),' The photo and guesses are saved with it. If you come back for a name later, that uses another photo check.');box.append(p)}
   acts.append(v.guesses.length?btn('Add it to my finds',k==='toss'?'':'pri',()=>A.addFind(c.blob,v)):btn('Save it for later','',later),btn('Next rock','',next));box.append(acts);
 }
 return{clean,init(api){A=api;({$,el}=A);for(const i of['tossShot','tossPick'])$(i).addEventListener('change',take)}};

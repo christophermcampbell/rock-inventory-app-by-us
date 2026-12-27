@@ -4,6 +4,9 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 27, 2026
 
+- **12:25 PM: Keep It or Toss It says plainly that it uses the free photo checks.**
+  - It shows how many are left, and reminds you to add a rock right away if you're keeping it, so you don't spend a second check on it. The live app didn't change.
+
 - **12:15 PM: Pocket of Rocks has Keep It or Toss It.**
   - One photo out in the field gets a likely name, a verdict and any warnings. It only says toss when it's confident, and never when the rock could be a fossil. Each photo uses one photo check, and where you're digging is never sent. If there's no signal, you can save the photo for later or answer questions instead. The live app didn't change.
 
