@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 26, 2026
 
+- **8:25 PM: Michael reads the facts and care.**
+  - The speakers on the fact card and the care and shaping guide now play recordings of Michael, made with the smoother version of his voice. Rock names keep the Michael they had.
+  - New rocks, looked-up-again text, notes, guesses and Keep It or Toss It answers still use your device's own voice. If a recording won't load or play, that voice takes over.
+  - A few tumbling sections no longer read out a stray "zero".
+  - The recordings are of our own collection's text, so those files (`voice-*.js`) stay in the app and out of GitHub.
 - **7:53 PM: Cheat cards.**
   - Every rock's page has a Cheat card button. It makes a two-sided 3 by 5 index card: how to spot it on the front, how to look after it on the back.
   - The card uses the facts and care guide already saved for that rock, plus built-in spotting tips for about 60 common rocks and fossils. Hazards like asbestos or silica dust come first on the back.
