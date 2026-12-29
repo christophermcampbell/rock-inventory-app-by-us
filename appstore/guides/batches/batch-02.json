@@ -1,0 +1,2231 @@
+[
+ {
+  "name": "Banded agate",
+  "also": [
+   "agate",
+   "agates",
+   "agate stone",
+   "agate rock",
+   "aggate",
+   "agat",
+   "aget",
+   "banded agates",
+   "striped agate",
+   "fortification agate",
+   "lace agate",
+   "crazy lace agate",
+   "blue lace agate",
+   "botswana agate",
+   "lake superior agate",
+   "laker agate",
+   "eye agate",
+   "agate slice",
+   "agate slab",
+   "agate nodule",
+   "thunderegg",
+   "thunder egg",
+   "black onyx",
+   "sardonyx",
+   "dyed agate"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Agate is tough and easy to keep. A shelf, bowl or box is fine.",
+    "Keep it apart from softer stones like calcite and fluorite. Agate will scratch them.",
+    "Stand thin slices in a plate stand or use museum putty. Thin edges chip if they fall.",
+    "Very bright pink, blue or purple agate is usually dyed. Keep dyed pieces out of strong sun so they do not fade."
+   ],
+   "cleaning": [
+    "Rinse off loose dirt with lukewarm water.",
+    "Scrub with a soft brush and a drop of mild dish soap.",
+    "Loosen clay in the holes with a bamboo skewer.",
+    "Rinse well and let it air dry.",
+    "If the color looks dyed, just wipe it with a damp cloth. Do not soak it."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Avoid sudden heat or cold, such as boiling water. It can crack the stone.",
+    "Keep bleach, acids and strong cleaners away, above all from dyed pieces. Dye can fade or run."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Pick a solid piece with no cracks. Hold it in a small clamp padded with cloth.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Mix cerium oxide polish with water. Rub it on with a damp felt wheel at low speed until the bands shine.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose solid pieces about half an inch to one and a half inches wide. Leave out ones with deep holes or cracks.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Choose a piece with one side that is already nearly flat.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Wash it, then rub the face with cerium oxide and water on a damp cloth or leather. The bands will stand out."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "sticks",
+     "why": "Digs clay out of small holes"
+    }
+   ],
+   "tumbleVerdict": "Yes, one of the best stones to tumble",
+   "tumbleWith": [
+    "Jasper",
+    "Carnelian",
+    "Bloodstone",
+    "Chert",
+    "Petrified wood that has turned to quartz"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Agate is hard and even all the way through, so it takes a bright polish. Skip pieces with open holes, because grit hides in them and scratches the shine later.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    },
+    {
+     "t": "How to POLISH AGATE with Flat Lap & Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=d6jF3tF8Ezw",
+     "n": "Polishing Brazil agate, moss agate and jasper from start to finish"
+    }
+   ],
+   "similarQuery": "banded agate rough and polished",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Tips on Caring for Jewelry (GIA)",
+     "u": "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Banded chert and banded calcite can look alike, but chert does not let light through at the edges and calcite is soft enough to scratch with a steel nail.",
+   "made": {
+    "t": "Agate is made of quartz crystals too small to see, which is called chalcedony. What makes it agate is its stripes or bands. Bits of iron and other minerals give it color.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most agate starts in a hole in the rock, often a gas bubble in old lava. Water carrying dissolved silica seeps in and lines the hole. Layer after layer builds up toward the middle.",
+    "u": "Scientists still do not fully agree on how the bands form or where all the silica comes from."
+   },
+   "found": {
+    "t": "Agate is found around the world, mostly in old lava and in the gravel left when that rock wears away. It also forms in limestone areas. Around the Southeast it turns up in Tennessee, where it is the state mineral, and in Georgia and the Carolinas.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "How Do Agates Form? (Penn State)",
+     "u": "https://www.psu.edu/news/research/story/how-do-agates-form"
+    },
+    {
+     "t": "Agates: Types, Mineralogy, Deposits, Host Rocks, Ages and Genesis (MDPI)",
+     "u": "https://mdpi-res.com/bookfiles/book/4444/Agates_Types_Mineralogy_Deposits_Host_Rocks_Ages_and_Genesis.pdf"
+    },
+    {
+     "t": "How Geodes and Agates Form (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/geoky/fieldtrip/fort_payne/geode_forms.pdf"
+    },
+    {
+     "t": "Tennessee State Symbols: agate (Tennessee Geological Survey)",
+     "u": "https://www.tn.gov/environment/program-areas/geology/geology-of-tn/state-symbols.html"
+    },
+    {
+     "t": "The Common Rocks and Minerals of Georgia (Digital Library of Georgia)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Moss agate",
+  "also": [
+   "dendritic agate",
+   "moss agates",
+   "mos agate",
+   "moss agate stone",
+   "green moss agate",
+   "mossy agate",
+   "tree agate",
+   "plume agate",
+   "montana moss agate",
+   "montana agate",
+   "mocha stone",
+   "scenic agate",
+   "landscape agate",
+   "dendritic chalcedony",
+   "moss chalcedony",
+   "fern agate"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Set it in a window for a short look, or on a small light. The moss shapes show best with light behind them.",
+    "Store it in its own pouch or box slot. It can scratch softer stones.",
+    "Check the back and edges for cracks. The mossy parts can hide weak spots, so handle thin slices gently."
+   ],
+   "cleaning": [
+    "Rinse with lukewarm water.",
+    "Wash with mild dish soap and a soft brush.",
+    "Rinse well, then pat dry with a soft cloth.",
+    "If a crack or hole shows, keep the wash short and let it dry for a day."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Avoid hot water after cold, or a sunny hot car. Quick changes can spread cracks.",
+    "Skip acids, bleach and rust removers. They can eat at the iron and manganese that make the picture."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Hold it up to a light first. Plan which side shows the best moss, and grind a little at a time. The picture can be thin and easy to grind away.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Finish with cerium oxide and water on a damp felt wheel, at low speed.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Pick solid pieces with few cracks. Tap them gently together. A clear click is better than a dull thud.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick the side with the best picture. Wet it to see how it will look when polished.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Polish with cerium oxide and water on a damp cloth or leather. Stop when the moss looks clear."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows moss shapes and hidden cracks"
+    }
+   ],
+   "tumbleVerdict": "Yes, if the piece is solid",
+   "tumbleWith": [
+    "Banded agate",
+    "Jasper",
+    "Carnelian",
+    "Chert"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Solid moss agate tumbles just like other agate. Pieces with cracks or soft mossy pockets can pit or split, so sort those out before you start.",
+   "videos": [
+    {
+     "t": "How to POLISH AGATE with Flat Lap & Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=d6jF3tF8Ezw",
+     "n": "Polishing Brazil agate, moss agate and jasper from start to finish"
+    },
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    }
+   ],
+   "similarQuery": "moss agate green dendrites polished",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Tips on Caring for Jewelry (GIA)",
+     "u": "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "The green or black shapes look like plants, but they are minerals, not fossils.",
+   "made": {
+    "t": "It is chalcedony, a very fine kind of quartz, with bits of other minerals trapped inside. Black and brown branches are mostly manganese and iron oxides. Because it has no true bands, many experts say it is not a real agate.",
+    "u": "Sources differ on the green mineral. Some name hornblende, and others name different iron-rich minerals."
+   },
+   "forms": {
+    "t": "Silica-rich water fills cracks and holes in rock and slowly hardens. Iron and manganese in the water grow into branching shapes as it hardens, or seep in along tiny cracks later.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is found in many places with old lava, and in river gravel downstream of it. Montana is famous for it, and India is a big source of the green kind sold in shops. North Carolina has some too.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Agate varieties (Minerals.net)",
+     "u": "https://minerals.net/mineral/agate"
+    },
+    {
+     "t": "Moss agate (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Moss_agate"
+    },
+    {
+     "t": "Moss agate (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Moss_agate"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Chalcedony",
+  "also": [
+   "calcedony",
+   "chalcedoni",
+   "chalcedany",
+   "chalsedony",
+   "kalcedony",
+   "blue chalcedony",
+   "white chalcedony",
+   "chalcedony rose",
+   "desert rose chalcedony",
+   "chalcedony nodule",
+   "chrysoprase",
+   "purple chalcedony",
+   "grape agate",
+   "botryoidal chalcedony"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "It is tough and does well on an open shelf.",
+    "Pieces with a bubbly or petal shape chip at the tips. Give those a padded box.",
+    "Keep dyed pieces and green chrysoprase out of long, strong sun. Their color may fade.",
+    "Store it away from softer stones that it could scratch."
+   ],
+   "cleaning": [
+    "Rinse with lukewarm water.",
+    "Use a soft brush and mild soap. Work gently around bumps and petals.",
+    "Pick dirt out of gaps with a bamboo skewer, not metal.",
+    "Rinse, then dry with a soft cloth."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Avoid high heat and quick changes from hot to cold.",
+    "Do not use bleach or strong cleaners. Some chalcedony is dyed, and the dye can fade."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Choose a solid, plain piece. Leave pretty natural shapes alone, because grinding ruins them.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Rub on cerium oxide and water with a damp felt wheel, at low speed, until it glows.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Clean and display as found",
+     "steps": [
+      "Best for roses, bubbly shapes and crystal-lined pieces.",
+      "Wash gently with soap and a soft brush.",
+      "Set it on museum putty with a light behind it."
+     ]
+    },
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Use plain, solid chunks. Save the pretty natural shapes for the shelf.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a chunk with one smooth side.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Shine it with cerium oxide and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "sticks",
+     "why": "Cleans gaps without scratching"
+    }
+   ],
+   "tumbleVerdict": "Yes, solid chunks tumble very well",
+   "tumbleWith": [
+    "Agate",
+    "Jasper",
+    "Carnelian",
+    "Bloodstone",
+    "Chert"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Solid chalcedony takes a soft, glowing polish. Do not tumble rose or bubbly shapes, because the tumbler wears away what makes them special.",
+   "videos": [
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    },
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    }
+   ],
+   "similarQuery": "chalcedony nodule rough translucent waxy",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Tips on Caring for Jewelry (GIA)",
+     "u": "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with common opal, which is softer, or milky quartz, which looks glassy instead of waxy.",
+   "made": {
+    "t": "Chalcedony is quartz in the form of tiny threads, too small to see. It often has a little of a sister mineral called moganite mixed in. Plain chalcedony is white, gray or bluish, and agate and carnelian are colored or banded kinds.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Water carrying dissolved silica moves through rock. The silica settles out in cracks and holes and hardens. It can also take the place of wood, shell or limestone.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is found all over the world, in old lava, in limestone country and in stream gravel. In Georgia it is common loose in the soil of the northwest, and some turns up on the Coastal Plain. North Carolina has it too.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Chalcedony and agate talk abstract (New Mexico Mineral Symposium)",
+     "u": "https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=484"
+    },
+    {
+     "t": "How Do Agates Form? (Penn State)",
+     "u": "https://www.psu.edu/news/research/story/how-do-agates-form"
+    },
+    {
+     "t": "The Common Rocks and Minerals of Georgia (Digital Library of Georgia)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Carnelian",
+  "also": [
+   "sard",
+   "cornelian",
+   "carnelean",
+   "carnelion",
+   "carnilian",
+   "carnellian",
+   "karnelian",
+   "carnelian agate",
+   "orange agate",
+   "red chalcedony",
+   "orange chalcedony",
+   "red carnelian",
+   "carnelian stone",
+   "sard stone"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Natural carnelian is hard wearing. A shelf, pouch or box is fine.",
+    "Much of the carnelian in shops is heated or dyed agate. If you are not sure, keep it out of strong sun.",
+    "Keep it away from softer stones. It can scratch them.",
+    "Show it with light behind it. Good pieces glow like honey."
+   ],
+   "cleaning": [
+    "Rinse with lukewarm water.",
+    "Wash with a drop of mild soap and a soft brush.",
+    "Rinse well and dry with a soft cloth.",
+    "If you think it is dyed, use only a quick wipe with a damp cloth."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Do not try to heat it to make it redder. Hot stones can burst. That is a job for a professional.",
+    "Avoid bleach, acids, steam cleaners and other strong cleaners. They can harm dye and open up cracks."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Wet the stone and look for cracks. Start on a hidden spot to see if the color goes all the way in. In dyed stones it may not.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide and water on a damp felt wheel, at low speed.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose solid pieces about half an inch to one and a half inches wide. Set cracked ones aside.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a smooth pebble. Many river pieces are already half done.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Bring up the shine with cerium oxide and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows stripes that hint at dye"
+    }
+   ],
+   "tumbleVerdict": "Yes, a great stone to tumble",
+   "tumbleWith": [
+    "Agate",
+    "Jasper",
+    "Bloodstone",
+    "Chert",
+    "Chalcedony"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Carnelian has the same hardness as agate and jasper, so they share a barrel well. Test one dyed piece first, because color that is only near the surface can wear off.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "carnelian rough orange translucent pebbles",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Tips on Caring for Jewelry (GIA)",
+     "u": "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dyed agate is often sold as carnelian. Held to the light, dyed agate tends to show stripes, while natural carnelian looks cloudy.",
+   "made": {
+    "t": "Carnelian is chalcedony, a very fine kind of quartz. Tiny specks of iron oxide, much like rust, turn it orange to red. The darker brown kind is called sard, but there is no sharp line between the two.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Like agate, it forms when water carrying silica fills cracks and holes in rock and traps some iron. Sun or heat can turn the iron redder over time. People have used heat to deepen the color for thousands of years.",
+    "u": "It is often hard to tell by eye if a red color is natural or came from people heating or dyeing the stone."
+   },
+   "found": {
+    "t": "Much of the carnelian in shops comes from India, Brazil and Uruguay. In the United States it turns up with agate in stream gravel, such as in the Northwest and the Lake Superior area. North Carolina has some as well.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Carnelian information (GemSelect)",
+     "u": "https://www.gemselect.com/other-info/about-carnelian.php"
+    },
+    {
+     "t": "The Great Carnelian Mystery (The Past)",
+     "u": "https://the-past.com/?p=113807"
+    },
+    {
+     "t": "Chalcedony (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Chalcedony"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Red jasper",
+  "also": [
+   "jasper",
+   "jaspar",
+   "jasper stone",
+   "jasper rock",
+   "red jaspar",
+   "red jasper stone",
+   "jaspers",
+   "brecciated jasper",
+   "poppy jasper",
+   "brick red jasper",
+   "red chert",
+   "jaspilite"
+  ],
+  "type": "Rock",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Jasper is one of the easiest stones to own. Any shelf, bowl or box will do.",
+    "Store it away from softer stones. It can scratch them.",
+    "A little mineral oil makes rough jasper look wet, but it draws dust. A polish lasts longer."
+   ],
+   "cleaning": [
+    "Rinse off mud with water.",
+    "Scrub with a brush and mild soap. Jasper can take a good scrub.",
+    "Rinse and let it air dry.",
+    "Leave a natural rusty skin alone if you like it. It does no harm."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Check for signs of chipping by hand, such as a point or a neat row of flakes. It may be an old tool. Do not grind or tumble it.",
+    "Skip acids and rust removers. The red is iron, and strong cleaners can dull it.",
+    "Avoid quick changes from hot to cold. They can open hidden cracks."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Pick a tight, even piece. Skip ones with crumbly or sparkly seams.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide or aluminum oxide and water on a damp felt wheel, at low speed.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose pieces that are smooth and solid. Skip crumbly ones and ones with many white seams.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a flat-sided pebble. Wet it to preview the color.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Finish with polish and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "streak",
+     "why": "Jasper scratches it, hematite marks red"
+    }
+   ],
+   "tumbleVerdict": "Yes, perfect for beginners",
+   "tumbleWith": [
+    "Agate",
+    "Carnelian",
+    "Bloodstone",
+    "Chert",
+    "Yellow and brown jasper"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Jasper is hard, solid and easy to polish, so it is a good first stone. White quartz seams may wear at a different rate and leave small dips.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "red jasper rough and tumbled",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with red brick or red mudstone, which are softer and do not scratch glass.",
+   "made": {
+    "t": "Jasper is made of tiny quartz grains packed with other minerals, so light cannot pass through it. The red comes from hematite, an iron mineral.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Silica-rich water soaks into mud, sand or volcanic ash that holds iron. The silica glues it into hard stone, or fills cracks in rock. Some very old jasper formed in layers on the sea floor.",
+    "u": ""
+   },
+   "found": {
+    "t": "Jasper is found nearly all over the world and is common in stream gravel because it is so tough. In the Southeast, it turns up in Georgia and nearby states. The Upper Midwest has old banded jasper mixed with iron ore.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Jasper (Mindat)",
+     "u": "https://mindat.org/min-2082.html"
+    },
+    {
+     "t": "Jasper (Maryland Archaeological Conservation Laboratory)",
+     "u": "https://apps.jefpat.maryland.gov/diagnostic/ProjectilePoints/Jasper.aspx"
+    },
+    {
+     "t": "A Guide to Jasper Stone (Rock & Gem)",
+     "u": "https://www.rockngem.com/jasper-stone-guide/"
+    },
+    {
+     "t": "The Common Rocks and Minerals of Georgia (Digital Library of Georgia)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Yellow and brown jasper",
+  "also": [
+   "yellow jasper",
+   "brown jasper",
+   "yellow jaspar",
+   "brown jaspar",
+   "gold jasper",
+   "golden jasper",
+   "mustard jasper",
+   "tan jasper",
+   "picture jasper",
+   "egyptian jasper",
+   "yellow brown jasper",
+   "brown and yellow jasper",
+   "mookaite",
+   "butterscotch jasper"
+  ],
+  "type": "Rock",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "It needs no special care. Keep it on a shelf or in a bowl.",
+    "Keep it apart from softer stones, since it can scratch them.",
+    "Keep it away from high heat. Heat can turn yellow jasper red."
+   ],
+   "cleaning": [
+    "Rinse off mud with water.",
+    "Scrub with a brush and mild soap.",
+    "Use a bamboo skewer to clear dirt from small pits.",
+    "Rinse and let it air dry."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Look for signs of chipping by hand, such as a point or a neat row of flakes. It may be an old tool. Leave it unworked.",
+    "Do not heat it to change the color. Stones can burst when hot.",
+    "Skip acids and rust removers. The yellow comes from iron, and they can stain or dull it."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Try scratching the stone with a steel nail first. If the nail cuts in, that part is soft clay and will not polish.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide or aluminum oxide and water on a damp felt wheel, at low speed.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose hard, smooth pieces. Leave out any that feel chalky or that a nail can scratch.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a smooth side with a pattern you like.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Finish with polish and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "nail",
+     "why": "Finds soft clay spots"
+    }
+   ],
+   "tumbleVerdict": "Yes, if it is hard and not chalky",
+   "tumbleWith": [
+    "Agate",
+    "Red jasper",
+    "Carnelian",
+    "Bloodstone",
+    "Chert"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Hard yellow or brown jasper polishes as well as red. Chalky or clay-filled pieces will pit and stay dull, so do a nail scratch test first.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "yellow brown jasper rough polished",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is easy to mix up with limonite, which is softer and leaves a yellow-brown streak, or with brown chert, which is nearly the same rock.",
+   "made": {
+    "t": "It is made of tiny quartz grains with a lot of iron-rich bits mixed in. The yellow and brown come mostly from goethite, an iron mineral close to rust. Clay can add tan shades.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Water carrying silica soaks into iron-rich mud, ash or broken rock and hardens it. Goethite holds some water in it. When heated, it can change to red hematite, so yellow and red are often found in one stone.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is found worldwide, often in stream gravel and loose in soil. In Georgia, red, yellow and brown kinds turn up in the northwest and on the Coastal Plain. Western states and Australia are known for picture-like patterns.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Jasper (Mindat)",
+     "u": "https://mindat.org/min-2082.html"
+    },
+    {
+     "t": "Jasper (Maryland Archaeological Conservation Laboratory)",
+     "u": "https://apps.jefpat.maryland.gov/diagnostic/ProjectilePoints/Jasper.aspx"
+    },
+    {
+     "t": "The Common Rocks and Minerals of Georgia (Digital Library of Georgia)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Bloodstone",
+  "also": [
+   "heliotrope",
+   "blood stone",
+   "bloodstones",
+   "blood jasper",
+   "blood agate",
+   "heliotrop",
+   "hiliotrope",
+   "helitrope",
+   "green jasper with red spots",
+   "plasma",
+   "plasma stone",
+   "indian bloodstone"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "It is tough enough for a shelf, pouch or jewelry box.",
+    "Keep it away from harder stones like topaz and sapphire, which can scratch its polish.",
+    "Keep it apart from softer stones too, since it can scratch them."
+   ],
+   "cleaning": [
+    "Wipe with a soft, damp cloth.",
+    "For more dirt, use lukewarm water, mild soap and a soft brush.",
+    "Rinse well and dry it right away."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. It breaks into chips as sharp as glass that can cut skin or eyes.",
+    "Avoid bleach, acids and household cleaners. They can dull the polish and harm the red iron spots.",
+    "Do not use steam or ultrasonic cleaners. An ultrasonic cleaner shakes dirt loose with sound, and it can widen cracks."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Wet the stone and find the side with the best red spots. Go slowly there, because spots can be shallow.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide and water on a damp felt wheel, at low speed.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose solid dark green pieces with no crumbly spots.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick the side with the most red spots.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Finish with cerium oxide and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows red spots and small cracks"
+    }
+   ],
+   "tumbleVerdict": "Yes, it tumbles like agate",
+   "tumbleWith": [
+    "Agate",
+    "Jasper",
+    "Carnelian",
+    "Chert",
+    "Chalcedony"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Bloodstone shares a barrel well with agate and jasper. A few pieces have softer green or red patches that can leave small pits, so start with solid ones.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "bloodstone heliotrope green red spots",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Tips on Caring for Jewelry (GIA)",
+     "u": "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Green jasper with yellow, white or orange marks is often sold as bloodstone, and hematite was once called bloodstone too.",
+   "made": {
+    "t": "Bloodstone is dark green chalcedony, a very fine kind of quartz. Tiny bits of green minerals give it the main color. The red spots are iron oxide, most likely hematite.",
+    "u": "Sources name different green minerals, such as chlorite, amphibole and pyroxene. It may vary from piece to piece."
+   },
+   "forms": {
+    "t": "Silica-rich water fills cracks and holes in rock, often old lava. Green minerals and iron get caught in the silica as it hardens.",
+    "u": ""
+   },
+   "found": {
+    "t": "Most bloodstone in shops comes from India. It is also found in Brazil, Australia, Scotland and some western states. It is not a common find in the Southeast.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Bloodstone (Geology.com)",
+     "u": "https://geology.com/gemstones/bloodstone/"
+    },
+    {
+     "t": "Bloodstone (Gemdat)",
+     "u": "https://www.gemdat.org/gem-7616.html"
+    },
+    {
+     "t": "Bloodstone information (GemSelect)",
+     "u": "https://www.gemselect.com/gem-info/bloodstone/bloodstone-info.php"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Chert",
+  "also": [
+   "flint",
+   "flint rock",
+   "flint stone",
+   "flintstone",
+   "chirt",
+   "chert rock",
+   "chert nodule",
+   "flint nodule",
+   "hornstone",
+   "novaculite",
+   "black flint",
+   "gray chert",
+   "white chert",
+   "mozarkite",
+   "fossil chert"
+  ],
+  "type": "Rock",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Whole nodules are tough. Set them on any shelf.",
+    "Freshly broken pieces have edges like broken glass. Keep them in a lidded box, away from small children.",
+    "Keep it away from softer stones that it can scratch.",
+    "If it holds fossils, add a label that says where and when it was found."
+   ],
+   "cleaning": [
+    "Check for sharp edges before you pick it up. Wear sturdy gloves if it is freshly broken.",
+    "Rinse off mud with water.",
+    "Scrub with a brush and mild soap.",
+    "A white chalky skin is natural. You can leave it on.",
+    "Rinse and let it air dry."
+   ],
+   "avoid": [
+    "Do not hit it with a hammer. Chert throws off flying chips as sharp as broken glass. They can blind you or cut deeply.",
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Look for signs of chipping by hand. Points, blades and neat flakes may be old tools. Do not clean them hard, grind them or tumble them.",
+    "It is often against the law to take stone tools from public land. If you are unsure, leave them where they lie.",
+    "Never put it in a fire. Trapped water can make it burst."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Check that it is not a stone tool. Then smooth any razor-sharp edges first, with the stone held in a padded clamp.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide or aluminum oxide and water on a damp felt wheel. Some chert only gets a soft sheen.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose smooth, solid pieces with no chalky spots. Check that none is a stone tool.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a smooth side. Take care with sharp edges.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Finish with polish and water on a damp cloth or leather. Expect a soft shine on dull chert."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "box",
+     "why": "Keeps sharp edges out of reach"
+    }
+   ],
+   "tumbleVerdict": "Yes, if solid and not chalky",
+   "tumbleWith": [
+    "Agate",
+    "Jasper",
+    "Carnelian",
+    "Bloodstone",
+    "Petrified wood that has turned to quartz"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Smooth, waxy chert polishes well. Dull or chalky chert may never shine. Leave out anything that looks like an old stone tool.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Basics! A Guide for Tumbling Agates and Jasper!",
+     "u": "https://www.youtube.com/watch?v=fqef2w563Qc",
+     "n": "The five steps of tumbling agate, jasper and petrified wood"
+    },
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "chert nodule flint rough limestone",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper and Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    },
+    {
+     "t": "Chert: A Geologic Mystery (Missouri Geological Survey)",
+     "u": "https://oembed-dnr.mo.gov/print/document-search/pub0661"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Chert and flint are names for the same kind of rock, and a red, yellow or brown one is often called jasper.",
+   "made": {
+    "t": "Chert is a hard rock made of quartz crystals too small to see. Flint is a name often used for the darker kind. Bits of iron, clay and old plant or animal matter change the color.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Many tiny sea creatures, such as sponges and radiolarians, have parts made of silica. When they die, the silica dissolves and then hardens again as lumps or layers in the sea floor mud. Chert can also slowly take the place of limestone.",
+    "u": "For lumps found inside limestone, experts still debate just how and when the silica took the limestone's place."
+   },
+   "found": {
+    "t": "It is found all over the world, mostly in limestone country. The limestone wears away and the hard chert stays behind in soil and creeks. It is common in Tennessee, Alabama, northwest Georgia, Kentucky and Missouri.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Chert (Geology.com)",
+     "u": "https://geology.com/rocks/chert.shtml"
+    },
+    {
+     "t": "Chert: A Geologic Mystery (Missouri Geological Survey)",
+     "u": "https://oembed-dnr.mo.gov/print/document-search/pub0661"
+    },
+    {
+     "t": "Chert FAQ (National Park Service)",
+     "u": "https://home.nps.gov/goga/learn/education/chert-faq.htm"
+    },
+    {
+     "t": "The Common Rocks and Minerals of Georgia (Digital Library of Georgia)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Green aventurine",
+  "also": [
+   "aventurine",
+   "adventurine",
+   "aventurin",
+   "avanturine",
+   "aventurene",
+   "green adventurine",
+   "green aventurine quartz",
+   "aventurine quartz",
+   "indian jade",
+   "green quartz",
+   "fuchsite quartz",
+   "sparkly green quartz"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Keep it in a pouch or its own box slot. Its polish can be scratched by harder stones.",
+    "Handle thin or carved pieces gently. Lots of mica flakes can make weak lines where it splits.",
+    "Very bright colors are often dye. Keep those out of strong sun."
+   ],
+   "cleaning": [
+    "Rinse with lukewarm water.",
+    "Wash with mild soap and a soft brush.",
+    "Do not pick at the sparkly flakes. They are mica and can pop out.",
+    "Rinse and dry with a soft cloth."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. The dust holds silica, which can scar your lungs for good. Keep it wet and wear a P100 mask.",
+    "Do not hit it with a hammer. Sharp chips can fly into your eyes.",
+    "Avoid high heat and quick changes from hot to cold.",
+    "Skip bleach, acids and strong cleaners. Some pieces are dyed or filled with plastic, and these can be harmed.",
+    "Do not use an ultrasonic cleaner, which shakes dirt loose with sound. It may loosen flakes."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Put on goggles and a snug P100 mask. Plug the tool into a GFCI, a safety plug that cuts the power if water gets in. A cordless tool is safer still.",
+     "Look for the direction of the flakes. Grind along them, not into them, so fewer flakes pull out.",
+     "Keep the stone wet the whole time. Drip water on it or dip the stone. Never dip the tool itself.",
+     "Use a low speed and a light touch. Lift off often so the stone stays cool.",
+     "Go from coarse to fine: about 220, 400, 600, 1000, then 3000 grit. Rinse the stone and change the water between grits.",
+     "Polish with cerium oxide and water on a damp felt wheel. Tiny pits from lost flakes are normal.",
+     "Wipe up the mud while it is still wet. Dried mud turns into harmful dust."
+    ],
+    "bits": [
+     "Diamond burrs for shaping, in medium then fine grit",
+     "Fine diamond or wet sanding discs, 220 up to 3000 grit",
+     "Felt wheels with cerium oxide for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Rock tumbling",
+     "steps": [
+      "Choose pieces with fine sparkle. Big mica flakes pull out and leave pits.",
+      "Fill the barrel about two-thirds full. Add water until it almost covers the stones.",
+      "Run coarse grit (60/90) for about 1 to 3 weeks, until the stones are smooth. Then run medium (150/220) for a week and fine (500) for a week.",
+      "Wash the stones, lid and barrel very well between steps. One grain of coarse grit can spoil the shine.",
+      "Fill at least half of the barrel with small ceramic pieces, called media, in the fine and polish steps. They stop the stones from bruising each other.",
+      "Finish with a week in aluminum oxide polish. Open the lid slowly, with goggles on, over a bucket.",
+      "Never pour the mud down a drain, because it sets hard. Let it settle in a bucket, then bag it for the trash while it is damp."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Wear goggles and a P100 mask. Work over a tray of water.",
+      "Pick a smooth side with fine, even sparkle.",
+      "Rub with wet sandpaper: 220, 400, 600, 1000, 2000, then 3000 grit. Dip the stone often and never let it dry.",
+      "Finish with cerium oxide and water on a damp cloth or leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps silica dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "Smooths and polishes small spots"
+    },
+    {
+     "k": "burrs",
+     "why": "Diamond bits that grind hard stone"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches, used wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish for the final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Final polish, mixed with water"
+    },
+    {
+     "k": "paper",
+     "why": "Smooths by hand, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Scrubs off dirt and mud"
+    },
+    {
+     "k": "vise",
+     "why": "Holds the stone so fingers stay clear"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the green mica flakes"
+    }
+   ],
+   "tumbleVerdict": "Yes, with plenty of padding",
+   "tumbleWith": [
+    "Clear quartz",
+    "Rose quartz",
+    "Amethyst",
+    "Smoky quartz",
+    "Quartzite"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass"
+   ],
+   "tumbleNote": "Aventurine can bruise, which means small white marks where stones bump. Use lots of ceramic media, and skip pieces with big mica flakes because they leave pits.",
+   "videos": [
+    {
+     "t": "A Beginner Guide To Rock Polishing With a Rock Tumbler",
+     "u": "https://www.youtube.com/watch?v=t_ydM6hUilI",
+     "n": "All the steps from freshly picked rocks to polished stones"
+    }
+   ],
+   "similarQuery": "green aventurine rough sparkle mica",
+   "sources": [
+    {
+     "t": "Aventurine (Geology.com)",
+     "u": "https://geology.com/gemstones/aventurine"
+    },
+    {
+     "t": "Our Media Bucket (RockTumbler.com)",
+     "u": "https://rocktumbler.com/media/our-media-bucket/"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    },
+    {
+     "t": "How to Use a Dremel Tool to Cut and Polish Rocks (Rockhounding.org)",
+     "u": "https://rockhounding.org/rockhounding-articles/how-to-use-a-dremel-tool-to-cut-and-polish-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often sold as jade or mixed up with it. Look for tiny sparkling flakes, which jade does not have.",
+   "made": {
+    "t": "It is quartz, or a rock of tightly packed quartz grains called quartzite. The green and the sparkle come from thin flakes of fuchsite, a green mica that holds a little chromium.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most forms when sandstone is squeezed and heated deep in the earth. The sand grains lock together into quartzite. If chromium is present, green mica flakes can grow among the grains.",
+    "u": "Some aventurine is closer to plain quartz than to quartzite, so not every piece formed the same way."
+   },
+   "found": {
+    "t": "Most in shops comes from India, with more from Brazil. Smaller amounts come from Russia, Spain, Austria and Tanzania. In the Southeast, most pieces come from shops or gem-mining buckets.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Aventurine (Geology.com)",
+     "u": "https://geology.com/gemstones/aventurine"
+    },
+    {
+     "t": "Quartzite Bangle with Fuchsite Inclusions (GIA)",
+     "u": "https://www.gia.edu/articles/winter-2022-gemnews-quartzite-bangle-with-fuchsite-inclusions"
+    },
+    {
+     "t": "Aventurine (Mindat)",
+     "u": "https://www.mindat.org/min-436.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Tiger's eye",
+  "also": [
+   "tiger eye",
+   "tigers eye",
+   "tiger's eye stone",
+   "tigereye",
+   "tiger-eye",
+   "tiger's-eye",
+   "tigerseye",
+   "tiger eye stone",
+   "gold tiger eye",
+   "golden tiger's eye",
+   "red tiger eye",
+   "red tiger's eye",
+   "blue tiger eye",
+   "blue tiger's eye",
+   "hawk's eye",
+   "hawks eye",
+   "falcon's eye",
+   "tiger iron",
+   "bull's eye stone"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Whole and polished pieces are fine to handle and keep on a shelf.",
+    "Put rough pieces with loose or splintery threads in a sealed bag, inside a labeled box.",
+    "Turn it under one lamp to see the band of light move.",
+    "Store it apart from softer stones that it could scratch."
+   ],
+   "cleaning": [
+    "Look first. If you see loose threads, do not brush it. Bag it instead.",
+    "Wipe solid or polished pieces with a soft, damp cloth.",
+    "For more dirt, use lukewarm water, mild soap and a soft cloth.",
+    "Rinse and pat dry."
+   ],
+   "avoid": [
+    "Never cut, drill, grind or sand it dry. The dust can hold asbestos threads as well as silica. Both can cause deadly lung disease.",
+    "Do not hit it or snap it. Broken edges can shed tiny threads and sharp chips.",
+    "Do not dry brush rough pieces or blow dust off them.",
+    "Avoid acids, bleach and steam cleaners. They can harm the color and the polish.",
+    "Do not heat it to turn it red. That is a job for a professional."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Tiger's eye can hold threads of blue asbestos sealed in the quartz, and grinding can set them free. Even wet work at home is not worth the risk. Leave cutting and shaping to a professional with the right equipment."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Wipe and buff by hand",
+     "steps": [
+      "Use this only on smooth or already polished pieces.",
+      "Wipe with a damp cloth and mild soap, then dry.",
+      "Rub with a clean, soft cloth to bring back the shine. Do not use sandpaper."
+     ]
+    },
+    {
+     "n": "Rock tumbling, wet only",
+     "steps": [
+      "Use solid gold or red pieces about half an inch to one and a half inches wide. Skip blue ones and any with loose threads.",
+      "Fill the barrel two-thirds full. Almost cover the stones with water. Never run it dry.",
+      "Run coarse, medium, fine and polish steps, about a week or more each. Add ceramic media so the stones do not bruise.",
+      "Open the lid slowly, with goggles and gloves on, over a bucket. Rinse everything while it is wet.",
+      "Do not let the mud dry out. Seal it in a bag while wet and put it in the trash, never down a drain."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes the easy way"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine powders, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Backup if a stone breaks"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps tumbler mud off your hands"
+    },
+    {
+     "k": "box",
+     "why": "Holds bagged rough pieces"
+    },
+    {
+     "k": "loupe",
+     "why": "Helps spot loose threads"
+    }
+   ],
+   "tumbleVerdict": "Careful, wet only, solid gold or red pieces",
+   "tumbleWith": [
+    "Green aventurine",
+    "Rose quartz",
+    "Clear quartz",
+    "Smoky quartz"
+   ],
+   "dontTumbleWith": [
+    "Calcite",
+    "Fluorite",
+    "Marble",
+    "Malachite",
+    "Turquoise",
+    "Obsidian and glass",
+    "Blue tiger's eye"
+   ],
+   "tumbleNote": "Water keeps dust down, so solid gold or red pieces can be tumbled wet. Never let the mud dry, because it may hold asbestos threads and silica. Skip blue or splintery pieces.",
+   "videos": [],
+   "similarQuery": "tigers eye rough golden chatoyant band",
+   "sources": [
+    {
+     "t": "The How and Why of Tiger's Eye (Deposits Magazine)",
+     "u": "https://depositsmag.com/2023/04/29/the-how-and-why-of-tigers-eye/"
+    },
+    {
+     "t": "Asbestos in Jewelry (Asbestos.com)",
+     "u": "https://asbestos.com/blog/2020/04/20/asbestos-jewelry-mesothelioma"
+    },
+    {
+     "t": "Red and Gold Tiger's-Eye Rough (RockTumbler.com)",
+     "u": "https://rocktumbler.com/rough/tiger-eye.shtml"
+    },
+    {
+     "t": "Our Media Bucket (RockTumbler.com)",
+     "u": "https://rocktumbler.com/media/our-media-bucket/"
+    },
+    {
+     "t": "Silica and Worker Health (CDC NIOSH)",
+     "u": "https://www.cdc.gov/niosh/topics/silica/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Man-made glass with a moving band of light is sometimes sold as tiger's eye. Glass bands look too even and too bright.",
+   "made": {
+    "t": "It is mostly quartz, with fine threads of a mineral called crocidolite, a blue kind of asbestos. They make the moving band of light. Iron that has rusted gives the gold and brown colors, while blue pieces have rusted less.",
+    "u": "Tests differ on how much asbestos is left in a given stone. Some pieces show very little, so treat them all with care."
+   },
+   "forms": {
+    "t": "Cracks open again and again in iron-rich rock deep underground. Each time, water carries in minerals, and quartz and blue threads grow to fill the gap.",
+    "u": "For over a century, people thought quartz had replaced the threads. A Penn State study found that they likely grew together, and experts still discuss it."
+   },
+   "found": {
+    "t": "Most comes from South Africa. Western Australia has some too, often in layers with red jasper and iron ore, called tiger iron. In the Southeast, it comes from shops and gem-mining buckets, not from local ground.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Closer Look at Tiger's Eye Stone Gives Eye-Opening Surprise (Penn State)",
+     "u": "https://www.psu.edu/news/story/closer-look-tigers-eye-stone-gives-eye-opening-surprise"
+    },
+    {
+     "t": "Tiger's Eye: A Deceptive Delight (Scientific American)",
+     "u": "https://www.scientificamerican.com/blog/rosetta-stones/tiger-s-eye-a-deceptive-delight/"
+    },
+    {
+     "t": "A Microstructural Study of Pietersite (GIA)",
+     "u": "https://www.gia.edu/doc/A-Microstructural-Study-of-Pietersite-from-Namibia-and-China.pdf"
+    }
+   ]
+  }
+ }
+]

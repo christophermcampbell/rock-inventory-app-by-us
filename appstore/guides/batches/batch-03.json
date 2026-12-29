@@ -1,0 +1,1797 @@
+[
+ {
+  "name": "Emerald",
+  "also": [
+   "green beryl",
+   "emerald crystal",
+   "raw emerald",
+   "rough emerald",
+   "emerald in matrix",
+   "emerald gemstone",
+   "emrald",
+   "emerld",
+   "emarald"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "7.5-8",
+  "guide": {
+   "care": [
+    "Keep it in its own padded box or bag. It is hard, but most emeralds have tiny cracks inside, so a knock can break one.",
+    "Keep it at normal room temperature. Heat can make the cracks grow.",
+    "If it is sitting in rock, leave it there. A crystal in its natural rock is less likely to break and is often worth more to collectors.",
+    "Many cut and polished emeralds have oil or resin in their cracks to hide them. Keep those away from hot display lights."
+   ],
+   "cleaning": [
+    "Mix a few drops of mild dish soap into a bowl of lukewarm water.",
+    "Dip the stone briefly and brush it gently with a very soft toothbrush. Do not leave it soaking.",
+    "Lift packed clay out with a damp bamboo skewer. Do not pry against the crystal.",
+    "Rinse in a bowl of clean lukewarm water, not over an open drain. Pat dry with a soft cloth."
+   ],
+   "avoid": [
+    "Never grind, sand, saw or drill it. Emerald, aquamarine and golden beryl all contain beryllium. Breathing beryllium dust can cause a serious, lasting lung disease in some people.",
+    "No ultrasonic or steam cleaners. An ultrasonic cleaner shakes things with sound waves. It can spread cracks and push out the oil.",
+    "No hot water, sudden temperature changes, alcohol, acetone or strong cleaners.",
+    "Do not hammer it out of its rock. It usually cracks before the rock does."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Not a home job. This stone contains beryllium, and breathing its dust can cause lasting lung disease in some people. Leave cutting to a professional gem cutter with proper dust control.",
+     "It is also full of small cracks, so the buzzing and heat of the tool can split it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Soft brush cleaning",
+     "steps": [
+      "Work over a towel so a dropped crystal lands softly.",
+      "Brush with lukewarm soapy water, then rinse and pat dry.",
+      "Stop if you see a crack opening or a piece moving."
+     ]
+    },
+    {
+     "n": "Show it off in its rock",
+     "steps": [
+      "Leave the emerald where it grew.",
+      "Set the rock on a dab of museum putty in a box with a lid.",
+      "Add a label that says what it is and which state it came from."
+     ]
+    },
+    {
+     "n": "Look for the crystal shape",
+     "steps": [
+      "Hold it under a bright light with a magnifier.",
+      "Look for six flat sides, like a pencil.",
+      "Bubbles inside are a clue that it may be glass."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle washing"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifting out soft clay"
+    },
+    {
+     "k": "loupe",
+     "why": "Checking for cracks and crystal shape"
+    },
+    {
+     "k": "blower",
+     "why": "Puffing away loose dirt"
+    },
+    {
+     "k": "box",
+     "why": "Safe, padded storage"
+    },
+    {
+     "k": "putty",
+     "why": "Holding it steady on display"
+    }
+   ],
+   "tumbleVerdict": "No, it cracks too easily",
+   "tumbleWith": [],
+   "dontTumbleWith": [],
+   "tumbleNote": "Most emeralds are full of small cracks, and weeks of banging in a barrel can break them apart. The mud left behind would also contain beryllium, which is harmful if it dries and is breathed in.",
+   "videos": [],
+   "similarQuery": "raw emerald crystal in matrix",
+   "sources": [
+    {
+     "t": "Emerald Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/emerald-care-cleaning"
+    },
+    {
+     "t": "Beryllium (OSHA)",
+     "u": "https://www.osha.gov/SLTC/beryllium/standards.html"
+    },
+    {
+     "t": "Aerosol Particles Generated During the Milling of Beryllium Silicate Ores (CDC)",
+     "u": "https://stacks.cdc.gov/view/cdc/186756/cdc_186756_DS1.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Green glass, green tourmaline and green fluorite are often mistaken for emerald, so look for a six-sided crystal and ask a jeweler if it matters.",
+   "made": {
+    "t": "Emerald is the green kind of a mineral called beryl. Beryl is made of beryllium, aluminum, silicon and oxygen. A tiny bit of chromium or vanadium makes it green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Hot, mineral-rich water moves through cracks in rock and cools slowly. Emerald grows when beryllium meets chromium or vanadium. Those come from very different kinds of rock, so they rarely meet. That is why emerald is rare.",
+    "u": ""
+   },
+   "found": {
+    "t": "Colombia, Zambia and Brazil are the big sources. In the United States, North Carolina is the best-known state. There it grows in open pockets inside quartz veins.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Emeralds (North Carolina Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/geoscience-education/emeralds/open"
+    },
+    {
+     "t": "The Gem Deposits of Hiddenite, North Carolina (Geological Society of America)",
+     "u": "https://gsa.confex.com/gsa/2015AM/webprogram/Paper270214.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Aquamarine",
+  "also": [
+   "blue beryl",
+   "aqua marine",
+   "aquamarine crystal",
+   "raw aquamarine",
+   "rough aquamarine",
+   "aquamarine beryl",
+   "blue green beryl",
+   "acquamarine",
+   "aquamarin",
+   "aquamarina"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "7.5-8",
+  "guide": {
+   "care": [
+    "Store it in its own soft bag or box. It can scratch softer stones, and other gems can chip its edges.",
+    "Normal room light is fine. Its blue color does not fade in light.",
+    "Keep it away from heat, such as a stove, a heater or a hot car.",
+    "Long, thin crystals snap easily. Lay them flat on foam or padding."
+   ],
+   "cleaning": [
+    "Use a bowl of warm water with a little mild dish soap.",
+    "Brush gently with a soft toothbrush, going along the length of the crystal.",
+    "Lift clay from corners with a bamboo skewer.",
+    "Rinse in a clean bowl of warm water and pat dry."
+   ],
+   "avoid": [
+    "Never grind, sand, saw or drill it. Emerald, aquamarine and golden beryl all contain beryllium. Breathing beryllium dust can cause a serious, lasting lung disease in some people.",
+    "No ultrasonic or steam cleaners unless a jeweler has checked it. Hidden cracks or tiny pockets of liquid inside can make it break.",
+    "Avoid hard knocks and sudden changes from hot to cold.",
+    "No rust removers or strong acids. Some of them can attack the stone, and they are dangerous to you."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Not a home job. This stone contains beryllium, and breathing its dust can cause lasting lung disease in some people. Leave cutting to a professional gem cutter with proper dust control."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Soft brush cleaning",
+     "steps": [
+      "Wash in warm soapy water with a soft brush.",
+      "Rinse, pat dry and look for cracks with a magnifier."
+     ]
+    },
+    {
+     "n": "Wet tumbling for solid scraps",
+     "steps": [
+      "Pick only solid pieces with no cracks. Sort them by size and keep them with stones of about the same hardness.",
+      "Fill the barrel half to two thirds full. Add ceramic pellets to cushion the stones. Add water to just below the top of the rocks.",
+      "Run about a week each in coarse 60/90 grit, medium 150/220 grit, fine 500 or 600 grit, then polish. Rinse everything well between steps.",
+      "Wear gloves. Rinse over a bucket and wipe up mud while it is wet, because dried mud makes harmful dust. Never pour it down a drain."
+     ]
+    },
+    {
+     "n": "Display a crystal as it is",
+     "steps": [
+      "Keep good six-sided crystals natural. Tumbling would round off the shape that makes them special.",
+      "Stand the crystal in museum putty inside a box with a lid.",
+      "Put a plain white card behind it to show the pale blue."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Smoothing solid pieces while wet"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse, medium, fine, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops splashes when rinsing"
+    },
+    {
+     "k": "mask",
+     "why": "Backup in case any mud dries"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps gritty mud off skin"
+    },
+    {
+     "k": "bucket",
+     "why": "Catches the mud, not the drain"
+    },
+    {
+     "k": "brush",
+     "why": "Washing stones between steps"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks before you start"
+    },
+    {
+     "k": "box",
+     "why": "Safe storage"
+    },
+    {
+     "k": "putty",
+     "why": "Standing a crystal up"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid pieces only",
+   "tumbleWith": [
+    "Other solid beryl pieces",
+    "Solid quartz",
+    "Hard, solid agate"
+   ],
+   "dontTumbleWith": [
+    "Moonstone, sunstone and other feldspar",
+    "Calcite, fluorite and other soft stones",
+    "Mica-rich rocks",
+    "Glass and obsidian"
+   ],
+   "tumbleNote": "Only solid, crack-free pieces are worth trying. The mud contains beryllium, so keep it wet, wear gloves and never let it dry into dust. If you cannot do that, skip tumbling.",
+   "videos": [],
+   "similarQuery": "raw aquamarine crystal blue beryl",
+   "sources": [
+    {
+     "t": "Aquamarine Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/aquamarine-care-cleaning"
+    },
+    {
+     "t": "Beryllium (OSHA)",
+     "u": "https://www.osha.gov/SLTC/beryllium/standards.html"
+    },
+    {
+     "t": "Aerosol Particles Generated During the Milling of Beryllium Silicate Ores (CDC)",
+     "u": "https://stacks.cdc.gov/view/cdc/186756/cdc_186756_DS1.pdf"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Blue topaz and blue glass look very similar, but natural aquamarine crystals have six long flat sides.",
+   "made": {
+    "t": "Aquamarine is the blue to blue-green kind of beryl. Beryl is made of beryllium, aluminum, silicon and oxygen. A little iron gives the blue color.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It usually grows in pegmatite. That is a very coarse rock made when the last, watery bit of melted granite cools slowly. The extra water gives crystals room to grow large.",
+    "u": ""
+   },
+   "found": {
+    "t": "Brazil, Pakistan, Madagascar and parts of Africa produce a lot of it. In the United States it turns up in mica and feldspar rock in the Appalachian states, including North Carolina and Georgia, and in Colorado.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Aquamarine Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/aquamarine-care-cleaning"
+    },
+    {
+     "t": "Color Characteristics of Blue to Yellow Beryl (GIA)",
+     "u": "https://www.gia.edu/articles/spring-2020-color-characteristics-blue-to-yellow-beryl"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Golden beryl",
+  "also": [
+   "heliodor",
+   "yellow beryl",
+   "beryl",
+   "golden beryl crystal",
+   "raw heliodor",
+   "yellow beryl crystal",
+   "common beryl",
+   "heliodore",
+   "golden beryll",
+   "beryll"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "7.5-8",
+  "guide": {
+   "care": [
+    "Keep it in its own soft bag or padded box so it does not scratch softer stones.",
+    "Keep it cool. Strong heat can change or remove the yellow color.",
+    "Some bought stones were treated with radiation to make them yellow. Keep those out of strong sun and away from heat.",
+    "Lay long crystals flat on padding, since they snap across the middle."
+   ],
+   "cleaning": [
+    "Use warm water with a little mild dish soap.",
+    "Brush gently with a soft toothbrush.",
+    "Lift clay out with a bamboo skewer, not a metal pick.",
+    "Rinse in a clean bowl and pat dry with a soft cloth."
+   ],
+   "avoid": [
+    "Never grind, sand, saw or drill it. Emerald, aquamarine and golden beryl all contain beryllium. Breathing beryllium dust can cause a serious, lasting lung disease in some people.",
+    "Do not heat it. Heat can drain the yellow color and spread cracks.",
+    "No ultrasonic or steam cleaners. Hidden cracks can open up.",
+    "No rust removers or strong acids. They are dangerous to you and some can attack the stone."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Not a home job. This stone contains beryllium, and breathing its dust can cause lasting lung disease in some people. Leave cutting to a professional gem cutter with proper dust control."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Soft brush cleaning",
+     "steps": [
+      "Wash in warm soapy water with a soft brush.",
+      "Rinse, pat dry and check for cracks with a magnifier."
+     ]
+    },
+    {
+     "n": "Wet tumbling for solid scraps",
+     "steps": [
+      "Pick only solid pieces with no cracks. Sort them by size and keep them with stones of about the same hardness.",
+      "Fill the barrel half to two thirds full. Add ceramic pellets to cushion the stones. Add water to just below the top of the rocks.",
+      "Run about a week each in coarse 60/90 grit, medium 150/220 grit, fine 500 or 600 grit, then polish. Rinse everything well between steps.",
+      "Wear gloves. Rinse over a bucket and wipe up mud while it is wet, because dried mud makes harmful dust. Never pour it down a drain."
+     ]
+    },
+    {
+     "n": "Display a crystal as it is",
+     "steps": [
+      "Keep good six-sided crystals natural.",
+      "Stand it in museum putty in a box with a lid.",
+      "Light it from behind with a cool LED light to show the gold color."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "tumbler",
+     "why": "Smoothing solid pieces while wet"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse, medium, fine, then polish"
+    },
+    {
+     "k": "goggles",
+     "why": "Stops splashes when rinsing"
+    },
+    {
+     "k": "mask",
+     "why": "Backup in case any mud dries"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps gritty mud off skin"
+    },
+    {
+     "k": "bucket",
+     "why": "Catches the mud, not the drain"
+    },
+    {
+     "k": "brush",
+     "why": "Washing stones between steps"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks before you start"
+    },
+    {
+     "k": "box",
+     "why": "Safe storage"
+    },
+    {
+     "k": "putty",
+     "why": "Standing a crystal up"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid pieces only",
+   "tumbleWith": [
+    "Other solid beryl pieces",
+    "Solid quartz",
+    "Hard, solid agate"
+   ],
+   "dontTumbleWith": [
+    "Moonstone, sunstone and other feldspar",
+    "Calcite, fluorite and other soft stones",
+    "Mica-rich rocks",
+    "Glass and obsidian"
+   ],
+   "tumbleNote": "Only solid, crack-free pieces are worth trying. The mud contains beryllium, so keep it wet, wear gloves and never let it dry into dust. If you cannot do that, skip tumbling.",
+   "videos": [],
+   "similarQuery": "golden beryl heliodor crystal rough",
+   "sources": [
+    {
+     "t": "Aquamarine Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/aquamarine-care-cleaning"
+    },
+    {
+     "t": "Heliodor (Geology.com)",
+     "u": "https://geology.com/gemstones/heliodor"
+    },
+    {
+     "t": "Beryllium (OSHA)",
+     "u": "https://www.osha.gov/SLTC/beryllium/standards.html"
+    },
+    {
+     "t": "Aerosol Particles Generated During the Milling of Beryllium Silicate Ores (CDC)",
+     "u": "https://stacks.cdc.gov/view/cdc/186756/cdc_186756_DS1.pdf"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Citrine, which is yellow quartz, looks much the same, but quartz crystals end in a point while beryl crystals usually end flat.",
+   "made": {
+    "t": "Golden beryl is the yellow kind of beryl. Beryl is made of beryllium, aluminum, silicon and oxygen. A little iron gives the yellow color.",
+    "u": "Some golden beryl also holds a trace of uranium and may be very slightly radioactive, but this varies from stone to stone."
+   },
+   "forms": {
+    "t": "It grows in pegmatite, a very coarse rock made when the last, watery part of melted granite cools slowly. Quartz, feldspar and mica usually grow beside it.",
+    "u": ""
+   },
+   "found": {
+    "t": "Brazil, Madagascar, Namibia and Ukraine are well-known sources. In the United States it is found in pegmatite rock in New England and the southern Appalachians, including Connecticut and North Carolina.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Heliodor (Geology.com)",
+     "u": "https://geology.com/gemstones/heliodor"
+    },
+    {
+     "t": "Heliodor (Geosciences LibreTexts)",
+     "u": "https://geo.libretexts.org/Bookshelves/Geology/Gemology/16%3A_Gemstones/16.04%3A_Beryl/16.4.07%3A_Heliodor"
+    },
+    {
+     "t": "Color Characteristics of Blue to Yellow Beryl (GIA)",
+     "u": "https://www.gia.edu/articles/spring-2020-color-characteristics-blue-to-yellow-beryl"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Hiddenite",
+  "also": [
+   "green spodumene",
+   "hiddenite crystal",
+   "raw hiddenite",
+   "rough hiddenite",
+   "lithia emerald",
+   "hidenite",
+   "hiddinite",
+   "hiddenight",
+   "green kunzite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Keep it in a small padded box with a lid. One sharp knock can split it.",
+    "Store it out of bright light. The green in some stones fades, most of all in stones that were treated to make them green.",
+    "Keep it at a steady room temperature, away from heaters and hot cars.",
+    "Pick it up over a towel or a soft mat in case it slips."
+   ],
+   "cleaning": [
+    "Puff away loose dirt with an air blower.",
+    "Use lukewarm water with a drop of mild dish soap.",
+    "Brush very softly along the length of the crystal, not across it.",
+    "Rinse in a bowl of lukewarm water. Pat dry and let it finish drying in the shade."
+   ],
+   "avoid": [
+    "Do not grind, sand, saw or chip it. It breaks into thin, sharp splinters that can cut skin or hurt eyes, and rock dust is bad for your lungs.",
+    "No ultrasonic or steam cleaners.",
+    "No hot water, and no quick change from cold to hot. It can crack.",
+    "Do not leave it in a sunny window or under strong lights."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits very easily in two directions, so the buzzing, pressure and heat of a rotary tool can shatter it. Even expert gem cutters find it one of the hardest stones to work."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Very gentle cleaning",
+     "steps": [
+      "Work over a folded towel.",
+      "Use lukewarm soapy water and the softest brush you have.",
+      "Stop if you see a flat, shiny crack inside. That is a split starting."
+     ]
+    },
+    {
+     "n": "Keep it in its rock",
+     "steps": [
+      "Leave the crystal attached to the rock it grew on.",
+      "Set it in a lidded box with museum putty under the rock, not against the crystal.",
+      "Label it with the state it came from."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle washing"
+    },
+    {
+     "k": "blower",
+     "why": "Puffing off loose dirt"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifting out soft clay"
+    },
+    {
+     "k": "loupe",
+     "why": "Checking for splits"
+    },
+    {
+     "k": "box",
+     "why": "Keeps out light and bumps"
+    },
+    {
+     "k": "putty",
+     "why": "Holding it steady on display"
+    }
+   ],
+   "tumbleVerdict": "No, it splits too easily",
+   "tumbleWith": [],
+   "dontTumbleWith": [],
+   "tumbleNote": "This stone has two built-in directions where it splits cleanly. Weeks of knocking in a barrel would break it into splinters and small flat pieces.",
+   "videos": [],
+   "similarQuery": "hiddenite green spodumene crystal",
+   "sources": [
+    {
+     "t": "Kunzite Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/kunzite-care-cleaning"
+    },
+    {
+     "t": "Spodumene (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/spodumene"
+    },
+    {
+     "t": "The Cutting Properties of Kunzite (GIA)",
+     "u": "https://www.gia.edu/doc/The-Cutting-Properties-of-Kunzite.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Emerald, green tourmaline and green glass can look alike, but hiddenite crystals are usually flat and blade-shaped with fine lines running lengthwise.",
+   "made": {
+    "t": "Hiddenite is the green kind of spodumene, a mineral made of lithium, aluminum, silicon and oxygen. True hiddenite gets its green from a little chromium.",
+    "u": "People disagree on the name: some use it for any green spodumene, others only for stones colored by chromium."
+   },
+   "forms": {
+    "t": "The original kind grew in open pockets inside quartz veins, from hot water moving through cracks in much older rock. Emerald sometimes grew in the same veins. Other green spodumene grows in pegmatite, a very coarse kind of granite.",
+    "u": ""
+   },
+   "found": {
+    "t": "The classic chromium-green kind comes from North Carolina and is very rare. Paler green spodumene comes from Afghanistan, Pakistan, Brazil and Madagascar.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Spodumene (Geology.com)",
+     "u": "https://geology.com/minerals/spodumene.shtml"
+    },
+    {
+     "t": "Spodumene (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/spodumene"
+    },
+    {
+     "t": "The Gem Deposits of Hiddenite, North Carolina (Geological Society of America)",
+     "u": "https://gsa.confex.com/gsa/2015AM/webprogram/Paper270214.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Kunzite",
+  "also": [
+   "pink spodumene",
+   "spodumene",
+   "kunzite crystal",
+   "raw kunzite",
+   "rough kunzite",
+   "lilac spodumene",
+   "purple spodumene",
+   "kunzit",
+   "kunsite",
+   "cunzite",
+   "spodumine"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Keep it in a dark, padded box. Long hours in sun or bright light can fade the pink.",
+    "Keep it away from heat, such as sunny windows, heaters and hot cars.",
+    "Give it its own space. One sharp knock can split it.",
+    "Show it for short times under cool, dim light, then put it away."
+   ],
+   "cleaning": [
+    "Puff off loose dust with an air blower.",
+    "Use lukewarm water with a little mild soap.",
+    "Brush gently with a soft toothbrush, along the length of the crystal.",
+    "Rinse in lukewarm water, pat dry and let it finish drying in the shade."
+   ],
+   "avoid": [
+    "Do not grind, sand, saw or chip it. It breaks into thin, sharp splinters that can cut skin or hurt eyes, and rock dust is bad for your lungs.",
+    "Keep it out of direct sun and strong light. The color can fade for good.",
+    "No ultrasonic or steam cleaners.",
+    "No hot water and no sudden temperature changes. It can crack."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits very easily in two directions, so the buzzing, pressure and heat of a rotary tool can shatter it. Even expert gem cutters find it one of the hardest stones to work."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Very gentle cleaning",
+     "steps": [
+      "Work over a folded towel.",
+      "Use lukewarm soapy water and a soft brush.",
+      "Dry it in the shade, never in the sun."
+     ]
+    },
+    {
+     "n": "Glow test with a UV flashlight",
+     "steps": [
+      "Go into a dark room and put the stone on dark cloth.",
+      "Shine the UV flashlight on it for a few seconds. Never look into the light.",
+      "Many kunzites glow orange or pink. Keep the test short, because strong light can fade the color."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle washing"
+    },
+    {
+     "k": "blower",
+     "why": "Puffing off loose dirt"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifting out soft clay"
+    },
+    {
+     "k": "loupe",
+     "why": "Checking for splits"
+    },
+    {
+     "k": "box",
+     "why": "Keeps out light and bumps"
+    },
+    {
+     "k": "putty",
+     "why": "Holding it steady on display"
+    },
+    {
+     "k": "uv",
+     "why": "Many kunzites glow orange or pink"
+    }
+   ],
+   "tumbleVerdict": "No, it splits too easily",
+   "tumbleWith": [],
+   "dontTumbleWith": [],
+   "tumbleNote": "This stone has two built-in directions where it splits cleanly. Weeks of knocking in a barrel would break it into splinters and small flat pieces.",
+   "videos": [],
+   "similarQuery": "kunzite pink spodumene crystal rough",
+   "sources": [
+    {
+     "t": "Kunzite Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/kunzite-care-cleaning"
+    },
+    {
+     "t": "The Cutting Properties of Kunzite (GIA)",
+     "u": "https://www.gia.edu/doc/The-Cutting-Properties-of-Kunzite.pdf"
+    },
+    {
+     "t": "Spodumene (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/spodumene"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Rose quartz, pink tourmaline and pink glass can look alike, but kunzite looks darker or paler as you turn it and has flat, shiny split surfaces.",
+   "made": {
+    "t": "Kunzite is the pink to purple kind of spodumene, a mineral made of lithium, aluminum, silicon and oxygen. A little manganese gives the pink color.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows in pegmatite, a very coarse rock made from the last, watery part of melted granite. That leftover melt can be rich in lithium, which spodumene needs. Some spodumene crystals grow longer than a person.",
+    "u": ""
+   },
+   "found": {
+    "t": "Afghanistan, Pakistan, Brazil and Madagascar supply most of it. In the United States, pink crystals come mainly from California. Plain white or gray spodumene is common in parts of the Carolinas and South Dakota.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Spodumene (Geology.com)",
+     "u": "https://geology.com/minerals/spodumene.shtml"
+    },
+    {
+     "t": "Spodumene (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/spodumene"
+    },
+    {
+     "t": "Kunzite Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/kunzite-care-cleaning"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Black tourmaline",
+  "also": [
+   "schorl",
+   "tourmaline",
+   "black tourmaline crystal",
+   "raw black tourmaline",
+   "rough black tourmaline",
+   "schorl tourmaline",
+   "black turmaline",
+   "black tormaline",
+   "turmaline",
+   "tormaline",
+   "shorl",
+   "schrol",
+   "black tourmaline in quartz"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "7-7.5",
+  "guide": {
+   "care": [
+    "Lay long crystals flat on padding. They are hard but brittle, and they snap across like a stick of chalk.",
+    "Leave crystals in their white quartz or feldspar if you can. They often crumble when pulled out.",
+    "Keep it away from heat and sudden temperature changes.",
+    "It holds a small electric charge when warmed or rubbed, so it pulls in dust. A box with a lid keeps it clean."
+   ],
+   "cleaning": [
+    "Test a corner first. If black grains rub off, use only an air blower and a soft dry brush.",
+    "For solid pieces, use lukewarm water with mild dish soap and a soft toothbrush.",
+    "Work clay out of the long grooves with a bamboo skewer.",
+    "Rinse in a bowl and pat dry. Let it air dry fully before boxing it."
+   ],
+   "avoid": [
+    "Do not grind, sand or cut it dry. It often comes with quartz, and breathing quartz dust scars your lungs.",
+    "Watch for sharp slivers when a crystal breaks. Wear goggles if you split any rock.",
+    "No ultrasonic or steam cleaners. It usually has hidden cracks.",
+    "No heat and no hot water on a cold stone. It can crack."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Safety first: wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water causes trouble. A cordless tool is safer near water. Never dip the tool itself in water.",
+     "Clamp the stone gently, with leather around it, in a shallow tray. Keep the stone and the bit wet the whole time so there is no dry dust and no heat.",
+     "Use only solid pieces with no cracks. Run the tool slowly, around 5,000 to 10,000 turns a minute, with a light touch.",
+     "Shape with a fine diamond burr. Then sand wet with 400, 600, 1200 and 3000 grit. Rinse between grits.",
+     "Polish with aluminum oxide paste on a damp felt wheel at low speed. Wipe up the mud while it is wet."
+    ],
+    "bits": [
+     "Fine diamond burrs, 400 grit or finer",
+     "Fine wet sanding discs",
+     "Felt wheel with polish paste"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Clean and display the crystal",
+     "steps": [
+      "Brush out the long grooves gently.",
+      "Set it on museum putty in a box with a lid.",
+      "This is the best choice for any crystal with a good shape."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Pick a solid piece and tape wet/dry sandpaper to glass or a flat tile.",
+      "Wear a mask and goggles. Keep the paper wet the whole time.",
+      "Rub in circles with 400, 600, 1200, then 3000 grit.",
+      "Finish with polish on damp leather."
+     ]
+    },
+    {
+     "n": "Test tumble a few solid scraps",
+     "steps": [
+      "Tap two pieces together. Leave out any that crumble or shed grains.",
+      "Use plenty of ceramic pellets as cushions.",
+      "Check after three days. Take out broken pieces so they do not scratch the rest."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Cleaning the long grooves"
+    },
+    {
+     "k": "blower",
+     "why": "Dusting crumbly pieces"
+    },
+    {
+     "k": "grit",
+     "why": "For a small test batch"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks first"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from chips"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "rotary",
+     "why": "Shaping solid pieces only"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle wet shaping"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "felt",
+     "why": "Final shine"
+    },
+    {
+     "k": "alumina",
+     "why": "Polish powder"
+    },
+    {
+     "k": "tumbler",
+     "why": "Testing solid scraps"
+    },
+    {
+     "k": "box",
+     "why": "Keeps dust off"
+    }
+   ],
+   "tumbleVerdict": "Careful, many pieces crumble",
+   "tumbleWith": [
+    "Solid quartz",
+    "Solid agate",
+    "Hard jasper"
+   ],
+   "dontTumbleWith": [
+    "Moonstone, sunstone and other feldspar",
+    "Calcite, fluorite and other soft stones",
+    "Mica-rich rocks",
+    "Glass and obsidian"
+   ],
+   "tumbleNote": "Many crystals are full of cracks and turn to black grit in the barrel. Only solid pieces with no cracks have a fair chance. Use lots of ceramic pellets and do a small test batch first.",
+   "videos": [
+    {
+     "t": "Tourmaline Crystal Bounty Cleaned Up, Future Mining Plans",
+     "u": "https://www.youtube.com/watch?v=SBND0yl1zQY",
+     "n": "Black tourmaline crystals after cleaning"
+    }
+   ],
+   "similarQuery": "black tourmaline schorl crystal quartz",
+   "sources": [
+    {
+     "t": "Tourmaline Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/tourmaline-care-cleaning"
+    },
+    {
+     "t": "Tumbling black tourmaline crystals (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/104667/tumbling-black-tourmaline-crystals-matrix"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Hornblende is also long and black, but it splits into flat, shiny faces, while black tourmaline has a rounded three-sided end and lines running lengthwise.",
+   "made": {
+    "t": "Black tourmaline is also called schorl. It is made of sodium, iron, aluminum, boron, silicon and oxygen. The iron makes it black.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows as melted granite cools and the leftover liquid gets rich in boron. It can also grow when hot fluids carrying boron soak into other rocks, such as schist and gneiss.",
+    "u": ""
+   },
+   "found": {
+    "t": "This is the most common tourmaline, and it is found around the world. It is common in the Appalachian states, often as black sticks in white quartz or feldspar. It is also found in New England, South Dakota and California.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Schorl (Mineral Gallery)",
+     "u": "https://galleries.com/minerals/silicate/schorl/schorl.htm"
+    },
+    {
+     "t": "Tourmaline Group (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/?p=1896"
+    },
+    {
+     "t": "Micro-Features of Tourmaline (GIA)",
+     "u": "https://www.gia.edu/articles/gems-gemology-summary-micro-features-tourmaline"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Pink and green tourmaline",
+  "also": [
+   "elbaite",
+   "watermelon tourmaline",
+   "pink tourmaline",
+   "green tourmaline",
+   "rubellite",
+   "verdelite",
+   "blue tourmaline",
+   "indicolite",
+   "bicolor tourmaline",
+   "pink turmaline",
+   "green turmaline",
+   "watermelon turmaline",
+   "elbite",
+   "tourmaline slice"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "7-7.5",
+  "guide": {
+   "care": [
+    "Keep each piece in its own padded box. It is hard but brittle, and it often has cracks inside.",
+    "Keep it away from heat. High heat can change the color, and a fast temperature change can crack it.",
+    "Normal light is fine for most stones. Some bright pink ones were treated with radiation, and those can fade in strong light.",
+    "Thin watermelon slices chip at the edges. Hold them by the flat faces."
+   ],
+   "cleaning": [
+    "Use lukewarm water with a little mild dish soap.",
+    "Brush gently with a soft toothbrush, along the length of the crystal.",
+    "Rinse in a bowl of lukewarm water, never hot or cold.",
+    "Pat dry with a soft cloth."
+   ],
+   "avoid": [
+    "Do not grind, sand or cut it dry. Breathing rock dust can harm your lungs, and chips are sharp.",
+    "No ultrasonic or steam cleaners. Many stones hold tiny pockets of liquid that can make them crack.",
+    "No heat, hot water or sudden temperature changes.",
+    "Do not saw or grind a good natural crystal. A whole crystal is usually worth more than a shaped one."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Safety first: wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water causes trouble. A cordless tool is safer near water. Never dip the tool itself in water.",
+     "Clamp the stone gently, with leather around it, in a shallow tray. Keep the stone and the bit wet the whole time so there is no dry dust and no heat.",
+     "Practice on cheap pieces first. Use only solid pieces with no cracks you can see.",
+     "Run the tool slowly, around 5,000 to 10,000 turns a minute, with a very light touch. Stop often so the stone stays cool.",
+     "Smooth with a fine diamond burr, then wet sand with 600, 1200 and 3000 grit. Polish with aluminum oxide on damp felt."
+    ],
+    "bits": [
+     "Fine diamond burrs, 400 grit or finer",
+     "Fine wet sanding discs",
+     "Felt wheel with polish paste"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Clean and display the crystal",
+     "steps": [
+      "Wash gently in lukewarm soapy water.",
+      "Stand it in museum putty in a box with a lid.",
+      "Shine a small cool light from behind to show the colors."
+     ]
+    },
+    {
+     "n": "Wet sanding a slice by hand",
+     "steps": [
+      "Tape wet/dry sandpaper to glass or a flat tile.",
+      "Wear a mask and goggles, and keep everything wet.",
+      "Rub the flat face in small circles with 600, 1200, then 3000 grit.",
+      "Finish with aluminum oxide polish on damp leather."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle washing"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks first"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from chips"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing only"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle wet shaping"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding slices by hand"
+    },
+    {
+     "k": "leather",
+     "why": "Padding and hand polishing"
+    },
+    {
+     "k": "felt",
+     "why": "Final shine"
+    },
+    {
+     "k": "alumina",
+     "why": "Polish powder"
+    },
+    {
+     "k": "vise",
+     "why": "Holding the stone softly"
+    },
+    {
+     "k": "box",
+     "why": "Safe, padded storage"
+    },
+    {
+     "k": "putty",
+     "why": "Standing a crystal up"
+    }
+   ],
+   "tumbleVerdict": "No, it breaks too easily",
+   "tumbleWith": [],
+   "dontTumbleWith": [],
+   "tumbleNote": "It is hard enough to tumble, but it is brittle and often cracked inside. Weeks of knocking can break nice pieces apart. Clean it and enjoy its natural shape instead.",
+   "videos": [],
+   "similarQuery": "watermelon tourmaline crystal pink green",
+   "sources": [
+    {
+     "t": "Tourmaline Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/tourmaline-care-cleaning"
+    },
+    {
+     "t": "Micro-Features of Tourmaline (GIA)",
+     "u": "https://www.gia.edu/articles/gems-gemology-summary-micro-features-tourmaline"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Pink pieces are often confused with rose quartz or kunzite, but tourmaline has a rounded three-sided end and fine lines running lengthwise.",
+   "made": {
+    "t": "Most pink and green tourmaline is a kind called elbaite. It is made of sodium, lithium, aluminum, boron, silicon and oxygen. Tiny amounts of manganese make pink, and iron or other metals make green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows in open pockets in pegmatite, a very coarse kind of granite. The liquid around the crystal changes as it grows, so the color can change too. That is how a watermelon crystal gets a pink middle and a green rind.",
+    "u": ""
+   },
+   "found": {
+    "t": "Brazil, Afghanistan, Nigeria and Mozambique are major sources. In the United States, Maine and California are the best known. It is much rarer in the southern Appalachians than black tourmaline.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Micro-Features of Tourmaline (GIA)",
+     "u": "https://www.gia.edu/articles/gems-gemology-summary-micro-features-tourmaline"
+    },
+    {
+     "t": "Tourmaline Group (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/?p=1896"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Topaz",
+  "also": [
+   "topaz crystal",
+   "raw topaz",
+   "rough topaz",
+   "blue topaz",
+   "white topaz",
+   "clear topaz",
+   "imperial topaz",
+   "golden topaz",
+   "pink topaz",
+   "topas",
+   "topazz",
+   "topaz stone"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "8",
+  "guide": {
+   "care": [
+    "Keep it in its own padded box. It is very hard, but one sharp knock can split it cleanly in two.",
+    "Store it apart from softer stones, because it will scratch them.",
+    "Keep yellow and brown topaz out of long, strong sun and heat. Those colors can fade.",
+    "Some rainbow-colored topaz only has a thin coating on it. Wipe those with a soft cloth and never rub hard."
+   ],
+   "cleaning": [
+    "Use a bowl of warm water, not hot, with a little mild dish soap.",
+    "Brush gently with a soft toothbrush.",
+    "Rinse in water of about the same temperature.",
+    "Pat dry over a towel so it cannot fall on a hard floor."
+   ],
+   "avoid": [
+    "Do not grind, saw or hammer it. It can split suddenly and throw sharp chips, and rock dust is bad for your lungs.",
+    "No ultrasonic or steam cleaners. They can split it.",
+    "No high heat and no sudden change from hot to cold.",
+    "No scouring powder or stiff brushes, most of all on coated stones."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Topaz has one built-in direction where it splits cleanly. The buzzing, pressure or heat of a rotary tool can break it with no warning. Leave cutting to an experienced gem cutter."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Soft brush cleaning",
+     "steps": [
+      "Work over a folded towel.",
+      "Wash in warm soapy water with a soft brush.",
+      "Rinse, pat dry and check for flat, shiny cracks inside."
+     ]
+    },
+    {
+     "n": "Simple check: topaz or quartz?",
+     "steps": [
+      "Weigh it in your hand. Topaz feels heavier than quartz of the same size.",
+      "Look for one perfectly flat, shiny broken face. Quartz breaks in curves instead.",
+      "Do not scratch a good crystal to test it. Ask a rock club or jeweler if you are unsure."
+     ]
+    },
+    {
+     "n": "Display a crystal",
+     "steps": [
+      "Set it on museum putty in a box with a lid.",
+      "Keep the box out of direct sun and away from the edge of a shelf."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle washing"
+    },
+    {
+     "k": "loupe",
+     "why": "Looking for flat cracks inside"
+    },
+    {
+     "k": "scale",
+     "why": "Comparing its weight with quartz"
+    },
+    {
+     "k": "blower",
+     "why": "Puffing off dust"
+    },
+    {
+     "k": "box",
+     "why": "Safe, padded storage"
+    },
+    {
+     "k": "putty",
+     "why": "Holding it steady on display"
+    }
+   ],
+   "tumbleVerdict": "No, it can split",
+   "tumbleWith": [],
+   "dontTumbleWith": [],
+   "tumbleNote": "Topaz is very hard, but it splits cleanly in one direction. Knocks in a barrel can break it, and the sharp, hard pieces scratch everything else inside.",
+   "videos": [],
+   "similarQuery": "natural topaz crystal rough specimen",
+   "sources": [
+    {
+     "t": "Topaz Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/articles/topaz-care-cleaning"
+    },
+    {
+     "t": "Working with Topaz (Ganoksin)",
+     "u": "https://www.ganoksin.com/article/working-with-topaz/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Clear quartz, citrine and aquamarine are often mistaken for topaz, but topaz feels heavier and breaks with one flat, shiny face.",
+   "made": {
+    "t": "Topaz is made of aluminum, silicon, oxygen and fluorine, sometimes with a little water built in. Pure topaz is clear. Most bright blue topaz in shops was turned blue by treatment.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows late, from hot fluids rich in fluorine that are left over as granite cools. It can also grow in gas pockets inside rhyolite, a pale volcanic rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "Brazil and Pakistan are famous sources. In the United States it is found in Utah, Colorado, Texas and New Hampshire. It is uncommon in the southern Appalachians, so check a find carefully.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Topaz Care and Cleaning Guide (GIA)",
+     "u": "https://www.gia.edu/articles/topaz-care-cleaning"
+    },
+    {
+     "t": "Working with Topaz (Ganoksin)",
+     "u": "https://www.ganoksin.com/article/working-with-topaz/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Moonstone",
+  "also": [
+   "rainbow moonstone",
+   "white moonstone",
+   "peach moonstone",
+   "gray moonstone",
+   "blue moonstone",
+   "adularia",
+   "moonstone feldspar",
+   "raw moonstone",
+   "rough moonstone",
+   "tumbled moonstone",
+   "moon stone",
+   "moonston",
+   "moonstones"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep it in its own soft bag. Quartz, topaz and other harder stones will scratch it.",
+    "Protect it from knocks. It splits along flat layers.",
+    "Normal light is fine. The glow does not fade.",
+    "Keep it away from heat, such as heaters and hot cars."
+   ],
+   "cleaning": [
+    "Use warm water, not hot, with a little mild dish soap.",
+    "Brush gently with a soft toothbrush.",
+    "Rinse in water of about the same temperature.",
+    "Pat dry with a soft cloth. Wipe, do not scrub, so grit does not scratch it."
+   ],
+   "avoid": [
+    "Do not grind, sand or cut it dry. Feldspar often has quartz mixed in, and breathing quartz dust scars your lungs.",
+    "No ultrasonic or steam cleaners. They can split it.",
+    "Avoid knocks and drops. It splits along flat layers.",
+    "No heat and no sudden change from hot to cold.",
+    "No bleach, bathroom cleaners or acids."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Safety first: wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water causes trouble. A cordless tool is safer near water. Never dip the tool itself in water.",
+     "Clamp the stone gently, with leather around it, in a shallow tray. Keep the stone and the bit wet the whole time so there is no dry dust and no heat.",
+     "Wet the stone and turn it under one lamp until the glow is brightest. Mark that side as the top of your dome.",
+     "Shape with a fine diamond burr at low speed, around 5,000 to 10,000 turns a minute. Use a light touch and never tap the stone.",
+     "Wet sand with 400, 600, 1200 and 3000 grit, rinsing between each. Polish with cerium oxide on damp felt at low speed. Wipe up the mud while it is wet."
+    ],
+    "bits": [
+     "Fine diamond burrs, 400 grit or finer",
+     "Fine wet sanding discs",
+     "Rubber polishing bits",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Shape a small dome, called a cabochon",
+     "steps": [
+      "Find the side with the brightest glow and make that the top.",
+      "Shape and sand it wet, a little at a time.",
+      "A smooth, rounded top shows the glow better than a flat one."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Tape wet/dry sandpaper to a soft pad so it bends with the stone.",
+      "Wear a mask and goggles. Keep it wet.",
+      "Work through 400, 600, 1200 and 3000 grit.",
+      "Finish with cerium oxide on damp leather."
+     ]
+    },
+    {
+     "n": "Gentle wet tumbling",
+     "steps": [
+      "Pick solid pieces with no cracks or flaky layers. Round off any sharp corners first.",
+      "Fill the barrel about two thirds full. Use plenty of ceramic pellets to soften the knocks. Add water to just below the top of the stones.",
+      "Run about a week each in coarse 60/90 grit, medium 150/220 grit, fine 500 or 600 grit, then aluminum oxide polish. Rinse very well between steps.",
+      "Check the coarse step every few days. Take out any split pieces. Rinse over a bucket, never a drain."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Washing between steps"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks and layers"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "rotary",
+     "why": "Shaping a small dome"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle wet shaping"
+    },
+    {
+     "k": "rubber",
+     "why": "Smoothing out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Polish powder for a glassy shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "tumbler",
+     "why": "Smoothing solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse, medium, fine, then polish"
+    },
+    {
+     "k": "box",
+     "why": "Padded storage"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid pieces with cushioning",
+   "tumbleWith": [
+    "Sunstone",
+    "Labradorite",
+    "Amazonite",
+    "Other solid feldspar"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper",
+    "Topaz, beryl and corundum",
+    "Calcite, fluorite and other soft stones",
+    "Glass and obsidian"
+   ],
+   "tumbleNote": "It splits along flat layers, so use only solid pieces and lots of ceramic pellets. Expect to lose a few. Save the pieces with the best glow for shaping by hand.",
+   "videos": [
+    {
+     "t": "Tumbling Moonstone - From Start to Finish!",
+     "u": "https://www.youtube.com/watch?v=-0FmjK12Axc",
+     "n": "Tumbling and polishing moonstone, every step"
+    },
+    {
+     "t": "TUMBLING MOONSTONE",
+     "u": "https://www.youtube.com/watch?v=SPKQ04aOWGk",
+     "n": "One person's whole moonstone tumbling process"
+    }
+   ],
+   "similarQuery": "moonstone rough blue glow feldspar",
+   "sources": [
+    {
+     "t": "Moonstone Care and Cleaning Guide (GIA)",
+     "u": "https://gia.edu/moonstone-care-cleaning"
+    },
+    {
+     "t": "Can You Tumble Moonstone? (Rockseeker)",
+     "u": "https://rockseeker.com/?p=9931"
+    },
+    {
+     "t": "How to Select Tumbling Rocks (Gold Rush Trading Post)",
+     "u": "https://goldrushtradingpost.com/how_to_select_tumbling_rocks"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Milky glass sold as opalite is often called moonstone, and rainbow moonstone is really a close cousin called labradorite.",
+   "made": {
+    "t": "Moonstone is a kind of feldspar, the most common mineral family in the Earth's crust. It is made of potassium, sodium, aluminum, silicon and oxygen. The glow is light scattering off very thin layers inside.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It starts as one mixed feldspar in slowly cooling melted rock. As it cools, two kinds of feldspar separate into thin layers. Light bouncing between those layers makes the moving glow.",
+    "u": ""
+   },
+   "found": {
+    "t": "Sri Lanka, India, Myanmar and Madagascar are the main sources. In the United States, stones with some glow have been found in Virginia, Wisconsin and New Mexico.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Moonstone Care and Cleaning Guide (GIA)",
+     "u": "https://gia.edu/moonstone-care-cleaning"
+    },
+    {
+     "t": "Moonstone Buyer's Guide (GIA)",
+     "u": "https://www.gia.edu/moonstone/buyers-guide"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Sunstone",
+  "also": [
+   "aventurine feldspar",
+   "oregon sunstone",
+   "sunstone feldspar",
+   "raw sunstone",
+   "rough sunstone",
+   "tumbled sunstone",
+   "orange sunstone",
+   "sun stone",
+   "sunston",
+   "sunstones",
+   "heliolite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep it in its own soft bag. Quartz and other harder stones will scratch it.",
+    "Protect it from knocks. It splits along two flat directions.",
+    "Light is fine. The color does not fade.",
+    "Keep it away from heat, such as heaters and hot cars."
+   ],
+   "cleaning": [
+    "Use warm water, not hot, with a little mild dish soap.",
+    "Brush gently with a soft toothbrush.",
+    "Rinse in water of about the same temperature.",
+    "Pat dry with a soft cloth."
+   ],
+   "avoid": [
+    "Do not grind, sand or cut it dry. Feldspar often has quartz mixed in, and breathing quartz dust scars your lungs.",
+    "No ultrasonic or steam cleaners. They can split it.",
+    "Avoid knocks and drops. It splits along flat layers.",
+    "No heat and no sudden change from hot to cold.",
+    "No bleach, bathroom cleaners or acids. Feldspar can be damaged by them."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Safety first: wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water causes trouble. A cordless tool is safer near water. Never dip the tool itself in water.",
+     "Clamp the stone gently, with leather around it, in a shallow tray. Keep the stone and the bit wet the whole time so there is no dry dust and no heat.",
+     "Wet the stone and tilt it under one lamp until the sparkle is brightest. Mark that side as the top of your dome.",
+     "Shape with a fine diamond burr at low speed, around 5,000 to 10,000 turns a minute. Use a light touch and never tap the stone.",
+     "Wet sand with 400, 600, 1200 and 3000 grit, rinsing between each. Polish with cerium oxide on damp felt at low speed. Wipe up the mud while it is wet."
+    ],
+    "bits": [
+     "Fine diamond burrs, 400 grit or finer",
+     "Fine wet sanding discs",
+     "Rubber polishing bits",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Shape a small dome, called a cabochon",
+     "steps": [
+      "Find the side where the sparkle flashes brightest and make that the top.",
+      "Shape and sand it wet, a little at a time.",
+      "Take off as little as you can. The sparkly flakes lie in thin layers."
+     ]
+    },
+    {
+     "n": "Wet sanding by hand",
+     "steps": [
+      "Tape wet/dry sandpaper to a soft pad so it bends with the stone.",
+      "Wear a mask and goggles. Keep it wet.",
+      "Work through 400, 600, 1200 and 3000 grit.",
+      "Finish with cerium oxide on damp leather."
+     ]
+    },
+    {
+     "n": "Gentle wet tumbling",
+     "steps": [
+      "Pick solid pieces with no cracks or flaky layers. Round off any sharp corners first.",
+      "Fill the barrel about two thirds full. Use plenty of ceramic pellets to soften the knocks. Add water to just below the top of the stones.",
+      "Run about a week each in coarse 60/90 grit, medium 150/220 grit, fine 500 or 600 grit, then aluminum oxide polish. Rinse very well between steps.",
+      "Check the coarse step every few days. Take out any split pieces. Rinse over a bucket, never a drain."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Washing between steps"
+    },
+    {
+     "k": "loupe",
+     "why": "Finding cracks and layers"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from chips and splashes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water causes trouble"
+    },
+    {
+     "k": "rotary",
+     "why": "Shaping a small dome"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle wet shaping"
+    },
+    {
+     "k": "rubber",
+     "why": "Smoothing out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Final shine"
+    },
+    {
+     "k": "cerium",
+     "why": "Polish powder for a glassy shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "tumbler",
+     "why": "Smoothing solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse, medium, fine, then polish"
+    },
+    {
+     "k": "box",
+     "why": "Padded storage"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid pieces with cushioning",
+   "tumbleWith": [
+    "Moonstone",
+    "Labradorite",
+    "Amazonite",
+    "Other solid feldspar"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper",
+    "Topaz, beryl and corundum",
+    "Calcite, fluorite and other soft stones",
+    "Glass and obsidian"
+   ],
+   "tumbleNote": "It splits along flat layers, so use only solid pieces and lots of ceramic pellets. Expect to lose a few. Shape your best sparkly pieces by hand instead.",
+   "videos": [
+    {
+     "t": "Rock Tumbling SUNSTONE From Start to Finish!",
+     "u": "https://www.youtube.com/watch?v=368ruTk8ixQ",
+     "n": "Sunstone from rough to polished"
+    },
+    {
+     "t": "Tumbling Sunstone, Moonstone, and Agates. Polished stones!! Part 3",
+     "u": "https://www.youtube.com/watch?v=R6JufjYTX4E",
+     "n": "How finished sunstones turned out"
+    }
+   ],
+   "similarQuery": "sunstone feldspar sparkle rough stone",
+   "sources": [
+    {
+     "t": "Sunstone Care and Cleaning (GIA)",
+     "u": "https://www.gia.edu/sunstone-care-cleaning"
+    },
+    {
+     "t": "How to Select Tumbling Rocks (Gold Rush Trading Post)",
+     "u": "https://goldrushtradingpost.com/how_to_select_tumbling_rocks"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Goldstone is often sold as sunstone, but it is man-made glass with very even glitter, while real sunstone has patchy flakes that flash together.",
+   "made": {
+    "t": "Sunstone is feldspar with tiny, flat, shiny flakes inside. It is made mostly of sodium, calcium or potassium with aluminum, silicon and oxygen. The flakes are usually hematite, an iron mineral. In Oregon stones they are copper.",
+    "u": "Some red and green feldspar sold as natural had its copper color added by treatment, and only a gem lab can tell for sure."
+   },
+   "forms": {
+    "t": "It grows as melted rock cools. Some forms in coarse granite-like rock and some in lava. The shiny flakes form inside the feldspar, lined up in the same direction, so they all flash at once.",
+    "u": ""
+   },
+   "found": {
+    "t": "India, Norway, Tanzania and Canada have it. In the United States, Oregon is the most famous state. It has also been found in Virginia, Pennsylvania, New York and North Carolina.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Sunstone Description (GIA)",
+     "u": "https://www.gia.edu/sunstone-description"
+    },
+    {
+     "t": "Sunstone (Geology.com)",
+     "u": "https://geology.com/gemstones/sunstone"
+    },
+    {
+     "t": "Sunstone Care and Cleaning (GIA)",
+     "u": "https://www.gia.edu/sunstone-care-cleaning"
+    }
+   ]
+  }
+ }
+]

@@ -2,6 +2,11 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 28, 2026
+
+- **11:31 PM: Pocket of Rocks has 30 more ready-made care guides, for 40 in all.**
+  - Agates, jaspers and chert, then gems like emerald, tourmaline and moonstone, then ruby, garnet, kyanite and others. They work offline and use no photo checks. The live app didn't change.
+
 ## December 27, 2026
 
 - **4:28 PM: In Pocket of Rocks, the Kit page lets you pick which rock.**
