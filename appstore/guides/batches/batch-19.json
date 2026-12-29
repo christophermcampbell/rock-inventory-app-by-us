@@ -1,0 +1,1864 @@
+[
+ {
+  "name": "Petrified wood",
+  "also": [
+   "fossil wood",
+   "silicified wood",
+   "petrified log",
+   "petrified tree",
+   "petrified limb",
+   "petrified branch",
+   "petrified stump",
+   "petrified wood slab",
+   "petrified wood slice",
+   "fossilized wood",
+   "agatized wood",
+   "opalized wood",
+   "jasperized wood",
+   "wood agate",
+   "petrified palm wood",
+   "petrified palm",
+   "petrified oak",
+   "petrified pine",
+   "petrified cypress",
+   "arizona petrified wood",
+   "rainbow petrified wood",
+   "petrifed wood",
+   "pertified wood"
+  ],
+  "type": "Fossil",
+  "hardness": "5.5-7",
+  "guide": {
+   "care": [
+    "Set heavy pieces on a low, sturdy shelf with felt underneath. They weigh far more than real wood.",
+    "Pad the ends. Many pieces split along the old grain if they are dropped.",
+    "Keep it away from heat and hard freezes. Some pieces hold opal, which has a little water in it and can crack.",
+    "Leave bark, knots, insect holes and clear growth rings just as they are. They are worth more than a shine.",
+    "Check the rules before you collect. National parks do not allow it. Federal Bureau of Land Management areas often allow small amounts for your own use, not to sell. Elsewhere, ask first."
+   ],
+   "cleaning": [
+    "Look for cracks and crumbly layers. If you see any, use only a soft, dry brush.",
+    "Rinse a hard, solid piece in lukewarm water and scrub gently with a soft toothbrush. A drop of mild dish soap is fine.",
+    "Lift mud out of the grain with a bamboo skewer.",
+    "Rinse over a bucket, not a sink. Dry it in the shade for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. Most of it is quartz, and the dust scars lungs for life. Keep it wet and wear a P100 mask and goggles.",
+    "Do not hit it with a hammer. It breaks into sharp splinters that can blind you.",
+    "No strong acids, bleach mixes or heat. Some pieces hold calcite, which acid dissolves. Leave rust stains to a professional.",
+    "Do not grind a piece with bark or clear rings. Pick a plain broken piece to practice on.",
+    "Do not work on light, flaky or crumbly pieces. They fall apart."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a rotary tool only on a solid piece that has fully turned to quartz. Test a hidden spot: a steel nail should slide off and leave no scratch. If it scratches, crumbles or flakes, stop.",
+     "Wear goggles and a P100 mask. Plug into a GFCI, which cuts the power if water gets in.",
+     "Keep the stone wet the whole time, with water dripped on or in a shallow tray. Keep the motor dry.",
+     "Use low speed and light, moving touches. Go along the grain. Work from coarse to fine diamond, and rinse between grits.",
+     "Finish with wet cerium oxide on felt. Stop often so the stone stays cool."
+    ],
+    "bits": [
+     "Diamond burrs, coarse to fine, always wet",
+     "Felt wheel with wet cerium oxide, for the shine"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble small, solid pieces",
+     "steps": [
+      "Pick pieces about 1/2 to 1 1/2 inches with no cracks, holes or soft spots.",
+      "Fill the barrel about 1/2 to 2/3 full. Add coarse grit and water, and run it for about a week.",
+      "Clean everything well. Then run medium grit, fine grit and polish, cleaning between each.",
+      "Pour the muddy water into a bucket and let it settle. Never pour it down a drain."
+     ]
+    },
+    {
+     "n": "Hand sand one flat face",
+     "steps": [
+      "Wear goggles and a mask. Keep the stone and paper wet.",
+      "Rub on 220 grit wet/dry paper until the scratches look even. Rinse well.",
+      "Repeat with 400, 600, then 1000 grit. This is slow, because quartz is hard.",
+      "Rub with wet cerium oxide on felt."
+     ]
+    },
+    {
+     "n": "Check that it is really wood",
+     "steps": [
+      "Wet it and look with a magnifier for rings, long grain or tiny tubes.",
+      "Feel the weight. Stone is cold and heavy.",
+      "Try a steel nail on a hidden spot. It will not scratch wood that has turned to quartz."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "nail",
+     "why": "Tells hard quartz from softer stone"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Blocks harmful dust"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "rotary",
+     "why": "For solid quartz wood only"
+    },
+    {
+     "k": "burrs",
+     "why": "Shapes hard quartz, kept wet"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Hand sanding, always wet"
+    },
+    {
+     "k": "tumbler",
+     "why": "Smooths solid, crack-free pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Coarse to fine, then polish"
+    }
+   ],
+   "tumbleVerdict": "Only if it is solid, hard and free of cracks",
+   "tumbleWith": [
+    "Agate",
+    "Jasper",
+    "Chert of the same size"
+   ],
+   "dontTumbleWith": [
+    "Soft stones such as marble, calcite and fluorite",
+    "Obsidian and glass",
+    "Other fossils",
+    "Soft or crumbly petrified wood"
+   ],
+   "tumbleNote": "Good petrified wood tumbles like jasper. Pieces that are cracked, full of holes or crumbly break up and scratch everything in the barrel. Never tumble a piece with bark or clear detail.",
+   "videos": [],
+   "similarQuery": "petrified wood polished slice rings",
+   "sources": [
+    {
+     "t": "Tumbling Instructions for Agate, Jasper, Petrified Wood (RockTumbler.com)",
+     "u": "https://rocktumbler.com/book/recipes/jasper-agate"
+    },
+    {
+     "t": "The Best Types of Rocks for a Rock Tumbler (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rocks-for-tumbling"
+    },
+    {
+     "t": "What Is Petrified Wood? (Geology.com)",
+     "u": "https://geology.com/stories/13/petrified-wood"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Banded jasper, layered sandstone and even old weathered wood can fool you. Look for rings, grain or tiny tubes under a magnifier, and check that it is heavy and hard.",
+   "made": {
+    "t": "Mostly silica, as quartz, agate or jasper. Some is opal, which is a bit softer. A little iron and other metals add the reds, yellows and browns.",
+    "u": "A few pieces are calcite or pyrite instead, and those are much softer or need to stay dry."
+   },
+   "forms": {
+    "t": "A tree was buried fast by mud, sand or volcanic ash, so it did not rot. Water carrying minerals soaked in. The minerals filled the tiny spaces and took the place of the wood.",
+    "u": ""
+   },
+   "found": {
+    "t": "Found in every state. In the Southeast, look to Mississippi, Louisiana, Alabama, Georgia, Tennessee, Virginia and the Carolinas, often in stream gravel. The most colorful pieces come from Arizona and other western states.",
+    "u": ""
+   },
+   "age": {
+    "t": "It ranges from a few million to more than 350 million years old. The famous logs from Arizona are a little over 200 million years old.",
+    "u": "A loose piece from a creek is hard to date unless you know the rock layer it came from."
+   },
+   "critter": {
+    "t": "A tree. Many were cone-bearing trees, a bit like pines. Others were palms or leafy trees such as oaks.",
+    "u": "Naming the exact kind of tree usually takes a thin slice and a microscope."
+   },
+   "sources": [
+    {
+     "t": "Petrified Wood (National Park Service)",
+     "u": "https://www.nps.gov/pefo/learn/nature/petrified-wood.htm"
+    },
+    {
+     "t": "Permineralization and Replacement (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm"
+    },
+    {
+     "t": "What Is Petrified Wood? (Geology.com)",
+     "u": "https://geology.com/stories/13/petrified-wood"
+    },
+    {
+     "t": "Fossil Plants (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-kinds-plants.php"
+    },
+    {
+     "t": "Fossils of Alabama (Encyclopedia of Alabama)",
+     "u": "https://encyclopediaofalabama.org/?p=14882"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil leaf",
+  "also": [
+   "leaf fossil",
+   "leaf imprint",
+   "fossil leaves",
+   "leaf fossils",
+   "fossilized leaf",
+   "fossilised leaf",
+   "petrified leaf",
+   "petrified leaves",
+   "leaf impression",
+   "leaf print in rock",
+   "leaf in rock",
+   "leaf in stone",
+   "leaf in shale",
+   "leaf compression fossil",
+   "carbonized leaf",
+   "fossil oak leaf",
+   "fossil sycamore leaf",
+   "fossil maple leaf",
+   "metasequoia fossil",
+   "cordaites",
+   "fossil cordaites leaf",
+   "fossil ginkgo leaf",
+   "ginkgo fossil",
+   "leef fossil",
+   "leaf fosil",
+   "fossel leaf"
+  ],
+  "type": "Fossil",
+  "hardness": "2-3",
+  "guide": {
+   "care": [
+    "Lay the slab flat, leaf side up, with nothing touching the surface.",
+    "Keep it in a lidded box in a room that stays about the same all year. Shale can crack and peel when the air gets very dry or keeps changing.",
+    "If the rock split and you have both halves, keep them together. Each half shows a different side.",
+    "Keep it out of strong sun.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Start and finish dry. Puff dust away with an air blower bulb.",
+    "If the leaf is only a dent in hard rock, sweep it lightly with a very soft, dry brush.",
+    "If you see a dark or shiny film, do not brush it. That film is what is left of the leaf.",
+    "Clean the back and edges with a dry brush so grit does not rub off on other pieces."
+   ],
+   "avoid": [
+    "Danger to people: do not split or chip rock without safety goggles. Flying chips can blind you. Never sand, grind or drill it. The dust is not safe to breathe, and the rock often holds silica, which scars lungs.",
+    "No water and no soaking. Clay and shale can swell and fall apart, and the leaf goes with them.",
+    "Do not rub it, touch the film or press tape on it.",
+    "Do not coat it with varnish, hair spray, white glue or nail polish. They can darken, peel and pull the leaf off.",
+    "Do not dry a damp piece in the sun or an oven. Fast drying cracks it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The plant is only a thin film or print on the rock. One touch of a tool wipes it away for good."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Light it from the side",
+     "steps": [
+      "Dim the room and hold a flashlight low, almost level with the rock.",
+      "The shadows bring out the veins.",
+      "Take a photo. It is a safe record if the leaf ever fades or flakes."
+     ]
+    },
+    {
+     "n": "Dry a damp piece slowly",
+     "steps": [
+      "Wrap a freshly found, damp piece loosely in newspaper.",
+      "Put it in a box with the lid a little open, out of the sun.",
+      "Let it dry over a week or more. Slow drying means fewer cracks."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    }
+   ],
+   "tumbleVerdict": "No, it would wipe the leaf off",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The leaf is a thin film or print on soft rock. Grit and water would turn it to plain mud or a blank stone.",
+   "videos": [],
+   "similarQuery": "fossil leaf imprint shale",
+   "sources": [
+    {
+     "t": "Conservation of Fossils in Shale (University of California, Berkeley)",
+     "u": "https://parks.berkeley.edu/psf/wp-content/uploads/2024/01/psf_401_oconnor_web.pdf"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dark, branching mineral stains called dendrites look like tiny ferns or moss, but have no veins. Fern-like leaves from coal rock are usually listed under fossil fern.",
+   "made": {
+    "t": "A print pressed into shale, clay or fine sandstone. Some still have a thin black or brown film of carbon, which is what remains of the leaf.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A leaf fell into quiet water and was buried quickly by fine mud. The weight above pressed it flat. The mud hardened, leaving a print, a film of carbon, or both.",
+    "u": ""
+   },
+   "found": {
+    "t": "Broad leaves like those of today come from clay in western Tennessee, western Kentucky, Mississippi and Alabama. Older, strap-like leaves come from coal country in Kentucky, West Virginia, Virginia, Tennessee and Alabama.",
+    "u": ""
+   },
+   "age": {
+    "t": "Many broad leaves from the clays of the inland South are roughly 40 million to 50 million years old. Leaves from coal rock are about 300 million to 320 million.",
+    "u": "The age depends on the rock layer, so note where the piece came from."
+   },
+   "critter": {
+    "t": "A land plant. Leaves with a net of fine veins usually came from flowering trees, relatives of trees such as oak and laurel. Long, strap-like leaves in coal rock may be cordaites, an extinct cousin of cone-bearing trees.",
+    "u": "Naming the exact plant from one leaf is hard, even for experts."
+   },
+   "sources": [
+    {
+     "t": "Impressions and Compressions (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/impressions-and-compressions.htm"
+    },
+    {
+     "t": "Impression Fossils (University of California Museum of Paleontology)",
+     "u": "https://ucmp.berkeley.edu/paleo/fossils/impres.html"
+    },
+    {
+     "t": "Clay Pit Field Trip (Kentucky Paleontological Society)",
+     "u": "https://www.uky.edu/OtherOrgs/KPS/pages/mayfield.html"
+    },
+    {
+     "t": "Fossil Plants (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-kinds-plants.php"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil fern",
+  "also": [
+   "fern fossil",
+   "seed fern",
+   "seed fern fossil",
+   "fossil seed fern",
+   "fossil ferns",
+   "fern fossils",
+   "fern imprint",
+   "fern leaf fossil",
+   "fossil fern leaf",
+   "fern in rock",
+   "fern in shale",
+   "fossilized fern",
+   "fossilised fern",
+   "petrified fern",
+   "fern frond fossil",
+   "fossil frond",
+   "pteridosperm",
+   "neuropteris",
+   "alethopteris",
+   "pecopteris",
+   "sphenopteris",
+   "mariopteris",
+   "st. clair fern",
+   "pennsylvania fern fossil",
+   "mazon creek fern",
+   "tree fern fossil",
+   "fossil tree fern",
+   "fern fosil"
+  ],
+  "type": "Fossil",
+  "hardness": "2-3",
+  "guide": {
+   "care": [
+    "Lay the slab flat, fern side up, with nothing touching the surface.",
+    "Keep it in a lidded box in a room that stays about the same all year. Shale can crack and peel when the air gets very dry or keeps changing.",
+    "Keep both halves if the rock split. They belong together.",
+    "Pad under thin slabs. They snap like a cracker.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Start and finish dry. Puff dust away with an air blower bulb.",
+    "Sweep bare rock around the fern with a very soft, dry brush.",
+    "Do not brush the leaf itself if it is black and shiny, white or gold. That thin layer comes off.",
+    "Leave rock that covers part of the fern. A fossil club can show you how experts uncover it."
+   ],
+   "avoid": [
+    "Danger to people: old mine dumps, cliffs and road cuts can slide or drop rocks. Stay out unless you have permission and a guide. Never sand, grind or drill it. The dust is not safe to breathe, and the rock often holds silica, which scars lungs.",
+    "No water and no soaking. Shale can swell and fall apart, and the fern goes with it.",
+    "Do not rub or scrape the white or black layer. It is thinner than paper.",
+    "Do not coat it with varnish, hair spray, white glue or nail polish. They can darken and peel.",
+    "Do not leave it in the sun or on a heater. Fast drying cracks the rock."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The plant is only a thin film or print on the rock. One touch of a tool wipes it away for good."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look at the leaflets",
+     "steps": [
+      "Use a magnifier and light from one side.",
+      "See how each small leaflet joins the stem. Some narrow to a point, and some join along their whole base.",
+      "Check the veins too. Shape and veins are how experts tell the kinds apart."
+     ]
+    },
+    {
+     "n": "Take a clear photo",
+     "steps": [
+      "Set the slab by a window, out of direct sun.",
+      "Light it from low on one side.",
+      "Put a ruler beside it. The photo can help a museum or club name it."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    }
+   ],
+   "tumbleVerdict": "No, it would wipe the fern off",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The fern is a thin film on soft shale. Grit and water would destroy it in minutes.",
+   "videos": [],
+   "similarQuery": "fossil seed fern shale Pennsylvanian",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Conservation of Fossils in Shale (University of California, Berkeley)",
+     "u": "https://parks.berkeley.edu/psf/wp-content/uploads/2024/01/psf_401_oconnor_web.pdf"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dark mineral stains called dendrites look like tiny ferns, but they have no stem or veins and often start from a crack.",
+   "made": {
+    "t": "A thin black film of carbon, or only a print, on shale. On some pieces a pale mineral has filled the print and looks white.",
+    "u": "Which pale mineral it is can differ from place to place."
+   },
+   "forms": {
+    "t": "Fronds fell into swampy water and were buried by fine mud with little air, so they did not rot away. The mud pressed them flat and hardened into shale, often right above a layer of coal.",
+    "u": ""
+   },
+   "found": {
+    "t": "Common in coal country: Kentucky, West Virginia, Virginia, Tennessee, Alabama, Georgia, Pennsylvania, Ohio, Indiana and Illinois.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are about 300 million to 320 million years old, from the time when much of the region's coal formed. That is long before the first dinosaurs.",
+    "u": ""
+   },
+   "critter": {
+    "t": "Usually a seed fern: an extinct plant with leaves like a fern that grew from seeds. True ferns make dust-like spores instead. True ferns are found too, and some were as big as trees.",
+    "u": "A leaf alone often cannot prove which of the two it was."
+   },
+   "sources": [
+    {
+     "t": "Fossil Plants (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-kinds-plants.php"
+    },
+    {
+     "t": "Impressions and Compressions (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/impressions-and-compressions.htm"
+    },
+    {
+     "t": "Field Book: Pennsylvanian Plant Fossils of Illinois (Illinois State Geological Survey)",
+     "u": "https://gutenberg.org/cache/epub/65776/pg65776-images.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil tree bark",
+  "also": [
+   "lepidodendron",
+   "sigillaria",
+   "calamites",
+   "scale tree",
+   "fossil scale tree",
+   "fossil bark",
+   "bark fossil",
+   "petrified bark",
+   "petrified tree bark",
+   "tree bark fossil",
+   "fossilized bark",
+   "lepidodendron fossil",
+   "fossil lepidodendron",
+   "sigillaria fossil",
+   "fossil sigillaria",
+   "calamites fossil",
+   "fossil calamites",
+   "lycopod",
+   "fossil horsetail",
+   "horsetail fossil",
+   "fossil bamboo",
+   "fossil snake skin",
+   "fossil snakeskin",
+   "lepidodendon",
+   "sigilaria",
+   "calimites"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Set big pieces low, on a sturdy, padded shelf. Sandstone casts are heavy.",
+    "Lay shale pieces flat with the pattern up. They peel in layers.",
+    "Keep shale in a lidded box in a room that stays about the same all year.",
+    "Label which way it lay in the rock if you know. It helps an expert.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Work out the rock first. Sandstone feels gritty. Shale is smooth and splits in sheets.",
+    "Shale, or any piece with a black film: use only an air blower bulb and a very soft, dry brush.",
+    "Solid sandstone: test one drop of water on a small spot of bare rock. Stop if it softens, darkens or crumbles.",
+    "If it stays hard, rinse it briefly in plain, lukewarm water and brush along the pattern with a soft toothbrush. Dry it in the shade for a few days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind, cut or drill it. Sandstone and shale hold silica, and the dust scars lungs.",
+    "Stay out of old mines. Fossil stumps in a mine roof can drop without warning. Mine dumps and cliffs can slide too.",
+    "No soaking for shale. It can swell and fall apart.",
+    "Do not peel off the black, coal-like skin. It may be the last of the real bark.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They can eat into the fossil or the rock that holds it. Leave acid work to a professional."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The pattern is only skin deep. A tool grinds off the scars that name the tree, and it makes dust that harms lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Read the pattern",
+     "steps": [
+      "Rows of diamonds that wind around, like snake skin: Lepidodendron.",
+      "Small marks in straight up-and-down rows, often between ribs: Sigillaria.",
+      "Long, thin ribs crossed by joints, like bamboo: Calamites."
+     ]
+    },
+    {
+     "n": "Make a pencil rubbing",
+     "steps": [
+      "Use only a hard, solid sandstone piece, never shale or a black film.",
+      "Lay thin paper on it and hold it still.",
+      "Rub lightly with the side of a soft pencil. The pattern shows up on the paper."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, the bark pattern would wear off",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub away the scars and ribs, and shale pieces would turn to mud.",
+   "videos": [],
+   "similarQuery": "Lepidodendron bark fossil scale tree",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Often taken for snake or fish skin, a tire track, a pineapple or carved stone. Even rows of leaf scars mean a scale tree. Ribs with joints mean Calamites.",
+   "made": {
+    "t": "Usually sandstone, siltstone or shale that kept the shape of the bark. Some pieces have a thin black skin of coal, which is what is left of the plant.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Trees fell or were buried standing in swamp mud and sand. The bark pressed its pattern into the mud. Often the soft inside rotted, and sand filled the hollow trunk and hardened.",
+    "u": ""
+   },
+   "found": {
+    "t": "Common in coal country: Kentucky, West Virginia, Virginia, Tennessee, Alabama, Georgia, Pennsylvania, Ohio, Indiana and Illinois. Hard sandstone pieces also turn up in creeks there.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are about 300 million to 325 million years old, from the coal swamps. A few are somewhat older.",
+    "u": ""
+   },
+   "critter": {
+    "t": "Not trees like those of today. Scale trees were giant relatives of small club mosses, and some stood over 100 feet tall. Calamites was a giant cousin of the horsetail plant.",
+    "u": "Many Calamites pieces are a filling from the hollow middle of the stem, not true bark."
+   },
+   "sources": [
+    {
+     "t": "Fossil Plants (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-kinds-plants.php"
+    },
+    {
+     "t": "Field Book: Pennsylvanian Plant Fossils of Illinois (Illinois State Geological Survey)",
+     "u": "https://gutenberg.org/cache/epub/65776/pg65776-images.html"
+    },
+    {
+     "t": "Fossils of Alabama (Encyclopedia of Alabama)",
+     "u": "https://encyclopediaofalabama.org/?p=14882"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil root",
+  "also": [
+   "stigmaria",
+   "stigmaria fossil",
+   "fossil stigmaria",
+   "stigmaria ficoides",
+   "fossil roots",
+   "root fossil",
+   "fossilized root",
+   "petrified root",
+   "petrified roots",
+   "petrified tree root",
+   "fossil tree root",
+   "tree root fossil",
+   "scale tree root",
+   "lycopod root",
+   "stigmarian root",
+   "fossil rootlets",
+   "rhizolith",
+   "rhizocretion",
+   "root cast",
+   "root cast fossil",
+   "fossil root cast",
+   "root trace fossil",
+   "kettlebottom",
+   "fossil tree stump",
+   "fossil stump",
+   "stigmeria",
+   "stigmara",
+   "stigmarria"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Rest long pieces along their whole length. They snap when held by one end.",
+    "Set heavy sandstone pieces low, on padding.",
+    "Keep shale pieces flat in a lidded box, in a room that stays about the same all year.",
+    "Leave thin side roots in the rock. They are flat, dark ribbons and break off easily.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for black film, cracks and thin layers. If you see any, use only an air blower bulb and a very soft, dry brush.",
+    "Test one drop of water on a small spot of bare rock. Stop if it softens, darkens or crumbles.",
+    "If it is hard sandstone, rinse it briefly in plain, lukewarm water. Brush gently with a soft toothbrush.",
+    "Lift dirt out of the small round pits with a bamboo skewer. Then dry it in the shade for a few days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind, cut or drill it. Sandstone and shale hold silica, and the dust scars lungs.",
+    "Stay out of old mines. Fossil stumps in a mine roof can drop without warning. Mine dumps and cliffs can slide too.",
+    "No soaking for shale or soft clay. It can fall apart.",
+    "Do not dig the pits deeper. They are the marks that prove what it is.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They can eat into the fossil or the rock that holds it. Leave acid work to a professional."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The round pits are shallow and are the best part. A tool wears them off and makes dust that harms lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the round pits",
+     "steps": [
+      "Shine a light across the surface.",
+      "Look for small round pits or bumps, each about the size of a pencil eraser or smaller.",
+      "On Stigmaria they wind around the root in a neat, spiral-like pattern. A side root grew from each one."
+     ]
+    },
+    {
+     "n": "Root, branch or burrow?",
+     "steps": [
+      "Roots often split and get thinner as they go.",
+      "Burrows usually stay the same width and have no pits.",
+      "If it shows wood grain or rings, look under petrified wood."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it would wear off the pits",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub away the round scars and leave a plain sandstone log.",
+   "videos": [],
+   "similarQuery": "Stigmaria fossil root",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Stigmaria is often taken for a petrified branch, a snake or a sea creature with suckers. Look for round pits spaced in a neat pattern and no wood grain.",
+   "made": {
+    "t": "Usually sandstone, siltstone or shale in the shape of the root. Some have a thin black skin of coal. Younger root casts can be made of lime or iron minerals.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Roots grew in swamp mud. When they rotted, mud or sand filled the space and hardened. Many are still in the old soil just under a layer of coal, right where they grew.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common in coal country: Kentucky, West Virginia, Virginia, Tennessee, Alabama, Georgia, Pennsylvania, Ohio, Indiana and Illinois.",
+    "u": ""
+   },
+   "age": {
+    "t": "Stigmaria is mostly about 300 million to 325 million years old. Other fossil roots can be any age, and some are quite young.",
+    "u": "A plain root without round pits is hard to date unless you know the rock layer."
+   },
+   "critter": {
+    "t": "Stigmaria is the root of a scale tree, such as Lepidodendron or Sigillaria. These giant swamp plants were relatives of tiny club mosses. The roots spread out wide and shallow to hold the tree up in soft mud.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fossil Plants (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-kinds-plants.php"
+    },
+    {
+     "t": "Field Book: Pennsylvanian Plant Fossils of Illinois (Illinois State Geological Survey)",
+     "u": "https://gutenberg.org/cache/epub/65776/pg65776-images.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Trace fossil and burrow",
+  "also": [
+   "trace fossil",
+   "fossil burrow",
+   "worm burrow",
+   "trace fossils",
+   "fossil burrows",
+   "burrow fossil",
+   "worm burrows",
+   "fossil worm burrow",
+   "worm tube fossil",
+   "worm tubes in rock",
+   "fossil worm trail",
+   "fossil worm",
+   "petrified worm",
+   "pipe rock",
+   "skolithos",
+   "skolithus",
+   "ichnofossil",
+   "cruziana",
+   "rusophycus",
+   "ophiomorpha",
+   "thalassinoides",
+   "shrimp burrow",
+   "ghost shrimp burrow",
+   "crab burrow fossil",
+   "trilobite burrow",
+   "trilobite trail",
+   "fossil trail"
+  ],
+  "type": "Fossil",
+  "hardness": "2-7",
+  "guide": {
+   "care": [
+    "Lay flat slabs with the marked side up. On many, the best marks are raised ridges on the bottom of the layer.",
+    "Pad thin slabs all the way across so they do not snap.",
+    "Mark which way was up in the rock, if you know. It helps tell a tube that went down from a trail on top.",
+    "Keep shale pieces in a lidded box, in a room that stays about the same all year.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Work out the rock first. Quartzite and sandstone are hard and gritty. Shale splits in thin sheets.",
+    "For shale and soft sandstone, use only an air blower bulb and a soft, dry brush.",
+    "For hard quartzite or sandstone, rinse with plain water and brush along the marks with a soft toothbrush.",
+    "Dry it in the shade for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind, cut or drill it. These rocks hold a lot of silica, and the dust scars lungs.",
+    "Do not hit slabs with a hammer to find more. Flying chips can blind you.",
+    "Do not dig the filling out of a burrow. The filling is the fossil.",
+    "No soaking for shale. It can swell and fall apart.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They can eat into the fossil or the rock that holds it. Leave acid work to a professional."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The marks are often only as deep as a coin, or they are part of the rock itself. A tool blurs them and makes dust that harms lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Read the marks",
+     "steps": [
+      "Straight tubes, side by side, running down through the rock: likely Skolithos.",
+      "Wandering lines on a flat surface: a crawling or feeding trail.",
+      "A double groove with fine scratches: maybe a trilobite digging."
+     ]
+    },
+    {
+     "n": "Light it from the side",
+     "steps": [
+      "Dim the room and hold a flashlight almost level with the rock.",
+      "Turn the slab slowly. Faint trails stand out in the shadows.",
+      "Take a photo with a ruler beside it."
+     ]
+    },
+    {
+     "n": "Look at the tube ends",
+     "steps": [
+      "Wet the end of a hard quartzite piece.",
+      "Look for round spots, about as wide as a pencil or thinner.",
+      "Turn it to the side. If the spots become long, straight tubes, they are likely burrows."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it would rub out the marks",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Trails and tubes are shallow marks or fillings. Grit would leave a plain stone, and shale would fall apart.",
+   "videos": [],
+   "similarQuery": "Skolithos worm burrow trace fossil",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Mud cracks, ripple marks, roots and mineral veins can look like trails. Burrows usually stay one width, curve smoothly and are filled with slightly different rock.",
+   "made": {
+    "t": "The same material as the rock around it: sandstone, quartzite, shale or limestone. The filling may be a different color or a little harder.",
+    "u": ""
+   },
+   "forms": {
+    "t": "An animal dug, crawled or fed in soft mud or sand. New sand filled the hole or covered the trail. It all hardened into rock, but the animal itself is almost never there.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common. Skolithos tubes fill hard white quartzite along the Blue Ridge in Virginia, Maryland, Tennessee and North Carolina. Trails show up in shale and sandstone across the Appalachians, and shrimp-like burrows in sand near the coast.",
+    "u": ""
+   },
+   "age": {
+    "t": "Skolithos from the Blue Ridge is more than 500 million years old. Other burrows are much younger, and animals still make them today.",
+    "u": "A loose piece is hard to date unless you know the rock layer."
+   },
+   "critter": {
+    "t": "Often a worm-like animal, but also trilobites, shrimp, clams, snails and insects.",
+    "u": "Nobody can be sure who made most burrows. The names describe the shape of the mark, not the animal."
+   },
+   "sources": [
+    {
+     "t": "Ichnology: The Study of Trace Fossils (University of Maryland)",
+     "u": "https://geol.umd.edu/~tholtz/G331/lectures/331ichno.html"
+    },
+    {
+     "t": "Trace Fossils (Geosciences LibreTexts)",
+     "u": "https://geo.libretexts.org/Courses/SUNY_Potsdam/Sedimentary_Geology:_Rocks_Environments_and_Stratigraphy/09:_Fossils/9.06:_Trace_Fossils"
+    },
+    {
+     "t": "Chilhowee Group (National Park Service)",
+     "u": "https://www.nps.gov/shen/learn/nature/chilhowee.htm"
+    },
+    {
+     "t": "More Than Meets the Eye (Virginia State Parks)",
+     "u": "https://www.dcr.virginia.gov/state-parks/blog/more-than-meets-the-eye"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil track",
+  "also": [
+   "fossil footprint",
+   "dinosaur footprint",
+   "fossil tracks",
+   "fossil footprints",
+   "dinosaur track",
+   "dinosaur tracks",
+   "dino track",
+   "dino footprint",
+   "dino print",
+   "trackway",
+   "fossilized footprint",
+   "fossilized track",
+   "petrified footprint",
+   "petrified track",
+   "footprint in rock",
+   "footprint in stone",
+   "animal track fossil",
+   "amphibian track fossil",
+   "reptile track fossil",
+   "fossil reptile footprint",
+   "tetrapod track",
+   "bird track fossil",
+   "three toed footprint",
+   "footprint cast",
+   "grallator",
+   "eubrontes",
+   "dinasaur footprint",
+   "dinosaur foot print"
+  ],
+  "type": "Fossil",
+  "hardness": "2-7",
+  "guide": {
+   "care": [
+    "Leave a track in the ground where you found it. Take photos, note the spot and tell a museum or the state geological survey.",
+    "If you own a legal piece, lay it flat on thick padding, track side up.",
+    "Never lift a slab by its edges alone. Slide a board under it.",
+    "Keep the papers that say where it came from. A track without a story loses most of its value.",
+    "Rules on collecting tracks differ by state, so check first. On federal public land you need a research permit. National parks do not allow it at all."
+   ],
+   "cleaning": [
+    "Use an air blower bulb to clear loose dust.",
+    "Brush gently from the middle of the track outward with a soft, dry brush.",
+    "Leave hard rock in the toes. An expert should decide what is track and what is filling.",
+    "Clean the bottom and edges of the slab so grit does not spread."
+   ],
+   "avoid": [
+    "Danger to people: slabs are heavy and can crush fingers or toes. Get help to move one, and never climb a cliff or quarry wall to reach a track.",
+    "It is often against the law to dig up, take or even make a mold of a track on public land.",
+    "Never sand, grind, cut or drill it. The rock holds silica, and the dust scars lungs.",
+    "Do not pour plaster, rubber or anything else into a track. It sticks, stains and tears the rock.",
+    "No soaking. Shale and mudstone can crumble. Do not paint or chalk the outline either."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "A track is a shape pressed into rock. A tool changes that shape, and then nobody can tell what is real."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Photograph it well",
+     "steps": [
+      "Go early or late in the day, when the sun is low and shadows are long.",
+      "Put a ruler or coin beside the track, not in it.",
+      "Take one photo from straight above, some from the sides, and one of the whole area."
+     ]
+    },
+    {
+     "n": "Measure and draw it",
+     "steps": [
+      "Measure the length and width of the print.",
+      "If there is a row, measure from one print to the next print of the same foot.",
+      "Sketch the toes and note which way they point."
+     ]
+    },
+    {
+     "n": "Check that it is a real track",
+     "steps": [
+      "Look for toes, claws or pads, and for a left and right pattern.",
+      "Look for a rim of rock that was pushed up when it was mud.",
+      "A single dent is often just erosion. A row of matching prints is much stronger proof."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it would destroy the print",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The print is only a shape in the rock. Grit would wipe it out.",
+   "videos": [],
+   "similarQuery": "fossil footprint dinosaur track slab",
+   "sources": [
+    {
+     "t": "They Walked Here (Bureau of Land Management)",
+     "u": "https://webharvest.gov/peth04/20041014210234/http://www.blm.gov/nhp/pubs/They_Walked_Here.pdf"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Fossils on America's Public Lands (Bureau of Land Management)",
+     "u": "https://www.npshistory.com/brochures/blm/general/fossils-2011.pdf"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Odd dents, worn hollows and carved fakes are often taken for tracks. Look for toes, a pushed-up rim and more than one print in a row.",
+   "made": {
+    "t": "The same rock it was pressed into, mostly shale, siltstone or sandstone. A raised track is the sand that filled the print and turned to stone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "An animal walked on mud or sand that was damp but firm. The print dried a little, then new mud or sand covered it. Both layers hardened, and later they split apart.",
+    "u": ""
+   },
+   "found": {
+    "t": "Small amphibian and reptile tracks come from coal-age rock in Alabama, Tennessee, Georgia, Kentucky and West Virginia. Dinosaur-age reptile tracks come from old valley basins in Virginia, North Carolina and Maryland, and north to New England.",
+    "u": ""
+   },
+   "age": {
+    "t": "Coal-age tracks from the region are about 310 million to 320 million years old. Tracks from the Virginia and Carolina basins are roughly 200 million to 230 million.",
+    "u": "The age comes from the rock layer, so a loose slab may be hard to date."
+   },
+   "critter": {
+    "t": "It depends on the track. Coal-age ones were mostly salamander-like amphibians and early reptiles. Later ones include dinosaurs and crocodile-like reptiles.",
+    "u": "A track rarely proves the exact animal, so tracks get their own names."
+   },
+   "sources": [
+    {
+     "t": "They Walked Here (Bureau of Land Management)",
+     "u": "https://webharvest.gov/peth04/20041014210234/http://www.blm.gov/nhp/pubs/They_Walked_Here.pdf"
+    },
+    {
+     "t": "Fossilized Amphibian Footprints (Encyclopedia of Alabama)",
+     "u": "https://encyclopediaofalabama.org/media/fossilized-amphibian-footprints/"
+    },
+    {
+     "t": "Fossils of Alabama (Encyclopedia of Alabama)",
+     "u": "https://encyclopediaofalabama.org/?p=14882"
+    },
+    {
+     "t": "Late Triassic Footprints from North Carolina (Southeastern Geology)",
+     "u": "https://www.ldeo.columbia.edu/~polsen/nbcp/olsen_huber_98.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Coprolite",
+  "also": [
+   "fossil poop",
+   "coprolites",
+   "coprolite fossil",
+   "fossil coprolite",
+   "fossilized poop",
+   "fossil poo",
+   "fossil dung",
+   "fossilized dung",
+   "petrified poop",
+   "petrified poo",
+   "dino poop",
+   "dinosaur poop",
+   "dinosaur dung",
+   "dinosaur coprolite",
+   "fossil feces",
+   "fossil droppings",
+   "shark coprolite",
+   "fossil shark poop",
+   "spiral coprolite",
+   "crocodile coprolite",
+   "croc coprolite",
+   "turtle coprolite",
+   "fish coprolite",
+   "agatized coprolite",
+   "coprolith",
+   "copralite",
+   "caprolite"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Keep it in a small padded box. Thin ends and spiral edges chip.",
+    "Leave bits of bone, scale or shell where they are. They show what the animal ate.",
+    "Label the place and the rock layer if you know them. That is the best clue to which animal made it.",
+    "It is safe to handle. It turned to stone long ago and has no smell or germs from the animal.",
+    "Rules on collecting it differ by state. On federal public land, traces left by animals with backbones usually need a permit. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks, crumbly spots and bits of bone. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot of bare rock. Stop if it softens, darkens or crumbles.",
+    "If it stays hard, rinse it briefly in plain, lukewarm water. Brush gently with a soft toothbrush.",
+    "Lift mud from the grooves with a damp bamboo skewer. Dry it in the shade for a few days."
+   ],
+   "avoid": [
+    "Danger to people: small ones can choke a young child or pet. Keep them out of reach.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and the rock often holds silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They can eat into the fossil or the rock that holds it. Leave acid work to a professional.",
+    "Do not lick it, and do not soak it in salt water or cleaners.",
+    "Do not break one open to see the food inside. Let a museum look at an interesting one."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Most are soft to medium-hard, and the surface marks and food bits are what make them special. A tool wipes them off and makes harmful dust."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for clues",
+     "steps": [
+      "Check the shape. Look for pinched ends, folds, a spiral or a flattened side.",
+      "Use a magnifier to look for bits of bone, fish scale or shell.",
+      "Fossils of other animals from the same spot make a good match more likely."
+     ]
+    },
+    {
+     "n": "Look for a spiral",
+     "steps": [
+      "Turn it slowly under a light.",
+      "A coil like a rolled-up rug or a corkscrew points to a shark or one of its relatives.",
+      "Their gut had a spiral inside, and it shaped the dropping."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it, helps spot fakes"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the detail",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub off the folds and food bits. Some shop pieces have turned to agate, but keep those as they are too.",
+   "videos": [],
+   "similarQuery": "coprolite fossil spiral shark",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Fossils on America's Public Lands (Bureau of Land Management)",
+     "u": "https://www.npshistory.com/brochures/blm/general/fossils-2011.pdf"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Many lumps sold as coprolite are just mudstone, ironstone or odd pebbles. Shape alone is not proof. Bits of bone or scale inside, or a spiral, are much better signs.",
+   "made": {
+    "t": "Often calcium phosphate, much like the mineral in bone, above all from meat eaters. Others have been replaced by silica, the same stuff as quartz, or by calcite or iron minerals.",
+    "u": "Hardness runs from about 3 to 7, depending on what replaced it."
+   },
+   "forms": {
+    "t": "The dropping was buried fast in soft mud before it could rot or wash away. Minerals from water and from the food itself then turned it to stone.",
+    "u": ""
+   },
+   "found": {
+    "t": "In the Southeast, look to the coastal rivers and beaches of the Carolinas, Georgia, Florida, Virginia and Maryland, along with shark teeth. Some come from old sea layers in Alabama and Mississippi. Many shop pieces come from the West and Madagascar.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most from the Atlantic coast are a few million to about 60 million years old. The oldest known go back more than 480 million years.",
+    "u": "A loose one from a river is hard to date, because rivers mix pieces from many layers."
+   },
+   "critter": {
+    "t": "The droppings of an animal. Near the coast it was often a shark, fish, crocodile or turtle.",
+    "u": "Except for spiral ones, it is very hard to say which animal made it. Few are really from dinosaurs."
+   },
+   "sources": [
+    {
+     "t": "Coprolite (American Museum of Natural History)",
+     "u": "https://www.amnh.org/explore/ology/ology-cards/380-coprolite"
+    },
+    {
+     "t": "Coprolites and Gastroliths (University of California Museum of Paleontology)",
+     "u": "https://www.ucmp.berkeley.edu/paleo/fossils/coprol.html"
+    },
+    {
+     "t": "Storeroom Stories: Coprolites (The Charleston Museum)",
+     "u": "https://charlestonmuseum.org/news-events/?p=613"
+    },
+    {
+     "t": "Coprolites (Rock & Gem)",
+     "u": "https://rockngem.com/coprolites"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Stromatolite",
+  "also": [
+   "fossil stromatolite",
+   "stromatolites",
+   "stromatolite fossil",
+   "fossil stromatolites",
+   "fossilized stromatolite",
+   "stromatolite slab",
+   "stromatolite slice",
+   "fossil algae",
+   "algae fossil",
+   "fossil algae mat",
+   "algal mound fossil",
+   "algal stromatolite",
+   "cyanobacteria fossil",
+   "microbial mat fossil",
+   "microbialite",
+   "cryptozoon",
+   "collenia",
+   "cabbage head fossil",
+   "fossil cabbage",
+   "petrified cabbage",
+   "stromatolith",
+   "stromatalite",
+   "stromatilite",
+   "stromatolyte",
+   "stromatolight",
+   "stromotolite",
+   "stramatolite",
+   "strometolite"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Find out if yours is limestone or a hard, quartz-like stone. Limestone scratches and stains easily.",
+    "Keep a polished piece on felt, away from keys, sand and harder stones.",
+    "Set big slabs low, on a sturdy shelf.",
+    "Wipe up lemon juice, vinegar and drinks at once. They leave dull marks on limestone.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks and loose layers. If you see any, use only a soft, dry brush.",
+    "Rinse a solid, rough piece briefly in plain, lukewarm water. Brush with a soft toothbrush.",
+    "Wipe a polished piece with a soft, damp cloth and dry it right away.",
+    "Dry rough pieces in the shade for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind or drill it. Many are full of silica, and the dust scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They can eat into the fossil or the rock that holds it. Leave acid work to a professional.",
+    "Do not use bathroom or stone cleaners. Many hold acid.",
+    "Do not hit it to see the layers. It can split and throw sharp chips.",
+    "Never take or step on living stromatolites. They are rare, and they grow very slowly."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Many are soft limestone, and the thin layers can split. Hard ones make dust that scars lungs. If you want a cut face, ask a rock club with a proper wet saw."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Find the layers",
+     "steps": [
+      "Wet a broken or worn side with plain water.",
+      "Look for many thin, wavy layers stacked like the pages of a book.",
+      "On a stromatolite they bend up into domes, columns or cabbage-like shapes."
+     ]
+    },
+    {
+     "n": "Is it limestone or quartz?",
+     "steps": [
+      "Pick a hidden spot on the back.",
+      "Press lightly with a steel nail or the 5.5 point from a hardness kit.",
+      "A scratch means soft limestone or dolomite. No scratch means it is probably full of silica."
+     ]
+    },
+    {
+     "n": "Look from the top",
+     "steps": [
+      "Look at a worn top surface.",
+      "Rings inside rings, like a cut cabbage or onion, are the tops of domes.",
+      "Take a photo while it is wet. The pattern fades as it dries."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "nail",
+     "why": "Tells hard quartz from softer stone"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it is a fossil and may split",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit scratches soft limestone and can split the layers. Even hard, quartz-like ones are best left as they are.",
+   "videos": [],
+   "similarQuery": "stromatolite fossil layers polished",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Banded limestone, travertine, agate and layered mud rock can look the same. Look for thin, wavy layers that dome upward. Some stay hard to tell, even for experts.",
+   "made": {
+    "t": "Mostly limestone or dolomite, which are carbonate rocks. Some have been filled or replaced by silica, the same stuff as quartz, and iron can turn them red.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A slimy mat of tiny living things grew in shallow, sunny water. Mud and lime stuck to it, and the mat grew up through them toward the light. This happened again and again, one thin layer at a time.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old limestone and dolomite in Virginia, West Virginia, Tennessee, Georgia, Alabama, Maryland and Pennsylvania. Famous ones come from Montana, Minnesota, Michigan and New York. Shop pieces may come from Africa, South America or Australia.",
+    "u": ""
+   },
+   "age": {
+    "t": "Many in the Appalachians are roughly 480 million to 510 million years old. The oldest in the world go back about 3.5 billion years.",
+    "u": "Experts still argue about some of the very oldest ones, because similar layers can form without life."
+   },
+   "critter": {
+    "t": "Not an animal or a true plant. It was built by huge numbers of microbes, mostly cyanobacteria, which are also called blue-green algae. They live on sunlight, and a few places in the world still have living ones.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "The Stromatolites of Glacier National Park (National Park Service)",
+     "u": "https://www.nps.gov/articles/park-paleo-fall-2018-stromatolites.htm"
+    },
+    {
+     "t": "Stromatolites (University of Minnesota)",
+     "u": "https://kirkby.esci.umn.edu/displays/tate-160-cabinet-lower-shelves/stromatolites"
+    },
+    {
+     "t": "Stepping Stones through Time (Phys.org)",
+     "u": "https://phys.org/news205481719.html"
+    },
+    {
+     "t": "Stromatolites in the Lower Ordovician of the Central Appalachians (U.S. Geological Survey map database)",
+     "u": "https://ngmdb.usgs.gov/Prodesc/proddesc_93688.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Amber",
+  "also": [
+   "fossil resin",
+   "copal",
+   "amber fossil",
+   "amber stone",
+   "fossil amber",
+   "baltic amber",
+   "dominican amber",
+   "burmese amber",
+   "mexican amber",
+   "new jersey amber",
+   "amber bead",
+   "amber with insect",
+   "amber with bug",
+   "bug in amber",
+   "insect in amber",
+   "mosquito in amber",
+   "fossil tree sap",
+   "petrified tree sap",
+   "fossil sap",
+   "fossilized resin",
+   "tree resin fossil",
+   "copal resin",
+   "colombian copal",
+   "kauri gum",
+   "cherry amber",
+   "butterscotch amber",
+   "ambar",
+   "copall"
+  ],
+  "type": "Fossil",
+  "hardness": "2-3",
+  "guide": {
+   "care": [
+    "Keep it in the dark when you are not looking at it. Light, above all sunlight, slowly darkens and cracks it.",
+    "Store it at a cool, steady room temperature, away from heaters, windows and lamps. Do not let the air get very dry.",
+    "Give each piece its own soft bag or small lidded box. Almost any stone or key will scratch it.",
+    "Put amber jewelry on last, after perfume, lotion and hair spray. Take it off to wash, swim or cook.",
+    "Buy from a seller who says in writing if it is amber, copal or pressed bits. Check local rules before you collect your own."
+   ],
+   "cleaning": [
+    "Dust it with a soft, dry, lint-free cloth. That is all most pieces ever need.",
+    "Puff grit off with an air blower bulb before you wipe. Grit scratches.",
+    "Stop if you see a web of fine cracks or flaking. Put it in a box and ask a museum or a jeweler who knows amber."
+   ],
+   "avoid": [
+    "Danger to people: amber burns. Keep it away from flames, and never test it with a hot needle or a match. Small pieces and beads can choke a young child or pet.",
+    "No water, soaking or salt water float test. No ultrasonic or steam cleaner.",
+    "No alcohol, nail polish remover, perfume, soap or household cleaners. They can make it sticky, cloudy or cracked.",
+    "Do not rub it with oil or keep it in oil. It cannot be taken out again and harms the amber over time.",
+    "No heat, sunny windowsill or hot car. Do not sand or drill it, since the dust is not safe to breathe."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Amber is soft and melts from rubbing heat. A tool leaves it gummy, burned or cracked, and the dust is not safe to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look inside safely",
+     "steps": [
+      "Use a cool LED light behind the piece, and only for a short time.",
+      "Look with a magnifier for bubbles, swirls, plant bits or insects.",
+      "A big, perfect insect in the middle of a cheap piece is a warning sign of a fake."
+     ]
+    },
+    {
+     "n": "Simple checks that do no harm",
+     "steps": [
+      "Hold it. Amber feels warm and very light. Glass feels cold and heavy.",
+      "Rub it on wool or cotton. Amber can then pull a tiny bit of paper.",
+      "Shine a UV flashlight for a moment. Amber often glows pale yellow, white or blue. Some copal and plastic can glow too, so one check is not proof."
+     ]
+    },
+    {
+     "n": "Copal or amber?",
+     "steps": [
+      "Copal is younger, softer and usually clear, pale yellow.",
+      "It is more likely to get a web of fine cracks on its surface.",
+      "Do not try drops of alcohol or a hot needle. They leave marks. A gem lab can tell you for sure."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "uv",
+     "why": "Shows the glow of amber"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it, helps spot fakes"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it is far too soft",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Amber is softer than almost any stone and gets gummy with heat. Grit and water would leave it dull, scratched and cracked.",
+   "videos": [],
+   "similarQuery": "raw amber fossil resin insect",
+   "sources": [
+    {
+     "t": "Identification and Care of Amber (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-17_508.pdf"
+    },
+    {
+     "t": "Deterioration of Fossil Resins (American Museum Novitates)",
+     "u": "https://doi.org/10.1206%2F3734.2"
+    },
+    {
+     "t": "Conservation of Ambers and Their Inclusions (Freie Universität Berlin)",
+     "u": "https://refubium.fu-berlin.de:443/handle/fub188/33134?show=full"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Copal, glass and plastic are often sold as amber. Amber is light and warm to the touch. Copal is real tree resin too, but much younger and softer.",
+   "made": {
+    "t": "Hardened tree resin, the sticky stuff that oozes from bark. It is made mostly of carbon, hydrogen and oxygen, like plants are. It is not a mineral.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Sticky resin dripped from a tree, sometimes trapping insects. It was buried in mud or sand. Over a very long time it lost its oils and hardened.",
+    "u": ""
+   },
+   "found": {
+    "t": "Most shop amber comes from the Baltic Sea area, the Dominican Republic and Mexico. In the East, small bits come from New Jersey and Maryland, and a few from North Carolina, often with old, blackened wood.",
+    "u": ""
+   },
+   "age": {
+    "t": "Baltic amber is about 35 million to 50 million years old. New Jersey and North Carolina amber is roughly 75 million to 95 million. Copal can be anywhere from a few hundred to a few million years old.",
+    "u": "Experts do not agree on one exact age where copal ends and amber begins."
+   },
+   "critter": {
+    "t": "A tree. Different ambers came from different trees, some of them cone-bearing and some leafy. Any insect inside is a fossil too.",
+    "u": "For many ambers, including Baltic, experts still debate which kind of tree it was."
+   },
+   "sources": [
+    {
+     "t": "Identification and Care of Amber (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-17_508.pdf"
+    },
+    {
+     "t": "Conservation of Ambers and Their Inclusions (Freie Universität Berlin)",
+     "u": "https://refubium.fu-berlin.de:443/handle/fub188/33134?show=full"
+    },
+    {
+     "t": "North Carolina Amber (AntWiki)",
+     "u": "https://antwiki.org/wiki/North_Carolina_Amber"
+    },
+    {
+     "t": "New Jersey Amber (New Jersey Geological Survey)",
+     "u": "https://dspace.njstatelib.org/items/85b828dc-1a20-4ffc-babd-4257d6663cfd"
+    }
+   ]
+  }
+ }
+]

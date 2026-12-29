@@ -1,0 +1,1834 @@
+[
+ {
+  "name": "Fossil whale bone",
+  "also": [
+   "whale vertebra",
+   "fossil whale vertebra",
+   "whale bone",
+   "whale bones",
+   "fossilized whale bone",
+   "petrified whale bone",
+   "whale vertebrae",
+   "fossil whale vertebrae",
+   "whale vert",
+   "whale backbone",
+   "fossil whale backbone",
+   "whale rib",
+   "fossil whale rib",
+   "whale jaw bone",
+   "whale spine bone",
+   "whale bone fossil",
+   "dolphin bone",
+   "fossil dolphin bone",
+   "dolphin vertebra",
+   "fossil dolphin vertebra",
+   "dolphin vertebrae",
+   "porpoise vertebra",
+   "fossil porpoise vertebra",
+   "porpoise bone",
+   "cetacean bone",
+   "cetacean vertebra",
+   "whale vertibra",
+   "whale vertebrea"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Set it on thick foam on a low, sturdy shelf. Big pieces are heavy.",
+    "Lift it from below with both hands, never by a thin spike of bone.",
+    "Pick a spot away from sun, heaters and damp. Steady air keeps old bone from cracking.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Whales are protected by law. If a piece looks fresh, pale or greasy, leave it and ask NOAA Fisheries. Some beach finds must be reported, and parts from endangered whales have stricter rules."
+   ],
+   "cleaning": [
+    "Look for cracks and powdery spots first. If you see any, use only a soft, dry brush.",
+    "Rinse a solid piece briefly in lukewarm fresh water.",
+    "Lift sand from the holes with a bamboo skewer. Do not dig into the spongy inside.",
+    "Dry it slowly in the shade. A big piece can take weeks."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "A large bone can crush toes or fingers if it falls.",
+    "Do not soak it. The spongy inside holds water and can split as it dries.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Fossil bone is spongy inside and breaks up under a fast tool. Grinding also removes the thin outer layer that shows what it was."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Work out which part of the back it came from",
+     "steps": [
+      "Look for a thick, round disc. That is the main body of a backbone piece.",
+      "A very thin disc may be from the neck. A disc with broken side wings may be from the lower back.",
+      "A small, round one with hardly any wings may be from the tail."
+     ]
+    },
+    {
+     "n": "Dry a wet bone slowly",
+     "steps": [
+      "Put it in a plastic box with the lid slightly open.",
+      "Check it every few days for new cracks or mold.",
+      "Open the lid a little more each week until the bone is dry."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Put it in a padded box at normal room temperature.",
+      "Ask a museum or fossil club about strengthening it. The job uses solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it breaks up and wears smooth",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The spongy inside would soak up water and grit, then crumble. The outer layer would wear away first.",
+   "videos": [],
+   "similarQuery": "fossil whale vertebra bone Miocene",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Protected Species Parts (NOAA Fisheries)",
+     "u": "https://www.fisheries.noaa.gov/national/permits/protected-species-parts"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Worn chunks can look like plain rock or fossil wood. Look for a spongy pattern of tiny holes on a broken edge.",
+   "made": {
+    "t": "Bone, which is mostly calcium phosphate. Minerals from the ground filled many of the tiny holes, so it is often heavier and darker than fresh bone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A whale or dolphin died and sank. Sand or mud covered the bones before they rotted. Water moving through the ground then left minerals inside them.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old sea-floor layers along the Atlantic coast, including the Carolinas, Virginia, Maryland, Georgia and Florida. It often washes up on beaches and river bars.",
+    "u": ""
+   },
+   "age": {
+    "t": "Many East Coast pieces are about 3 million to 23 million years old. The oldest whales lived around 50 million years ago.",
+    "u": "A loose bone does not show its age. The rock layer it came from does."
+   },
+   "critter": {
+    "t": "A whale, dolphin or porpoise. These are air-breathing mammals whose ancestors once walked on land.",
+    "u": "One worn bone is rarely enough to say which kind."
+   },
+   "sources": [
+    {
+     "t": "Vertebrate Fossils of the Calvert Cliffs (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/sites/calvert/calv_vert.htm"
+    },
+    {
+     "t": "Whale and Dolphin Fossils (Maryland Geological Survey)",
+     "u": "https://mgs.md.gov/geology/fossils/whale_fossils_1.html"
+    },
+    {
+     "t": "Fossil Marine Mammals (Delaware)",
+     "u": "https://deldot.gov/environmental/archaeology/pollack/pdf/fossil_site/pollack_172-179.pdf"
+    },
+    {
+     "t": "Whale, Dolphin and Porpoise Teeth (Smithsonian Q?rius)",
+     "u": "https://qrius.si.edu/browse/object/10019899"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Whale ear bone",
+  "also": [
+   "fossil whale ear bone",
+   "tympanic bulla",
+   "whale earbone",
+   "whale ear bones",
+   "fossil whale earbone",
+   "whale ear bone fossil",
+   "whale ear",
+   "whale bulla",
+   "fossil tympanic bulla",
+   "tympanic bone",
+   "whale tympanic",
+   "whale tympanic bulla",
+   "periotic",
+   "periotic bone",
+   "whale periotic",
+   "fossil periotic",
+   "petrosal",
+   "dolphin ear bone",
+   "fossil dolphin ear bone",
+   "dolphin earbone",
+   "dolphin periotic",
+   "dolphin bulla",
+   "porpoise ear bone",
+   "fossil porpoise ear bone",
+   "cetacean ear bone",
+   "cetotolith",
+   "timpanic bulla",
+   "tympanic bula",
+   "wale ear bone"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Keep it in a small padded box. It is dense, but the thin curled lip can still chip.",
+    "Label it with where and when you found it. Experts can often tell the whale family from this one bone.",
+    "Keep it away from hot sun, heaters and damp.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Whales are protected by law. If a piece looks fresh, pale or greasy, leave it and ask NOAA Fisheries. Some beach finds must be reported, and parts from endangered whales have stricter rules."
+   ],
+   "cleaning": [
+    "Rinse a solid piece briefly in lukewarm fresh water.",
+    "Brush gently with a soft toothbrush.",
+    "Ease sand out of the hollow with a damp bamboo skewer. Go slowly, because the wall can be thin.",
+    "Let it dry slowly in the shade."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "Do not pry out hard rock that fills the hollow. It may be holding the thin wall together.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "No bleach or strong cleaners. They can leave it weak and chalky.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The small bumps, holes and curled edge are what tell experts which whale it was. A tool wipes them out in seconds."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Tell the two ear bones apart",
+     "steps": [
+      "Look for a shape like a rolled shell or a cupped hand. That is the bulla, which surrounds the middle ear.",
+      "Look for a solid, lumpy piece with small round holes. That is the periotic, which held the inner ear.",
+      "Compare yours with photos in a museum or fossil guide."
+     ]
+    },
+    {
+     "n": "Take good ID photos",
+     "steps": [
+      "Lay it on a plain background beside a ruler.",
+      "Photograph every side with light from one side.",
+      "Send the photos to a museum or fossil club for a name."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the detail",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It might survive a while because it is dense, but the bumps and holes that name the whale would be gone.",
+   "videos": [],
+   "similarQuery": "fossil whale ear bone tympanic bulla",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Protected Species Parts (NOAA Fisheries)",
+     "u": "https://www.fisheries.noaa.gov/national/permits/protected-species-parts"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "People often take it for a seashell, a pebble or an odd lump of rock. It feels heavy for its size and has a smooth, rolled or lumpy shape.",
+   "made": {
+    "t": "Very dense bone, which is mostly calcium phosphate. It is much more solid than most other bones, and minerals from the ground filled what little space it had.",
+    "u": ""
+   },
+   "forms": {
+    "t": "After a whale died, the ear bones often came loose from the skull. They sank into the sea floor and were buried. Being so dense, they lasted when softer bones broke up.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old sea-floor layers with shark teeth, along the Atlantic coast from Maryland to Florida. Shops also sell pieces dredged from rivers and the sea.",
+    "u": ""
+   },
+   "age": {
+    "t": "Many East Coast ones are about 3 million to 23 million years old.",
+    "u": "The age comes from the rock layer. A loose one is hard to date."
+   },
+   "critter": {
+    "t": "A whale, dolphin or porpoise. These animals hear underwater, and sound reaches the ear through the lower jaw. Dolphins and other toothed whales also find food by listening for echoes.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Guide to Whale and Dolphin Earbones (Coastal Paleontologist)",
+     "u": "https://coastalpaleo.blogspot.com/2022/12/bobbys-guide-to-whale-dolphin-earbones.html?m=1"
+    },
+    {
+     "t": "Beaked Whale Ear Bone (Museums Victoria)",
+     "u": "https://collections.museumsvictoria.com.au/specimens/2560571"
+    },
+    {
+     "t": "Harbor Porpoise Ear Bone (Smithsonian Q?rius)",
+     "u": "https://qrius.si.edu/browse/object/10023328"
+    },
+    {
+     "t": "Whale Ear Bone Size (research article, PMC)",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7869665"
+    },
+    {
+     "t": "Vertebrate Fossils of the Calvert Cliffs (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/sites/calvert/calv_vert.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil whale tooth",
+  "also": [
+   "sperm whale tooth",
+   "dolphin tooth",
+   "whale tooth",
+   "whale teeth",
+   "fossil whale teeth",
+   "fossil sperm whale tooth",
+   "sperm whale teeth",
+   "fossilized whale tooth",
+   "whale tooth fossil",
+   "fossil dolphin tooth",
+   "dolphin teeth",
+   "fossil dolphin teeth",
+   "porpoise tooth",
+   "fossil porpoise tooth",
+   "porpoise teeth",
+   "toothed whale tooth",
+   "cetacean tooth",
+   "squalodon tooth",
+   "squalodon",
+   "shark toothed whale tooth",
+   "shark-toothed whale tooth",
+   "killer whale tooth",
+   "orca tooth",
+   "beaked whale tooth",
+   "basilosaurus tooth",
+   "wale tooth",
+   "whale toth",
+   "sperm wale tooth"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Store it on soft foam in a lidded box. Long teeth can split along their length.",
+    "Pick a spot with steady air, away from sun, heaters and damp.",
+    "Keep any label or papers with it. They help show that it is a fossil.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Modern whale teeth are strictly controlled, and sperm whales are endangered. If a tooth looks white, creamy or fresh, do not take, buy or sell it. Ask NOAA Fisheries first."
+   ],
+   "cleaning": [
+    "Check for long cracks or flaking layers. If you see any, use only a soft, dry brush.",
+    "Wipe or rinse a solid tooth quickly with lukewarm fresh water.",
+    "Lift dirt with a damp bamboo skewer.",
+    "Dry it right away with a towel, then leave it in the shade for several days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "Do not soak it. The layers can swell and split apart.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "No bleach or strong cleaners. They can leave it weak and chalky.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Whale teeth grow in layers like an onion. A tool's heat and shaking can make the layers split and flake off."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check what kind of tooth it is",
+     "steps": [
+      "A small, slim cone with a long root may be from a dolphin or porpoise.",
+      "A thick, heavy peg with little or no shiny tip may be from a sperm whale.",
+      "A triangle with rough saw edges and long double roots may be from an extinct shark-toothed whale."
+     ]
+    },
+    {
+     "n": "Look at the layers",
+     "steps": [
+      "Find a broken end and use a magnifier.",
+      "Look for rings inside rings. They built up as the animal grew.",
+      "Do not cut or sand the tooth to see them."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or squeeze the cracks shut.",
+      "Put it in a padded box at normal room temperature.",
+      "Ask a museum or fossil club about strengthening it. The job uses solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, the layers would split",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Water and knocking would split the layers, and grit would wear off the tip and root.",
+   "videos": [],
+   "similarQuery": "fossil whale tooth sperm whale dolphin",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Protected Species Parts (NOAA Fisheries)",
+     "u": "https://www.fisheries.noaa.gov/national/permits/protected-species-parts"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "A dolphin tooth can pass for a crocodile tooth. A crocodile tooth is usually hollow at the base, while a dolphin tooth has a long, solid root.",
+   "made": {
+    "t": "Mostly dentine, the hard material under tooth enamel, with a softer coat called cementum. Some have a small enamel tip. Minerals from the ground filled in the tiny spaces.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A tooth fell out, or the whale died and sank. Sand or mud covered the tooth, and minerals from the water slowly soaked in.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old sea-floor layers along the Atlantic coast, including the Carolinas, Virginia, Maryland and Florida. They are much rarer than shark teeth.",
+    "u": ""
+   },
+   "age": {
+    "t": "Many East Coast ones are about 3 million to 23 million years old. Some shark-toothed kinds are a little older.",
+    "u": "Whales still live today, so a pale, loose tooth may not be a fossil at all."
+   },
+   "critter": {
+    "t": "A toothed whale. This group includes sperm whales, dolphins and porpoises, along with many extinct kinds. Most used their teeth to grab fish and squid, not to chew.",
+    "u": "A single tooth usually cannot be matched to one exact kind."
+   },
+   "sources": [
+    {
+     "t": "Vertebrate Fossils of the Calvert Cliffs (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/sites/calvert/calv_vert.htm"
+    },
+    {
+     "t": "Whale and Dolphin Fossils, Teeth (Maryland Geological Survey)",
+     "u": "https://mgs.md.gov/geology/fossils/whale_fossils_3.html"
+    },
+    {
+     "t": "Whale, Dolphin and Porpoise Teeth (Smithsonian Q?rius)",
+     "u": "https://qrius.si.edu/browse/object/10019899"
+    },
+    {
+     "t": "Giant Sperm Whale Tooth (Geological Society of America)",
+     "u": "https://gsa.confex.com/gsa/2022AM/webprogram/Paper380014.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil turtle shell",
+  "also": [
+   "turtle shell piece",
+   "turtle shell",
+   "turtle shell fossil",
+   "fossil turtle",
+   "fossil turtle shell piece",
+   "turtle shell fragment",
+   "fossilized turtle shell",
+   "petrified turtle shell",
+   "turtle scute",
+   "fossil turtle scute",
+   "turtle carapace",
+   "fossil turtle carapace",
+   "turtle plastron",
+   "fossil turtle plastron",
+   "turtle bone",
+   "fossil turtle bone",
+   "tortoise shell fossil",
+   "fossil tortoise",
+   "fossil tortoise shell",
+   "giant tortoise shell",
+   "tortoise leg spur",
+   "sea turtle shell fossil",
+   "fossil sea turtle",
+   "softshell turtle shell",
+   "fossil softshell turtle",
+   "soft shell turtle fossil",
+   "trionyx",
+   "turtel shell",
+   "turtle shel",
+   "tutle shell"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Lay pieces flat on foam in a lidded box. Do not stack them.",
+    "Bag together any pieces found in one spot. They may fit like a puzzle.",
+    "Pick a spot away from sun, heaters and damp.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Take only true fossils. Many living turtles are protected, so leave fresh shells and bones alone."
+   ],
+   "cleaning": [
+    "Check for flaking first. If you see any, use only a soft, dry brush.",
+    "Rinse a solid piece briefly in lukewarm fresh water.",
+    "Brush along the grooves with a soft toothbrush.",
+    "Dry it flat in the shade for several days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "Wash your hands after handling a find from mud or water, or any shell that might be recent. Turtles and mud can carry germs.",
+    "Do not press on thin edges or force pieces together.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The pattern on the outside is the best clue to the kind of turtle, and a tool scrapes it off. Thin pieces also snap."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Read the surface",
+     "steps": [
+      "Light the outside from a low angle.",
+      "Smooth with a few thin grooves often means a pond turtle or tortoise.",
+      "Small pits all over, like a golf ball or worm trails, often mean a softshell turtle."
+     ]
+    },
+    {
+     "n": "Try a puzzle fit",
+     "steps": [
+      "Sort your pieces by thickness and color.",
+      "Look for zigzag edges. Those are the natural seams between shell bones.",
+      "Lay matching pieces side by side on foam and take a photo. Do not glue them."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "bucket",
+     "why": "Rinsing and sifting sand"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the pattern",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Thin pieces would snap and the grooves and pits would rub off, leaving a plain brown chip.",
+   "videos": [],
+   "similarQuery": "fossil turtle shell fragment pattern",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is easily confused with alligator or crocodile back plates. Those usually have large, deep pits and often a raised ridge.",
+   "made": {
+    "t": "Bone, which is mostly calcium phosphate. A turtle's shell is part of its skeleton, joined to the ribs and backbone. Minerals from the ground filled in the tiny holes.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A turtle died in or near water. The shell came apart at its seams, and mud or sand buried the pieces. Minerals slowly soaked in.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old river, swamp and sea-floor layers. Pieces are common in Florida and turn up through the coastal Carolinas, Georgia, Virginia and Maryland. The western states have many too.",
+    "u": ""
+   },
+   "age": {
+    "t": "Turtles have been around for more than 200 million years. Many pieces from the Southeast are from about 20 million years ago up to the last Ice Age.",
+    "u": "Shell from different ages looks alike, so a loose piece is hard to date."
+   },
+   "critter": {
+    "t": "A turtle or tortoise. The top shell is called the carapace and the bottom is the plastron. Fossils include pond turtles, softshells, sea turtles and giant land tortoises.",
+    "u": "A small, plain piece often cannot be matched to one kind."
+   },
+   "sources": [
+    {
+     "t": "Fossil Turtle Shell Fragments (Smithsonian Q?rius)",
+     "u": "https://qrius.si.edu/browse/object/11478100"
+    },
+    {
+     "t": "Early Pleistocene Turtles of Florida (research article)",
+     "u": "https://core.ac.uk/download/236387888.pdf"
+    },
+    {
+     "t": "Ancient Musk Turtles and Gars (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/science/ancient-altercations-between-musk-turtles-and-alligator-gars-recorded-in-floridas-fossil-record/"
+    },
+    {
+     "t": "Vertebrate Fossils of the Calvert Cliffs (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/sites/calvert/calv_vert.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Mammoth and mastodon tooth",
+  "also": [
+   "mammoth tooth",
+   "mastodon tooth",
+   "mammoth teeth",
+   "mastodon teeth",
+   "fossil mammoth tooth",
+   "fossil mastodon tooth",
+   "mammoth molar",
+   "mastodon molar",
+   "woolly mammoth tooth",
+   "wooly mammoth tooth",
+   "columbian mammoth tooth",
+   "american mastodon tooth",
+   "mammoth tooth fossil",
+   "mastodon tooth fossil",
+   "mammoth tooth slice",
+   "mammoth tooth slab",
+   "mammoth tooth plate",
+   "mammoth enamel",
+   "mastodon enamel",
+   "fossil elephant tooth",
+   "gomphothere tooth",
+   "mammuthus",
+   "mammut americanum",
+   "mamoth tooth",
+   "mammoth toth",
+   "mastadon tooth",
+   "mastodont tooth",
+   "mastadon",
+   "mammoth fossil",
+   "mastodon fossil"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Set it on thick foam on a low, sturdy shelf. A whole tooth can weigh many pounds.",
+    "Lift it from below with both hands. Mammoth teeth are made of plates that can slide apart.",
+    "Steady air matters most. Keep it out of sun and away from heaters, vents and damp rooms.",
+    "Look it over every few months. New cracks or powder mean it needs expert help.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land."
+   ],
+   "cleaning": [
+    "Look for loose plates, cracks or powder. If you see any, use only a soft, dry brush.",
+    "On a sound tooth, wipe a small patch with a barely damp cotton swab, then dry it at once.",
+    "Lift dirt from the grooves with a bamboo skewer.",
+    "Keep a newly found wet tooth damp and wrapped, and ask a museum how to dry it."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "It is heavy enough to break a toe if it falls.",
+    "Do not soak it. The layers swell by different amounts and can split.",
+    "Do not let a wet tooth dry fast in the sun, an oven or a warm car. It can fall apart.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The tooth is a stack of hard and soft layers. Shaking and heat pull them apart, and the dust is unsafe to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Tell a mammoth from a mastodon",
+     "steps": [
+      "Look at the chewing side.",
+      "Flat, with many thin ridges like a washboard: mammoth. It ground up grass.",
+      "Big, blunt cones in pairs: mastodon. It chopped up twigs and leaves."
+     ]
+    },
+    {
+     "n": "Check a shop piece",
+     "steps": [
+      "Look for filler, paint or resin between the plates with a magnifier.",
+      "Ask the seller what was repaired. Many slices are held together with resin.",
+      "Never wet or re-polish a slice, since that can lift the resin."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it. Support any loose plates with soft padding.",
+      "Put it in a padded box at normal room temperature.",
+      "Ask a museum or fossil club about strengthening it. The job uses solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps hands and fossil clean"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, it would fall apart",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The layers would split in water and the ridges would grind flat. A heavy tooth would also smash the other stones.",
+   "videos": [],
+   "similarQuery": "mammoth tooth mastodon tooth fossil comparison",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "The two get swapped a lot. Mammoth teeth have flat, thin ridges, and mastodon teeth have tall, blunt cones.",
+   "made": {
+    "t": "Hard enamel over softer dentine, with a cement-like layer called cementum. All are mostly calcium phosphate. In a mammoth tooth, the enamel is folded into many thin plates.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The animal died or shed a worn tooth, and river mud, sand or a swamp buried it. Many are from the last Ice Age, so some have taken in only a little mineral and are still fragile.",
+    "u": ""
+   },
+   "found": {
+    "t": "Across much of North America in river gravel, old swamps and coastal sand. In the Southeast, Florida and the coastal Carolinas are the best-known areas. Fishing boats also bring them up from the sea floor.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are from the last 2 million years. Both animals were gone from most of North America by about 10,000 years ago.",
+    "u": "The exact end dates are still studied. A few small groups of mammoths held on longer on northern islands."
+   },
+   "critter": {
+    "t": "Two extinct relatives of elephants. Mammoths were close cousins of today's elephants and grazed on grass. Mastodons were more distant cousins that ate twigs and leaves.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Mammoth vs Mastodon (Earth@Home, Paleontological Research Institution)",
+     "u": "https://earthathome.org/faq/mammoth-vs-mastodon/"
+    },
+    {
+     "t": "Mammoth Versus Mastodon (Illinois State Museum)",
+     "u": "https://story.illinoisstatemuseum.org/node/152"
+    },
+    {
+     "t": "Mammoth or Mastodon? (American Museum of Natural History)",
+     "u": "https://www.amnh.org/explore/news-blogs/mammoth-mastodon-differences"
+    },
+    {
+     "t": "Mastodon or Mammoth? (National Park Service)",
+     "u": "https://www.nps.gov/articles/mammoth-or-mastodon.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil horse tooth",
+  "also": [
+   "horse tooth",
+   "horse teeth",
+   "fossil horse teeth",
+   "fossilized horse tooth",
+   "horse tooth fossil",
+   "horse molar",
+   "fossil horse molar",
+   "ice age horse tooth",
+   "pleistocene horse tooth",
+   "prehistoric horse tooth",
+   "ancient horse tooth",
+   "black horse tooth",
+   "equus tooth",
+   "equus",
+   "equus fossil",
+   "three toed horse tooth",
+   "three-toed horse tooth",
+   "merychippus tooth",
+   "hipparion tooth",
+   "nannippus tooth",
+   "mesohippus tooth",
+   "horse incisor",
+   "fossil horse jaw",
+   "horse jaw",
+   "horse bone",
+   "fossil horse bone",
+   "horse toth",
+   "hourse tooth",
+   "hores tooth"
+  ],
+  "type": "Fossil",
+  "hardness": "5",
+  "guide": {
+   "care": [
+    "Lay it on its side in a padded box. Long teeth roll and chip.",
+    "Keep it away from sun, heaters and damp. Drying air can open long cracks.",
+    "Write down where you found it. The place is the best clue to its age.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land."
+   ],
+   "cleaning": [
+    "Look for cracks along the length. If you see any, use only a soft, dry brush.",
+    "Rinse a solid tooth briefly in lukewarm fresh water.",
+    "Brush gently with a soft toothbrush. Lift dirt from the folds on the chewing end with a bamboo skewer.",
+    "Dry it slowly in the shade for several days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "Do not soak it. Water gets between the layers and can split them.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "No bleach or strong cleaners. They can leave it weak and chalky.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The tooth is thin folds of hard enamel with softer layers between them. A tool chips the folds and cracks the tooth along its length."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check that it is a horse",
+     "steps": [
+      "Look at the chewing end with a magnifier.",
+      "Look for thin, wavy lines of enamel that wander like a maze.",
+      "Cow and bison teeth show simple half-moon shapes instead."
+     ]
+    },
+    {
+     "n": "Fossil or farm horse?",
+     "steps": [
+      "Notice the color. Old teeth are often dark, but mud can stain a recent tooth too.",
+      "Feel the weight. Fossil teeth are often heavier than they look.",
+      "Think about the place. Ice Age bones found with it are a good sign. Ask a museum if unsure."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or squeeze the cracks shut.",
+      "Put it in a padded box at normal room temperature.",
+      "Ask a museum or fossil club about strengthening it. The job uses solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "scale",
+     "why": "Shows how heavy it is"
+    }
+   ],
+   "tumbleVerdict": "No, it cracks and wears smooth",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Water would open the layers and grit would erase the wavy pattern that shows it is a horse.",
+   "videos": [],
+   "similarQuery": "fossil horse tooth Equus chewing surface",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with bison and cow teeth. A horse tooth is a long, squared block with a maze-like pattern on top.",
+   "made": {
+    "t": "Folded enamel with softer dentine and cementum packed between the folds. All are mostly calcium phosphate. Minerals from the ground may have filled in the small spaces.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A horse died near a river, swamp or shore, and sand or mud buried its teeth. Teeth are harder than bone, so they last longer and are found more often.",
+    "u": ""
+   },
+   "found": {
+    "t": "In river gravel, coastal sand and old sinkholes. Florida and the coastal Carolinas are good areas, and the Great Plains have many older kinds.",
+    "u": ""
+   },
+   "age": {
+    "t": "Horses go back about 55 million years. Many teeth found in the Southeast are from the Ice Age, about 2.6 million to 11,000 years ago.",
+    "u": "Horses died out in the Americas around 10,000 years ago and came back with Europeans, so a loose tooth may be only a few hundred years old or less."
+   },
+   "critter": {
+    "t": "A horse. The first ones were about the size of a dog and ate leaves. Later kinds grew bigger, with tall teeth for grinding tough, gritty grass.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Equus (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/fossil-horses/gallery/equus/"
+    },
+    {
+     "t": "Fossil Horse Tooth (Smithsonian Q?rius)",
+     "u": "https://qrius.si.edu/browse/object/10020953"
+    },
+    {
+     "t": "Horse Tooth Data Table (Harvard Museum of Comparative Zoology)",
+     "u": "https://collectionsmcz.hsites.harvard.edu/resource/horse3toothdatatablekeypdf"
+    },
+    {
+     "t": "Cormohipparion ingenuum (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/cormohipparion-ingenuum/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil deer and bison pieces",
+  "also": [
+   "fossil antler",
+   "bison tooth",
+   "deer bone",
+   "fossil deer",
+   "fossil deer bone",
+   "fossil deer antler",
+   "deer antler fossil",
+   "deer antler",
+   "fossil deer tooth",
+   "deer tooth",
+   "deer teeth",
+   "deer jaw",
+   "fossil deer jaw",
+   "elk antler",
+   "fossil elk tooth",
+   "bison teeth",
+   "fossil bison tooth",
+   "fossil bison teeth",
+   "bison bone",
+   "fossil bison bone",
+   "fossil bison",
+   "bison horn core",
+   "bison jaw",
+   "bison antiquus",
+   "bison latifrons",
+   "buffalo tooth",
+   "fossil buffalo tooth",
+   "buffalo bone"
+  ],
+  "type": "Fossil",
+  "hardness": "3-5",
+  "guide": {
+   "care": [
+    "Rest antler and horn on foam so no thin tip carries the weight.",
+    "Pick a spot with steady air, away from sun, heaters and damp.",
+    "Label it with the place and date.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Leave a bone where it lies if you see cut marks, stone tools or many bones together. It may be an old human site, which is protected. Report anything that could be human."
+   ],
+   "cleaning": [
+    "Look for cracks and chalky spots first. If you see any, use only a soft, dry brush and stop there.",
+    "Use a soft, dry brush on antler, horn and any porous bone.",
+    "A solid tooth can have a quick rinse in lukewarm fresh water.",
+    "Dry it slowly in the shade."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe.",
+    "Wear gloves and wash your hands if a bone might be recent. Fresh bones can carry germs.",
+    "Do not soak antler, horn or bone. They swell, then crack as they dry.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Antler and bone are spongy inside and tear apart under a tool. Teeth crack along their layers."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Antler, horn or bone?",
+     "steps": [
+      "Antler is solid with a rough, spongy middle and often has a bumpy base.",
+      "A bison horn core is bone with rough grooves, and it is hollow or spongy inside.",
+      "A leg bone is a smooth tube with a hollow middle."
+     ]
+    },
+    {
+     "n": "Look at a tooth",
+     "steps": [
+      "Look at the chewing end for half-moon shapes. Deer, bison and cows all have them.",
+      "Deer teeth are small with low crowns.",
+      "Bison teeth are big and tall. One tooth alone looks almost the same as a cow's."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Put it in a padded box at normal room temperature.",
+      "Ask a museum or fossil club about strengthening it. The job uses solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps hands and fossil clean"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it is too soft and spongy",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Bone and antler would soak up water and crumble, and teeth would split along their layers.",
+   "videos": [],
+   "similarQuery": "fossil bison tooth deer antler Pleistocene",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Bison teeth look nearly the same as farm cow teeth. Dark color alone does not prove a piece is a fossil, since mud and tannic water stain new bone.",
+   "made": {
+    "t": "Bone and antler are mostly calcium phosphate with a natural glue called collagen. Teeth are harder. Ice Age pieces may still hold some of that glue, so not all have turned to stone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The animal died, or a deer dropped its antlers as it does every year. River sand, mud or a cave covered the piece. Minerals then slowly soaked in.",
+    "u": ""
+   },
+   "found": {
+    "t": "In river gravel, coastal sand, caves and sinkholes across much of the country. Florida and the coastal Carolinas are well-known areas in the Southeast.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are from the Ice Age or later, so less than about 2 million years old. Bison arrived in North America within the last few hundred thousand years.",
+    "u": "Experts still debate when bison first arrived. Deer and bison also live today, so a loose piece may be recent."
+   },
+   "critter": {
+    "t": "Deer, elk, bison and their relatives. These are plant eaters with split hooves. The extinct ancient bison was bigger than today's bison and had longer horns.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Ancient Bison (National Park Service)",
+     "u": "https://home.nps.gov/articles/000/ancient-bison.htm"
+    },
+    {
+     "t": "Bison Fossils (University of Texas at El Paso)",
+     "u": "https://www.utep.edu/leb/pleistnm/taxamamm/bison.htm"
+    },
+    {
+     "t": "Prehistoric Horses and Bison Shared Diet (University of Cincinnati)",
+     "u": "https://uc.edu/news/articles/2021/05/n21004982.html"
+    },
+    {
+     "t": "Ivory and Tooth Condition Reporting (Alaska State Museums)",
+     "u": "https://lam.alaska.gov/condition-reporting/ivory-tooth"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil crocodile tooth and bone",
+  "also": [
+   "crocodile tooth",
+   "alligator tooth",
+   "crocodile teeth",
+   "alligator teeth",
+   "fossil crocodile tooth",
+   "fossil crocodile teeth",
+   "fossil alligator tooth",
+   "fossil alligator teeth",
+   "fossil crocodile",
+   "fossil alligator",
+   "croc tooth",
+   "fossil croc tooth",
+   "gator tooth",
+   "fossil gator tooth",
+   "crocodile bone",
+   "fossil crocodile bone",
+   "alligator bone",
+   "fossil alligator bone",
+   "crocodile scute",
+   "alligator scute",
+   "fossil alligator scute",
+   "crocodile osteoderm",
+   "alligator osteoderm",
+   "crocodile vertebra",
+   "deinosuchus tooth",
+   "deinosuchus",
+   "gavial tooth",
+   "crocodilian tooth",
+   "aligator tooth"
+  ],
+  "type": "Fossil",
+  "hardness": "4-5",
+  "guide": {
+   "care": [
+    "Store teeth in padded slots. They are hollow, and the thin base breaks easily.",
+    "Lay bony plates flat on foam.",
+    "Keep everything away from sun, heaters and damp.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Modern alligator and crocodile parts have their own wildlife rules. Ask if a piece looks white or fresh."
+   ],
+   "cleaning": [
+    "Check for cracks first. If you see any, use only a soft, dry brush.",
+    "Rinse a solid piece briefly in lukewarm fresh water.",
+    "Leave hard dirt inside a hollow tooth. It may be holding the wall together.",
+    "Use a soft toothbrush on the pits of a bony plate, then dry it in the shade."
+   ],
+   "avoid": [
+    "Danger to people: small teeth can choke a young child or pet, and broken edges can cut.",
+    "Never sand, grind or drill it. The dust is not safe to breathe.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "No bleach or strong cleaners. They can leave it weak and chalky.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Most of these teeth are hollow cones with thin walls, so a tool cracks them. On a bony plate, it scrapes off the pits."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check a tooth",
+     "steps": [
+      "Look for a simple cone, round when you look at the base.",
+      "Look inside the base. A hollow is normal, since a new tooth grew underneath.",
+      "Use a magnifier to find fine lines running from base to tip, and often a faint ridge on two sides."
+     ]
+    },
+    {
+     "n": "Check a bony plate",
+     "steps": [
+      "Look for big, deep pits on the top side.",
+      "Feel for a raised ridge along the middle.",
+      "Turn it over. The underside is much smoother."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    }
+   ],
+   "tumbleVerdict": "No, the thin walls would break",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Hollow teeth would crack open, and the pits on bony plates would rub smooth.",
+   "videos": [],
+   "similarQuery": "fossil crocodile tooth alligator osteoderm",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Care of Ivory, Bone, Horn and Antler (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ivory-bone-horn-antler.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Teeth get mixed up with mosasaur, dolphin and fish teeth. Back plates get mixed up with turtle shell, which has thin grooves or much smaller pits.",
+   "made": {
+    "t": "Teeth are enamel over dentine. Bones and back plates are bone. All are mostly calcium phosphate, with minerals from the ground filling the tiny spaces.",
+    "u": ""
+   },
+   "forms": {
+    "t": "These animals lose and replace teeth all their lives, so many teeth dropped into rivers, swamps and seas. Mud or sand buried them, and minerals soaked in.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old river, swamp and shallow sea layers. Florida, Georgia, the Carolinas, New Jersey and Maryland all have them. Many shop teeth come from Morocco.",
+    "u": ""
+   },
+   "age": {
+    "t": "Crocodile relatives go back more than 200 million years. Florida alligator fossils are mostly less than about 5 million years old, while some teeth from the Carolinas and New Jersey are over 66 million.",
+    "u": "A loose tooth is hard to date without its rock layer."
+   },
+   "critter": {
+    "t": "A crocodile, an alligator or a close relative. One giant from the time of the dinosaurs, Deinosuchus, lived along the coast and may have eaten dinosaurs.",
+    "u": "One tooth seldom shows which kind it was. Front teeth are sharp and back teeth are blunt, even in the same animal."
+   },
+   "sources": [
+    {
+     "t": "American Alligator Fossils (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/species/alligator-mississippiensis"
+    },
+    {
+     "t": "Fossil Crocodile Relatives (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-crocodylomorphs.htm"
+    },
+    {
+     "t": "Crocodiles (NJ Fossils)",
+     "u": "https://njfossils.com/crocodiles/"
+    },
+    {
+     "t": "Deinosuchus in New Mexico (research article, PeerJ)",
+     "u": "https://peerj.com/articles/11302"
+    },
+    {
+     "t": "Vertebrate Fossils of the Calvert Cliffs (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/sites/calvert/calv_vert.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Mosasaur tooth",
+  "also": [
+   "fossil mosasaur tooth",
+   "mosasaur",
+   "mosasaur teeth",
+   "fossil mosasaur teeth",
+   "mosasaur tooth fossil",
+   "mosasaur fossil",
+   "mosasaurus",
+   "mosasaurus tooth",
+   "mosasaur jaw",
+   "mosasaur jaw section",
+   "mosasaur tooth in matrix",
+   "mosasaur bone",
+   "mosasaur vertebra",
+   "prognathodon tooth",
+   "prognathodon",
+   "globidens tooth",
+   "globidens",
+   "tylosaurus tooth",
+   "tylosaurus",
+   "platecarpus tooth",
+   "halisaurus tooth",
+   "eremiasaurus tooth",
+   "mososaur tooth",
+   "mosasuar tooth",
+   "mosasaurus teeth",
+   "mosesaur tooth",
+   "mossasaur tooth",
+   "sea lizard tooth"
+  ],
+  "type": "Fossil",
+  "hardness": "5",
+  "guide": {
+   "care": [
+    "Keep it in a padded box or on a steady stand.",
+    "Keep a tooth in sandy rock dry. Dealers often use glue and sand to hold it, and water loosens both.",
+    "Keep any label or papers with it, and note any repairs.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land."
+   ],
+   "cleaning": [
+    "Find out whether it is loose or set in rock or a jaw.",
+    "For a tooth in rock or a jaw, use no water. Use a soft, dry brush and an air blower bulb.",
+    "A solid loose tooth can have a quick rinse in lukewarm fresh water.",
+    "Lift dirt with a bamboo skewer, then dry it slowly in the shade."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill the tooth or the rock around it. The dust is not safe to breathe.",
+    "Points and edges can still be sharp.",
+    "Do not wet or pick at a tooth set in a jaw. Many are glued or patched together.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "Do not dry it in an oven, in hot sun or with a hair dryer. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "A tool chips the enamel and wears off the cutting edges. On a shop piece, it can also tear through glue and filler."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check the shape",
+     "steps": [
+      "Look for a thick, slightly curved cone.",
+      "Use a magnifier to find a sharp ridge running from tip to base on one or two sides.",
+      "Look for flat faces around the cone, like a cut gem. Many kinds have them."
+     ]
+    },
+    {
+     "n": "Check a jaw for repairs",
+     "steps": [
+      "Look where each tooth meets the bone. Sand mixed with glue is a warning sign.",
+      "Be careful of rows of perfect teeth. Many jaws are built from teeth of different animals.",
+      "Ask the seller what is real. The teeth are often true fossils even when the jaw is not."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the detail",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would round off the cutting edges and dull the enamel. A tooth in rock would fall out and break.",
+   "videos": [],
+   "similarQuery": "mosasaur tooth fossil Morocco cretaceous",
+   "sources": [
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Mosasaur Jaw Section (Australian Museum Shop)",
+     "u": "https://shop.australian.museum/products/mosasaur-jaw-section"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often confused with crocodile and plesiosaur teeth. Mosasaur teeth are usually thicker, with a sharp ridge down one or two sides.",
+   "made": {
+    "t": "Shiny enamel over dentine, on a thick bony base. All are mostly calcium phosphate. Minerals from the ground filled in the tiny spaces.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Mosasaurs replaced their teeth all through life. Lost teeth sank to the sea floor, and mud or sand buried them. Minerals slowly soaked in.",
+    "u": ""
+   },
+   "found": {
+    "t": "Most shop teeth come from Morocco. In the United States, they turn up in New Jersey, the Carolinas, Alabama, Mississippi, Texas and the Great Plains.",
+    "u": ""
+   },
+   "age": {
+    "t": "Mosasaurs lived from about 100 million to 66 million years ago. Most shop teeth from Morocco are close to the end of that time, roughly 66 million to 72 million years old.",
+    "u": ""
+   },
+   "critter": {
+    "t": "A giant sea lizard, not a dinosaur. Its relatives today are snakes and monitor lizards. Some kinds grew to around 50 feet. They died out at the same time as the big dinosaurs.",
+    "u": "Top size is an estimate, and sources give different numbers."
+   },
+   "sources": [
+    {
+     "t": "Mosasaurus: Lizard King of the Ancient Ocean (American Museum of Natural History)",
+     "u": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/fossil-mosasaurus-research-video"
+    },
+    {
+     "t": "Mosasaurs (Smithsonian Ocean)",
+     "u": "https://ocean.si.edu/node/110281"
+    },
+    {
+     "t": "Mosasaur Teeth (NJ Fossils)",
+     "u": "https://www.njfossils.net/mosasaur.html"
+    },
+    {
+     "t": "Added Teeth in Moroccan Mosasaur Jaws (research article, PMC)",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12239698"
+    },
+    {
+     "t": "Mosasaur Facts (Fossilguy.com)",
+     "u": "https://www.fossilguy.com/gallery/vert/reptile/mosasaur/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Dinosaur tooth and bone",
+  "also": [
+   "dinosaur bone",
+   "dinosaur tooth",
+   "dinosaur bones",
+   "dinosaur teeth",
+   "dino bone",
+   "dino tooth",
+   "dino teeth",
+   "fossil dinosaur bone",
+   "fossil dinosaur tooth",
+   "fossil dinosaur teeth",
+   "dinosaur fossil",
+   "agatized dinosaur bone",
+   "dinosaur gembone",
+   "gem bone",
+   "petrified dinosaur bone",
+   "spinosaurus tooth",
+   "spinosaurus",
+   "t rex tooth",
+   "tyrannosaurus tooth",
+   "raptor tooth",
+   "raptor claw",
+   "triceratops tooth",
+   "hadrosaur tooth",
+   "hadrosaur bone",
+   "sauropod tooth",
+   "sauropod bone",
+   "dinosaur vertebra",
+   "dinosaur claw",
+   "dinasaur bone"
+  ],
+  "type": "Fossil",
+  "hardness": "5-7",
+  "guide": {
+   "care": [
+    "Some dinosaur bone, mostly from western states, holds natural uranium. Unless it has been tested, keep it in a closed, labeled box in an airy room, away from bedrooms and children.",
+    "Do not carry bone in a pocket, and wash your hands after touching it.",
+    "Support teeth on foam. Many have old cracks or repairs.",
+    "Check the rules before you collect. They differ by state and on public land. Federal land is off limits for fossil bones and teeth without a research permit, and Florida asks for a permit on state land.",
+    "Buy only from sellers who can say where it came from and that it was collected legally."
+   ],
+   "cleaning": [
+    "Use a soft, dry brush, or puff dust away with an air blower bulb.",
+    "Lift loose dirt with a bamboo skewer.",
+    "Do not wash bone that has not been tested. For a tooth, stay with dry cleaning too, since many are glued.",
+    "Wipe the table with a damp paper towel afterward, throw it away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind, cut or drill it. The dust may hold uranium and silica, and both are harmful to breathe.",
+    "Never lick a piece to test whether it is bone, even though people suggest it.",
+    "Do not soak it. Water can loosen cracks, glue and filler.",
+    "No vinegar, lime remover or other acids. They eat into bone and teeth.",
+    "No heat or hot sun. It can crack the piece."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The dust can be dangerous, since some bone is radioactive and some has turned to silica. Shaping dinosaur bone is a job for a professional with tested material."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Bone or rock?",
+     "steps": [
+      "Look at a broken edge with a magnifier.",
+      "Look for a pattern of small holes like a sponge, or tiny tubes packed together.",
+      "Plain rock looks the same all the way through. Ask a museum if you are unsure."
+     ]
+    },
+    {
+     "n": "Check a shop tooth",
+     "steps": [
+      "Look for paint, filler or a line where two pieces were joined.",
+      "Look for tiny saw points along the edge. Many meat eaters had them, but Spinosaurus teeth are smooth-edged cones.",
+      "Ask the seller to list all repairs."
+     ]
+    },
+    {
+     "n": "Found one outside?",
+     "steps": [
+      "Leave it in place.",
+      "Take photos with something for size, and note the spot.",
+      "Tell the landowner, or the office that runs the public land. A museum can help name it."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps hands and fossil clean"
+    }
+   ],
+   "tumbleVerdict": "No, unsafe and it ruins the fossil",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The mud could hold uranium or silica dust, and the tooth edges or bone pattern would be worn away.",
+   "videos": [],
+   "similarQuery": "dinosaur bone fossil texture dinosaur tooth",
+   "sources": [
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Fossil Preparation and Conservation (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/vertpaleo/amateur-collector/preparation/"
+    },
+    {
+     "t": "Fossil Collecting Questions (New Mexico Bureau of Geology)",
+     "u": "https://geoinfo.nmt.edu/faq/fossils/home.html"
+    },
+    {
+     "t": "Florida Fossil Permit FAQ (Florida Museum)",
+     "u": "https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Many lumps of plain rock are taken for dinosaur bone. In the Southeast, fossil bone is far more often from whales or Ice Age animals.",
+   "made": {
+    "t": "Bone and tooth, which began as mostly calcium phosphate. Minerals from the ground filled the holes. Some bone has turned mostly to colorful quartz, and collectors call it gem bone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A dinosaur died and was buried by river sand or mud. Water in the ground carried minerals into the bone over millions of years. In some places that water also carried uranium.",
+    "u": ""
+   },
+   "found": {
+    "t": "Best known from western states such as Utah, Colorado, Wyoming and Montana. Small, worn pieces turn up rarely in the coastal Carolinas, Georgia, Alabama, New Jersey and Maryland. Many shop teeth come from Morocco.",
+    "u": ""
+   },
+   "age": {
+    "t": "Between about 230 million and 66 million years old.",
+    "u": "Scientists still debate the very first dinosaurs, which may be a little older."
+   },
+   "critter": {
+    "t": "A dinosaur, one of a large group of land reptiles. Some ate plants and some ate meat. Birds are their living descendants. Flying and swimming reptiles of that time were not dinosaurs.",
+    "u": "A worn scrap often cannot be matched to one kind."
+   },
+   "sources": [
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "Paleontology (U.S. Forest Service)",
+     "u": "https://fs.usda.gov/science-technology/geology/paleontology"
+    },
+    {
+     "t": "What Is a Fossil? (American Museum of Natural History)",
+     "u": "https://www.amnh.org/explore/videos/dinosaurs-and-fossils/what-is-a-fossil"
+    },
+    {
+     "t": "Fossil Collecting Questions (New Mexico Bureau of Geology)",
+     "u": "https://geoinfo.nmt.edu/faq/fossils/home.html"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1957 @@
+[
+ {
+  "name": "Granite",
+  "also": [
+   "granite rock",
+   "pink granite",
+   "gray granite",
+   "grey granite",
+   "white granite",
+   "red granite",
+   "black and white granite",
+   "granite boulder",
+   "granite pebble",
+   "river granite",
+   "granite stone",
+   "granitic rock",
+   "granodiorite",
+   "quartz monzonite",
+   "porphyritic granite",
+   "polished granite",
+   "countertop granite",
+   "granit",
+   "granet",
+   "grannite",
+   "granate rock",
+   "graniet"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Granite is tough, so an open shelf is fine for a fresh, solid piece.",
+    "Check older pieces for crumbling. Weathered granite can shed sand and needs a tray or a box.",
+    "Set heavy pieces low down, with felt or a pad underneath so they do not scratch furniture.",
+    "Store it away from soft stones such as calcite. Its quartz will scratch them."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft, dry brush.",
+    "Wash it in lukewarm water with a drop of mild dish soap and a soft brush.",
+    "Rinse well and let it air dry for a day. Water can sit between the grains.",
+    "If sand comes off as you wash, stop. Just dust that piece from now on."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. It holds quartz, and quartz dust scars the lungs for good.",
+    "Do not hit it with a hammer without goggles. Sharp chips fly, so keep other people back.",
+    "No rust removers, strong acids or bleach. They can stain it or eat some of the grains.",
+    "Do not leave a wet piece to freeze. Ice can pry the grains apart."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Pick a fresh, solid piece with small, tight grains. Skip crumbly pieces and ones with lots of shiny mica.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low to medium speed and a light touch. The grains differ in hardness, so go slowly and keep moving.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble small, tight pieces",
+     "steps": [
+      "Pick stream-rounded pebbles with few shiny flakes and no cracks.",
+      "Fill the barrel with granite only, plus ceramic filler to cushion it.",
+      "Go through every grit stage. Rinse the stones and the barrel very well each time.",
+      "Expect a soft shine. Tiny pits where mica fell out are normal."
+     ]
+    },
+    {
+     "n": "Find the minerals inside",
+     "steps": [
+      "Wet the stone and look at it with a magnifier and a light.",
+      "Gray and glassy grains are quartz. White or pink blocky grains are feldspar.",
+      "Black or silver flakes are mica. Black, stubby grains may be hornblende."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the separate minerals"
+    }
+   ],
+   "tumbleVerdict": "Careful, fine-grained solid pieces only",
+   "tumbleWith": [
+    "Solid, low-mica gneiss",
+    "Unakite",
+    "Feldspar",
+    "More solid granite"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper. Loose granite grains can scratch their polish",
+    "Calcite, marble, fluorite and other soft stones",
+    "Crumbly rock, or any stone with asbestos, lead or copper minerals"
+   ],
+   "tumbleNote": "Choose tight, small-grained pieces with little mica. Coarse or weathered granite sheds grains that scratch the whole batch. Keep the barrel to granite and close cousins.",
+   "videos": [
+    {
+     "t": "How to Identify Granite",
+     "u": "https://www.youtube.com/watch?v=X5sgCRNCmxY",
+     "n": "A close look at each mineral in granite"
+    },
+    {
+     "t": "What is GRANITE ?",
+     "u": "https://www.youtube.com/watch?v=_SkZTIrR0-U",
+     "n": "What granite is, and its close cousins"
+    }
+   ],
+   "similarQuery": "granite rock pink gray speckled",
+   "sources": [
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Why Stones Do Not Get a Nice Polish (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/phooey-my-stones-didnt-get-a-nice-polish/"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Gneiss can look the same but has stripes or bands. Diorite is speckled black and white with little or no quartz.",
+   "made": {
+    "t": "Mostly quartz and feldspar, with some mica or hornblende. The feldspar sets the main color, such as white, gray or pink.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Molten rock cooled slowly, deep underground. The slow cooling gave the grains time to grow big enough to see.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is one of the most common rocks in the crust of the continents. In the Southeast it is common in the Blue Ridge and Piedmont of Virginia, the Carolinas and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Granite (Geology.com)",
+     "u": "https://geology.com/rocks/granite.shtml"
+    },
+    {
+     "t": "Geology of the Grandfather Mountain Window and Vicinity (USGS)",
+     "u": "https://www.usgs.gov/data/geology-grandfather-mountain-window-and-vicinity-north-carolina-and-tennessee"
+    },
+    {
+     "t": "Geology of the Great Smoky Mountains (USGS and National Park Service)",
+     "u": "https://www.nps.gov/parkhistory/online_books/geology/publications/pp/587/sec1.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Pegmatite",
+  "also": [
+   "pegmatite rock",
+   "granite pegmatite",
+   "granitic pegmatite",
+   "giant granite",
+   "coarse granite",
+   "graphic granite",
+   "pegmatite vein",
+   "pegmatite dike",
+   "mica pegmatite",
+   "feldspar pegmatite",
+   "quartz and feldspar pegmatite",
+   "gem pegmatite",
+   "pegmatite stone",
+   "raw pegmatite",
+   "pegmetite",
+   "pegmatight",
+   "pegmatyte",
+   "pegmitite",
+   "pegmatit",
+   "pigmatite"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Look it over before you store it. Pegmatite can hold rare minerals, and a few of those are radioactive.",
+    "If you see bright yellow, green or heavy black spots you cannot name, keep it in a closed, labeled box. Keep it away from bedrooms and children until someone checks it.",
+    "Support it from below. Big crystals split along flat faces if the piece is knocked.",
+    "Keep mica sheets and crystals facing up, with nothing resting on them."
+   ],
+   "cleaning": [
+    "Do not wash a piece with bright yellow, green or heavy black spots you cannot name.",
+    "For plain quartz, feldspar and mica, puff or brush off dust with a soft brush.",
+    "Wash quickly in lukewarm water with a drop of mild dish soap. Work around the mica, because it peels.",
+    "Lift clay from corners with a bamboo skewer. Rinse, pat dry and let it air dry."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand or grind it. Its quartz dust scars the lungs, and some pieces also hold beryl or radioactive minerals with even worse dust.",
+    "Do not break it open without goggles. Feldspar and quartz throw sharp chips.",
+    "No acids or rust removers. They can ruin crystals hidden inside.",
+    "Do not soak or scrub pieces with mica. Water gets in and the sheets lift."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits along its big flat crystals, and it may hide minerals with harmful dust. Leave any cutting to a professional who can tell what is in it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Go on a crystal hunt",
+     "steps": [
+      "Use a magnifier and a bright light. Leave the piece whole.",
+      "Glassy gray is quartz. Blocky white, cream or pink is feldspar. Stacked shiny sheets are mica.",
+      "Look for extras: long black tourmaline, red garnet, or six-sided green or blue beryl.",
+      "Ask a rock club or museum before you try to free a crystal."
+     ]
+    },
+    {
+     "n": "Display it so it cannot tip",
+     "steps": [
+      "Find the way it sits best, with the nicest crystals facing out.",
+      "Press museum putty under the solid rock, not under mica.",
+      "Light it from the side with a cool lamp to make the flat faces flash."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "loupe",
+     "why": "Finds hidden crystals"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "gloves",
+     "why": "Good for minerals you cannot name"
+    },
+    {
+     "k": "uv",
+     "why": "Shows glowing minerals to have checked"
+    }
+   ],
+   "tumbleVerdict": "No, it splits apart",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The big crystals break along flat faces, mica peels off, and unknown minerals can end up in the mud. Loose, plain quartz from it can follow the milky quartz guide.",
+   "videos": [
+    {
+     "t": "Igneous Rocks: Pegmatite",
+     "u": "https://www.youtube.com/watch?v=tosc-Kyt4ME",
+     "n": "What pegmatite looks like and how it forms"
+    },
+    {
+     "t": "Pegmatites",
+     "u": "https://www.youtube.com/watch?v=durEYL4ypPQ",
+     "n": "Why pegmatites have such big crystals"
+    }
+   ],
+   "similarQuery": "pegmatite large crystals feldspar mica quartz",
+   "sources": [
+    {
+     "t": "Pegmatite (Geology.com)",
+     "u": "https://geology.com/rocks/pegmatite.shtml"
+    },
+    {
+     "t": "Pegmatite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Pegmatite"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often called granite. The minerals can be the same, but most pegmatite crystals are bigger than about half an inch.",
+   "made": {
+    "t": "Usually quartz, feldspar and mica, just like granite, but in very large crystals. Some pieces also hold tourmaline, garnet, beryl or rarer minerals.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it grew from the last, watery part of cooling molten granite. That runny melt let crystals grow very large as it filled cracks and pockets.",
+    "u": "Scientists still debate how fast pegmatites cooled. Some evidence points to quick cooling, not slow."
+   },
+   "found": {
+    "t": "In mountain belts around the world. Western North Carolina is famous for it, and it also turns up in Virginia, South Carolina, Georgia and Alabama.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Pegmatite (Geology.com)",
+     "u": "https://geology.com/rocks/pegmatite.shtml"
+    },
+    {
+     "t": "Pegmatite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Pegmatite"
+    },
+    {
+     "t": "Field Guidebook to the Central Blue Ridge (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/geology-matters/guidebook-central-blue-ridge-north-carolina-and-spruce-pine-mining-district/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Gneiss",
+  "also": [
+   "gneiss rock",
+   "granite gneiss",
+   "granitic gneiss",
+   "banded gneiss",
+   "augen gneiss",
+   "garnet gneiss",
+   "striped gneiss",
+   "folded gneiss",
+   "orthogneiss",
+   "paragneiss",
+   "gneiss pebble",
+   "gneis",
+   "gniess",
+   "gniss",
+   "neiss",
+   "gnice",
+   "niess"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "A fresh, solid piece is tough and can sit on an open shelf.",
+    "Look at the dark bands. If they are full of mica, the rock can split there, so lift it from below.",
+    "Turn it so the stripes or folds show. Side light brings them out.",
+    "Keep it away from soft stones, because its quartz scratches them."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft, dry brush.",
+    "Wash it in lukewarm water with a drop of mild dish soap.",
+    "Go gently along dark, flaky bands so you do not lift the mica.",
+    "Rinse and let it air dry for a day."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. It holds quartz, and quartz dust scars the lungs for good.",
+    "Leave pieces with hairy, silky or splintery threads alone. Dark bands can sometimes hold fibers that are harmful to breathe. Seal such a piece in a bag.",
+    "No rust removers, strong acids or bleach. They can stain the bands.",
+    "Do not hammer it without goggles. It can split and throw chips."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Pick a hard, tight piece with little mica. Skip crumbly pieces, flaky dark bands and any with threads.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low to medium speed and a light touch. Dark bands wear faster than pale ones, so keep moving.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Smooth one face by hand",
+     "steps": [
+      "Wear goggles and a P100 mask, and keep everything wet.",
+      "Lay 220 grit wet/dry paper on a flat board and rub one side until it is even.",
+      "Move to 400, 600, 1200 and 3000. Rinse well between papers.",
+      "Even without a full polish, the bands show up much better."
+     ]
+    },
+    {
+     "n": "Tell it from granite and schist",
+     "steps": [
+      "Look for bands of light and dark. Granite is speckled with no bands.",
+      "Try to see flakes. Schist is flaky and glittery all through, and it splits easily.",
+      "Gneiss usually breaks into chunks, not sheets."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for mica and threads"
+    }
+   ],
+   "tumbleVerdict": "Careful, only tight pieces with little mica",
+   "tumbleWith": [
+    "Solid, fine-grained granite",
+    "Unakite",
+    "Feldspar",
+    "More solid gneiss"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper. Loose grains can scratch their polish",
+    "Calcite, marble, fluorite and other soft stones",
+    "Schist and other flaky rock, or any stone that may hold asbestos"
+   ],
+   "tumbleNote": "Many pieces split or shed grains along mica bands. Use hard, stream-rounded pieces with few shiny flakes and no threads, and tumble a small test batch by itself first.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Foliated Metamorphic Rocks - Slate, Phyllite, Schist, and Gneiss",
+     "u": "https://www.youtube.com/watch?v=76FKz2bns3k",
+     "n": "How to tell slate, phyllite, schist and gneiss apart"
+    },
+    {
+     "t": "Rock Identification Made Easy; Metamorphic Rocks",
+     "u": "https://www.youtube.com/watch?v=8aeTeyGBhTI",
+     "n": "How to know gneiss and other changed rocks"
+    }
+   ],
+   "similarQuery": "gneiss banded rock black white",
+   "sources": [
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Why Stones Do Not Get a Nice Polish (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/phooey-my-stones-didnt-get-a-nice-polish/"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mistaken for granite or schist. Light and dark bands are the best clue. The name sounds like \"nice\".",
+   "made": {
+    "t": "Mostly quartz and feldspar in the pale bands. The dark bands are usually black mica or hornblende. Some pieces have garnets.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Great heat and pressure deep underground changed an older rock, such as granite or mudstone. The minerals sorted themselves into bands without fully melting.",
+    "u": ""
+   },
+   "found": {
+    "t": "In the worn-down roots of old mountains. It is one of the main rocks of the Blue Ridge and Piedmont, from Virginia through the Carolinas, Tennessee and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Classification of Metamorphic Rocks (University of Saskatchewan)",
+     "u": "https://openpress.usask.ca/physicalgeology/?p=2269"
+    },
+    {
+     "t": "Metamorphic Rocks (Geology.com)",
+     "u": "https://geology.com/rocks/metamorphic-rocks.shtml"
+    },
+    {
+     "t": "Geology of the Grandfather Mountain Window and Vicinity (USGS)",
+     "u": "https://www.usgs.gov/data/geology-grandfather-mountain-window-and-vicinity-north-carolina-and-tennessee"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Mica schist",
+  "also": [
+   "schist",
+   "schist rock",
+   "muscovite schist",
+   "biotite schist",
+   "silver schist",
+   "sparkly schist",
+   "schist with mica",
+   "micaceous schist",
+   "quartz mica schist",
+   "staurolite schist",
+   "kyanite schist",
+   "schist stone",
+   "shist",
+   "schisst",
+   "scist",
+   "skist",
+   "mica shist",
+   "mica scist",
+   "micka schist"
+  ],
+  "type": "Rock",
+  "hardness": "2.5-7",
+  "guide": {
+   "care": [
+    "Keep it in a box or on a tray. It sheds shiny flakes.",
+    "Lift it from below with two hands. It splits along its layers.",
+    "Lay flat pieces down on their widest side, with nothing stacked on top.",
+    "Keep it dry. Water creeping between the layers can make them loosen."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb, or use a very soft, dry brush. Stroke along the layers, not across them.",
+    "For stuck dirt, dab with a barely damp cloth. Do not soak it or hold it under a tap.",
+    "Lift clay from gaps with a bamboo skewer.",
+    "Let it air dry fully before you put it in a closed box."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand, grind or drill it. The dust holds quartz, which scars the lungs, and fine mica that also harms them.",
+    "Leave green pieces, soapy pieces and ones with hairy or splintery threads alone. A few schists hold asbestos. Seal those in a bag and do not open it.",
+    "No soaking, scrubbing or sound-wave cleaners. The layers come apart.",
+    "Do not pry at the edges. A whole sheet can lift off."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits and flakes under a tool, and the dust holds quartz and mica that harm the lungs. It cannot take a polish."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Hold loose layers together",
+     "steps": [
+      "Work in fresh air, away from flames, and wear gloves. The liquid gives off fumes and burns easily.",
+      "Use thin, ready-mixed Paraloid B-72, a clear museum glue. Test a hidden spot first.",
+      "Touch a small drop to a loose edge and let it soak in.",
+      "Leave it to dry for a day before you move the rock."
+     ]
+    },
+    {
+     "n": "Look for crystals in it",
+     "steps": [
+      "Tilt the rock under a bright light and use a magnifier.",
+      "Round, dark red bumps are often garnet. Brown crosses or sticks may be staurolite.",
+      "Blue blades may be kyanite. Leave them in place. They look best in the rock."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Catches loose flakes"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds crystals and threads"
+    },
+    {
+     "k": "b72",
+     "why": "Holds loose flakes in place"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects skin from glue"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from glue and chips"
+    }
+   ],
+   "tumbleVerdict": "No, it flakes apart",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The mica layers peel, turn to glittery mud and ruin every other stone in the barrel.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Foliated Metamorphic Rocks - Slate, Phyllite, Schist, and Gneiss",
+     "u": "https://www.youtube.com/watch?v=76FKz2bns3k",
+     "n": "How to tell slate, phyllite, schist and gneiss apart"
+    },
+    {
+     "t": "Phyllite vs Slate vs Schist",
+     "u": "https://www.youtube.com/watch?v=cVQRiEyXtko",
+     "n": "How schist differs from its close cousins"
+    }
+   ],
+   "similarQuery": "mica schist silver sparkly layered rock",
+   "sources": [
+    {
+     "t": "Schist (Geology.com)",
+     "u": "https://geology.com/rocks/schist.shtml"
+    },
+    {
+     "t": "Why Stones Do Not Get a Nice Polish (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/phooey-my-stones-didnt-get-a-nice-polish/"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Phyllite is shiny too, but its flakes are too small to see. Gneiss has bands and breaks into chunks.",
+   "made": {
+    "t": "Mostly mica flakes big enough to see, with quartz and some feldspar. Garnet, staurolite or kyanite may be scattered through it.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Mud turned to rock, then heat and pressure deep underground changed it. Mica flakes grew and lined up flat, which is why it splits.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts around the world. It is very common in the Blue Ridge and Piedmont of Virginia, the Carolinas, Tennessee and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Schist (Geology.com)",
+     "u": "https://geology.com/rocks/schist.shtml"
+    },
+    {
+     "t": "Classification of Metamorphic Rocks (University of Saskatchewan)",
+     "u": "https://openpress.usask.ca/physicalgeology/?p=2269"
+    },
+    {
+     "t": "Geology of the Grandfather Mountain Window and Vicinity (USGS)",
+     "u": "https://www.usgs.gov/data/geology-grandfather-mountain-window-and-vicinity-north-carolina-and-tennessee"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Garnet schist",
+  "also": [
+   "garnet in schist",
+   "garnet mica schist",
+   "mica schist with garnets",
+   "schist with garnets",
+   "garnetiferous schist",
+   "garnet bearing schist",
+   "garnets in mica",
+   "garnets in mica schist",
+   "garnet in matrix",
+   "almandine schist",
+   "red garnet schist",
+   "garnet rock schist",
+   "garnet shist",
+   "garnet scist",
+   "garnit schist",
+   "garnett schist",
+   "garnet skist"
+  ],
+  "type": "Rock",
+  "hardness": "2.5-7.5",
+  "guide": {
+   "care": [
+    "Keep it in a padded box with a lid. The rock flakes, and garnets can pop out.",
+    "Lift it by a thick, solid part. Never pick it up by a garnet.",
+    "Save any garnet that falls out in a small labeled bag with the rock.",
+    "Keep it dry so the layers stay tight and any iron in the rock does not rust."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb.",
+    "Brush the garnets lightly with a soft, dry brush. Stroke along the layers of the rock.",
+    "Lift dirt from around a garnet with a bamboo skewer. Metal picks can scratch or pop it out.",
+    "If you must, dab with a barely damp cloth, then let it air dry."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand or grind it. The rock holds quartz and mica, and the dust harms the lungs for good.",
+    "Do not hammer garnets out without goggles. Chips fly, and the garnets usually crack.",
+    "No soaking, pressure washing or sound-wave cleaners. The layers come apart.",
+    "No acids or rust removers. They can stain the rock and dull it.",
+    "Leave pieces with hairy or splintery threads alone, sealed in a bag. They may hold asbestos."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The soft rock tears away around the hard garnets, so they fall out. The dust also holds quartz and mica that harm the lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Show the garnets better",
+     "steps": [
+      "Work over a tray, dry, with a magnifier and a light.",
+      "Use a bamboo skewer to flick away loose mica around a garnet, a few flakes at a time.",
+      "Stop while the garnet is still held firmly. About half showing is plenty."
+     ]
+    },
+    {
+     "n": "Steady a loose garnet",
+     "steps": [
+      "Work in fresh air, away from flames, and wear gloves. The liquid gives off fumes and burns easily.",
+      "Use thin, ready-mixed Paraloid B-72, a clear museum glue. Test a hidden spot first.",
+      "Let a tiny drop run in where the garnet meets the rock. Do not coat the garnet.",
+      "Leave it alone for a day to dry."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Catches flakes and loose garnets"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Moves mica without scratching garnets"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows garnet faces and cracks"
+    },
+    {
+     "k": "b72",
+     "why": "Steadies loose garnets"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects skin from glue"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from glue and chips"
+    }
+   ],
+   "tumbleVerdict": "No, garnets fall out and rock flakes",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The soft rock turns to glittery mud and the garnets drop out. Loose, solid garnets are different, so follow the almandine garnet guide for those.",
+   "videos": [
+    {
+     "t": "Garnet Schist Hand Sample",
+     "u": "https://www.youtube.com/watch?v=FPbOd14O0Bs",
+     "n": "A garnet schist piece turned to show its layers"
+    },
+    {
+     "t": "Garnet Mica Schist -metamorphic rock in a wall on walkway in Queens, NY- 1st video in walkway series",
+     "u": "https://www.youtube.com/watch?v=d-Jks3YCK_k",
+     "n": "How to spot the mica and the garnet"
+    }
+   ],
+   "similarQuery": "garnet mica schist red crystals",
+   "sources": [
+    {
+     "t": "Schist (Geology.com)",
+     "u": "https://geology.com/rocks/schist.shtml"
+    },
+    {
+     "t": "Garnet Schist (University of Cambridge)",
+     "u": "https://p1acollections.esc.cam.ac.uk/p1acollections/items/show/38.html"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Brown staurolite can look like garnet. Garnets are rounded, with many flat faces. Staurolite is longer and may cross.",
+   "made": {
+    "t": "Mica, quartz and often feldspar, with garnets scattered through it. The garnets are most often almandine, the dark red kind with iron.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Heat and pressure deep underground turned muddy rock into schist. Garnets grew in the solid rock at the same time, and the mica layers often bend around them.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts around the world. It is common in the Blue Ridge and Piedmont of Virginia, the Carolinas, Tennessee and Georgia. New England and Alaska have it too.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Schist (Geology.com)",
+     "u": "https://geology.com/rocks/schist.shtml"
+    },
+    {
+     "t": "Garnet Schist (University of Cambridge)",
+     "u": "https://p1acollections.esc.cam.ac.uk/p1acollections/items/show/38.html"
+    },
+    {
+     "t": "Geology of the Grandfather Mountain Window and Vicinity (USGS)",
+     "u": "https://www.usgs.gov/data/geology-grandfather-mountain-window-and-vicinity-north-carolina-and-tennessee"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Quartzite",
+  "also": [
+   "quartzite rock",
+   "white quartzite",
+   "pink quartzite",
+   "purple quartzite",
+   "gray quartzite",
+   "grey quartzite",
+   "metaquartzite",
+   "orthoquartzite",
+   "blue ridge quartzite",
+   "quartzite pebble",
+   "quartzite cobble",
+   "sugary quartzite",
+   "polished quartzite",
+   "quartzite stone",
+   "quartsite",
+   "quartzsite rock",
+   "quarzite",
+   "quartzit",
+   "quartize",
+   "kwartzite"
+  ],
+  "type": "Rock",
+  "hardness": "7",
+  "guide": {
+   "care": [
+    "It is one of the toughest rocks, so an open shelf is fine.",
+    "Store it away from softer stones. It scratches nearly all of them.",
+    "Watch the edges of broken pieces. They can be sharp.",
+    "Pad heavy cobbles underneath so they do not scratch furniture."
+   ],
+   "cleaning": [
+    "Brush off loose dirt.",
+    "Wash it in lukewarm water with a drop of mild dish soap and a soft brush.",
+    "Rinse well and let it air dry.",
+    "Leave rusty or pink stains alone. The color is often natural iron."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. It is almost pure quartz, and that dust scars the lungs for good.",
+    "Do not hammer it without goggles. It is very hard and throws sharp chips.",
+    "No rust removers or strong acids. They are dangerous for beginners and can change the color.",
+    "Do not heat it or drop it hot into water. It can crack or burst."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a solid piece with no cracks and no sandy feel.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use medium speed and light pressure. It is very hard, so let the diamond do the work and expect it to be slow.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble it",
+     "steps": [
+      "Pick tight pieces. If you can rub off sand with your thumb, skip it.",
+      "Mix sizes and add ceramic filler so pieces do not bang.",
+      "Run every grit stage. The first one may take several weeks.",
+      "Rinse the stones and barrel very well before the polish stage."
+     ]
+    },
+    {
+     "n": "Tell it from sandstone and marble",
+     "steps": [
+      "Rub it. Sandstone feels gritty and drops grains. Quartzite does not.",
+      "Look at a broken face with a magnifier. Quartzite breaks right through its grains and looks sugary or glassy.",
+      "Try to scratch a hidden spot with a steel nail. Marble scratches easily. Quartzite does not."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows tight or loose grains"
+    },
+    {
+     "k": "nail",
+     "why": "Tells it from marble"
+    }
+   ],
+   "tumbleVerdict": "Yes, if it is tight and not sandy",
+   "tumbleWith": [
+    "Milky quartz",
+    "Rose quartz",
+    "Green aventurine",
+    "More solid quartzite"
+   ],
+   "dontTumbleWith": [
+    "Any sandy or crumbly rock. Loose grains scratch the batch",
+    "Calcite, marble, fluorite, feldspar and other softer stones",
+    "Any stone with asbestos, lead or copper minerals"
+   ],
+   "tumbleNote": "Dense pieces tumble well but slowly. Sandy pieces shed grains and scratch everything, so test your roughest piece with your thumb first.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Nonfoliated Rocks - Quartzite and Marble",
+     "u": "https://www.youtube.com/watch?v=Z2wTIggh1to",
+     "n": "How to tell quartzite from marble"
+    },
+    {
+     "t": "Rock Hounding for Quartzite to Tumble",
+     "u": "https://www.youtube.com/watch?v=yLtvmqF1WtI",
+     "n": "Collecting quartzite to use in a tumbler"
+    }
+   ],
+   "similarQuery": "quartzite rock white pink sugary",
+   "sources": [
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Why Stones Do Not Get a Nice Polish (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/phooey-my-stones-didnt-get-a-nice-polish/"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Telling White Stones Apart (Natural Stone Institute)",
+     "u": "https://usenaturalstone.org/?p=7575"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with marble, sandstone and milky quartz. Marble is much softer, and sandstone drops grains.",
+   "made": {
+    "t": "Almost all quartz. Iron can turn it pink, red or purple. Clean pieces are white or gray.",
+    "u": "Some geologists also use the name for sandstone cemented hard by quartz without heat."
+   },
+   "forms": {
+    "t": "It began as sandstone. Heat and pressure squeezed the sand grains until they locked together into one hard rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts around the world. It holds up ridges in the Blue Ridge of Virginia, North Carolina and Tennessee, and tough cobbles of it fill many streams.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Quartzite (Geology.com)",
+     "u": "https://geology.com/rocks/quartzite.shtml"
+    },
+    {
+     "t": "Metamorphic Rocks (Geology.com)",
+     "u": "https://geology.com/rocks/metamorphic-rocks.shtml"
+    },
+    {
+     "t": "Telling White Stones Apart (Natural Stone Institute)",
+     "u": "https://usenaturalstone.org/?p=7575"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Marble",
+  "also": [
+   "marble rock",
+   "white marble",
+   "pink marble",
+   "gray marble",
+   "grey marble",
+   "black marble",
+   "calcite marble",
+   "dolomitic marble",
+   "dolomite marble",
+   "georgia marble",
+   "carrara marble",
+   "marble chip",
+   "marble stone",
+   "polished marble",
+   "sugar marble",
+   "marbel",
+   "marbal",
+   "marbol",
+   "marbile",
+   "marblestone"
+  ],
+  "type": "Rock",
+  "hardness": "3-4",
+  "guide": {
+   "care": [
+    "Store it by itself, wrapped in soft cloth. Almost any other rock scratches it.",
+    "Keep it off kitchen and bathroom shelves. Juice, vinegar and many cleaners leave dull marks.",
+    "Keep it indoors. Rain is slightly acidic and slowly wears it away.",
+    "Put felt pads under polished pieces, and lift heavy ones from below."
+   ],
+   "cleaning": [
+    "Dust it with a soft, dry brush.",
+    "Wipe it with a soft cloth, lukewarm water and a drop of mild dish soap.",
+    "Rinse with clean water and dry it right away. Do not leave it to soak.",
+    "Blot spills at once. Do not rub."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The dust irritates lungs, many pieces hold some quartz, and a few hold asbestos threads.",
+    "Leave green marble and pieces with threads or silky veins alone. Those are the ones most likely to hold asbestos.",
+    "No vinegar, lemon juice, bathroom cleaner or any other acid. Even weak acid eats marble.",
+    "No scrub pads or gritty cleaners. They scratch it.",
+    "No bleach or rust remover."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use plain white, gray or pink marble only. Never use green marble or a piece with threads or silky veins.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low speed and a very light touch. It is soft and cuts fast.",
+     "Smooth with 400 grit, then 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 400 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Sand and polish it by hand",
+     "steps": [
+      "Use plain marble with no green color or threads. Wear goggles and a P100 mask, and keep it wet.",
+      "Rub it on 220 grit wet/dry paper until it is even.",
+      "Move to 400, 600, 1200 and 3000. Rinse well between papers.",
+      "Finish on damp leather with a little aluminum oxide, then rinse and dry."
+     ]
+    },
+    {
+     "n": "Check that it is marble",
+     "steps": [
+      "Look for tiny flat faces that sparkle like sugar.",
+      "Try to scratch a hidden spot with a steel nail. Marble scratches easily.",
+      "If the nail leaves only a gray metal line, it is probably quartzite.",
+      "Skip the acid test. It leaves a mark for good."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for threads and veins"
+    },
+    {
+     "k": "nail",
+     "why": "Tells it from quartzite"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and hard to tell what’s in it",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It is so soft that grit wears it away, and some marble hides asbestos threads that would end up in the mud. Smooth plain white, gray or pink pieces by hand instead, kept wet.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Nonfoliated Rocks - Quartzite and Marble",
+     "u": "https://www.youtube.com/watch?v=Z2wTIggh1to",
+     "n": "How to tell marble from quartzite"
+    }
+   ],
+   "similarQuery": "marble rock white pink sugary crystals",
+   "sources": [
+    {
+     "t": "Marble: Characteristics, Uses and Problems (US General Services Administration)",
+     "u": "https://gsa.gov/real-estate/historic-preservation/historic-preservation-policy-tools/preservation-tools-resources/technical-procedures/marble-characteristics-uses-and-problems"
+    },
+    {
+     "t": "Cleaning Government Issued Headstones (National Park Service)",
+     "u": "https://home.nps.gov/articles/000/best-practice-recommendations-for-cleaning-government-issued-headstones.htm"
+    },
+    {
+     "t": "Stone Care (Western Australian Museum)",
+     "u": "https://manual.museum.wa.gov.au/book/export/html/51/index.html"
+    },
+    {
+     "t": "Naturally Occurring Asbestos in Stone (UK Health and Safety Executive)",
+     "u": "https://www.hse.gov.uk/PUBNS/am1.pdf"
+    },
+    {
+     "t": "Telling White Stones Apart (Natural Stone Institute)",
+     "u": "https://usenaturalstone.org/?p=7575"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with quartzite, which is much harder. Limestone has the same main mineral but looks duller.",
+   "made": {
+    "t": "Mostly calcite, the same mineral as in limestone. Some marble is mostly dolomite. Mica, graphite or iron make the streaks and colors.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Heat and pressure changed limestone or dolomite rock deep underground. The calcite grew into bigger, tightly locked crystals.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts around the world. Italy and Greece are famous for it. In the United States, Georgia, Alabama, Vermont and Colorado are known for it, and western North Carolina has some.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Marble (Geology.com)",
+     "u": "https://geology.com/rocks/marble.shtml"
+    },
+    {
+     "t": "Marble: Characteristics, Uses and Problems (US General Services Administration)",
+     "u": "https://gsa.gov/real-estate/historic-preservation/historic-preservation-policy-tools/preservation-tools-resources/technical-procedures/marble-characteristics-uses-and-problems"
+    },
+    {
+     "t": "Naturally Occurring Asbestos in Stone (UK Health and Safety Executive)",
+     "u": "https://www.hse.gov.uk/PUBNS/am1.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Slate",
+  "also": [
+   "slate rock",
+   "black slate",
+   "gray slate",
+   "grey slate",
+   "green slate",
+   "red slate",
+   "purple slate",
+   "blue slate",
+   "roofing slate",
+   "slate tile",
+   "slate shingle",
+   "blackboard slate",
+   "chalkboard slate",
+   "slate stone",
+   "raw slate",
+   "slat rock",
+   "slait",
+   "slaite",
+   "slayt",
+   "sleight rock",
+   "slate roof tile"
+  ],
+  "type": "Rock",
+  "hardness": "3-5",
+  "guide": {
+   "care": [
+    "Stand thin pieces in a plate holder, or lay them flat. Do not lean them where they can fall.",
+    "Put felt or cardboard between stacked pieces. They scratch each other.",
+    "Lift big, thin pieces with two hands, close to the middle.",
+    "Look for brassy specks of pyrite. If you see any, keep the piece dry so it does not rust."
+   ],
+   "cleaning": [
+    "Brush off dust with a soft, dry brush.",
+    "Wipe it with a damp cloth and a drop of mild dish soap.",
+    "Rinse quickly, pat dry and let it air dry flat. Do not soak it.",
+    "Skip oils and sealers. They change the color for good."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind or scratch deep lines in it dry. Slate holds quartz, and the dust scars the lungs for good.",
+    "Watch the edges. Split slate can be as sharp as a knife.",
+    "Do not split it without goggles and gloves. Thin slivers fly.",
+    "No vinegar or other acids. Some slate holds calcite and will turn dull or spotty.",
+    "Do not leave it wet in freezing weather. Ice lifts the layers."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a flat, solid piece with no lifting layers. It is good for simple engraving and rounding edges.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Draw your design with a white pencil. Clamp the piece on a soft pad so it cannot slip.",
+     "Use low speed and a very light touch. Make several shallow passes, because pushing hard lifts the layers.",
+     "Smooth edges with 220 grit, then 400 and 600. A soft, flat finish looks best. Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Small diamond burr, used wet",
+     "Fine sanding discs, 220 to 600 grit"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Smooth the edges by hand",
+     "steps": [
+      "Wear goggles, gloves and a P100 mask, and keep the slate wet.",
+      "Rub the edges with 220 grit wet/dry paper, always along the layers.",
+      "Repeat with 400 and 600, then rinse and dry."
+     ]
+    },
+    {
+     "n": "Do the tap test",
+     "steps": [
+      "Hold a flat piece loosely by one edge.",
+      "Tap it gently with a knuckle.",
+      "Good slate often gives a clear ring. Shale and cracked slate give a dull thud."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine engraving, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "vise",
+     "why": "Stops the piece from slipping"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects hands from sharp edges"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds lifting layers and pyrite"
+    },
+    {
+     "k": "box",
+     "why": "Keeps thin pieces from breaking"
+    }
+   ],
+   "tumbleVerdict": "No, it splits into thin sheets",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The layers come apart in the barrel, and the thin, sharp pieces scratch other stones and the barrel. Sand the edges by hand instead.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Foliated Metamorphic Rocks - Slate, Phyllite, Schist, and Gneiss",
+     "u": "https://www.youtube.com/watch?v=76FKz2bns3k",
+     "n": "How to tell slate, phyllite, schist and gneiss apart"
+    },
+    {
+     "t": "Metamorphic Rock Quiz--Slate Identified",
+     "u": "https://www.youtube.com/watch?v=8XWsM1F88iM",
+     "n": "A quiz comparing slate, schist and gneiss"
+    }
+   ],
+   "similarQuery": "slate rock gray flat layers",
+   "sources": [
+    {
+     "t": "Slate (Geology.com)",
+     "u": "https://geology.com/rocks/slate.shtml"
+    },
+    {
+     "t": "Metamorphic Rock Field Guide (Maricopa Community Colleges)",
+     "u": "https://open.maricopa.edu/physicalgeologymaricopa/?p=790"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Silica and Worker Health (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/about/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Shale looks close but is softer, duller and crumbles. Phyllite is a near cousin with a silky shine.",
+   "made": {
+    "t": "Very fine clay, mica and quartz, too small to see. Black slate has carbon in it. Iron makes red and purple, and chlorite makes green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Mud hardened into shale, then gentle heat and pressure changed it. The tiny flakes lined up, so it splits into flat sheets.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old mountain belts. Pennsylvania, Vermont, New York and Virginia are known for roofing slate. Georgia, Tennessee and the Carolinas have slate too.",
+    "u": "Much of the rock called \"Carolina slate\" is really changed volcanic rock or phyllite."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Slate (Geology.com)",
+     "u": "https://geology.com/rocks/slate.shtml"
+    },
+    {
+     "t": "Metamorphic Rock Field Guide (Maricopa Community Colleges)",
+     "u": "https://open.maricopa.edu/physicalgeologymaricopa/?p=790"
+    },
+    {
+     "t": "Geology of Virginia: Metamorphic Rocks (Radford University)",
+     "u": "https://www.radford.edu/jtso/GeologyofVirginia/Rocks/GeologyOfVARocks2-5f.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Phyllite",
+  "also": [
+   "argillite",
+   "phyllite rock",
+   "silver phyllite",
+   "green phyllite",
+   "gray phyllite",
+   "grey phyllite",
+   "sericite phyllite",
+   "silky slate",
+   "shiny slate",
+   "wrinkled slate",
+   "carolina argillite",
+   "argillite rock",
+   "phyllite stone",
+   "phylite",
+   "phillite",
+   "filite",
+   "fillite",
+   "phyllyte",
+   "phillyte",
+   "argilite",
+   "argelite",
+   "argillight"
+  ],
+  "type": "Rock",
+  "hardness": "2-5",
+  "guide": {
+   "care": [
+    "Keep it in a box or on a tray. The thin layers flake at the edges.",
+    "Lift it from below with two hands.",
+    "Lay it flat with nothing stacked on top. A scratch shows at once on the silky face.",
+    "Keep it dry. Check for rusty spots, which can mean pyrite inside."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb.",
+    "Brush lightly with a very soft, dry brush, along the wrinkles.",
+    "Dab stuck dirt with a barely damp cloth. Do not soak or scrub it.",
+    "Let it air dry flat."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand or grind it. It holds quartz and very fine mica, and the dust scars the lungs for good.",
+    "Leave pieces with hairy, silky threads you can pull loose alone, sealed in a bag. They may not be phyllite and may hold asbestos.",
+    "No soaking, vinegar, acids or sound-wave cleaners.",
+    "Do not pry at the layers. The edges can be sharp and the sheets snap."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It flakes along its thin layers, so a tool tears it. The dust holds quartz and mica that harm the lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Catch the silky shine",
+     "steps": [
+      "Set the piece on a stand or a dab of museum putty.",
+      "Shine a cool lamp from low on one side.",
+      "Turn it slowly until the wrinkles glow."
+     ]
+    },
+    {
+     "n": "Tell it from slate and schist",
+     "steps": [
+      "Tilt it in the light. Slate looks dull. Phyllite has a silky sheen.",
+      "Use a magnifier. If you can easily see separate mica flakes, it is schist.",
+      "If it is hard, dull and breaks into blocks with no sheets, it may be argillite."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects the thin layers"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light dusting"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "loupe",
+     "why": "Tells it from schist"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it splits into thin flakes",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The layers peel apart and turn to gray mud that ruins the other stones. Argillite is firmer, but it often splits too, so leave it out as well.",
+   "videos": [
+    {
+     "t": "Phyllite vs Slate vs Schist",
+     "u": "https://www.youtube.com/watch?v=cVQRiEyXtko",
+     "n": "A step-by-step look at how to tell them apart"
+    },
+    {
+     "t": "Rock Identification with Willsey: Foliated Metamorphic Rocks - Slate, Phyllite, Schist, and Gneiss",
+     "u": "https://www.youtube.com/watch?v=76FKz2bns3k",
+     "n": "A geology teacher compares all four rocks"
+    }
+   ],
+   "similarQuery": "phyllite rock silky wrinkled sheen",
+   "sources": [
+    {
+     "t": "Phyllite (Geology.com)",
+     "u": "https://geology.com/rocks/phyllite.shtml"
+    },
+    {
+     "t": "Metamorphic Rock Field Guide (Maricopa Community Colleges)",
+     "u": "https://open.maricopa.edu/physicalgeologymaricopa/?p=790"
+    },
+    {
+     "t": "Silica and Worker Health (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/about/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It sits between slate and schist. Slate is duller, and schist has flakes you can see. Argillite is a dull, blocky cousin.",
+   "made": {
+    "t": "Tiny flakes of mica with quartz, and often green chlorite. The flakes are too small to see but give a silky shine. Argillite is hardened mud with little or no shine.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Mud became shale, then slate, then phyllite as heat and pressure rose. A little more heat would make it schist. Argillite was changed less, so it does not split into neat sheets.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old mountain belts. It is common along the Blue Ridge in Virginia, North Carolina, Tennessee and Georgia. Argillite is found in the central Carolinas.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Phyllite (Geology.com)",
+     "u": "https://geology.com/rocks/phyllite.shtml"
+    },
+    {
+     "t": "Phyllite (Wikipedia)",
+     "u": "https://en.Wikipedia.com/wiki/Phyllite"
+    },
+    {
+     "t": "Metamorphic Rock Field Guide (Maricopa Community Colleges)",
+     "u": "https://open.maricopa.edu/physicalgeologymaricopa/?p=790"
+    },
+    {
+     "t": "Classification of Metamorphic Rocks (University of Saskatchewan)",
+     "u": "https://openpress.usask.ca/physicalgeology/?p=2269"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Amphibolite",
+  "also": [
+   "amphibolite rock",
+   "hornblende rock",
+   "hornblende gneiss",
+   "hornblende schist",
+   "black amphibolite",
+   "garnet amphibolite",
+   "amphibolite gneiss",
+   "metabasalt amphibolite",
+   "amphibole rock",
+   "black and white amphibolite",
+   "epidote amphibolite",
+   "striped amphibolite",
+   "amphibolite stone",
+   "amphibolyte",
+   "amphibolight",
+   "amfibolite",
+   "amphibolit",
+   "ampibolite",
+   "anphibolite"
+  ],
+  "type": "Rock",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Look it over with a magnifier before you store it. Most pieces are solid, but some hold harmful fibers.",
+    "If you see hairy, silky or splintery threads, put it in a sealed bag, label it and do not open it.",
+    "Keep even solid pieces in a box with a lid, away from small children.",
+    "Wash your hands after you handle it."
+   ],
+   "cleaning": [
+    "Check for threads first. If you see any, do not clean it. Seal it in a bag.",
+    "If it is solid with no threads, wipe it gently with a damp paper towel.",
+    "Let it air dry.",
+    "Bag the towel, throw it away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never scratch, sand, cut, drill, break or dry brush it. Some pieces hold asbestos, and breathing the threads can cause cancer.",
+    "Do not blow dust off it. That can put threads in the air.",
+    "Do not pick at long, thin crystals. They can splinter into your skin.",
+    "No acids or rust removers. They can stain it and loosen grains."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Some amphibolite holds asbestos fibers that you cannot always see, so no grinding at all. It also splinters under a tool."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for clues without scratching",
+     "steps": [
+      "Leave it whole. Use a magnifier and a bright light.",
+      "Look for black or dark green, shiny, stubby grains mixed with white feldspar.",
+      "Look for red garnets, which are common in it.",
+      "Seal it in a bag if you see threads, hairs or splinters."
+     ]
+    },
+    {
+     "n": "Make a closed display",
+     "steps": [
+      "Choose a clear box with a lid that shuts well.",
+      "Press museum putty under the solid base and set the rock in gently.",
+      "Close the lid and label it: amphibolite, do not scratch or cut."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps any fibers sealed inside"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your skin"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots threads and garnets"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "magnet",
+     "why": "Finds magnetite grains"
+    }
+   ],
+   "tumbleVerdict": "No, it may hold asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling could free asbestos fibers into the mud and the air. Never tumble it, even if it looks solid.",
+   "videos": [
+    {
+     "t": "Amphibolite Rock",
+     "u": "https://www.youtube.com/watch?v=fe-Zfy8KLC8",
+     "n": "What amphibolite is and what it is made of"
+    }
+   ],
+   "similarQuery": "amphibolite rock black hornblende garnet",
+   "sources": [
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    },
+    {
+     "t": "Naturally Occurring Asbestos in Stone (UK Health and Safety Executive)",
+     "u": "https://www.hse.gov.uk/PUBNS/am1.pdf"
+    },
+    {
+     "t": "Amphibolite (Geology.com)",
+     "u": "https://geology.com/rocks/amphibolite.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Basalt and gabbro can look alike. Amphibolite often has shiny dark needles or grains lined up in one direction.",
+   "made": {
+    "t": "Mostly hornblende, a dark mineral of the amphibole group, with white feldspar. Garnet, epidote or black mica may be mixed in.",
+    "u": "Which amphibole minerals are in a piece, and whether any are fibers, can need a lab test."
+   },
+   "forms": {
+    "t": "Most of it began as basalt or a similar dark rock. Heat and pressure deep underground changed the old minerals into hornblende.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts around the world. It is common in the Blue Ridge and Piedmont of Virginia, the Carolinas, Tennessee and Georgia, often next to gneiss and schist.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Amphibolite (Geology.com)",
+     "u": "https://geology.com/rocks/amphibolite.shtml"
+    },
+    {
+     "t": "Metamorphic Rocks (Geology.com)",
+     "u": "https://geology.com/rocks/metamorphic-rocks.shtml"
+    },
+    {
+     "t": "Geology of the Grandfather Mountain Window and Vicinity (USGS)",
+     "u": "https://www.usgs.gov/data/geology-grandfather-mountain-window-and-vicinity-north-carolina-and-tennessee"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    }
+   ]
+  }
+ }
+]

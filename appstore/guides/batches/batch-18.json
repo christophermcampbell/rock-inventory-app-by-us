@@ -1,0 +1,1834 @@
+[
+ {
+  "name": "Brachiopod",
+  "also": [
+   "fossil brachiopod",
+   "lamp shell",
+   "brachiopod fossil",
+   "brachiopods",
+   "fossil brachiopods",
+   "brachiopod shell",
+   "lamp shells",
+   "lampshell",
+   "lamp shell fossil",
+   "petrified brachiopod",
+   "fossilized brachiopod",
+   "spirifer",
+   "mucrospirifer",
+   "butterfly shell fossil",
+   "spiriferid",
+   "platystrophia",
+   "rafinesquina",
+   "strophomena",
+   "productid",
+   "productid brachiopod",
+   "atrypa",
+   "composita",
+   "rhynchonellid",
+   "terebratula",
+   "lingula",
+   "kentucky state fossil",
+   "brachipod",
+   "brachyopod"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Keep each shell in its own padded spot. Thin edges and pointed wings chip first.",
+    "Keep both halves together if they are still joined.",
+    "Leave a shell in its rock if the rock is solid. The rock is the safest holder it can have.",
+    "Label it with the place and date. Different kinds lived at different times, so the place helps date it.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks and flaking layers. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid shell briefly in lukewarm fresh water. Brush along the ribs with a soft toothbrush.",
+    "Rinse over a bucket, not a sink. Clay and sand can harden in the pipes.",
+    "Dry it in the shade for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: broken shell and rock edges can cut. Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not soak one that is stuck in shale. Shale is hardened mud, and it can swell and fall apart in water.",
+    "Do not pry the two halves apart. The inside is nearly always solid rock.",
+    "Do not scrape the ribs with metal. Metal is harder than the shell."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The shell is soft and often paper-thin. A tool wipes off the ribs and growth lines that show which kind it is."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Brachiopod or clam?",
+     "steps": [
+      "Look straight down at one shell with the pointed end up.",
+      "Picture a line down the middle. On most brachiopods, the left and right sides match.",
+      "Now look from the side. The top and bottom shells are usually different sizes. Clams are mostly the other way around."
+     ]
+    },
+    {
+     "n": "Find the stalk hole",
+     "steps": [
+      "Look at the pointed end, called the beak, with a magnifier.",
+      "Look for a small, round or three-sided opening.",
+      "A fleshy stalk came out there and held the animal to the sea floor. Not every kind shows it."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "bucket",
+     "why": "Rinsing away mud"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the ribs",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub the ribs smooth and break the thin edges, leaving a plain gray pebble.",
+   "videos": [],
+   "similarQuery": "brachiopod fossil shell limestone",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Often mistaken for a clam. Each brachiopod shell is even from left to right, but its top and bottom shells do not match. Most clams are the opposite.",
+   "made": {
+    "t": "Mostly calcite, a form of calcium carbonate. A few kinds, such as Lingula, have shells of calcium phosphate instead. Some fossils were later replaced by silica, the same stuff as quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The animals lived in crowds on the sea floor. Mud and broken shell buried them and slowly hardened into limestone and shale. Sometimes the shell dissolved and only its print or a rock filling is left.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common in limestone and shale in Kentucky, Tennessee, Virginia, West Virginia, Alabama, Georgia, Ohio and Indiana. They are the state fossil of Kentucky.",
+    "u": ""
+   },
+   "age": {
+    "t": "The group goes back more than 500 million years. Most from the Appalachian region are roughly 300 million to 480 million years old.",
+    "u": "A loose shell is hard to date unless you know the kind or the rock layer."
+   },
+   "critter": {
+    "t": "A small, two-shelled sea animal that looks like a clam but belongs to a different group. It sat on the sea floor and filtered tiny food from the water. A few kinds are still alive, mostly in deep or cold water.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Brachiopods vs. Bivalves (Digital Atlas of Ancient Life)",
+     "u": "https://digitalatlasofancientlife.org/learn/brachiopoda-vs-bivalvia"
+    },
+    {
+     "t": "Brachiopods (British Geological Survey)",
+     "u": "https://www.bgs.ac.uk/?p=19466"
+    },
+    {
+     "t": "Kentucky's State Fossil: Brachiopods (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/education/state-fossil-brachiopods.php"
+    },
+    {
+     "t": "Fossil of the Month: Vinlandostrophia (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-month-07-2018-vinlandostropia.php"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Crinoid stem",
+  "also": [
+   "crinoid",
+   "fossil crinoid",
+   "sea lily",
+   "crinoid fossil",
+   "crinoids",
+   "crinoid stems",
+   "crinoid stem fossil",
+   "fossil crinoid stem",
+   "crinoid column",
+   "crinoid columnal",
+   "crinoid disc",
+   "crinoid button",
+   "crinoid ring",
+   "crinoid stalk",
+   "crinoid head",
+   "crinoid crown",
+   "pentacrinites",
+   "sea lily fossil",
+   "fossil sea lily",
+   "sea lilies",
+   "feather star fossil",
+   "st. cuthbert's beads",
+   "st cuthberts beads",
+   "fossil cheerios",
+   "fossil screw stem",
+   "crinoyd",
+   "crynoid"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Keep loose discs in a small lidded box or a coin holder. They roll and vanish easily.",
+    "Lay long stems flat on padding. They snap between the discs.",
+    "If you find a cup or arms, leave them in the rock and do not clean them. Those are far rarer than stems, and a museum may want to see them.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks between the discs. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse solid stems and discs briefly in lukewarm fresh water. Brush with a soft toothbrush.",
+    "Clear the center hole with a damp bamboo skewer. Do not force it.",
+    "Rinse over a bucket, not a sink. Clay and sand can harden in the pipes."
+   ],
+   "avoid": [
+    "Danger to people: small discs can choke a young child or pet. Keep them out of reach.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not drill or widen the hole to make a bead. The disc splits easily.",
+    "Do not soak a slab of shale. It can fall apart in water."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The discs are soft and split along flat, shiny faces. A tool chips them and wipes off the fine lines on the ends."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look at the end of a disc",
+     "steps": [
+      "Use a magnifier and light from one side.",
+      "Look for thin lines spreading out from the center, like a tiny bike wheel.",
+      "Check the center hole. It can be round, a star or five-sided."
+     ]
+    },
+    {
+     "n": "Sort a handful",
+     "steps": [
+      "Spread clean discs on a dark cloth.",
+      "Group them by shape: round, oval, five-sided or star.",
+      "Keep the groups in a box with small spaces, and label where they came from."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "bucket",
+     "why": "Rinsing away mud"
+    }
+   ],
+   "tumbleVerdict": "No, the discs chip and wear smooth",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The discs would split, and grit would erase the fine lines on their ends.",
+   "videos": [],
+   "similarQuery": "crinoid stem fossil columnals",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Small discs are taken for beads, buttons or bits of a screw. Look for fine lines spreading from a center hole. A long stem has rings all the way around, not a spiral like a real screw.",
+   "made": {
+    "t": "Calcite, a form of calcium carbonate. Each disc is close to one solid crystal, so a broken face can flash in the light. Some have been replaced by silica, the same stuff as quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "When the animal died, its soft parts rotted and the stem fell into loose discs. Waves swept them into piles. Lime mud buried them, and some whole beds of limestone are mostly crinoid pieces.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common in limestone and shale in Tennessee, Kentucky, Virginia, West Virginia, Alabama, Georgia, Indiana, Missouri and Arkansas. They also turn up loose in creek gravel.",
+    "u": ""
+   },
+   "age": {
+    "t": "Crinoids go back more than 450 million years. Many from the region are about 320 million to 360 million years old. Crinoids were so common then that it is called the Age of Crinoids.",
+    "u": "A loose disc is hard to date unless you know the rock layer."
+   },
+   "critter": {
+    "t": "A sea animal, not a plant, related to starfish and sea urchins. Most old ones stood on a stem and caught tiny food with feathery arms. Some relatives still live in the sea today.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Crinoids (British Geological Survey)",
+     "u": "https://www.bgs.ac.uk/?p=20247"
+    },
+    {
+     "t": "Crinoids (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-crinoidea.php"
+    },
+    {
+     "t": "Crinoids (Zuhl Museum, New Mexico State University)",
+     "u": "https://zuhlmuseum.nmsu.edu/_assets/crinoids.pdf"
+    },
+    {
+     "t": "Fossil Echinoderms (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-echinoderms.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Blastoid",
+  "also": [
+   "pentremites",
+   "fossil blastoid",
+   "blastoid fossil",
+   "blastoids",
+   "fossil blastoids",
+   "pentremites fossil",
+   "fossil pentremites",
+   "pentremite",
+   "pentremites godoni",
+   "sea bud",
+   "sea bud fossil",
+   "fossil sea bud",
+   "fossil hickory nut",
+   "petrified hickory nut",
+   "fossil nut",
+   "petrified nut",
+   "fossil rosebud",
+   "fossil flower bud",
+   "petrified flower bud",
+   "blastoid calyx",
+   "blastoid theca",
+   "deltoblastus",
+   "blastiod",
+   "blastoyd",
+   "blastroid",
+   "pentramites",
+   "pentrimites",
+   "pentremities"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Set it in a small padded box or on a ring of museum putty. The rounded shape rolls.",
+    "Handle it by the sides and keep pressure off the flat top. Small openings there show how the animal ate and breathed.",
+    "Keep any bit of stem with it. Blastoids with a stem attached are rare.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks between the plates. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid one briefly in lukewarm fresh water. Brush along the five grooves with a very soft toothbrush.",
+    "Lift dirt from the grooves with a damp bamboo skewer.",
+    "Dry it in the shade for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: small ones can choke a young child or pet. Keep them out of reach.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not use metal picks in the five grooves. The fine cross lines scrape off.",
+    "Do not crack one open. The inside is usually plain rock or crystal."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is small and soft, and the fine lines in the five grooves are its best feature. A tool erases them at a touch."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the five petals",
+     "steps": [
+      "Hold it with the flat or wider end up.",
+      "Look for five long grooves running down from the top, like the petals of a closed flower.",
+      "Use a magnifier to find the fine lines across each groove."
+     ]
+    },
+    {
+     "n": "Read the top",
+     "steps": [
+      "Shine a light from one side.",
+      "Look for a star-shaped mouth opening in the middle.",
+      "Look for a ring of larger holes around it. Water left there, and one hole also carried waste."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it would lose its star pattern",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would wear off the five petals and leave a plain lump.",
+   "videos": [],
+   "similarQuery": "Pentremites blastoid fossil",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "People often take it for a petrified nut, acorn or flower bud. Look for five even grooves on the sides and a stump at the bottom where a stem joined.",
+   "made": {
+    "t": "Plates of calcite, a form of calcium carbonate, fitted tightly together. Mud or calcite crystals often fill the inside. Some have been replaced by silica, the same stuff as quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The animal died and its thin arms and stem fell away. The tough, tightly joined body stayed whole while lime mud buried it. That is why most finds are just the bud.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone and shale in Tennessee, Kentucky, Alabama, Georgia, Virginia, Indiana, Illinois, Missouri and Arkansas.",
+    "u": ""
+   },
+   "age": {
+    "t": "Pentremites, the usual kind, is mostly about 315 million to 350 million years old. All blastoids died out about 252 million years ago.",
+    "u": "Sources differ on when the first blastoids lived. Some say about 440 million years ago and others say earlier."
+   },
+   "critter": {
+    "t": "An extinct sea animal related to crinoids, starfish and sea urchins. It sat on a thin stem fixed to the sea floor. Many hair-thin arms caught food and passed it to the grooves.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Introduction to the Blastoidea (University of California Museum of Paleontology)",
+     "u": "https://ucmp.berkeley.edu/echinodermata/blastoidea.html"
+    },
+    {
+     "t": "Blastoids Fact Sheet (Missouri Geological Survey)",
+     "u": "https://dnr.mo.gov/print/document-search/pub2914"
+    },
+    {
+     "t": "Blastoids (Arkansas Geological Survey)",
+     "u": "https://www.geology.arkansas.gov/docs/pdf/geology/invertebrate_fossils/Blastoids.pdf"
+    },
+    {
+     "t": "Fossil Echinoderms (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-echinoderms.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Bryozoan",
+  "also": [
+   "fossil bryozoan",
+   "lace fossil",
+   "bryozoan fossil",
+   "bryozoans",
+   "fossil bryozoans",
+   "bryozoa",
+   "fossil bryozoa",
+   "bryozoa fossil",
+   "lacy bryozoan",
+   "branching bryozoan",
+   "twig bryozoan",
+   "bryozoan colony",
+   "petrified lace",
+   "lace coral fossil",
+   "fossil lace coral",
+   "sea mat fossil",
+   "sea fan fossil",
+   "moss animal",
+   "moss animal fossil",
+   "fenestella",
+   "fenestrate",
+   "fenestrate bryozoan",
+   "prasopora",
+   "constellaria",
+   "bryzoan",
+   "briozoan",
+   "bryazoan",
+   "bryozoon"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Leave lacy ones on their rock. The net is as thin as paper and cannot hold itself up.",
+    "Lay slabs flat, face up, with nothing touching the surface.",
+    "Keep twig-shaped pieces in a padded box with small spaces.",
+    "Label the place. Many kinds can only be told apart under a microscope, so good notes matter.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Start dry. Use an air blower bulb, then a very soft brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse solid twigs and lumps briefly in lukewarm fresh water.",
+    "Do not wash lacy ones on shale. Dust them with the blower only.",
+    "Dry in the shade."
+   ],
+   "avoid": [
+    "Danger to people: broken rock edges can cut. Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not scrub the surface. The tiny holes and bumps rub away.",
+    "Do not try to lift a lacy one off its rock. It will break up.",
+    "Do not soak a slab of shale. It can fall apart in water."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The whole fossil is a pattern of pinprick holes. A tool grinds that surface away in a second."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Find the pinprick holes",
+     "steps": [
+      "Use a magnifier with a bright light from one side.",
+      "Look for hundreds of tiny, even holes. Each one was home to one animal.",
+      "Holes about the size of a pinprick suggest a bryozoan. Holes you can easily see without a magnifier suggest a coral."
+     ]
+    },
+    {
+     "n": "Sort by shape",
+     "steps": [
+      "Thin twigs or branches: a branching kind.",
+      "A fine net like window screen or lace: a fenestrate, which means having windows.",
+      "A crust on a shell or a small dome: an encrusting or mound kind."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the tiny holes",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would erase the pinprick pattern, and lacy or twig-shaped pieces would snap.",
+   "videos": [],
+   "similarQuery": "fossil bryozoan fenestrate branching",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Often mixed up with coral. Bryozoan holes are usually much smaller, about like a pinprick. Leaf prints and mineral stains can also look lacy, but they lack rows of even holes.",
+   "made": {
+    "t": "Mostly calcite, a form of calcium carbonate. Some were later replaced by silica, the same stuff as quartz. Some are only a print of the lace pressed into shale.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The colony grew on the sea floor or on a shell. Storms and currents broke it into bits, and mud or lime buried them. The hard skeleton lasted while the soft animals rotted.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common in limestone and shale in Kentucky, Tennessee, Virginia, West Virginia, Alabama, Georgia, Ohio and Indiana.",
+    "u": ""
+   },
+   "age": {
+    "t": "Common from about 480 million years ago on. Most from the region are roughly 300 million to 460 million years old. Bryozoans still live today.",
+    "u": "New finds suggest the group began earlier, more than 500 million years ago, and experts are still studying them."
+   },
+   "critter": {
+    "t": "Tiny sea animals that lived together in one shared skeleton, called a colony. Each had its own little chamber and a ring of tentacles to catch food. They are sometimes called moss animals.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fossil Bryozoans (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-bryozoans.htm"
+    },
+    {
+     "t": "Bryozoans (GeoKansas, Kansas Geological Survey)",
+     "u": "https://geokansas.ku.edu/bryozoans"
+    },
+    {
+     "t": "Bryozoans (Arkansas Geological Survey)",
+     "u": "https://www.geology.arkansas.gov/docs/pdf/geology/invertebrate_fossils/Bryozoans.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Archimedes bryozoan",
+  "also": [
+   "archimedes screw",
+   "fossil archimedes",
+   "archimedes",
+   "archimedes fossil",
+   "archimedes screw fossil",
+   "archimedes bryozoan fossil",
+   "archimedes bryozoans",
+   "fossil archimedes screw",
+   "screw fossil",
+   "fossil screw",
+   "petrified screw",
+   "corkscrew fossil",
+   "fossil corkscrew",
+   "spiral bryozoan",
+   "corkscrew bryozoan",
+   "screw bryozoan",
+   "archimedes wortheni",
+   "archemedes",
+   "archemedes screw",
+   "archimedies",
+   "archimedes scew",
+   "arcimedes",
+   "archamedes",
+   "archimeedes"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Lay it flat in a padded box. The sharp edges of the screw chip and the shaft can snap.",
+    "If lacy net is still attached, do not touch that part. That is a rare find.",
+    "Keep broken pieces of the same screw together.",
+    "Leave it in its rock if the rock is solid.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks and loose edges. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid screw briefly in lukewarm fresh water. Turn it as you brush so the soft bristles follow the spiral.",
+    "Lift mud from the grooves with a damp bamboo skewer.",
+    "Dry it in the shade."
+   ],
+   "avoid": [
+    "Danger to people: the edges of the spiral can be sharp, and small pieces can choke a young child or pet.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not dig hard rock out of the grooves. The thin edge breaks first.",
+    "Do not soak a slab of shale. It can fall apart in water."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The spiral edge is thin and brittle. A tool snaps it off and leaves a plain stick."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check that it is Archimedes",
+     "steps": [
+      "Look for a true spiral that winds around a solid center, like a wood screw.",
+      "Follow one edge with your eye. It should climb as it goes around.",
+      "If you see separate, stacked rings instead, it is probably a crinoid stem."
+     ]
+    },
+    {
+     "n": "Look for the lace",
+     "steps": [
+      "Use a magnifier along the outer edge of the spiral.",
+      "Look for broken ends of a fine net.",
+      "Check the rock beside it too. Loose sheets of the net may be lying there."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    }
+   ],
+   "tumbleVerdict": "No, the spiral edge would break off",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The thin spiral edge would snap and wear away, and the screw shape would be gone.",
+   "videos": [],
+   "similarQuery": "Archimedes bryozoan screw fossil",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "People take it for a metal screw or a crinoid stem. Archimedes has one edge that winds around and around. A crinoid stem is a stack of separate rings.",
+   "made": {
+    "t": "Mostly calcite, a form of calcium carbonate. The solid center post is much thicker than the net, so it is usually the only part left. Some have been replaced by silica, the same stuff as quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "A lacy net wound around a screw-shaped post on the sea floor. Waves broke the thin net off, and mud buried the posts. Whole ones with the net are rare.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone and shale in Kentucky, Tennessee, Alabama, Georgia, Virginia, Indiana, Illinois, Missouri and Arkansas. They can be very common in shaly layers.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most from the region are about 320 million to 350 million years old.",
+    "u": "Some kinds from other places are younger, so the age depends on where it was found."
+   },
+   "critter": {
+    "t": "An extinct colony of tiny sea animals. They lived in the net, not in the screw, and filtered food from the water. It is named for Archimedes, a Greek thinker linked with a screw-shaped water pump.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fossil of the Month: Archimedes (Kentucky Geological Survey)",
+     "u": "https://www.uky.edu/KGS/fossils/fossil-month-09-2018-Archimedes.php"
+    },
+    {
+     "t": "Fossil Bryozoans (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-bryozoans.htm"
+    },
+    {
+     "t": "Bryozoans (GeoKansas, Kansas Geological Survey)",
+     "u": "https://geokansas.ku.edu/bryozoans"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Horn coral",
+  "also": [
+   "rugose coral",
+   "fossil horn coral",
+   "horn coral fossil",
+   "horn corals",
+   "fossil horn corals",
+   "rugose coral fossil",
+   "rugose corals",
+   "fossil rugose coral",
+   "rugosa",
+   "solitary coral",
+   "solitary rugose coral",
+   "cup coral fossil",
+   "petrified horn coral",
+   "petrified horn",
+   "fossilized horn coral",
+   "petrified buffalo horn",
+   "fossil cow horn",
+   "horn shaped fossil",
+   "heliophyllum",
+   "zaphrentis",
+   "siphonophrentis",
+   "grewingkia",
+   "button coral fossil",
+   "horncoral",
+   "horn corral",
+   "horn corel",
+   "rugosa coral"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Lay it on its side in a padded box. It rolls, and the pointed tip chips first.",
+    "Show off the wide, cupped end. The thin walls inside look like wheel spokes.",
+    "Keep it in its rock if the rock is solid.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Look for cracks and crumbly spots. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid one briefly in lukewarm fresh water. Brush the outside with a soft toothbrush.",
+    "Lift mud out of the cup with a damp bamboo skewer. Go gently, because the thin walls snap.",
+    "Dry it in the shade for a few days."
+   ],
+   "avoid": [
+    "Danger to people: never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not dig hard rock out of the cup. It holds up the thin walls.",
+    "Do not saw or break one to see the inside. Look for one that nature has already broken.",
+    "Do not dry it in an oven or hot sun. Fast drying can crack it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Most are soft calcite with thin walls inside. A tool breaks the walls and wears off the wrinkles. Some have turned to quartz, but grinding still ruins the detail and makes harmful dust."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the spokes",
+     "steps": [
+      "Look into the wide end, or at a broken end, with a magnifier.",
+      "Look for thin walls that run from the outside toward the center, like wheel spokes.",
+      "Those walls are called septa. They are the best sign of a horn coral."
+     ]
+    },
+    {
+     "n": "Read the wrinkles",
+     "steps": [
+      "Shine a light across the outside.",
+      "Look for rings and wrinkles around the horn. They formed as the coral grew.",
+      "A bend may mean the coral tipped over and then grew upward again."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the detail",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would wear off the wrinkles and fill the cup. Even hard ones that have turned to quartz lose the shape that makes them worth keeping.",
+   "videos": [],
+   "similarQuery": "horn coral rugose fossil",
+   "sources": [
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like an animal horn, a claw or a tooth. Look for thin walls like wheel spokes at the wide end. A real horn or tooth does not have them.",
+   "made": {
+    "t": "Calcite, a form of calcium carbonate, in most of them. Some have been replaced by silica, the same stuff as quartz, and are much harder.",
+    "u": "You cannot always tell which kind you have by color. Hardness runs from about 3 for calcite to 7 for quartz."
+   },
+   "forms": {
+    "t": "The coral built a hard cup and kept adding to the rim, so it grew into a horn. When it died, lime mud filled and buried it. The mud hardened into limestone or shale.",
+    "u": ""
+   },
+   "found": {
+    "t": "Common in limestone and shale in Kentucky, Tennessee, Virginia, West Virginia, Alabama, Georgia, Indiana, Ohio and New York.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are about 300 million to 450 million years old. The whole group died out about 252 million years ago, in the biggest extinction known.",
+    "u": ""
+   },
+   "critter": {
+    "t": "A sea animal a bit like a sea anemone that lived in a stony cup. The pointed end sat on the sea floor. The soft animal sat in the wide end and caught food with tentacles.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fossil Corals (Indiana Department of Natural Resources)",
+     "u": "https://www.in.gov/dnr/state-parks/files/sp-FossilCorals.pdf"
+    },
+    {
+     "t": "Corals (GeoKansas, Kansas Geological Survey)",
+     "u": "https://geokansas.ku.edu/corals"
+    },
+    {
+     "t": "Fossil Cnidarians (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-cnidarians.htm"
+    },
+    {
+     "t": "Corals (British Geological Survey)",
+     "u": "https://www.bgs.ac.uk/?p=19711"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fossil coral",
+  "also": [
+   "colonial coral",
+   "honeycomb coral",
+   "petoskey stone",
+   "coral",
+   "coral fossil",
+   "corals",
+   "fossilized coral",
+   "petrified coral",
+   "fossil colonial coral",
+   "fossil honeycomb coral",
+   "petoskey",
+   "petosky stone",
+   "hexagonaria",
+   "favosites",
+   "halysites",
+   "chain coral",
+   "syringopora",
+   "organ pipe coral fossil",
+   "tabulate coral",
+   "agatized coral",
+   "silicified coral",
+   "fossil brain coral",
+   "brain coral fossil",
+   "fossil star coral",
+   "charlevoix stone"
+  ],
+  "type": "Fossil",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Find out whether yours is soft calcite or hard quartz before you do anything else. The care is very different.",
+    "Keep a polished calcite piece, such as a Petoskey stone, in a soft bag or its own box. Harder stones and grit scratch it.",
+    "Set large pieces on a low, sturdy shelf with padding.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first.",
+    "Check size limits too. Some places, such as Michigan's state lands, limit how much you may take."
+   ],
+   "cleaning": [
+    "Look for cracks and crumbly spots. If you see any, use only a soft, dry brush.",
+    "Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid piece briefly in lukewarm fresh water and brush with a soft toothbrush.",
+    "Lift mud from the little cups with a damp bamboo skewer.",
+    "Wipe a polished stone with a soft, damp cloth and dry it right away."
+   ],
+   "avoid": [
+    "Danger to people: never sand, cut or grind it dry. Coral that has turned to quartz makes dust that scars lungs. Keep it wet and wear a P100 mask and goggles.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not use a power tool on it. Calcite coral is too soft and cuts far too fast.",
+    "Do not grind a piece with clear cups or branches. The natural surface is the best part.",
+    "Do not take live or recent coral from a beach or reef. It is often against the law."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Most fossil coral is soft calcite, and a tool cuts through the pattern in seconds. Coral that has turned to quartz makes dust that scars lungs. Smooth a plain piece by hand instead, kept wet."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Test for quartz",
+     "steps": [
+      "Pick a hidden or broken spot.",
+      "Press lightly with a steel nail or the 5.5 point from a hardness kit.",
+      "A scratch means soft calcite. No scratch means it has probably turned to quartz. Test several spots, because some pieces are a mix."
+     ]
+    },
+    {
+     "n": "Polish a smooth calcite pebble by hand",
+     "steps": [
+      "This suits a solid, beach-worn Petoskey stone. Wear goggles and a mask, and keep it wet.",
+      "Rub it on wet 220 grit sandpaper until the scratches are even. Rinse well.",
+      "Repeat with 400 grit, then 600 grit, rinsing each time.",
+      "Rub with a little aluminum oxide polish on damp, soft cloth. Rinse and dry."
+     ]
+    },
+    {
+     "n": "Just add water",
+     "steps": [
+      "Wet a plain gray pebble.",
+      "Look for a pattern of six-sided cells, circles or tiny stars.",
+      "The pattern fades as it dries. Take a photo while it is wet."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "nail",
+     "why": "Tells quartz from soft calcite"
+    },
+    {
+     "k": "paper",
+     "why": "Hand sanding, always wet"
+    },
+    {
+     "k": "alumina",
+     "why": "Polishes calcite coral by hand"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Blocks harmful dust"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    }
+   ],
+   "tumbleVerdict": "No, it wears away the pattern",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Most pieces are soft calcite, such as Petoskey stones, and grit rubs them away. Keep even the hard ones as they are.",
+   "videos": [
+    {
+     "t": "Polishing a Petoskey stone by hand (Michigan Rocks)",
+     "u": "https://www.youtube.com/watch?v=sjImNrwR9As",
+     "n": "Hand polishing with sandpaper, no machine"
+    }
+   ],
+   "similarQuery": "Petoskey stone Hexagonaria fossil coral",
+   "sources": [
+    {
+     "t": "What Are Petoskey Stones? (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polished-petoskey-stones"
+    },
+    {
+     "t": "The Petoskey Stone (Michigan State University)",
+     "u": "https://project.geo.msu.edu/geogmich/petoskystone.html"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Bryozoans look similar, but their holes are usually pinprick size. Coral cells are mostly bigger. Honeycomb coral is also taken for a petrified honeycomb or wasp nest.",
+   "made": {
+    "t": "Calcite, a form of calcium carbonate, in many of them, including Petoskey stones. Others have been replaced by silica, the same stuff as quartz or agate.",
+    "u": "You cannot tell which by looks alone. Hardness runs from about 3 for calcite to 7 for quartz."
+   },
+   "forms": {
+    "t": "Many small coral animals built stony cups side by side, forming a mound or branches. Lime mud buried them. In some places, water in the ground later swapped the calcite for silica.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone in Kentucky, Tennessee, Indiana, Virginia, West Virginia, Alabama and Georgia. Petoskey stones come from Michigan. Florida and Georgia are known for coral turned to agate.",
+    "u": ""
+   },
+   "age": {
+    "t": "Corals of this sort go back more than 450 million years. Petoskey stones are roughly 380 million to 390 million years old. Coral turned to agate in Florida is much younger, mostly under 40 million.",
+    "u": "Corals still live today, so the age depends on the kind and the rock layer."
+   },
+   "critter": {
+    "t": "A colony of small sea animals related to jellyfish and sea anemones. Each lived in its own cup and caught food with tentacles. Together, some kinds built reefs.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fossil Cnidarians (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/fossil-cnidarians.htm"
+    },
+    {
+     "t": "Corals (GeoKansas, Kansas Geological Survey)",
+     "u": "https://geokansas.ku.edu/corals"
+    },
+    {
+     "t": "Corals (British Geological Survey)",
+     "u": "https://www.bgs.ac.uk/?p=19711"
+    },
+    {
+     "t": "The Petoskey Stone (Michigan State University)",
+     "u": "https://project.geo.msu.edu/geogmich/petoskystone.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Trilobite",
+  "also": [
+   "fossil trilobite",
+   "trilobite fossil",
+   "trilobite bug",
+   "fossil bug trilobite",
+   "petrified trilobite",
+   "fossilized trilobite",
+   "trilobite head",
+   "trilobite tail",
+   "trilobite pygidium",
+   "trilobite cephalon",
+   "rolled trilobite",
+   "enrolled trilobite",
+   "elrathia",
+   "elrathia kingii",
+   "phacops",
+   "flexicalymene",
+   "calymene",
+   "isotelus",
+   "asaphus",
+   "olenellus",
+   "drotops",
+   "moroccan trilobite",
+   "utah trilobite",
+   "ohio state fossil",
+   "trylobite",
+   "tribolite",
+   "trilobight"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Keep it in a padded box with a lid. Thin edges and spines break at a touch.",
+    "Leave it in its rock. A trilobite on its rock is stronger and easier to study.",
+    "Keep shop trilobites dry. Many have been glued, filled or painted.",
+    "A gold-colored one may be pyrite. Keep it dry, with silica gel in a closed box.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Start dry. Use an air blower bulb, then a very soft brush.",
+    "Test one drop of water on the rock, not on the fossil. Stop if it softens, darkens or crumbles.",
+    "If the rock is solid limestone, wipe it with a barely damp, soft brush. Then let it dry in the shade.",
+    "Do not wash one in shale, a gold-colored one or one from a shop.",
+    "Leave stuck rock in place."
+   ],
+   "avoid": [
+    "Danger to people: do not chip or scrape the rock around it. Flying chips can blind you.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not soak it. Shale can fall apart, and old glue can let go.",
+    "Do not coat it with oil, varnish or nail polish. They darken the stone and are hard to take off."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The shell is thinner than a fingernail. Experts free trilobites with special air tools under a microscope, with dust control and years of practice."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Find the three lobes",
+     "steps": [
+      "Look straight down at it.",
+      "Look for a raised middle ridge with a flatter part on each side. Those three long parts give it its name.",
+      "Then look for the three parts from front to back: head, ribbed body and tail."
+     ]
+    },
+    {
+     "n": "Check a shop trilobite for fakery",
+     "steps": [
+      "Look for tiny round air bubbles. They are a sign of molded resin, a kind of plastic.",
+      "Look for a crack line through the rock. Most real ones were found by splitting the rock, so no crack at all is a warning sign.",
+      "Be wary of a row of pieces that all look exactly alike, and ask the seller what was repaired."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "silica",
+     "why": "Keeps the box dry"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, the thin shell would be destroyed",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The shell is so thin that grit would wear it off the rock in a short time.",
+   "videos": [],
+   "similarQuery": "trilobite fossil",
+   "sources": [
+    {
+     "t": "Fake Trilobites (American Museum of Natural History)",
+     "u": "https://www.amnh.org/our-research/paleontology/paleontology-faq/trilobite-website/the-trilobite-files/fake-trilobites"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Pill bugs and horseshoe crabs look a little like trilobites but are different animals. Fakes and repaired pieces are common in shops, above all large or spiny ones.",
+   "made": {
+    "t": "The hard back shell was mostly calcite, a form of calcium carbonate. Some fossils are only a print in the rock. A few are coated or replaced by pyrite, also called fool's gold.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Trilobites shed their shells as they grew, so one animal could leave many fossils. Mud buried the pieces. Whole ones often mean the animal was buried fast.",
+    "u": ""
+   },
+   "found": {
+    "t": "In shale and limestone in Virginia, Tennessee, Georgia, Alabama, Kentucky, Ohio, Pennsylvania and New York, mostly as loose heads and tails. Many shop pieces come from Utah and Morocco.",
+    "u": ""
+   },
+   "age": {
+    "t": "They lived from about 520 million to 252 million years ago. The small dark ones from Utah that fill many shops are about 500 million years old.",
+    "u": ""
+   },
+   "critter": {
+    "t": "An extinct sea animal with a hard shell, jointed legs and often large eyes. It belongs to the same big group as insects, crabs and spiders. Some could roll into a ball for safety.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "A Treasury of Trilobites (University of Alberta)",
+     "u": "https://www.ualberta.ca/en/earth-sciences/facilities/collections-and-museums/treasury-of-trilobites/index.html"
+    },
+    {
+     "t": "Trilobite Legs in 3D (Springer Nature)",
+     "u": "https://communities.springernature.com/posts/trilobite-legs-in-3d-understanding-the-fossilization-process"
+    },
+    {
+     "t": "Golden Trilobite (Museum Wales)",
+     "u": "https://museum.wales/blog/1060/Golden-Wonder-Rare-fossil-trilobite-preserved-in-stunning-detail"
+    },
+    {
+     "t": "Fake Trilobites (American Museum of Natural History)",
+     "u": "https://www.amnh.org/our-research/paleontology/paleontology-faq/trilobite-website/the-trilobite-files/fake-trilobites"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Orthoceras",
+  "also": [
+   "nautiloid",
+   "straight-shelled nautiloid",
+   "orthoceras fossil",
+   "fossil orthoceras",
+   "nautiloid fossil",
+   "fossil nautiloid",
+   "nautiloids",
+   "straight nautiloid",
+   "orthocone",
+   "orthocone nautiloid",
+   "orthoceratite",
+   "orthoceratites",
+   "orthoceras plate",
+   "orthoceras slab",
+   "moroccan orthoceras",
+   "michelinoceras",
+   "endoceras",
+   "cameroceras",
+   "straight cephalopod",
+   "fossil cephalopod",
+   "cephalopod fossil",
+   "orthocerus",
+   "orthoseras",
+   "orthoceris",
+   "othoceras",
+   "nautaloid"
+  ],
+  "type": "Fossil",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Treat a polished one like marble. Set it on felt and keep it away from keys, sand and harder stones.",
+    "Wipe up drinks, lemon juice and vinegar at once. They leave dull marks on the polish.",
+    "Do not stand a tall tower where it can fall. The rock breaks easily.",
+    "Lay a natural, unpolished one on padding. It snaps between its chambers.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Dust a polished piece with a soft, dry cloth.",
+    "If it is grimy, wipe it with a soft cloth dampened with plain water. Dry it right away.",
+    "For a natural one, use a soft, dry brush first. Test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse a solid natural one briefly in lukewarm fresh water, then dry it in the shade."
+   ],
+   "avoid": [
+    "Danger to people: a heavy slab or tower can hurt someone if it falls, and broken edges can cut. Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "Do not use bathroom or stone cleaners. Many hold acid.",
+    "Do not soak a shop piece. Many are glued, filled or made from several fossils.",
+    "Do not cut or reshape it. The polish and the filler are hard to match."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The rock is soft limestone, and shop pieces are often glued. A tool leaves grooves, loosens the filler and makes dust that is not safe to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Find the chambers",
+     "steps": [
+      "Look for curved lines that cross the shell one after another. They are the walls between rooms.",
+      "Look for a thin tube running down the length of the shell. It let the animal change the gas and water inside.",
+      "No walls showing at all may mean it is not a real one, or only the last open part of the shell."
+     ]
+    },
+    {
+     "n": "Check a shop piece",
+     "steps": [
+      "Look closely at the outline. Carvers often shape the dark rock into a neat cone, so the outline may not be the real shell.",
+      "Look for joins, filler or walls that do not line up.",
+      "A carved or mended piece can still hold real fossils. Ask the seller."
+     ]
+    },
+    {
+     "n": "Freshen a dull polish",
+     "steps": [
+      "Dust it first so no grit is left.",
+      "Rub gently with a clean, dry piece of smooth leather or soft cloth.",
+      "Stop there. Deep scratches are a job for a stone polisher."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "leather",
+     "why": "Final hand polish"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it is soft and often glued",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would dull the polish and wear down the soft rock, and glued pieces would come apart.",
+   "videos": [],
+   "similarQuery": "Orthoceras fossil polished Morocco",
+   "sources": [
+    {
+     "t": "Orthoceras Nautiloids (Deposits Magazine)",
+     "u": "https://depositsmag.com/2016/04/29/essential-collectibles-4-orthoceras-nautiloid/"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    },
+    {
+     "t": "Can I Collect Fossils? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/programs/paleontology/collecting-fossils"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is sometimes mixed up with a belemnite, which is a solid, bullet-shaped piece. Orthoceras has walls that cross the shell and divide it into rooms.",
+   "made": {
+    "t": "The shell was first aragonite, a form of calcium carbonate. In most it has changed to calcite, a more lasting form. Shop pieces sit in dark limestone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "The animals died and their long shells sank, sometimes in huge numbers. Lime mud filled and covered them, then hardened into limestone.",
+    "u": ""
+   },
+   "found": {
+    "t": "Most shop pieces come from Morocco. Straight nautiloids of other kinds turn up in limestone in Tennessee, Kentucky, Virginia, Ohio and Indiana.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most shop pieces from Morocco are roughly 370 million to 420 million years old. Straight nautiloids as a group go back more than 450 million years.",
+    "u": "Sellers give different ages, and the exact rock layer is often not known."
+   },
+   "critter": {
+    "t": "An extinct sea animal with a long, cone-shaped shell, related to the nautilus, squid and octopus. It lived in the open end and used the closed rooms behind it to float.",
+    "u": "Orthoceras is used as a shop name for several different straight nautiloids. Naming the exact kind usually takes an expert."
+   },
+   "sources": [
+    {
+     "t": "Orthocerid Nautiloids from Morocco (College of Wooster)",
+     "u": "https://woostergeologists.scotblogs.wooster.edu/2013/11/03/woosters-fossils-of-the-week-very-common-orthocerid-nautiloids-from-the-siluro-devonian-of-morocco/"
+    },
+    {
+     "t": "Orthoceras Nautiloids (Deposits Magazine)",
+     "u": "https://depositsmag.com/2016/04/29/essential-collectibles-4-orthoceras-nautiloid/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Ammonite",
+  "also": [
+   "ammonoid",
+   "fossil ammonite",
+   "ammonite fossil",
+   "ammonites",
+   "fossil ammonites",
+   "ammonite shell",
+   "petrified ammonite",
+   "fossilized ammonite",
+   "ammonite half",
+   "ammonite pair",
+   "cut ammonite",
+   "iridescent ammonite",
+   "pyrite ammonite",
+   "pyritized ammonite",
+   "ammolite",
+   "ammonite steinkern",
+   "goniatite",
+   "fossil goniatite",
+   "ceratite fossil",
+   "baculite",
+   "baculites",
+   "scaphites",
+   "placenticeras",
+   "cleoniceras",
+   "dactylioceras",
+   "madagascar ammonite",
+   "snakestone fossil",
+   "ammanite",
+   "amminite"
+  ],
+  "type": "Fossil",
+  "hardness": "3-6.5",
+  "guide": {
+   "care": [
+    "Keep it in a dry room, in a padded box or on a stand with soft pads.",
+    "Keep a gold or brassy one very dry, with silica gel in a closed box. It is pyrite, and damp air can make it fall to powder.",
+    "Keep a rainbow one out of strong sun and away from heat. The colorful layer is paper-thin and flakes.",
+    "Check pyrite ones every few months. A sulfur smell or a white or yellow powder means trouble. Move it away from your other fossils.",
+    "Check the rules before you collect. They differ by state and by who runs the land. National parks do not allow it, and most state parks do not either. On private land, ask the owner first."
+   ],
+   "cleaning": [
+    "Work out the type first. Gold or brassy, rainbow or flaking ones get a soft, dry brush only.",
+    "For a plain, solid stone one, test one drop of water on a small spot. Stop if it softens or crumbles.",
+    "Rinse that kind briefly in lukewarm fresh water. Brush along the ribs with a soft toothbrush.",
+    "Dry it fully in the shade.",
+    "Wipe a cut and polished half with a soft, dry cloth."
+   ],
+   "avoid": [
+    "Danger to people: powder on a crumbling pyrite ammonite is acidic. Wear nitrile gloves, do not breathe it in, and wash your hands.",
+    "Never sand, grind or drill it. The dust is not safe to breathe, and some of these fossils hold silica, which scars lungs.",
+    "No vinegar, lime remover or other acids, even though some websites suggest them. They dissolve the fossil itself. Leave acid work to a professional.",
+    "No water on gold, brassy or rainbow ones, and do not pick at a rainbow layer.",
+    "Do not hit a round stone to look for one inside. Flying chips can blind you."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The shell layer is thin, and the ribs and leaf-like lines are the best part. A tool wipes them off, and heat and shaking can crack the hollow rooms inside."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the leafy lines",
+     "steps": [
+      "Look at the surface where the shell has worn off.",
+      "Look for wavy lines that branch like fern leaves. They show where the inside walls met the shell.",
+      "These are called sutures, and experts use them to name the kind."
+     ]
+    },
+    {
+     "n": "Check a shop ammonite",
+     "steps": [
+      "Look for ribs that look carved, or a center of a different color or feel.",
+      "Look for tiny round air bubbles, a sign of molded resin.",
+      "Ask what was repaired or coated. Many cut halves are polished and sealed."
+     ]
+    },
+    {
+     "n": "Get help with a crumbly piece",
+     "steps": [
+      "Do not wash it or pour glue on it.",
+      "Rest it on soft padding in a closed plastic box.",
+      "Ask a museum or fossil club about strengthening it. The job may use solvents that need fresh air and practice."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small details"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "silica",
+     "why": "Keeps the box dry"
+    },
+    {
+     "k": "gloves",
+     "why": "Guards hands from sharp edges"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, the ribs and shell would wear off",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub off the ribs and any rainbow shell, and pyrite ones would start to rust and crumble.",
+   "videos": [],
+   "similarQuery": "ammonite fossil spiral shell",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://icon.org.uk/conservation-hub/caring-for-your-treasures/geological-collections.html"
+    },
+    {
+     "t": "Preserving Geological Museum Collections (Deposits Magazine)",
+     "u": "https://depositsmag.com/2016/05/24/preserving-geological-museum-collections/"
+    },
+    {
+     "t": "Fossil Cleaning and Preparation (Coon Creek Science Center)",
+     "u": "https://investiture.utm.edu/offices-and-services/coon-creek-science-center/fossil-cleaning-and-preparation.php"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like a coiled snail. A snail shell is one open tube. An ammonite is split into rooms by walls, and most coil flat like a rope.",
+   "made": {
+    "t": "The shell was aragonite, a form of calcium carbonate, with a mother-of-pearl layer. In the ground it may stay that way, change to calcite, or be replaced by pyrite or silica.",
+    "u": "Hardness depends on what replaced the shell, from about 3 for calcite to 6.5 for pyrite."
+   },
+   "forms": {
+    "t": "The animal died and its shell sank into mud. Mud or crystals filled the rooms. Often the shell dissolved and left a stone copy of the inside.",
+    "u": ""
+   },
+   "found": {
+    "t": "In the Southeast, look to old sea-floor layers in Tennessee, Mississippi, Alabama and the Carolinas. They are more common in Texas and the West. Many shop pieces come from Madagascar, Morocco and England.",
+    "u": ""
+   },
+   "age": {
+    "t": "Most are about 66 million to 201 million years old. Older cousins, such as goniatites, go back about 400 million years.",
+    "u": "A shop piece is hard to date without a label that says where it came from."
+   },
+   "critter": {
+    "t": "An extinct sea animal related to squid, octopus and cuttlefish. It lived in the last, open room of its shell and used the others to float. The last ones died out around the time of the big dinosaurs.",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Ammonites (British Geological Survey)",
+     "u": "https://www.bgs.ac.uk/discoveringGeology/time/fossilfocus/ammonite.html"
+    },
+    {
+     "t": "What Is an Ammonite? (Natural History Museum, London)",
+     "u": "https://nhm.ac.uk/discover/what-is-an-ammonite.html"
+    }
+   ]
+  }
+ }
+]

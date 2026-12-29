@@ -1,0 +1,1540 @@
+[
+ {
+  "name": "Serpentine",
+  "also": [
+   "serpentinite",
+   "antigorite",
+   "lizardite",
+   "chrysotile",
+   "chrysotile asbestos",
+   "serpentine rock",
+   "serpintine",
+   "serpentene",
+   "serpantine",
+   "verde antique",
+   "williamsite",
+   "new jade"
+  ],
+  "type": "Rock",
+  "hardness": "3-6",
+  "guide": {
+   "care": [
+    "Keep it in a lidded case or a sealed clear bag, with a label that says it may contain asbestos.",
+    "Set it where it will not be bumped, rubbed or handled much. Asbestos that is left alone and sheds no fibers is not a danger.",
+    "If you see silky threads or fuzzy veins, seal it in a bag and leave it sealed.",
+    "Keep it away from children, pets, bedrooms and kitchens. Wash your hands after touching it."
+   ],
+   "cleaning": [
+    "Look first, without touching. If it has threads, fuzz or crumbly spots, do not clean it. Seal it in a bag.",
+    "If it is smooth and solid, wear gloves and wipe it once, gently, with a damp paper towel.",
+    "Put the used towel in a small bag while it is still damp, seal it and throw it away.",
+    "Let the stone air dry. Wipe the table with another damp towel, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: some serpentine holds chrysotile, a kind of asbestos. Breathing the fibers can cause lung disease and cancer. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not blow on it, use canned air or run a normal vacuum near loose bits. That puts fibers in the air.",
+    "Do not do a scratch test to identify it.",
+    "Keep it away from vinegar, acids and harsh cleaners, which can etch it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding can throw asbestos fibers into the air, and you cannot see them. Water and a mask do not make this a safe home job."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look closely through the bag",
+     "steps": [
+      "Keep the stone in its sealed clear bag.",
+      "Shine a bright light across it and use a magnifier.",
+      "Look for silky threads, hair-like bundles or fuzzy edges.",
+      "If you see any, leave the bag closed for good. Seeing none does not prove it is safe."
+     ]
+    },
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    },
+    {
+     "k": "magnet",
+     "why": "Many pieces pull weakly; hold it near"
+    }
+   ],
+   "tumbleVerdict": "No, may contain asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling grinds the stone into mud that can hold asbestos fibers. When the mud dries, the fibers can get into the air.",
+   "videos": [],
+   "similarQuery": "polished green serpentine serpentinite rock",
+   "sources": [
+    {
+     "t": "Serpentine, CGS Note 14 (California Geological Survey)",
+     "u": "https://www.conservation.ca.gov/cgs/Documents/Publications/CGS-Notes/CGS-Note-14.pdf"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    },
+    {
+     "t": "Asbestos in mineral kits (WorkSafe Tasmania)",
+     "u": "https://www.worksafe.tas.gov.au/topics/Health-and-Safety/safety-alerts/asbestos-in-mineral-kits"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Smooth green serpentine is often sold as jade or mixed up with it. Jade is harder and tougher, but do not scratch your piece to find out.",
+   "made": {
+    "t": "A group of green minerals made of magnesium, silica and water. The main ones are antigorite, lizardite and chrysotile. Chrysotile is the thread-like one that is asbestos.",
+    "u": "Not every piece holds asbestos, but you cannot rule it out by eye."
+   },
+   "forms": {
+    "t": "It starts as dark, heavy rock from deep in the Earth. Hot water soaks in and slowly changes the minerals into serpentine.",
+    "u": ""
+   },
+   "found": {
+    "t": "In belts where old sea floor was pushed up onto land. In the United States that includes the Appalachian Mountains and the Pacific Coast states.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Serpentine, CGS Note 14 (California Geological Survey)",
+     "u": "https://www.conservation.ca.gov/cgs/Documents/Publications/CGS-Notes/CGS-Note-14.pdf"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Soapstone",
+  "also": [
+   "steatite",
+   "soap stone",
+   "soaprock",
+   "soap rock",
+   "talc schist",
+   "carving soapstone",
+   "sopestone",
+   "soapstone rock",
+   "steatite rock"
+  ],
+  "type": "Rock",
+  "hardness": "1-3",
+  "guide": {
+   "care": [
+    "Keep it in a lidded box or case. It is so soft that a fingernail can mark it.",
+    "Set it on a soft cloth, away from harder stones that would scratch it.",
+    "If you see threads or needle shapes, seal it in a clear bag, label it and leave it sealed.",
+    "If a piece looks carved or shaped by people long ago, leave it where it lies. Taking such things from public land is often against the law."
+   ],
+   "cleaning": [
+    "Look for threads, needles or crumbly spots first. If you find any, do not clean it. Seal it in a bag.",
+    "If it is solid and smooth, wear gloves and wipe it lightly with a damp paper towel.",
+    "Bag the towel while it is damp and throw it away.",
+    "Let the stone air dry, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: some soapstone holds tremolite or other asbestos fibers, and breathing its dust can scar the lungs. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not carve stone you found yourself. You cannot tell by eye whether it has asbestos in it.",
+    "Do not use a found piece for cooking or as a plate.",
+    "Do not let harder stones, keys or metal tools rub against it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The dust can hold asbestos fibers as well as fine talc, and both can harm your lungs. The stone is also far too soft for a spinning tool."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Show it off as it is",
+     "steps": [
+      "Pick a lidded case with a soft cloth inside.",
+      "Wear gloves and set the stone in place without rubbing it.",
+      "Turn on a lamp from one side to bring out its soft glow.",
+      "Close the lid and add a label."
+     ]
+    },
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and may hold asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would wear away to mud, and that mud could hold asbestos fibers that get into the air once it dries.",
+   "videos": [],
+   "similarQuery": "gray green soapstone steatite rock",
+   "sources": [
+    {
+     "t": "Soapstone (Geology.com)",
+     "u": "https://geology.com/rocks/soapstone.shtml"
+    },
+    {
+     "t": "Soapstone in Virginia (Virginia Places)",
+     "u": "https://virginiaplaces.org/geology/soapstone.html"
+    },
+    {
+     "t": "Stone Sculpting Fact Sheet (Clemson University)",
+     "u": "https://media.clemson.edu/research/oes/industhygiene/IH%20Programs/arts/Stone%20Sculpting%20Fact%20Sheet.pdf"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with serpentine and pyrophyllite, which can also feel smooth or slippery.",
+   "made": {
+    "t": "Mostly talc, the softest mineral. It often has some chlorite, and sometimes magnetite, carbonate or amphibole minerals too.",
+    "u": "The mix changes from place to place, so one piece may hold asbestos minerals and another may not."
+   },
+   "forms": {
+    "t": "Heat, pressure and hot fluids change magnesium-rich rocks, such as dunite and serpentinite, into soapstone. The rock never melts.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts where old, deep rocks have been squeezed and lifted. It is found in the Blue Ridge and Piedmont, from Virginia down through the Carolinas and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Soapstone (Geology.com)",
+     "u": "https://geology.com/rocks/soapstone.shtml"
+    },
+    {
+     "t": "Soapstone in Virginia (Virginia Places)",
+     "u": "https://virginiaplaces.org/geology/soapstone.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Talc",
+  "also": [
+   "talc mineral",
+   "talcum",
+   "talc rock",
+   "french chalk",
+   "foliated talc",
+   "green talc",
+   "talk mineral"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "1",
+  "guide": {
+   "care": [
+    "Keep it in its own lidded box, padded with soft cloth. A fingernail will scratch it.",
+    "Lift it from underneath with gloves on. Thin sheets can flake off.",
+    "Seal it in a clear bag if it is flaky, dusty or has threads in it.",
+    "Label it, keep it away from children, and wash your hands after handling it."
+   ],
+   "cleaning": [
+    "Leave it alone if it is flaky or has threads. Cleaning would only rub it away.",
+    "If it is one solid lump, wear gloves and dab it with a barely damp paper towel. Do not rub.",
+    "Bag the towel while it is damp and throw it away.",
+    "Let the lump air dry, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: natural talc can have asbestos mixed in, and talc dust is bad for lungs. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Never crush it to make powder for skin or crafts.",
+    "Do not do the fingernail scratch test. It makes dust.",
+    "Keep harder stones away. Almost anything will scratch it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Talc is the softest mineral, so a spinning tool turns it straight into dust. That dust can harm your lungs and may hold asbestos."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a padded display box",
+     "steps": [
+      "Choose a box with a clear lid.",
+      "Line it with soft cloth or foam.",
+      "Wear gloves, lift the talc from below and lower it in.",
+      "Close the lid, add a label and wash your hands."
+     ]
+    },
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, far too soft",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Talc would turn to mud before it ever took a shine, and the mud could hold asbestos fibers.",
+   "videos": [],
+   "similarQuery": "pale green foliated talc mineral",
+   "sources": [
+    {
+     "t": "Talc: The Softest Mineral (Geology.com)",
+     "u": "https://geology.com/minerals/talc.shtml"
+    },
+    {
+     "t": "Talc (Minerals.net)",
+     "u": "https://m.minerals.net/Mineral/talc.aspx"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Pyrophyllite looks and feels almost the same, and it usually takes a lab test to tell them apart.",
+   "made": {
+    "t": "A mineral made of magnesium, silica and water. It is built of thin sheets that slide over each other, which gives it a greasy, slippery feel.",
+    "u": "Pure talc is not asbestos, but the two can grow in the same rock."
+   },
+   "forms": {
+    "t": "It forms when heat, pressure and hot fluids change magnesium-rich rocks such as dunite, serpentinite or dolomite marble.",
+    "u": ""
+   },
+   "found": {
+    "t": "In mountain belts with changed, magnesium-rich rocks. In the Southeast it turns up in the Blue Ridge and Piedmont.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Talc: The Softest Mineral (Geology.com)",
+     "u": "https://geology.com/minerals/talc.shtml"
+    },
+    {
+     "t": "Talc (University of Waterloo Earth Sciences Museum)",
+     "u": "https://uwaterloo.ca/earth-sciences-museum/node/278"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Actinolite",
+  "also": [
+   "byssolite",
+   "actinolite crystal",
+   "actinolite asbestos",
+   "actinolite schist",
+   "green actinolite",
+   "ferro-actinolite",
+   "actinolight",
+   "actinolyte",
+   "actinalite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep it in a sealed clear bag or a tightly lidded case, with a warning label.",
+    "Hair-like green byssolite should stay sealed for good. Never open it to touch the hairs.",
+    "Put it where it will not be bumped. The long, thin crystals snap easily.",
+    "Keep it out of reach of children and away from bedrooms and kitchens."
+   ],
+   "cleaning": [
+    "The safest cleaning is none. Leave the stone sealed and wipe the outside of the bag or case with a damp cloth.",
+    "If a solid piece with no needles or hairs has mud on it, wear gloves and lay a wet paper towel on it to soften the mud.",
+    "Lift the towel away without rubbing. Bag it while damp and throw it away.",
+    "Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: actinolite can be asbestos. Breathing the fibers can cause lung disease and cancer. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not touch, comb or blow on hair-like crystals.",
+    "Do not use sound-wave cleaners or strong water sprays. They can shake fibers loose.",
+    "Do not trim the rock around it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding can turn actinolite into fine fibers that float in the air and lodge in the lungs. This is true even for pieces that look solid."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Look closely through the bag",
+     "steps": [
+      "Keep the stone in its sealed clear bag.",
+      "Shine a bright light across it and use a magnifier.",
+      "Look for silky threads, hair-like bundles or fuzzy edges.",
+      "If you see any, leave the bag closed for good. Seeing none does not prove it is safe."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, may be asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling breaks the needles into fine fibers. They stay in the mud and can get into the air when it dries.",
+   "videos": [],
+   "similarQuery": "green actinolite crystals in talc",
+   "sources": [
+    {
+     "t": "Actinolite (Minerals.net)",
+     "u": "https://m.minerals.net/Mineral/Actinolite.aspx"
+    },
+    {
+     "t": "The Mineral Actinolite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/silicate/actinoli/actinoli.htm"
+    },
+    {
+     "t": "Asbestos in mineral kits (WorkSafe Tasmania)",
+     "u": "https://www.worksafe.tas.gov.au/topics/Health-and-Safety/safety-alerts/asbestos-in-mineral-kits"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is easy to mix up with hornblende, green tourmaline and epidote.",
+   "made": {
+    "t": "A green mineral made of calcium, magnesium, iron and silica. Iron gives it the green color. It is a close cousin of tremolite, which has less iron.",
+    "u": "Only the thread-like form is legally called asbestos, but you cannot always tell by eye."
+   },
+   "forms": {
+    "t": "It grows when heat, pressure and fluids change rocks rich in magnesium and iron, such as old lava. It often forms long blades or needles.",
+    "u": ""
+   },
+   "found": {
+    "t": "In changed rocks such as green schist, soapstone and talc rock. It is found in the Blue Ridge and Piedmont, and in other old mountain belts.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Actinolite (Minerals.net)",
+     "u": "https://m.minerals.net/Mineral/Actinolite.aspx"
+    },
+    {
+     "t": "The Mineral Actinolite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/silicate/actinoli/actinoli.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Tremolite",
+  "also": [
+   "tremolite asbestos",
+   "tremolite crystal",
+   "hexagonite",
+   "pink tremolite",
+   "white tremolite",
+   "mountain leather",
+   "tremalite",
+   "tremolyte",
+   "tremolight"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep it in a sealed clear bag or a tightly lidded case with a warning label.",
+    "Leave silky, white or powdery-looking pieces sealed for good.",
+    "Handle it as little as you can, with gloves, and wash your hands after.",
+    "Keep it out of reach of children and out of bedrooms and kitchens."
+   ],
+   "cleaning": [
+    "Do not clean the stone itself if it is silky, fuzzy, crumbly or powdery.",
+    "Wipe the outside of its bag or case with a damp cloth instead.",
+    "If a hard, solid piece has mud on it, wear gloves and press a wet paper towel on the mud. Lift it off without rubbing.",
+    "Bag the towel while damp, throw it away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: tremolite can be asbestos, and breathing the fibers can cause lung disease and cancer. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not use acid to free the crystals from the rock around them. That can also loosen asbestos fibers.",
+    "Do not blow on it, shake it or use canned air.",
+    "Do not keep loose crumbs. Seal them in a bag."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Tremolite can split into very fine asbestos fibers. Grinding sends them into the air, and a wet tool or a mask is not enough protection at home."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Look closely through the bag",
+     "steps": [
+      "Keep the stone in its sealed clear bag.",
+      "Shine a bright light across it and use a magnifier.",
+      "Look for silky threads, hair-like bundles or fuzzy edges.",
+      "If you see any, leave the bag closed for good. Seeing none does not prove it is safe."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, may be asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "A tumbler would break it into fine fibers and leave them in the mud, where they can dry out and get into the air.",
+   "videos": [],
+   "similarQuery": "white tremolite crystals in marble",
+   "sources": [
+    {
+     "t": "Tremolite (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/tremolite.aspx"
+    },
+    {
+     "t": "Tremolite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Tremolite"
+    },
+    {
+     "t": "Asbestos in mineral kits (WorkSafe Tasmania)",
+     "u": "https://www.worksafe.tas.gov.au/topics/Health-and-Safety/safety-alerts/asbestos-in-mineral-kits"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "White tremolite is easy to mix up with wollastonite and with pale anthophyllite.",
+   "made": {
+    "t": "A white, gray, pale green or pink mineral made of calcium, magnesium and silica. With more iron it turns green and is called actinolite.",
+    "u": "Some tremolite forms solid crystals and some forms asbestos fibers, and both can be in one piece."
+   },
+   "forms": {
+    "t": "It often grows when heat changes dolomite rock that has some quartz in it. It also grows in magnesium-rich rocks such as soapstone.",
+    "u": ""
+   },
+   "found": {
+    "t": "In dolomite marble, talc rock and soapstone. It is found in the Appalachians and in many other mountain belts.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Tremolite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Tremolite"
+    },
+    {
+     "t": "Tremolite (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/tremolite.aspx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Anthophyllite",
+  "also": [
+   "anthophyllite asbestos",
+   "asbestos",
+   "asbestos rock",
+   "asbestos mineral",
+   "anthophylite",
+   "anthophilite",
+   "antholite",
+   "anthopholite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5.5-6",
+  "guide": {
+   "care": [
+    "If you find it outdoors, the best choice is to leave it where it lies.",
+    "If you already own a piece, double-bag it in sealed clear bags, label it and do not open them again.",
+    "Put the bags in a hard, lidded box where nobody will bump it.",
+    "Keep it away from children, pets, bedrooms and kitchens."
+   ],
+   "cleaning": [
+    "Do not clean it. Brown or white threads can come loose with the lightest touch.",
+    "Wipe only the outside of the sealed bag, with a damp cloth.",
+    "If crumbs have fallen out, wear gloves, pick them up with a wet paper towel and seal it all in a bag.",
+    "Wash your hands. For a bigger spill, stay away and call your state or local health department."
+   ],
+   "avoid": [
+    "Danger to people: this mineral is often asbestos. Breathing the fibers can cause lung disease and cancer. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not hammer on boulders that have silky or woody-looking brown bands.",
+    "Do not sweep or vacuum loose bits. That spreads the fibers.",
+    "Do not sell it, trade it or give it to a child or a school."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Anthophyllite is one of the asbestos minerals. Any grinding can fill the air with fibers you cannot see."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    },
+    {
+     "n": "Let it go safely",
+     "steps": [
+      "Keep the stone in its sealed, labeled bags.",
+      "Call your local waste office and ask how to drop off asbestos.",
+      "Follow their steps. Do not put it in the yard, a creek or a garden."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, often asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It breaks down into asbestos fibers. The mud, the barrel and the drain would all be left with fibers in them.",
+   "videos": [],
+   "similarQuery": "brown fibrous anthophyllite rock",
+   "sources": [
+    {
+     "t": "Natural asbestos occurrences in North Carolina (NC public health)",
+     "u": "https://epi-prod.dph.ncdhhs.gov/oee/noa/docs/NC%20NOA%20Site%20Screening%20Summary%20Report.pdf"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    },
+    {
+     "t": "Asbestos fact sheet (ATSDR)",
+     "u": "https://www.atsdr.cdc.gov/asbestos/docs/Asbestos_Factsheet_508.pdf"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "The solid brown kind can look like weathered wood or like other blade-shaped minerals such as tremolite.",
+   "made": {
+    "t": "A mineral made of magnesium, iron and silica. It is often clove brown, gray or nearly white, and it may look like bundles of threads or splintery wood.",
+    "u": "Not all of it is thread-like, but treat every piece as asbestos."
+   },
+   "forms": {
+    "t": "It grows when heat and fluids change magnesium-rich rocks such as dunite, peridotite and talc rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "In and around bodies of olivine rock and soapstone. It is well known in the Blue Ridge of North Carolina and in north Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "The Mineral Anthophyllite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/silicate/anthophy/anthophy.htm"
+    },
+    {
+     "t": "Anthophyllite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Anthophyllite"
+    },
+    {
+     "t": "Natural asbestos occurrences in North Carolina (NC public health)",
+     "u": "https://epi-prod.dph.ncdhhs.gov/oee/noa/docs/NC%20NOA%20Site%20Screening%20Summary%20Report.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Chlorite",
+  "also": [
+   "clinochlore",
+   "chlorite schist",
+   "chlorite group",
+   "green chlorite",
+   "seraphinite",
+   "kammererite",
+   "chamosite",
+   "clorite",
+   "chlorite mineral",
+   "clinoclore"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-3",
+  "guide": {
+   "care": [
+    "Keep it in a lidded box with soft padding. It is soft and its thin sheets flake off.",
+    "Store it apart from harder stones, even quartz.",
+    "If it came with serpentine, soapstone or talc, or has threads in it, seal it in a clear bag and treat it as if it holds asbestos.",
+    "A green coat of chlorite on a quartz crystal is natural. Many collectors leave it there."
+   ],
+   "cleaning": [
+    "Look for silky threads first. If you see any, stop and seal it in a bag.",
+    "If there are none, wear gloves and dab the stone with a soft, damp cloth.",
+    "Pat it dry with a paper towel. Do not soak it, because water can creep between the sheets.",
+    "Bag the used towel while damp, throw it away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: chlorite is not asbestos, but it often grows in the same rocks as asbestos. Do not sand, cut, drill, break or dry brush it.",
+    "Keep acids and strong cleaners away. They can attack it.",
+    "Do not scrub or pick at it. The sheets peel.",
+    "Do not let harder stones rub against it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is very soft and splits into flakes, so a spinning tool tears it up. The dust may also hold asbestos from the rock it grew in."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look, label and box it",
+     "steps": [
+      "Use a light and a magnifier to check for threads.",
+      "Wear gloves and set it in a padded box.",
+      "Write down what other minerals are with it. That helps an expert identify it.",
+      "Close the lid."
+     ]
+    },
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    },
+    {
+     "k": "putty",
+     "why": "Holds a solid base still"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and flaky",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would fall apart into green mud, and pieces from serpentine or soapstone could add asbestos fibers to that mud.",
+   "videos": [],
+   "similarQuery": "dark green chlorite mineral specimen",
+   "sources": [
+    {
+     "t": "Chlorite (Geology.com)",
+     "u": "https://geology.com/minerals/chlorite.shtml"
+    },
+    {
+     "t": "Chlorite (Minerals.net)",
+     "u": "https://minerals.net/mineral/chlorite"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Green mica (fuchsite), talc and serpentine can look alike. Chlorite flakes bend but do not spring back the way mica does.",
+   "made": {
+    "t": "A family of soft green minerals made of magnesium, iron, aluminum, silica and water. Clinochlore is one of the most common members.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It forms when heat and water change dark minerals such as biotite mica, hornblende and garnet. It is what makes many green schists green.",
+    "u": ""
+   },
+   "found": {
+    "t": "In slate, schist and soapstone, and as a green coat on quartz. It is common all through the southern Appalachians.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Chlorite (Geology.com)",
+     "u": "https://geology.com/minerals/chlorite.shtml"
+    },
+    {
+     "t": "Chlorite (Minerals.net)",
+     "u": "https://minerals.net/mineral/chlorite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Olivine",
+  "also": [
+   "peridot",
+   "forsterite",
+   "chrysolite",
+   "olivine crystal",
+   "olivene",
+   "olavine",
+   "peridote",
+   "perridot",
+   "peridot crystal",
+   "green olivine"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Store clear peridot in its own soft pouch or box so harder gems do not scratch it.",
+    "Keep it away from sudden heat or cold, which can crack it.",
+    "Take peridot jewelry off for sports and chores. Sweat can slowly harm it, so wipe it after wearing.",
+    "If your olivine is still in green rock, treat it like dunite. Check for threads and keep it in a lidded box."
+   ],
+   "cleaning": [
+    "Use this only for loose, clear peridot. Do not wash green rock that has threads or fuzzy veins.",
+    "Mix a drop of mild dish soap into a bowl of lukewarm water.",
+    "Clean the stone gently with a soft, wet brush.",
+    "Rinse in lukewarm water and pat dry with a soft cloth."
+   ],
+   "avoid": [
+    "Danger to people: olivine rock from the southern mountains can have asbestos in its cracks. Never grind, cut, break or dry brush olivine that is still in rock.",
+    "No vinegar or other acids. They eat into peridot.",
+    "No sound-wave or steam cleaners. They can crack it.",
+    "No sudden heat, and no hot water on a cold stone."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for a loose, solid, see-through piece with no rock on it. If it is still in rock, or you are not sure, do not do it.",
+     "Wear goggles and a P100 mask, and plug the tool into a GFCI outlet. Keep the stone wet the whole time.",
+     "Use the lowest speed and a very light touch. Stop often so the stone never gets warm.",
+     "Smooth with 600 grit, then 1200, then 3000. Finish with aluminum oxide on wet felt."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 600 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Hand sand and polish",
+     "steps": [
+      "Use only a loose, clear piece with no rock on it.",
+      "Wear goggles and a P100 mask, and keep everything wet.",
+      "Rub it on 600 grit wet/dry paper, then 1200, then 3000. Rinse well between papers.",
+      "Finish on damp leather with a little aluminum oxide."
+     ]
+    },
+    {
+     "n": "Sort small grains in a dish",
+     "steps": [
+      "Use only loose, clean grains.",
+      "Tip them into a white dish under a bright light.",
+      "Lift out the clear green ones with a damp bamboo skewer.",
+      "Keep them in a small lidded box."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing only"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle washing with soapy water"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for cracks and threads"
+    },
+    {
+     "k": "sticks",
+     "why": "Picks up tiny grains"
+    },
+    {
+     "k": "box",
+     "why": "Stores small stones"
+    }
+   ],
+   "tumbleVerdict": "Careful, only solid clear peridot",
+   "tumbleWith": [
+    "Other clear, solid peridot pieces"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate, carnelian, jasper and unakite, which can be harder",
+    "Soft stones such as calcite and fluorite",
+    "Dunite or any olivine still in rock",
+    "Serpentine and soapstone"
+   ],
+   "tumbleNote": "Many pieces crack or crumble, and it can be hard to get a shine. Never tumble olivine that is still in rock, because the mud could hold asbestos.",
+   "videos": [],
+   "similarQuery": "green olivine peridot crystals",
+   "sources": [
+    {
+     "t": "Peridot Care and Cleaning Guide (GIA)",
+     "u": "https://my.gia.edu/peridot-care-cleaning"
+    },
+    {
+     "t": "Olivine (Geology.com)",
+     "u": "https://geology.com/minerals/olivine.shtml"
+    },
+    {
+     "t": "Help with epidote and peridot (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/90629/help-epidote-peridot"
+    },
+    {
+     "t": "Natural asbestos occurrences in North Carolina (NC public health)",
+     "u": "https://epi-prod.dph.ncdhhs.gov/oee/noa/docs/NC%20NOA%20Site%20Screening%20Summary%20Report.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Green glass and green tourmaline are often mistaken for peridot.",
+   "made": {
+    "t": "A green mineral made of magnesium, iron and silica. Clear, gem-quality olivine is called peridot.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It is one of the first minerals to grow as very hot melted rock cools. Much of the Earth's upper mantle is made of it.",
+    "u": ""
+   },
+   "found": {
+    "t": "In dark lava rock and in dunite. Gem peridot comes from Arizona. The Blue Ridge of North Carolina and Georgia has large bodies of grainy olivine rock, but clear gem pieces there are small.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Olivine (Geology.com)",
+     "u": "https://geology.com/minerals/olivine.shtml"
+    },
+    {
+     "t": "Olivine group (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-o-s/olivine-group"
+    },
+    {
+     "t": "Forsterite Olivine Deposits of North Carolina and Georgia (NC Geological Survey)",
+     "u": "https://deq.nc.gov/north-carolina-geological-survey-forsterite-olivine/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Dunite",
+  "also": [
+   "peridotite",
+   "olivine rock",
+   "olivinite",
+   "dunnite",
+   "dunite rock",
+   "peridotite rock",
+   "harzburgite",
+   "forsterite rock"
+  ],
+  "type": "Rock",
+  "hardness": "6.5-7",
+  "guide": {
+   "care": [
+    "Keep it in a lidded box. Weathered pieces shed sandy grains.",
+    "Check it for silky threads, fuzzy veins or brown fibers. If you see any, seal it in a clear bag and leave it sealed.",
+    "Keep it dry. Olivine slowly breaks down with damp and turns rusty brown.",
+    "Label it as rock that may contain asbestos, and keep it away from children."
+   ],
+   "cleaning": [
+    "Look for threads or fuzzy veins first. If you find any, do not clean it. Seal it in a bag.",
+    "If it is solid and has none, wear gloves and wipe it lightly with a damp paper towel.",
+    "Bag the towel while it is damp and throw it away.",
+    "Air dry the rock, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: the cracks in dunite can hold asbestos, such as anthophyllite or chrysotile. Never scratch, sand, cut, drill, break or dry brush it.",
+    "Do not hammer on it to look for crystals.",
+    "No vinegar or acids. They attack olivine.",
+    "Do not pick at green, white or silky veins."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Dunite often has asbestos minerals in its cracks and edges, and grinding would put the fibers in the air. It also tends to crumble into grains."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look closely through the bag",
+     "steps": [
+      "Keep the stone in its sealed clear bag.",
+      "Shine a bright light across it and use a magnifier.",
+      "Look for silky threads, hair-like bundles or fuzzy edges.",
+      "If you see any, leave the bag closed for good. Seeing none does not prove it is safe."
+     ]
+    },
+    {
+     "n": "Seal it up safely",
+     "steps": [
+      "Put on nitrile gloves and work somewhere with no breeze or fan.",
+      "Slide the stone gently into a clear zip bag. Do not squeeze or shake it.",
+      "Close the bag, then put it inside a second bag or a lidded box.",
+      "Write the name and \"may contain asbestos, do not open\" on the label.",
+      "Wash your hands when you finish."
+     ]
+    },
+    {
+     "n": "Find out for sure with a lab test",
+     "steps": [
+      "Leave the stone sealed in its bag. Do not chip off a sample yourself.",
+      "Ask a certified asbestos lab how they want it packed and sent.",
+      "Until you have an answer, treat it as if it does contain asbestos."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps the sealed stone shut away"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fibers off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silky threads through the bag"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    },
+    {
+     "k": "magnet",
+     "why": "Hold near to find magnetite"
+    }
+   ],
+   "tumbleVerdict": "No, may contain asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It crumbles into sandy grains, and its veins can hold asbestos fibers that would end up in the mud.",
+   "videos": [],
+   "similarQuery": "green granular dunite olivine rock",
+   "sources": [
+    {
+     "t": "Natural asbestos occurrences in North Carolina (NC public health)",
+     "u": "https://epi-prod.dph.ncdhhs.gov/oee/noa/docs/NC%20NOA%20Site%20Screening%20Summary%20Report.pdf"
+    },
+    {
+     "t": "Metamorphosed oceanic lithosphere, Blue Ridge province (OSTI)",
+     "u": "https://www.osti.gov/biblio/5688563"
+    },
+    {
+     "t": "Forsterite Olivine Deposits of North Carolina and Georgia (NC Geological Survey)",
+     "u": "https://deq.nc.gov/north-carolina-geological-survey-forsterite-olivine/open"
+    },
+    {
+     "t": "Naturally Occurring Asbestos (ATSDR)",
+     "u": "https://archive.cdc.gov/www_atsdr_cdc_gov/noa/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like green sandstone, green quartzite or a chunk of epidote rock.",
+   "made": {
+    "t": "A heavy green rock that is at least nine-tenths olivine. Small black specks are often chromite. Peridotite is the wider family, with less olivine and more pyroxene.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It comes from deep in the Earth. Some is left behind when other rock melts away, and some builds up as olivine crystals sink in melted rock. Moving plates later push it up to the surface.",
+    "u": "Geologists still debate how the Blue Ridge bodies formed, because later heat and pressure changed them."
+   },
+   "found": {
+    "t": "In long, broken belts of old deep rock. The Blue Ridge of North Carolina and north Georgia has many bodies of it. The outside often weathers to yellow-brown.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Dunite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Dunite"
+    },
+    {
+     "t": "Peridotite (Geology.com)",
+     "u": "https://geology.com/rocks/peridotite.shtml"
+    },
+    {
+     "t": "Forsterite Olivine Deposits of North Carolina and Georgia (NC Geological Survey)",
+     "u": "https://deq.nc.gov/north-carolina-geological-survey-forsterite-olivine/open"
+    },
+    {
+     "t": "Metamorphosed oceanic lithosphere, Blue Ridge province (OSTI)",
+     "u": "https://www.osti.gov/biblio/5688563"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Pyrophyllite",
+  "also": [
+   "agalmatolite",
+   "pagodite",
+   "pyrophylite",
+   "pyrophillite",
+   "pyrophyllite crystal",
+   "pyrophyllite rock",
+   "radiating pyrophyllite",
+   "pirophyllite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "1-2",
+  "guide": {
+   "care": [
+    "Keep it in a lidded box with soft padding. It is almost as soft as talc.",
+    "Starburst sprays are fragile. Lift the rock underneath and never touch the sprays.",
+    "Store it apart from harder stones.",
+    "If you are not sure it is pyrophyllite, treat it like talc: gloves, a lidded box and a label."
+   ],
+   "cleaning": [
+    "Leave starburst sprays alone. Rubbing would flatten or snap them.",
+    "For a solid piece, wear gloves and dab off dirt with a soft, damp cloth.",
+    "Let it air dry. Do not soak it.",
+    "Bag the used cloth or towel while damp, and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: the rock around it often holds fine quartz, and quartz dust scars the lungs. It also looks just like talc, which can hold asbestos. Do not sand, cut, drill, break or dry brush it.",
+    "Do not heat it. Some kinds puff up and split apart.",
+    "Do not scrub it or use a stiff brush.",
+    "Do not let harder stones or metal tools rub it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is much too soft for a spinning tool, and the dust can hold fine quartz that harms your lungs. You also cannot tell it from talc by eye."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Mount it so nobody has to touch it",
+     "steps": [
+      "Choose a box with a clear lid.",
+      "Put a little museum putty under the solid rock base, not under the crystals.",
+      "Wear gloves and press the base down gently.",
+      "Close the lid and light it from one side."
+     ]
+    },
+    {
+     "n": "Ask an expert what it is",
+     "steps": [
+      "Take clear, close photos in good light.",
+      "Send them to your state geological survey, a museum or a local rock club.",
+      "Ask if a lab test is needed. Do not break off a piece yourself."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps soft crystals from being rubbed"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the starburst pattern up close"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it without scratching"
+    }
+   ],
+   "tumbleVerdict": "No, too soft",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would wear away to mud long before it took a shine, and quartz in the rock would scratch what was left.",
+   "videos": [],
+   "similarQuery": "radiating pyrophyllite crystals in matrix",
+   "sources": [
+    {
+     "t": "The Pyrophyllite Deposits of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/north-carolina-geological-survey-pyrophyllite-deposits-nc/open"
+    },
+    {
+     "t": "Pyrophyllite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/pyrophyllite-jewelry-and-gemstone-information/"
+    },
+    {
+     "t": "Pyrophyllite (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Pyrophyllite"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mistaken for talc or soapstone, and it usually takes a lab test to tell them apart.",
+   "made": {
+    "t": "A soft mineral made of aluminum, silica and water. It can be white, tan, pale green or gold, and it feels greasy like talc. Talc has magnesium instead of aluminum.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Hot fluids moving through old volcanic rock can change it into pyrophyllite and quartz. It can also grow when clay-rich rock is heated and squeezed.",
+    "u": ""
+   },
+   "found": {
+    "t": "North Carolina is well known for it, mostly in the old volcanic rocks of the Piedmont called the Carolina slate belt. It is also found in Georgia and California.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "The Pyrophyllite Deposits of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/north-carolina-geological-survey-pyrophyllite-deposits-nc/open"
+    },
+    {
+     "t": "Pyrophyllite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/pyrophyllite-jewelry-and-gemstone-information/"
+    },
+    {
+     "t": "Pyrophyllite (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Pyrophyllite"
+    }
+   ]
+  }
+ }
+]

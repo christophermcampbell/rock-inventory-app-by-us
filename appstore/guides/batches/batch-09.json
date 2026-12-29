@@ -1,0 +1,1832 @@
+[
+ {
+  "name": "Malachite",
+  "also": [
+   "malachite crystal",
+   "malachite cluster",
+   "banded malachite",
+   "fibrous malachite",
+   "velvet malachite",
+   "malachite nodule",
+   "green copper ore",
+   "green copper carbonate",
+   "polished malachite",
+   "raw malachite",
+   "malakite",
+   "malachit",
+   "malacite",
+   "malichite",
+   "malachight",
+   "mallachite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Store it by itself in a soft pouch or padded box. Quartz, and even dusty grit, can scratch it.",
+    "Keep it away from heaters, hot lamps and hot cars. Heat can ruin the color.",
+    "Leave velvety or needle-like pieces in a lidded box. The fibers crush at a touch and shed green dust.",
+    "Wash your hands after handling raw or dusty pieces, and keep them away from small children and pets."
+   ],
+   "cleaning": [
+    "For a solid, polished piece, wipe it with a soft, barely damp cloth.",
+    "Dry it right away with a clean, soft cloth.",
+    "For raw, crumbly or velvety pieces, use only an air blower bulb. Work over a damp paper towel to catch any green dust.",
+    "Throw the towel away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: malachite is full of copper, and its dust is poisonous to breathe or swallow. Never cut, sand or grind it dry.",
+    "Never lick it to bring out the color, and never put it in drinking water or a fish tank.",
+    "No vinegar, lemon juice or other acids. They eat into it and set copper free.",
+    "No sound-wave cleaners, steam, hot water or soaking.",
+    "Do not wear it for chores or sports. Sweat, soap and knocks dull the polish."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for a solid, thick piece with no fibers, crumbs or velvet. The dust is poisonous, so if you are new to this, leave it to an experienced stone cutter.",
+     "Wear goggles, a P100 mask and nitrile gloves. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use the lowest speed and a very light touch. Stop often so the stone never gets warm.",
+     "Smooth with 600 grit, then 1200, then 3000. Finish with aluminum oxide on wet felt.",
+     "Wipe up the green mud while it is wet, bag it and throw it away. Do not let it dry, and wash your hands and clothes."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 600 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Bring back the shine by hand",
+     "steps": [
+      "Use this only on a solid, already smooth piece. Wear gloves, goggles and a P100 mask.",
+      "Put a few drops of water and a little aluminum oxide on smooth leather.",
+      "Rub in small circles with light pressure. Keep it wet the whole time.",
+      "Wipe the stone clean, dry it, bag the wet mess and wash your hands."
+     ]
+    },
+    {
+     "n": "Show off the bands",
+     "steps": [
+      "Set the stone on a soft pad in a box with a clear lid.",
+      "Light it from one side with a cool LED lamp.",
+      "Turn the box until the light and dark green bands stand out."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps copper dust off your skin"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing only"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "leather",
+     "why": "Wet hand polishing"
+    },
+    {
+     "k": "blower",
+     "why": "Dusts raw pieces"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from scratches"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows bands and loose fibers"
+    }
+   ],
+   "tumbleVerdict": "No, soft with poisonous copper dust",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would wear it away and fill the barrel with poisonous copper mud that can end up on your hands and in your drain. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "malachite green banded mineral specimen",
+   "sources": [
+    {
+     "t": "Malachite (Geology.com)",
+     "u": "https://geology.com/minerals/malachite.shtml"
+    },
+    {
+     "t": "Malachite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/Malachite-jewelry-and-gemstone-information/"
+    },
+    {
+     "t": "5 Tips to Handle Lapidary Minerals Safely (Rock & Gem)",
+     "u": "https://www.rockngem.com/dangerous-dust/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Copies made of plastic or pressed powder are common. Real malachite feels cool and heavy, and its bands are uneven.",
+   "made": {
+    "t": "Copper, carbon, oxygen and hydrogen. The copper makes it green. It often has light and dark bands.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows near the surface when water and air break down other copper minerals. It often builds up in layers in cracks and holes, and it can take the place of azurite.",
+    "u": ""
+   },
+   "found": {
+    "t": "In the weathered tops of copper ore bodies, often with azurite. Africa supplies much of the polishing stone, and Arizona is known for it too. In the Southeast, small green crusts turn up in old copper areas of Virginia and North Carolina.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Malachite (Geology.com)",
+     "u": "https://geology.com/minerals/malachite.shtml"
+    },
+    {
+     "t": "Malachite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/Malachite-jewelry-and-gemstone-information/"
+    },
+    {
+     "t": "Vein Copper of the Virgilina District, Virginia and North Carolina (Virginia Tech)",
+     "u": "https://vtechworks.lib.vt.edu/bitstreams/bf9d72eb-e7cb-4322-97b0-e525c985d7b6/download"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Azurite",
+  "also": [
+   "azurite crystal",
+   "azurite cluster",
+   "azurite nodule",
+   "azurite blueberry",
+   "azurite blueberries",
+   "blue copper ore",
+   "blue copper carbonate",
+   "chessylite",
+   "azurmalachite",
+   "azurite malachite",
+   "azurite with malachite",
+   "raw azurite",
+   "azurit",
+   "azureite",
+   "azzurite",
+   "azerite",
+   "azuright"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Keep it in a closed box in a cool, dark, dry place. Heat, light and open air may slowly dull the blue or turn it green.",
+    "Lift crystals by the rock underneath. They are brittle and chip with a light touch.",
+    "Store it away from harder stones, and pad it so it cannot roll.",
+    "Wash your hands after handling it, and keep it away from small children and pets."
+   ],
+   "cleaning": [
+    "Puff off loose dust with an air blower bulb. That is all most pieces need.",
+    "For a solid, polished piece, wipe it with a soft, barely damp cloth and dry it at once.",
+    "Do not brush crystals or soft, powdery blue pieces.",
+    "Catch any blue crumbs on a damp paper towel, throw it away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: azurite is full of copper, and its dust is poisonous to breathe or swallow. Never cut, sand or grind it dry.",
+    "Never lick it or put it in drinking water or a fish tank.",
+    "Keep it away from heaters, hot lamps and sunny windows. Strong heat turns it black.",
+    "No vinegar or other acids. They make it fizz and dissolve.",
+    "No soaking, sound-wave cleaners or steam."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes poisonous copper dust. The heat of a tool can also spoil the blue color, and the crystals are brittle and shatter."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a cool, dark home for it",
+     "steps": [
+      "Pick a padded box with a lid that closes well.",
+      "Add a silica gel pack to soak up damp. Keep it from touching the stone.",
+      "Set the stone in by its rock base and close the lid.",
+      "Keep the box in a drawer or on a shaded shelf, away from heat."
+     ]
+    },
+    {
+     "n": "Look for the change to malachite",
+     "steps": [
+      "Use a magnifier and a cool LED light.",
+      "Look for green spots or edges on the blue. That green is usually malachite.",
+      "Take a photo once a year and compare. It is a natural change, so do not try to scrape it off."
+     ]
+    },
+    {
+     "n": "Keep the crystals steady on display",
+     "steps": [
+      "Press a little museum putty under the rock base, not on the crystals.",
+      "Set the base down gently in a lidded clear box.",
+      "Show it out of direct sun, then put it back in the dark."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out light and air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps copper dust off your hands"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust safely"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows green malachite spots"
+    }
+   ],
+   "tumbleVerdict": "No, soft with poisonous copper dust",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would crumble into poisonous blue copper mud and coat the barrel. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "azurite deep blue crystals specimen",
+   "sources": [
+    {
+     "t": "Azurite (Geology.com)",
+     "u": "https://geology.com/minerals/azurite.shtml"
+    },
+    {
+     "t": "Azurite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/azurite-jewelry-gemstone-information/"
+    },
+    {
+     "t": "Azurmalachite care (Lang Antiques)",
+     "u": "https://www.langantiques.com/university/azurmalachite-2/"
+    },
+    {
+     "t": "5 Tips to Handle Lapidary Minerals Safely (Rock & Gem)",
+     "u": "https://www.rockngem.com/dangerous-dust/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Lapis lazuli and sodalite are also deep blue, but they are harder. Azurite often has green malachite on it.",
+   "made": {
+    "t": "Copper, carbon, oxygen and hydrogen. It is a close cousin of malachite, but it is deep blue.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows near the surface when water carrying carbon dioxide meets copper minerals. Over time much of it changes into green malachite.",
+    "u": "Sources disagree about how much room light and air really fade a specimen, so dark, cool storage is the careful choice."
+   },
+   "found": {
+    "t": "In the weathered tops of copper ore bodies, usually with malachite but less common. Arizona and Utah are known for it. In the Southeast it is only a small find in old copper areas.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Azurite (Geology.com)",
+     "u": "https://geology.com/minerals/azurite.shtml"
+    },
+    {
+     "t": "Azurite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Azurite"
+    },
+    {
+     "t": "Vein Copper of the Virgilina District, Virginia and North Carolina (Virginia Tech)",
+     "u": "https://vtechworks.lib.vt.edu/bitstreams/bf9d72eb-e7cb-4322-97b0-e525c985d7b6/download"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Chrysocolla",
+  "also": [
+   "chrysocolla crystal",
+   "chrysocolla cluster",
+   "chrysocolla in quartz",
+   "chrysocolla chalcedony",
+   "gem silica",
+   "chrysocolla malachite",
+   "eilat stone",
+   "copper silicate",
+   "raw chrysocolla",
+   "chrysacolla",
+   "chrysocola",
+   "crysocolla",
+   "chrisocolla",
+   "chrysocholla",
+   "crisocola",
+   "krysocolla"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-7",
+  "guide": {
+   "care": [
+    "Treat it as soft unless an expert says it is full of quartz. Pure chrysocolla can be as soft as a fingernail.",
+    "Keep it in a padded, lidded box away from harder stones.",
+    "Keep it at an even room temperature, not near a heater. It holds water inside, and drying out can crack it.",
+    "Wash your hands after handling raw pieces, and keep them away from small children and pets."
+   ],
+   "cleaning": [
+    "Start with an air blower bulb. Stop there if the stone is chalky, crumbly or cracked.",
+    "If it is solid and smooth, wipe it with a soft, barely damp cloth.",
+    "Dry it right away. Never leave it sitting in water, because soft pieces soak it up.",
+    "Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: chrysocolla dust holds copper and is poisonous to breathe or swallow. Many pieces also hold quartz, and quartz dust scars the lungs. Never cut, sand or grind it dry.",
+    "Never lick it or put it in drinking water or a fish tank.",
+    "No vinegar, acids or household cleaners.",
+    "No soaking, sound-wave cleaners, steam or sudden heat.",
+    "Do not test the hardness on a nice face. Scratches will not come out."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for hard, glassy, solid pieces that are full of quartz. Leave soft, chalky or cracked pieces alone. If you are not sure which you have, do not do it.",
+     "Wear goggles, a P100 mask and nitrile gloves. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low speed and a very light touch. Stop if the stone crumbles or gets warm.",
+     "Smooth with 600 grit, then 1200, then 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Wash your hands and clothes."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 600 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Find out if it is soft or hard",
+     "steps": [
+      "Look with a magnifier. Glassy, slightly see-through spots are often quartz.",
+      "Dull, chalky or earthy spots are usually soft chrysocolla.",
+      "Do not scratch it to find out. Ask a rock club or a stone cutter."
+     ]
+    },
+    {
+     "n": "Make a padded display box",
+     "steps": [
+      "Choose a box with a clear lid and line it with soft foam.",
+      "Lift the stone from below and lower it in.",
+      "Close the lid, add a label, and keep the box away from sun and heaters."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps copper dust off your skin"
+    },
+    {
+     "k": "rotary",
+     "why": "Hard, solid pieces only, wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "blower",
+     "why": "Dusts soft pieces"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots glassy quartz areas"
+    },
+    {
+     "k": "box",
+     "why": "Protects soft pieces"
+    }
+   ],
+   "tumbleVerdict": "No, poisonous copper dust",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Soft parts would wash away as poisonous copper mud while hard quartz parts stay behind. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "chrysocolla blue green mineral specimen",
+   "sources": [
+    {
+     "t": "Chrysocolla (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/chrysocolla-gemstone-information"
+    },
+    {
+     "t": "Chrysocolla (Minerals.net)",
+     "u": "https://minerals.net/Mineral/chrysocolla.aspx"
+    },
+    {
+     "t": "5 Tips to Handle Lapidary Minerals Safely (Rock & Gem)",
+     "u": "https://www.rockngem.com/dangerous-dust/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with turquoise. Dyed blue-green chalcedony is also sold as chrysocolla.",
+   "made": {
+    "t": "Copper, silica and water, often with some aluminum. It is blue to green, and quartz, malachite and other copper minerals are often mixed in.",
+    "u": "Its makeup changes from piece to piece, and some scientists think it is a very fine mix and not one true mineral."
+   },
+   "forms": {
+    "t": "It grows near the surface when water breaks down copper minerals and the copper joins with silica. It makes crusts, rounded lumps and fillings in cracks, not big crystals.",
+    "u": ""
+   },
+   "found": {
+    "t": "In dry copper country, such as Arizona, New Mexico, Nevada and Utah, and in Chile, Mexico and central Africa. It is not a usual find in the southern Appalachians.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Chrysocolla (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/chrysocolla-gemstone-information"
+    },
+    {
+     "t": "Chrysocolla (Minerals.net)",
+     "u": "https://minerals.net/Mineral/chrysocolla.aspx"
+    },
+    {
+     "t": "Chrysocolla (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Chrysocolla"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Calcite",
+  "also": [
+   "dogtooth calcite",
+   "honey calcite",
+   "calcite crystal",
+   "calcite cluster",
+   "dogtooth spar",
+   "dog tooth calcite",
+   "nailhead spar",
+   "iceland spar",
+   "icelandic spar",
+   "optical calcite",
+   "golden calcite",
+   "orange calcite",
+   "blue calcite",
+   "green calcite",
+   "red calcite",
+   "mangano calcite",
+   "calcium carbonate crystal",
+   "calcite rhomb",
+   "calsite",
+   "calcit",
+   "calcight",
+   "calicite",
+   "kalcite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Store it alone or wrapped in soft cloth. Almost every other stone will scratch it.",
+    "Pad it well. It splits cleanly in three directions, so a small drop can break it into slanted blocks.",
+    "Keep it away from heaters, hot lamps and sunny windows. Quick heat changes can crack it.",
+    "Lift clusters by the rock underneath, not by the points."
+   ],
+   "cleaning": [
+    "Puff off loose dust with an air blower bulb, then use a very soft brush.",
+    "If it is still dirty, use lukewarm water with one drop of mild dish soap and a soft brush. Be quick, and do not soak it.",
+    "Rinse in lukewarm water. Hot or icy water can crack it.",
+    "Pat it dry and let it air dry. If the color comes off on a white cloth, it is dyed, so keep it dry from then on."
+   ],
+   "avoid": [
+    "Danger to people: do not sand or grind it dry. The dust bothers your eyes and lungs, and rock around it may hold quartz, which scars the lungs.",
+    "No vinegar, lemon juice, bathroom cleaner or any acid. They make it fizz and eat away the surface.",
+    "Skip the vinegar test on a nice piece. It leaves a dull spot.",
+    "No sound-wave cleaners, steam or sudden heat.",
+    "Do not carry it loose with keys, coins or harder stones."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for a solid, chunky piece with no crystals you want to keep. It scratches and splits easily, so hand sanding is a better first choice.",
+     "Wear goggles and a P100 mask, plug into a GFCI outlet, and keep the stone wet the whole time.",
+     "Use the lowest speed and barely touch the stone. Hold it in your hand on a wet cloth, because a clamp can split it.",
+     "Start at 600 grit, then 1200, then 3000. Finish with aluminum oxide on wet felt."
+    ],
+    "bits": [
+     "Fine sanding discs, 600 to 3000 grit",
+     "Soft rubber polishing bits",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Sand and polish it by hand",
+     "steps": [
+      "Wear goggles and a P100 mask, and keep everything wet.",
+      "Rub a solid piece on 600 grit wet/dry paper with light pressure.",
+      "Move to 1200, then 3000. Rinse well between papers so no grit is left behind.",
+      "Finish on damp leather with a little aluminum oxide, then rinse and dry."
+     ]
+    },
+    {
+     "n": "Try the double picture trick",
+     "steps": [
+      "Find a clear, flat-sided piece.",
+      "Draw a line on white paper and set the stone on it.",
+      "Look down through the stone. Clear calcite shows two lines."
+     ]
+    },
+    {
+     "n": "See if it glows",
+     "steps": [
+      "Put the stone in a dark room.",
+      "Shine a UV flashlight on it. Never look into the beam or point it at anyone.",
+      "Some pieces glow red, pink, orange, blue or white. Many do not, and that is normal."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "rotary",
+     "why": "Very light, wet smoothing"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "rubber",
+     "why": "Gentle smoothing"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle dusting and washing"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "uv",
+     "why": "Shows if it glows"
+    },
+    {
+     "k": "box",
+     "why": "Keeps it from being scratched"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and it splits",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It wears away fast, breaks into blocks and can build up gas in a closed barrel. The smooth ones in shops need special care to make. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "calcite crystals dogtooth honey specimen",
+   "sources": [
+    {
+     "t": "Calcite and Aragonite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-f/calcite-and-aragonite"
+    },
+    {
+     "t": "A Calcite Identification Guide (Rock & Gem)",
+     "u": "https://www.rockngem.com/calcite-identification-guide/"
+    },
+    {
+     "t": "Calcite (Missouri Department of Natural Resources)",
+     "u": "https://dnr.mo.gov/print/document-search/pub2925"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    },
+    {
+     "t": "Tumbling soft rocks (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/76591/tumbling-soft-rocks"
+    },
+    {
+     "t": "Tumbling fluorite (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/98251/tumbling-florite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mistaken for quartz, but quartz is much harder and does not break into slanted blocks. Dolomite looks very close to it.",
+   "made": {
+    "t": "Calcium, carbon and oxygen. Pure calcite is clear or white. Small bits of other metals, such as iron or manganese, give it yellow, pink and other colors.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It settles out of water in cracks, caves and hollow spaces. Many sea animals also build their shells from it, and those shells pile up to make limestone.",
+    "u": ""
+   },
+   "found": {
+    "t": "Almost everywhere, in limestone, marble, caves and mineral veins. Tennessee is famous for large golden crystals. It is also common in the limestone valleys of the Appalachians.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Calcite (Geology.com)",
+     "u": "https://geology.com/minerals/calcite.shtml"
+    },
+    {
+     "t": "Calcite (Minerals.net)",
+     "u": "https://minerals.net/mineral/calcite"
+    },
+    {
+     "t": "What is Calcite? (Natural History Museum of Utah)",
+     "u": "https://nhmu.utah.edu/articles/what-is-calcite"
+    },
+    {
+     "t": "A Calcite Identification Guide (Rock & Gem)",
+     "u": "https://www.rockngem.com/calcite-identification-guide/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Dolomite",
+  "also": [
+   "dolomite crystal",
+   "dolomite cluster",
+   "pink dolomite",
+   "saddle dolomite",
+   "pearl spar",
+   "dolostone",
+   "dolomite rock",
+   "dolomite rhomb",
+   "magnesian limestone",
+   "dolimite",
+   "dolomit",
+   "dolemite",
+   "dolomight",
+   "dollomite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Keep crystals in a padded, lidded box. The small curved crystals chip and flake off easily.",
+    "Lift it by the rock underneath, never by the crystals.",
+    "Store it apart from quartz and other harder stones.",
+    "Look for silver-gray cubes on the same rock. That may be galena, which contains lead. If you see any, use the galena guide."
+   ],
+   "cleaning": [
+    "Check for galena or brassy metal-like minerals first. If you see any, do not wash it.",
+    "Puff off dust with an air blower bulb, then use a very soft, dry brush.",
+    "If it is plain dolomite and still dirty, use lukewarm water with a drop of mild dish soap and a soft brush. Do not soak it.",
+    "Rinse, pat dry and let it air dry fully."
+   ],
+   "avoid": [
+    "Danger to people: do not sand, cut or grind it dry. Dolomite rock can hold quartz, and quartz dust scars the lungs.",
+    "Do not eat it or use found rock as a calcium supplement. Natural pieces can hold lead and other metals.",
+    "No vinegar or other acids. They slowly eat the surface, even if you see no fizz.",
+    "No sound-wave cleaners, steam or sudden heat. They can split it."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for a solid, plain chunk with no crystals and no metal-like minerals in it. Hand sanding is a better first choice.",
+     "Wear goggles and a P100 mask, plug into a GFCI outlet, and keep the stone wet the whole time.",
+     "Use the lowest speed and a very light touch. Hold it in your hand on a wet cloth, because a clamp can split it.",
+     "Start at 600 grit, then 1200, then 3000. Finish with aluminum oxide on wet felt."
+    ],
+    "bits": [
+     "Fine sanding discs, 600 to 3000 grit",
+     "Soft rubber polishing bits",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Sand and polish it by hand",
+     "steps": [
+      "Use a solid chunk with no crystals. Wear goggles and a P100 mask, and keep everything wet.",
+      "Rub it on 600 grit wet/dry paper with light pressure.",
+      "Move to 1200, then 3000. Rinse well between papers.",
+      "Finish on damp leather with a little aluminum oxide, then rinse and dry."
+     ]
+    },
+    {
+     "n": "Mount a crystal piece",
+     "steps": [
+      "Choose a box with a clear lid.",
+      "Press a little museum putty under the rock base, not on the crystals.",
+      "Light it from one side with a cool lamp to bring out the pearly shine."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "rotary",
+     "why": "Very light, wet smoothing"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "rubber",
+     "why": "Gentle smoothing"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle dusting"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "box",
+     "why": "Protects the crystals"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and it splits",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It wears down and breaks before it takes a shine, and hobby tumblers call it one of the hard ones to get right. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "dolomite pink saddle crystals specimen",
+   "sources": [
+    {
+     "t": "Dolomite (Geology.com)",
+     "u": "https://geology.com/minerals/dolomite.shtml"
+    },
+    {
+     "t": "Dolomite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-f/dolomite"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    },
+    {
+     "t": "Tumbling soft rocks (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/76591/tumbling-soft-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It looks very much like calcite. Curved, saddle-shaped, pearly crystals are a good sign of dolomite.",
+   "made": {
+    "t": "Calcium, magnesium, carbon and oxygen. It is white, gray, tan or pink. Rock made mostly of it is also called dolomite, or dolostone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it starts as limestone. Water rich in magnesium soaks through and slowly changes the calcite into dolomite. Crystals also grow from hot water in cracks and hollows.",
+    "u": "There are huge old beds of it, but very little seems to form today, and geologists still debate why."
+   },
+   "found": {
+    "t": "In thick rock layers around the world and in ore veins with calcite, sphalerite and fluorite. It is common in the valleys and ridges of the Appalachians, including Tennessee and Virginia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Dolomite (Geology.com)",
+     "u": "https://geology.com/minerals/dolomite.shtml"
+    },
+    {
+     "t": "Dolomite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-f/dolomite"
+    },
+    {
+     "t": "Dolomite (Handbook of Mineralogy)",
+     "u": "https://www.handbookofmineralogy.org/pdfs/dolomite.pdf"
+    },
+    {
+     "t": "Dolomite (University of Wisconsin Virtual Museum)",
+     "u": "https://virtual-museum.soils.wisc.edu/display/dolomite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fluorite",
+  "also": [
+   "fluorite crystal",
+   "fluorite cube",
+   "fluorite cluster",
+   "fluorite octahedron",
+   "fluorspar",
+   "fluor spar",
+   "rainbow fluorite",
+   "purple fluorite",
+   "green fluorite",
+   "blue fluorite",
+   "yellow fluorite",
+   "blue john",
+   "calcium fluoride crystal",
+   "flourite",
+   "florite",
+   "flurite",
+   "fluorit",
+   "fluoright",
+   "flouride crystal"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "4",
+  "guide": {
+   "care": [
+    "Keep it out of the sun. The color of some pieces fades in long, bright light.",
+    "Pad it well. It splits cleanly in four directions, so corners pop off when it is bumped.",
+    "Store it apart from quartz and other harder stones.",
+    "Keep it away from heaters and hot lamps. Heat can crack it or take the color out."
+   ],
+   "cleaning": [
+    "Look for silver-gray cubes first. That may be galena, which contains lead. If you see any, do not wash it, and use the galena guide.",
+    "Puff off dust with an air blower bulb, then use a very soft, dry brush.",
+    "If it is still dirty, wipe it with a soft cloth dampened with lukewarm water and a drop of mild dish soap.",
+    "Wipe off the soap with a clean damp cloth and dry it at once. Do not soak it."
+   ],
+   "avoid": [
+    "Danger to people: do not sand, cut or grind it dry. The dust is not good for your lungs, and rock around it may hold quartz or lead minerals.",
+    "Never put it with acids of any kind. Strong ones can make a very dangerous chemical, and even vinegar can dull it.",
+    "Do not put it in drinking water.",
+    "No hot water, steam or sound-wave cleaners. It can split.",
+    "Do not heat it to see it glow. It can burst and throw sharp bits."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits in four directions, so the shaking of a spinning tool can break it in your hand. The heat can also crack it. Wet hand sanding is safer for the stone and for you."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Smooth a chunk by hand",
+     "steps": [
+      "Use a broken piece, not a natural crystal. Wear goggles and a P100 mask, and keep everything wet.",
+      "Rub it lightly on 600 grit wet/dry paper, then 1200, then 3000.",
+      "Rinse with lukewarm water between papers so no grit stays behind.",
+      "Finish on damp leather with a little aluminum oxide. Wipe clean and dry."
+     ]
+    },
+    {
+     "n": "See if it glows",
+     "steps": [
+      "Put the stone in a dark room.",
+      "Shine a UV flashlight on it for a moment. Never look into the beam or point it at anyone.",
+      "Many pieces glow blue or violet. Some do not, and that is normal."
+     ]
+    },
+    {
+     "n": "Light it from behind",
+     "steps": [
+      "Set the stone in a clear, lidded box.",
+      "Place a small, cool LED light behind it.",
+      "Look for color bands and cube-shaped zones inside."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light dusting"
+    },
+    {
+     "k": "uv",
+     "why": "Shows if it glows"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for splits and galena"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "box",
+     "why": "Protects the corners"
+    }
+   ],
+   "tumbleVerdict": "No, it splits too easily",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Some experts tumble it with special gentle steps, but beginners mostly get broken, frosted bits. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "fluorite cube crystals purple green",
+   "sources": [
+    {
+     "t": "Fluorite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/fluorite-jewelry-gemstone-information/"
+    },
+    {
+     "t": "Fluorite, Sphalerite and Barite (James Madison University)",
+     "u": "https://csmgeo.csm.jmu.edu/geollab/kearns/Minerals/SphBarFlu.html"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    },
+    {
+     "t": "Fluorite Tumbling Instructions (Kingsley North)",
+     "u": "https://kingsleynorth.com/cdn/shop/files/fluorite_tumbling_instructions_fixed.pdf"
+    },
+    {
+     "t": "Tumbling soft rocks (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/76591/tumbling-soft-rocks"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Purple pieces are mistaken for amethyst and green ones for emerald. Fluorite is much softer and often grows as cubes.",
+   "made": {
+    "t": "Calcium and fluorine. Pure fluorite is clear. Tiny flaws and bits of other elements make it purple, green, blue, yellow or striped.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it grows from hot, salty water moving through cracks and holes in rock. It often sits with calcite, barite, sphalerite and galena.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone areas and ore veins around the world. Illinois and Kentucky are famous for it. In the Southeast, central Tennessee has fine cubes, and small amounts turn up in the mountains.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fluorite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/fluorite-jewelry-gemstone-information/"
+    },
+    {
+     "t": "Fluorite, Sphalerite and Barite (James Madison University)",
+     "u": "https://csmgeo.csm.jmu.edu/geollab/kearns/Minerals/SphBarFlu.html"
+    },
+    {
+     "t": "Mineral Resources of the Chattanooga Quadrangle, Tennessee and North Carolina (USGS)",
+     "u": "https://pubs.usgs.gov/bul/2005/report.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Barite",
+  "also": [
+   "baryte",
+   "barytes",
+   "heavy spar",
+   "barite rose",
+   "baryte rose",
+   "barite crystal",
+   "barite cluster",
+   "barite blade",
+   "bladed barite",
+   "blue barite",
+   "golden barite",
+   "barium sulfate",
+   "barium ore",
+   "barite nodule",
+   "baright",
+   "barrite",
+   "berite",
+   "bairite",
+   "barit"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-3.5",
+  "guide": {
+   "care": [
+    "Pad it well and support it from below. It is heavy but soft, so its own weight can break it.",
+    "Keep bladed crystals in a lidded box. The thin plates snap easily.",
+    "Store it apart from harder stones, which means nearly all of them.",
+    "Keep blue and honey-colored crystals out of strong sun. Some barite changes color in light."
+   ],
+   "cleaning": [
+    "Look for silver-gray cubes first. That may be galena, which contains lead. If you see any, do not wash it, and use the galena guide.",
+    "Puff off dust with an air blower bulb, then use a very soft, dry brush.",
+    "For a solid piece with no metal-like minerals, use lukewarm water, a drop of mild dish soap and a soft brush.",
+    "Rinse, pat dry and let it air dry. Keep sandy barite roses dry, because loose grains wash off."
+   ],
+   "avoid": [
+    "Danger to people: do not sand, cut or grind it. The heavy dust is bad for your lungs, and rock around it may hold quartz or lead minerals.",
+    "Never heat it or mix it with chemicals. Plain barite does not dissolve in your body, but some other barium chemicals are poisonous.",
+    "No acids. They ruin the calcite and other minerals it often grows on.",
+    "No hot water, steam or sound-wave cleaners. It splits easily.",
+    "Do not lift a specimen by its crystals."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is soft, brittle and splits in several directions, so a spinning tool breaks it. The fine dust is also bad to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Do the heavy test",
+     "steps": [
+      "Find a piece of quartz or limestone about the same size.",
+      "Hold one stone in each hand. Barite feels much heavier than other pale stones.",
+      "Look with a magnifier for flat, blade-like crystals or a sugary look."
+     ]
+    },
+    {
+     "n": "Mount it so it cannot tip",
+     "steps": [
+      "Choose a strong box with a clear lid and firm padding.",
+      "Press museum putty under the rock base, not on the blades.",
+      "Lower the stone in with both hands and check that it does not rock."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects the thin blades"
+    },
+    {
+     "k": "putty",
+     "why": "Keeps heavy pieces from tipping"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light dusting"
+    },
+    {
+     "k": "scale",
+     "why": "Shows how heavy it is"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for blades and galena"
+    },
+    {
+     "k": "gloves",
+     "why": "Useful if lead minerals are present"
+    }
+   ],
+   "tumbleVerdict": "No, soft and it splits",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would break along its flat planes and wear down to heavy white mud. Never tumble a cluster or a barite rose.",
+   "videos": [],
+   "similarQuery": "barite bladed crystals heavy spar",
+   "sources": [
+    {
+     "t": "Barite (Geology.com)",
+     "u": "https://geology.com/minerals/barite.shtml"
+    },
+    {
+     "t": "Barite roses (James Madison University)",
+     "u": "https://csmgeo.csm.jmu.edu/geollab/kearns/Minerals/BariteRoses.html"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Massive white barite looks like marble, calcite or quartz, but it is much heavier. Gypsum roses look like barite roses and are lighter and softer.",
+   "made": {
+    "t": "Barium, sulfur and oxygen. It is white, gray, yellow, brown or blue, and very heavy for a pale stone.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows from warm, mineral-rich water in cracks, and in the holes of limestone. It can also grow between sand grains, which makes barite roses.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone, clay and ore veins around the world. The Carolinas have a long belt of it, and it is also found in Tennessee, Georgia and Virginia. Oklahoma is known for barite roses.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Barite (Geology.com)",
+     "u": "https://geology.com/minerals/barite.shtml"
+    },
+    {
+     "t": "Barite roses (James Madison University)",
+     "u": "https://csmgeo.csm.jmu.edu/geollab/kearns/Minerals/BariteRoses.html"
+    },
+    {
+     "t": "Studies of the Carolina Barite Belt (NC Division of Mineral Resources)",
+     "u": "https://archive.org/download/geologyprelimina1949vanh/geologyprelimina1949vanh.pdf"
+    },
+    {
+     "t": "Mineral Resources of the Chattanooga Quadrangle, Tennessee and North Carolina (USGS)",
+     "u": "https://pubs.usgs.gov/bul/2005/report.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Selenite gypsum",
+  "also": [
+   "selenite",
+   "gypsum",
+   "satin spar",
+   "satin spar selenite",
+   "selenite wand",
+   "selenite tower",
+   "selenite crystal",
+   "selenite cluster",
+   "gypsum crystal",
+   "desert rose",
+   "selenite rose",
+   "gypsum rose",
+   "gypsum flower",
+   "fishtail selenite",
+   "swallowtail selenite",
+   "hourglass selenite",
+   "gypsum alabaster",
+   "selinite",
+   "sellenite",
+   "selanite",
+   "silenite",
+   "gypsom",
+   "gypsem",
+   "gipsum"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2",
+  "guide": {
+   "care": [
+    "Keep it dry. Water slowly dissolves it and leaves the surface dull.",
+    "Set it on soft cloth or foam. A fingernail can scratch it.",
+    "Keep it out of bathrooms, damp basements and window sills that sweat.",
+    "Lift long wands with two hands, held along their length. They snap in the middle.",
+    "Keep it away from heaters and hot lamps. Heat drives water out of the crystal and turns it white and crumbly."
+   ],
+   "cleaning": [
+    "Never use water or liquid cleaners.",
+    "Puff off dust with an air blower bulb.",
+    "Brush it very lightly with a clean, dry, very soft brush, along the length of the fibers.",
+    "If it gets wet by accident, pat it dry right away and let it finish in a dry, airy room with no heat."
+   ],
+   "avoid": [
+    "Danger to people: satin spar wands can shed sharp, thin splinters. Hold them gently, do not rub them the wrong way, and keep them from small children.",
+    "Do not sand, cut or grind it. The dust bothers your eyes and lungs, and the rock around it may hold quartz.",
+    "No water, rain, salt bowls, damp cloths or cleaning sprays.",
+    "Do not put it in drinking water or a bath.",
+    "Do not stack anything on it or carry it in a pocket."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is one of the softest minerals, so a tool gouges and splits it at once. Safe grinding also needs water, and water dissolves it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a clear lid and line it with soft foam.",
+      "Put a silica gel pack in one corner to soak up damp.",
+      "Lay the stone flat so its whole length is held up.",
+      "Close the lid and keep the box out of sun and heat."
+     ]
+    },
+    {
+     "n": "Light it safely",
+     "steps": [
+      "Set the stone on a dry, soft pad.",
+      "Put a small, cool LED light beside or behind it. Never use a candle or a hot bulb.",
+      "Turn a satin spar piece slowly to see the bright band slide along it."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp and scratches"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light, dry dusting"
+    },
+    {
+     "k": "gloves",
+     "why": "Stops splinters and finger marks"
+    },
+    {
+     "k": "putty",
+     "why": "Holds a solid base still"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows splits and tiny inclusions"
+    }
+   ],
+   "tumbleVerdict": "No, very soft and harmed by water",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would dissolve and wear away to mush in wet grit. Never tumble a cluster or a desert rose.",
+   "videos": [],
+   "similarQuery": "selenite gypsum clear crystal satin spar",
+   "sources": [
+    {
+     "t": "Gypsum (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Gypsum"
+    },
+    {
+     "t": "Care of Alabaster, Conserve O Gram 15/1 (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/15-01_508.pdf"
+    },
+    {
+     "t": "Gypsum (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/gypsum-jewelry-and-gemstone-information/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Most white wands sold as selenite are satin spar. Both are gypsum and need the same care. Clear calcite looks similar but is harder.",
+   "made": {
+    "t": "Calcium, sulfur, oxygen and water. Selenite is the clear kind, satin spar is the silky, thread-like kind, and desert roses hold sand.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it is left behind when salty water dries up. Crystals can also grow slowly in wet clay, caves and sand.",
+    "u": ""
+   },
+   "found": {
+    "t": "In dry lake and old sea beds around the world. Oklahoma, Utah and New Mexico are known for it. In the Southeast, thick beds of plain gypsum lie in southwest Virginia, and small crystals can grow in clay.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Gypsum (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Gypsum"
+    },
+    {
+     "t": "Selenite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Selenite_(gypsum)"
+    },
+    {
+     "t": "Gypsum (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/gypsum-jewelry-and-gemstone-information/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Rhodochrosite",
+  "also": [
+   "rhodochrosite crystal",
+   "rhodochrosite cluster",
+   "banded rhodochrosite",
+   "inca rose",
+   "rosa del inca",
+   "rosinca",
+   "manganese spar",
+   "raspberry spar",
+   "dialogite",
+   "manganese carbonate",
+   "rodochrosite",
+   "rhodocrosite",
+   "rhodochrosit",
+   "rhodocrocite",
+   "rhodochrocite",
+   "rodocrosite",
+   "rhodachrosite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Store it by itself in a soft pouch or padded box. Most other stones will scratch it.",
+    "Keep it out of strong sun and away from heat. Some pieces slowly darken or turn brown on the surface.",
+    "Do not drop or knock it. It splits cleanly in three directions.",
+    "Lift crystals by the rock underneath. Good red crystals can be very valuable, so ask an expert before you do anything to one."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb, then use a very soft, dry brush.",
+    "If it is a solid, smooth piece, wipe it with a soft, barely damp cloth.",
+    "Dry it right away with a clean, soft cloth. Do not soak it.",
+    "Leave crystals with metal-like minerals on them dry. Those minerals can rust or hold lead."
+   ],
+   "avoid": [
+    "Danger to people: rhodochrosite holds manganese, and its dust is harmful to breathe. Do not sand, cut or grind it.",
+    "Do not put it in drinking water.",
+    "No vinegar, acids, jewelry dips or bleach. They eat the surface.",
+    "No sound-wave cleaners, steam, hot water or sudden heat.",
+    "Do not wear it as an everyday ring. One good knock can split it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The dust holds manganese, which is harmful to breathe. The stone is also soft and splits in three directions, so a spinning tool can break it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Wipe and rest it",
+     "steps": [
+      "Use a clean cotton cloth, not a metal polishing cloth. Those hold grit that scratches.",
+      "Dampen one corner and wipe a smooth piece gently.",
+      "Dry it with the other end of the cloth.",
+      "Put it back in its own soft pouch."
+     ]
+    },
+    {
+     "n": "Tell it from rhodonite",
+     "steps": [
+      "Look at the markings. Rhodochrosite often has white or pale pink bands.",
+      "Rhodonite usually has black lines or spots.",
+      "Use a magnifier. Pink beads with tiny bubbles or a sugary look may be copies made with resin."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out light and scratches"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Very light, dry dusting"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils off crystals"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows bands and fakes"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    }
+   ],
+   "tumbleVerdict": "No, soft with harmful dust",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It is soft and splits, and the mud would hold manganese. Leave polishing to a professional. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "rhodochrosite pink banded red crystals",
+   "sources": [
+    {
+     "t": "Rhodochrosite (Geology.com)",
+     "u": "https://geology.com/minerals/rhodochrosite.shtml"
+    },
+    {
+     "t": "Rhodochrosite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/rhodochrosite-jewelry-and-gemstone-information"
+    },
+    {
+     "t": "Rhodochrosite (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Rhodochrosite"
+    },
+    {
+     "t": "Sweet Home Rhodochrosite (JCK)",
+     "u": "https://www.jckonline.com/magazine-article/sweet-home-rhodochrosite/"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with rhodonite, which is harder and usually has black markings. Pink calcite can look like it too.",
+   "made": {
+    "t": "Manganese, carbon and oxygen. It is pink to bright red. Iron, calcium or magnesium mixed in can make it paler, gray or brown.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Warm, mineral-rich water leaves it in cracks and hollows, often near silver ore. The bands are layers that built up one after another. In some old mines it even grew like cave icicles.",
+    "u": ""
+   },
+   "found": {
+    "t": "Argentina is famous for banded pieces and Colorado for red crystals. It also comes from Montana, Peru and South Africa. It is not a usual find in the southern Appalachians, so most pieces there were bought.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Rhodochrosite (Geology.com)",
+     "u": "https://geology.com/minerals/rhodochrosite.shtml"
+    },
+    {
+     "t": "Rhodochrosite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/rhodochrosite-jewelry-and-gemstone-information"
+    },
+    {
+     "t": "Rhodochrosite (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Rhodochrosite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Siderite",
+  "also": [
+   "siderite crystal",
+   "siderite cluster",
+   "iron carbonate",
+   "iron spar",
+   "spathic iron",
+   "spathic iron ore",
+   "sparry iron",
+   "chalybite",
+   "spherosiderite",
+   "siderite nodule",
+   "sidarite",
+   "sidirite",
+   "sideryte",
+   "ciderite",
+   "siderit"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4.5",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack. Damp air slowly turns it to rusty brown.",
+    "Pad it well. It splits cleanly in three directions and is brittle.",
+    "Store it apart from quartz and other harder stones.",
+    "Look for brassy or silver-gray minerals on the same rock. They may be pyrite or galena, which need their own care."
+   ],
+   "cleaning": [
+    "Clean it dry. Puff off dust with an air blower bulb.",
+    "Brush it lightly with a clean, dry, very soft brush.",
+    "Lift stuck dirt from corners with a bamboo skewer. Do not pry.",
+    "If it gets wet, pat it dry right away and let it finish in a warm, airy room. Do not use an oven."
+   ],
+   "avoid": [
+    "Danger to people: do not sand, cut or grind it. The rusty dust is bad to breathe, and the rock around it may hold quartz, which scars the lungs.",
+    "Do not heat it. It breaks down and can pop apart.",
+    "No vinegar, acids or rust removers. They eat the stone itself.",
+    "No soaking, salt water or sound-wave cleaners.",
+    "Do not rub off rainbow colors. They are a very thin skin."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is brittle and splits easily, and safe grinding needs water, which helps it rust. The dust is also bad to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a silica gel pack inside to soak up damp.",
+      "Set the stone on a dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and change the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Look for clues without scratching",
+     "steps": [
+      "Lift it. Siderite feels heavier than calcite of the same size.",
+      "Use a magnifier to look for tan or brown, slanted blocks. The faces are often curved.",
+      "Hold a magnet near it. Fresh siderite barely pulls, or does not pull at all."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Slows down rust"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows curved, slanted blocks"
+    },
+    {
+     "k": "magnet",
+     "why": "Rules out magnetite"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    }
+   ],
+   "tumbleVerdict": "No, soft and it rusts",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would split, wear down and leave rusty mud that stains the barrel and other stones. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "siderite brown crystals iron carbonate",
+   "sources": [
+    {
+     "t": "Siderite (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/siderite"
+    },
+    {
+     "t": "The Mineral Siderite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/carbonat/siderite/siderite.htm"
+    },
+    {
+     "t": "Why Mohs Hardness is Important in Rock Tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/mohs-hardness/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Brown calcite, dolomite and sphalerite can look like it. The name siderite is also an old word for iron meteorites, which are something else.",
+   "made": {
+    "t": "Iron, carbon and oxygen, often with some magnesium or manganese. It is tan to dark brown, and close to half its weight is iron.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows where there is iron but little oxygen, such as in swampy mud, and from hot water in ore veins. Near the surface it often changes to brown goethite or limonite and keeps its shape.",
+    "u": ""
+   },
+   "found": {
+    "t": "In ore veins around the world, and as hard, brown lumps in shale and clay near coal. That kind turns up in Appalachian coal country. Connecticut is known for crystals.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Siderite (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/siderite"
+    },
+    {
+     "t": "Siderite details (Minerals.net)",
+     "u": "https://www.minerals.net/Mineral/siderite.aspx"
+    },
+    {
+     "t": "Siderite (University of Wisconsin Virtual Museum)",
+     "u": "https://virtual-museum.soils.wisc.edu/?p=3367"
+    },
+    {
+     "t": "The Mineral Siderite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/carbonat/siderite/siderite.htm"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1727 @@
+[
+ {
+  "name": "Muscovite mica",
+  "also": [
+   "muscovite",
+   "mica",
+   "white mica",
+   "muscovite crystal",
+   "silver mica",
+   "clear mica",
+   "mica book",
+   "book mica",
+   "sheet mica",
+   "mica sheets",
+   "mica flakes",
+   "isinglass",
+   "potash mica",
+   "common mica",
+   "muscavite",
+   "muscovite mika",
+   "moscovite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-2.5",
+  "guide": {
+   "care": [
+    "Lay it flat in a lidded box with soft padding. Mica splits into thin sheets, so it sheds flakes when it is rubbed or squeezed.",
+    "Keep it away from harder stones. A fingernail can scratch it.",
+    "Hold a thick stack, called a book, by the flat faces. Picking at the edges peels off layers.",
+    "Put crumbly pieces in a clear box so people can look without touching."
+   ],
+   "cleaning": [
+    "Blow off loose dirt with an air blower bulb, or use a very soft brush. Brush along the sheets, never into the edges.",
+    "If mud is stuck on a solid piece, wipe the flat face with a barely damp soft cloth. Do not soak it, because water creeps between the sheets and carries dirt in.",
+    "Stand it on a towel to air dry for a day before boxing it."
+   ],
+   "avoid": [
+    "Do not grind, sand or crush mica. Breathing in a lot of mica dust can harm your lungs.",
+    "Watch the edges. Thin sheets can be sharp and can slip under a fingernail.",
+    "Do not soak it, scrub it or put it in an ultrasonic cleaner (a machine that shakes dirt loose).",
+    "Do not put tape or sticky putty on the flat faces. It pulls layers off."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Mica is very soft and peels into sheets, so a spinning bit tears it apart. It also throws dust and flakes you should not breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Peel a fresh window",
+     "steps": [
+      "Pick a loose layer at one edge of a common piece, not your best one.",
+      "Wear gloves and slip a needle gently into the gap.",
+      "Lift slowly until the thin sheet comes free. The fresh face underneath will be bright.",
+      "Stop if the layer starts to tear."
+     ]
+    },
+    {
+     "n": "Display it with light",
+     "steps": [
+      "Set the piece in a clear box or small stand.",
+      "Put a cool lamp behind it to show the see-through layers."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Sweeps dirt off the flat faces"
+    },
+    {
+     "k": "blower",
+     "why": "Blows out loose grit"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects fingers from sharp sheets"
+    },
+    {
+     "k": "pinvise",
+     "why": "Lifts one loose layer"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows layers and tiny crystals"
+    },
+    {
+     "k": "box",
+     "why": "Keeps flakes in and fingers off"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and flaky",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Feldspar"
+   ],
+   "tumbleNote": "Tumbling shreds mica into flakes and leaves nothing to polish. Rocks with a lot of mica in them also fall apart in a barrel.",
+   "videos": [],
+   "similarQuery": "muscovite mica book crystal sheets",
+   "sources": [
+    {
+     "t": "Cleaning minerals (New Mexico Bureau of Geology)",
+     "u": "https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=334"
+    },
+    {
+     "t": "Conservation manual: dry cleaning (Western Australian Museum)",
+     "u": "https://manual.museum.wa.gov.au/book/export/html/55"
+    },
+    {
+     "t": "NIOSH Pocket Guide: Mica",
+     "u": "https://cdc.gov/niosh/npg/npgd0431.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with biotite. Muscovite is clear to silvery, while fresh biotite is black or dark brown.",
+   "made": {
+    "t": "A soft mineral made of potassium, aluminum, silicon, oxygen and a little water. Its atoms are stacked in weakly joined layers, which is why it peels into thin, bendy sheets.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows in cooling granite and in pegmatite, a granite with extra-large crystals. It also forms when heat and pressure change mud-rich rocks into schist and gneiss.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common worldwide. In the Southeast it is plentiful in the Blue Ridge and Piedmont of North Carolina, Georgia, Virginia and South Carolina, in pegmatite, schist and stream sand.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Muscovite, Common Minerals (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-g-m/muscovite"
+    },
+    {
+     "t": "Minerals Topics: the micas (Radford University)",
+     "u": "https://sites.radford.edu/~jtso/GeologyofVirginia/Minerals/GeologyOfVAMinerals1-3c.html"
+    },
+    {
+     "t": "Geology of the Spruce Pine district (USGS)",
+     "u": "https://www.usgs.gov/publications/geology-spruce-pine-district-avery-mitchell-and-yancey-counties-north-carolina"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Biotite mica",
+  "also": [
+   "biotite",
+   "black mica",
+   "dark mica",
+   "biotite crystal",
+   "biotite book",
+   "black mica sheets",
+   "magnesium iron mica",
+   "phlogopite",
+   "biotit",
+   "biotyte",
+   "biolite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-3",
+  "guide": {
+   "care": [
+    "Keep it dry in a lidded box. Damp slowly turns this iron-bearing mica brown and crumbly.",
+    "Lay it flat on soft padding, because the layers split easily.",
+    "Store it away from harder stones, which will scratch it.",
+    "Handle pieces that are already golden and flaky as little as you can."
+   ],
+   "cleaning": [
+    "Use an air blower bulb or a soft dry brush. Stroke along the sheets, not into the edges.",
+    "For stuck dirt on a firm piece, wipe the flat face with a barely damp cloth.",
+    "Dry it right away with a soft towel, then leave it out for a day before boxing it."
+   ],
+   "avoid": [
+    "Do not grind, sand or crush it. Mica dust is bad for your lungs.",
+    "Watch for sharp, thin edges that can poke under a fingernail.",
+    "Do not soak it. Water gets between the layers and helps the iron rust.",
+    "Do not use vinegar, rust remover or other acids. They can attack this mica and dull it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Biotite is soft and splits into sheets, so a spinning bit rips it apart. The dust and flakes are not safe to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check it against the light",
+     "steps": [
+      "Find a flake that has already come loose.",
+      "Hold it up to a bright lamp. Thin biotite looks smoky brown or dark green, while muscovite looks clear.",
+      "Look at the flat faces with a magnifier for a shiny, unbroken surface."
+     ]
+    },
+    {
+     "n": "Make a dry display",
+     "steps": [
+      "Set the piece in a lidded box with soft padding.",
+      "Add a silica gel pack to keep the air dry.",
+      "Write a label with the name and the state it came from."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Sweeps dust off the sheets"
+    },
+    {
+     "k": "blower",
+     "why": "Blows out loose grit"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the thin layers"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects fingers from sharp edges"
+    },
+    {
+     "k": "silica",
+     "why": "Keeps the box dry"
+    },
+    {
+     "k": "box",
+     "why": "Holds flakes and blocks dust"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and flaky",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Feldspar"
+   ],
+   "tumbleNote": "Biotite breaks into flakes in a barrel and muddies everything else in there. Rocks full of black mica usually crumble too.",
+   "videos": [],
+   "similarQuery": "biotite black mica crystal sheets",
+   "sources": [
+    {
+     "t": "Cleaning minerals (New Mexico Bureau of Geology)",
+     "u": "https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=334"
+    },
+    {
+     "t": "Conservation manual: dry cleaning (Western Australian Museum)",
+     "u": "https://manual.museum.wa.gov.au/book/export/html/55"
+    },
+    {
+     "t": "NIOSH Pocket Guide: Mica",
+     "u": "https://cdc.gov/niosh/npg/npgd0431.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Weathered biotite can turn golden and be mistaken for gold flakes. Mica flakes are light and flutter in water, while gold is heavy and sinks.",
+   "made": {
+    "t": "A soft, dark mica made of potassium, iron, magnesium, aluminum, silicon, oxygen and a little water. The iron makes it black or dark brown.",
+    "u": "Geologists now treat biotite as a family name for several dark micas, so the exact mix varies from piece to piece."
+   },
+   "forms": {
+    "t": "It crystallizes in cooling magma and is common in granite. It also grows when heat and pressure turn older rocks into schist and gneiss.",
+    "u": ""
+   },
+   "found": {
+    "t": "Found worldwide in granite, schist and gneiss. It is common across the Blue Ridge and Piedmont of the Southeast, often as black flakes in larger rocks.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Minerals Topics: the micas (Radford University)",
+     "u": "https://sites.radford.edu/~jtso/GeologyofVirginia/Minerals/GeologyOfVAMinerals1-3c.html"
+    },
+    {
+     "t": "Micas: Muscovite and Biotite (University of Pittsburgh)",
+     "u": "https://sites.pitt.edu/~cejones/GeoImages/1Minerals/1IgneousMineralz/Micas.html"
+    },
+    {
+     "t": "NIOSH Pocket Guide: Mica",
+     "u": "https://cdc.gov/niosh/npg/npgd0431.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Vermiculite",
+  "also": [
+   "vermiculite crystal",
+   "vermiculite mica",
+   "raw vermiculite",
+   "vermiculite ore",
+   "expanded vermiculite",
+   "exfoliated vermiculite",
+   "hydrobiotite",
+   "vermiculit",
+   "vermiculate",
+   "vermicullite",
+   "vermiculite flakes"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "1.5-2",
+  "guide": {
+   "care": [
+    "Some vermiculite has asbestos mixed in, and you cannot tell by looking. Treat every natural piece as if it might.",
+    "Keep it in a closed, labeled box and leave it there. Look through the lid.",
+    "Put crumbs and loose fibers in a sealed plastic bag.",
+    "Keep it away from children and pets.",
+    "Wash your hands after touching the box or the piece."
+   ],
+   "cleaning": [
+    "Leave it uncleaned. A dusty piece in a closed box is safer than a clean one you had to scrub.",
+    "If the outside of the box is dirty, wipe the box with a damp paper towel and throw the towel away in a sealed bag.",
+    "If a piece crumbles, do not sweep it or vacuum it. Mist the crumbs with water, pick them up with damp paper towels, and seal it all in a bag."
+   ],
+   "avoid": [
+    "Asbestos danger: never scratch, sand, cut, drill, break or dry brush it. Asbestos fibers are too small to see and can cause deadly lung disease years later.",
+    "Never heat it. Flakes puff up to many times their size and can throw off dust and bits.",
+    "Do not disturb old, pebbly, gold-brown attic insulation. It may be vermiculite with asbestos in it, and checking or removing it is a job for a trained professional.",
+    "Do not hand it to children or carry it in a pocket."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Vermiculite can hold asbestos fibers, and grinding it would put them in the air you breathe. It is also so soft that it would fall apart."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Sealed look-only display",
+     "steps": [
+      "Put on gloves and gently set the piece in a clear box with a lid.",
+      "Close the lid and tape it shut.",
+      "Label it: Vermiculite, may contain asbestos, do not open.",
+      "Enjoy it through the lid with a magnifier."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps dust and fibers sealed in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Look closely through the lid"
+    },
+    {
+     "k": "mask",
+     "why": "Wear if a piece crumbles"
+    }
+   ],
+   "tumbleVerdict": "No, may contain asbestos",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone"
+   ],
+   "tumbleNote": "Never tumble it. It could release asbestos fibers, and it is so soft it would turn to mush.",
+   "videos": [],
+   "similarQuery": "vermiculite mineral flakes natural specimen",
+   "sources": [
+    {
+     "t": "Asbestos-contaminated vermiculite insulation (EPA)",
+     "u": "https://www.epa.gov/node/18021"
+    },
+    {
+     "t": "Vermiculite insulation: leave it undisturbed (EPA)",
+     "u": "https://www.epa.gov/node/277991"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It looks a lot like weathered biotite. Vermiculite is softer, and its flakes bend but do not spring back the way fresh mica does.",
+   "made": {
+    "t": "A soft, mica-like mineral made of magnesium, iron, aluminum, silicon, oxygen and water. The water trapped between its layers is what makes it puff up when factories heat it.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It usually starts as biotite or a brown mica called phlogopite. Water and weathering slowly wash out the potassium and leave vermiculite behind.",
+    "u": ""
+   },
+   "found": {
+    "t": "Often found where pegmatite cuts through dark, magnesium-rich rocks. In the Southeast it occurs in the mountains and Piedmont of North Carolina, South Carolina and Georgia. It has also been mined in Montana and Virginia.",
+    "u": "Whether a certain piece has asbestos in it can only be settled by a lab test."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Vermiculite (USGS)",
+     "u": "https://www.usgs.gov/node/79325"
+    },
+    {
+     "t": "Vermiculite in the Sokli complex (Clays and Clay Minerals)",
+     "u": "https://link.springer.com/article/10.1007/s42860-019-00041-0"
+    },
+    {
+     "t": "Asbestos-contaminated vermiculite insulation (EPA)",
+     "u": "https://www.epa.gov/node/18021"
+    },
+    {
+     "t": "Geology of the Spruce Pine district (USGS)",
+     "u": "https://www.usgs.gov/publications/geology-spruce-pine-district-avery-mitchell-and-yancey-counties-north-carolina"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Fuchsite",
+  "also": [
+   "green mica",
+   "chrome mica",
+   "chromium mica",
+   "green muscovite",
+   "chrome muscovite",
+   "chromian muscovite",
+   "fuchsite mica",
+   "fuchsite crystal",
+   "fuschite",
+   "fuchite",
+   "fushite",
+   "fuschsite",
+   "fucsite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-3",
+  "guide": {
+   "care": [
+    "Keep it in a lidded box with soft padding. It sheds sparkly green flakes.",
+    "Store it away from harder stones, because it scratches very easily.",
+    "Set it on display where it will not be handled much.",
+    "If it has red crystals in it, they may be ruby. Protect the soft green part, not just the red."
+   ],
+   "cleaning": [
+    "Blow off dust with an air blower bulb, or use a very soft dry brush.",
+    "For stuck dirt, dab with a barely damp cloth. Do not rub.",
+    "Let it air dry for a day. Do not soak it, because water loosens the flakes."
+   ],
+   "avoid": [
+    "Do not grind or sand it. Mica dust is bad for your lungs, and pieces mixed with quartz also give off silica dust that scars lungs.",
+    "Do not soak it, scrub it or use an ultrasonic cleaner.",
+    "Do not use acids, salt or household cleaners on it.",
+    "Do not carry it in a pocket with keys or other stones."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Fuchsite is a soft mica that peels and crumbles under a spinning bit. The dust is not safe to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Bring out the sparkle with light",
+     "steps": [
+      "Clean it gently with an air blower bulb.",
+      "Set it under one small, bright lamp.",
+      "Turn it slowly until the flakes flash, then fix that angle with a small stand."
+     ]
+    },
+    {
+     "n": "Sort it from green aventurine",
+     "steps": [
+      "Look with a magnifier. Fuchsite is mostly soft, layered flakes.",
+      "Green aventurine is hard and glassy, with only small green flakes inside.",
+      "If yours is hard and glassy, use the green aventurine guide instead."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "blower",
+     "why": "Lifts dust without rubbing"
+    },
+    {
+     "k": "brush",
+     "why": "Very soft brush for loose dirt"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows flakes and layers"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps flakes off your hands"
+    },
+    {
+     "k": "box",
+     "why": "Catches flakes and blocks dust"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and flaky",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Ruby"
+   ],
+   "tumbleNote": "Fuchsite falls apart into green flakes in a barrel. Shiny tumbled green stones sold with this name are usually quartz with a little fuchsite inside.",
+   "videos": [],
+   "similarQuery": "fuchsite green mica rough specimen",
+   "sources": [
+    {
+     "t": "Conservation manual: dry cleaning (Western Australian Museum)",
+     "u": "https://manual.museum.wa.gov.au/book/export/html/55"
+    },
+    {
+     "t": "Fuchsite (Geology.com)",
+     "u": "https://geology.com/minerals/fuchsite.shtml"
+    },
+    {
+     "t": "NIOSH Pocket Guide: Mica",
+     "u": "https://cdc.gov/niosh/npg/npgd0431.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often confused with green aventurine, which is hard quartz colored by tiny flakes of fuchsite.",
+   "made": {
+    "t": "A green kind of muscovite mica. A little chromium takes the place of some of the aluminum and turns it green. More chromium means a deeper green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows when heat and pressure change rocks that hold both the makings of mica and some chromium.",
+    "u": ""
+   },
+   "found": {
+    "t": "Best known from Brazil and India. Small amounts turn up in changed rocks in many places, including parts of the Appalachians.",
+    "u": "It is uncommon in the Southeast, so most pieces in shops and gem buckets were brought in from other countries."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Fuchsite (Geology.com)",
+     "u": "https://geology.com/minerals/fuchsite.shtml"
+    },
+    {
+     "t": "Fuchsite (Mineral Galleries)",
+     "u": "https://galleries.com/minerals/silicate/fuchsite/fuchsite.htm"
+    },
+    {
+     "t": "Aventurine (Geology.com)",
+     "u": "https://geology.com/gemstones/aventurine"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Feldspar",
+  "also": [
+   "orthoclase",
+   "microcline",
+   "albite",
+   "potassium feldspar",
+   "k-feldspar",
+   "k-spar",
+   "kspar",
+   "pink feldspar",
+   "white feldspar",
+   "orthoclase feldspar",
+   "microcline feldspar",
+   "plagioclase",
+   "plagioclase feldspar",
+   "oligoclase",
+   "cleavelandite",
+   "potash feldspar",
+   "soda feldspar",
+   "feldspar crystal",
+   "felspar",
+   "feldspare",
+   "fieldspar"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "It is fairly hard, but it splits along flat planes when bumped. Give good crystals their own padded box.",
+    "Keep it apart from quartz and other harder stones that can scratch it.",
+    "Pieces with a chalky, crumbly skin are turning to clay. Keep those dry and handle them gently."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft brush.",
+    "Wash solid pieces in lukewarm water with a drop of dish soap and a soft toothbrush.",
+    "Rinse with water of the same temperature and air dry.",
+    "If the surface is chalky or crumbly, skip the water and only use a dry soft brush or air blower bulb."
+   ],
+   "avoid": [
+    "Never grind, sand or cut it dry. Feldspar is often mixed with quartz, and quartz dust scars your lungs for good.",
+    "Do not hit or drop it. It breaks along flat planes and can leave sharp edges.",
+    "Do not use rust removers or strong acids. They can harm feldspar, and they can hurt you.",
+    "Do not go quickly from hot to cold water. The sudden change can crack it."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Pick a solid piece with no cracks. Wear goggles and a P100 mask, and plug the tool into a GFCI safety plug.",
+     "Keep the stone wet the whole time, but keep the tool body and cord dry. Set the stone in a shallow tray with a little water.",
+     "Use a slow speed and a light touch. Pressing hard makes it split along its flat planes.",
+     "Work through the grits in order: 220, 400, 600, 1200, then 3000. Rinse the stone and tray between grits.",
+     "Finish with a damp felt wheel and cerium oxide at slow speed. Stop often so the stone stays cool."
+    ],
+    "bits": [
+     "Fine diamond burrs, 220 grit or finer",
+     "Fine wet sanding discs, 400 to 3000 grit",
+     "Soft felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Wet sand by hand",
+     "steps": [
+      "This is the gentlest way for a beginner. Wear goggles and a mask.",
+      "Lay wet/dry sandpaper on a flat surface and keep it wet.",
+      "Rub the stone in circles with 220, then 400, 600, 1000 and 2000 grit. Rinse between grits.",
+      "Rub with damp leather and cerium oxide for a soft shine."
+     ]
+    },
+    {
+     "n": "Show off the flat faces",
+     "steps": [
+      "Wash and dry the piece.",
+      "Turn it under a lamp until a flat face flashes.",
+      "Set it in putty at that angle."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Stops chips hitting your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps fine dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "rotary",
+     "why": "Small smoothing jobs, kept wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle shaping"
+    },
+    {
+     "k": "felt",
+     "why": "Final polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing pad"
+    },
+    {
+     "k": "brush",
+     "why": "Washing off dirt"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds solid, crack-free pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Grinds and polishes in stages"
+    },
+    {
+     "k": "box",
+     "why": "Protects crystals from bumps"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it at the best angle"
+    }
+   ],
+   "tumbleVerdict": "Careful, chips along flat planes",
+   "tumbleWith": [
+    "Amazonite",
+    "Labradorite",
+    "Unakite",
+    "Moonstone",
+    "Sunstone"
+   ],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Calcite",
+    "Fluorite"
+   ],
+   "tumbleNote": "Use only solid pieces with no cracks, fill at least a quarter of the barrel with ceramic media (small cushioning pieces), and never tumble crystals or clusters.",
+   "videos": [],
+   "similarQuery": "feldspar orthoclase microcline crystal rough",
+   "sources": [
+    {
+     "t": "Tricky materials (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/85513/tricky-materials"
+    },
+    {
+     "t": "Field vs. museum specimen (Utah Geological Survey)",
+     "u": "https://geology.utah.gov/map-pub/survey-notes/glad-you-asked/field-vs-museum-specimen/"
+    },
+    {
+     "t": "Silica: safe work practices (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/work/"
+    },
+    {
+     "t": "Polishing stones with a rotary tool (Rock Seeker)",
+     "u": "https://rockseeker.com/?p=6450"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "White feldspar is often mistaken for milky quartz. Feldspar breaks with flat, shiny faces, while quartz breaks in curved, glassy chips.",
+   "made": {
+    "t": "A big family of minerals made of aluminum, silicon and oxygen, plus potassium, sodium or calcium. Orthoclase and microcline have potassium, and albite has sodium.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most feldspar crystallizes as magma cools underground. It also grows in rocks changed by heat and pressure. Over a long time, weather turns it into a white clay called kaolin.",
+    "u": ""
+   },
+   "found": {
+    "t": "The most common mineral group in Earth's crust. In the Southeast, large pieces come from pegmatites in the Blue Ridge and Piedmont, and North Carolina has been a leading feldspar state.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Feldspar (Geology.com)",
+     "u": "https://geology.com/minerals/feldspar.shtml"
+    },
+    {
+     "t": "Feldspar (University of Waterloo)",
+     "u": "https://uwaterloo.ca/earth-sciences-museum/node/260"
+    },
+    {
+     "t": "Orthoclase (Geology.com)",
+     "u": "https://geology.com/minerals/orthoclase.shtml"
+    },
+    {
+     "t": "Geology of the Spruce Pine district (USGS)",
+     "u": "https://www.usgs.gov/publications/geology-spruce-pine-district-avery-mitchell-and-yancey-counties-north-carolina"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Amazonite",
+  "also": [
+   "green feldspar",
+   "amazon stone",
+   "amazonstone",
+   "green microcline",
+   "blue green feldspar",
+   "amazonite crystal",
+   "amazonite feldspar",
+   "tumbled amazonite",
+   "amazonite stone",
+   "amozonite",
+   "amazinite",
+   "amazonight",
+   "amazonit"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep it in its own soft pouch or padded box. It splits along flat planes when bumped, and harder stones scratch it.",
+    "Keep it out of long, strong sun and away from heat, to be careful with the color.",
+    "Wash your hands after working with rough pieces. The color is thought to come from a trace of lead locked inside the stone."
+   ],
+   "cleaning": [
+    "Wipe it with a soft, damp cloth.",
+    "For stuck dirt, use lukewarm water, a drop of mild soap and a soft brush for a few seconds.",
+    "Rinse quickly, pat dry, and let it air dry. Do not leave it soaking, because shop stones may be waxed or filled."
+   ],
+   "avoid": [
+    "Never grind or sand it dry. It has a trace of lead and often has quartz mixed in, so the dust is bad to breathe.",
+    "Do not put it in drinking water, fish tanks, or a child's mouth.",
+    "Do not use ultrasonic or steam cleaners. They can spread hidden cracks.",
+    "Keep heat away from it. Heat can crack it or fade the color.",
+    "Do not use acids, bleach or strong cleaners."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Pick a solid piece with no cracks. Wear goggles and a P100 mask, and plug the tool into a GFCI safety plug.",
+     "Keep the stone wet the whole time, but keep the tool body and cord dry.",
+     "Use a slow speed and a very light touch. Amazonite splits along flat planes when pushed or heated.",
+     "Work through 220, 400, 600, 1200 and 3000 grit. Rinse between grits.",
+     "Finish with a damp felt wheel and cerium oxide. Wipe up the wet sludge with paper towels, throw it away, and wash your hands."
+    ],
+    "bits": [
+     "Fine diamond burrs, 220 grit or finer",
+     "Fine wet sanding discs, 400 to 3000 grit",
+     "Soft felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Wet sand and polish by hand",
+     "steps": [
+      "Wear goggles and a mask, and keep everything wet.",
+      "Rub the stone on wet/dry sandpaper: 220, then 400, 600, 1000 and 2000 grit. Rinse between grits.",
+      "Finish with damp leather and cerium oxide. Wash your hands when done."
+     ]
+    },
+    {
+     "n": "Display a natural crystal",
+     "steps": [
+      "Do not sand a good crystal. Its natural faces are worth more.",
+      "Clean it gently and set it in a padded box, or on a stand out of strong sun."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Stops chips hitting your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps fine dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "rotary",
+     "why": "Small smoothing jobs, kept wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle shaping"
+    },
+    {
+     "k": "felt",
+     "why": "Final polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing pad"
+    },
+    {
+     "k": "brush",
+     "why": "Washing off dirt"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds solid, crack-free pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Grinds and polishes in stages"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from bumps"
+    }
+   ],
+   "tumbleVerdict": "Careful, chips along flat planes",
+   "tumbleWith": [
+    "Feldspar",
+    "Labradorite",
+    "Unakite",
+    "Moonstone",
+    "Sunstone"
+   ],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Calcite",
+    "Fluorite"
+   ],
+   "tumbleNote": "Use solid pieces only, fill at least a quarter of the barrel with ceramic media (small cushioning pieces), and never tumble a crystal or cluster.",
+   "videos": [
+    {
+     "t": "Rock Tumbling Blue Amazonite (Amazon Jade) - Start to Finish",
+     "u": "https://www.youtube.com/watch?v=qU5q32RRzj4",
+     "n": "Polishing self-collected amazonite in a rotary tumbler"
+    }
+   ],
+   "similarQuery": "amazonite green blue feldspar rough",
+   "sources": [
+    {
+     "t": "Amazonite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/amazonite"
+    },
+    {
+     "t": "Microcline care (Lang Antiques)",
+     "u": "https://www.langantiques.com/university/?p=70304"
+    },
+    {
+     "t": "Tumbling labradorite (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/74488/tumbling-labradorite"
+    },
+    {
+     "t": "Silica: safe work practices (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/work/"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like turquoise or jade. Amazonite often has white streaks and flat, shiny broken faces.",
+   "made": {
+    "t": "A green to blue-green kind of microcline feldspar, made of potassium, aluminum, silicon and oxygen.",
+    "u": "Scientists argued about the color for years. Most now point to a trace of lead along with water in the crystal and natural radiation."
+   },
+   "forms": {
+    "t": "It grows in pegmatite, a granite with extra-large crystals that forms late as magma cools.",
+    "u": ""
+   },
+   "found": {
+    "t": "Well known from Colorado and Virginia in the United States, and from Brazil, Madagascar and Russia. Smaller amounts turn up in southern Appalachian pegmatites.",
+    "u": "Most pieces in shops and gem buckets come from outside the Southeast."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Amazonite (Geology.com)",
+     "u": "https://geology.com/gemstones/amazonite/"
+    },
+    {
+     "t": "Impregnated amazonite (GIA)",
+     "u": "https://www.gia.edu/articles/fall-2017-gemnews-impregnated-amazonite"
+    },
+    {
+     "t": "Amazonite (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/amazonite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Labradorite",
+  "also": [
+   "spectrolite",
+   "labradorite crystal",
+   "labradorite feldspar",
+   "flashy feldspar",
+   "labradorescent feldspar",
+   "blue flash labradorite",
+   "tumbled labradorite",
+   "labradorite palm stone",
+   "labrodorite",
+   "labradorit",
+   "labordorite",
+   "labradite",
+   "laboradorite",
+   "spectralite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Store it in a soft pouch or its own padded spot. Quartz and other harder stones will scratch the polished face.",
+    "Do not drop it. It splits along two sets of flat planes.",
+    "Set it where light hits it from the side. The color flash only shows at some angles.",
+    "Take off labradorite rings before chores or sports."
+   ],
+   "cleaning": [
+    "Wipe it with a soft, damp cloth.",
+    "If it is greasy, use lukewarm water, a drop of mild soap and a soft brush. Be quick.",
+    "Rinse and dry it right away. Do not leave it soaking, because water can creep into tiny cracks."
+   ],
+   "avoid": [
+    "Never grind or sand it dry. Stone dust harms your lungs.",
+    "Do not use ultrasonic or steam cleaners. Shaking and heat can spread cracks.",
+    "Keep it away from acids, bleach and strong cleaners.",
+    "Do not go quickly from hot to cold."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "First wet the stone and turn it in the light to find the best flash. Plan to polish that face, because the flash fades if you grind at the wrong angle.",
+     "Wear goggles and a P100 mask, and plug the tool into a GFCI safety plug. Keep the stone wet but the tool body and cord dry.",
+     "Use a slow speed and a light touch. Too much pressure or heat splits it.",
+     "Work through 220, 400, 600, 1200 and 3000 grit. Rinse between grits.",
+     "Finish with a damp felt wheel and cerium oxide."
+    ],
+    "bits": [
+     "Fine diamond burrs, 220 grit or finer",
+     "Fine wet sanding discs, 400 to 3000 grit",
+     "Soft felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Hand polish one flashing face",
+     "steps": [
+      "This is safer for labradorite than a tumbler. Wear goggles and a mask.",
+      "Wet the stone and mark the face with the best flash.",
+      "Rub that face on wet/dry sandpaper: 220, 400, 600, 1000, 2000 and 3000 grit. Keep it wet and rinse between grits.",
+      "Finish with damp leather and cerium oxide."
+     ]
+    },
+    {
+     "n": "Set up the light",
+     "steps": [
+      "Place the stone on a small stand or in putty.",
+      "Move one lamp around it until the color lights up, then leave it there."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Stops chips hitting your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps fine dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "rotary",
+     "why": "Small smoothing jobs, kept wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Gentle shaping"
+    },
+    {
+     "k": "felt",
+     "why": "Final polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing pad"
+    },
+    {
+     "k": "brush",
+     "why": "Washing off dirt"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds solid, crack-free pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Grinds and polishes in stages"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from bumps"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it at the best angle"
+    }
+   ],
+   "tumbleVerdict": "Careful, hard to get right",
+   "tumbleWith": [
+    "Feldspar",
+    "Amazonite",
+    "Unakite",
+    "Moonstone",
+    "Sunstone"
+   ],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Calcite",
+    "Fluorite"
+   ],
+   "tumbleNote": "Even skilled hobbyists get cracks and pits, so use only crack-free pieces with plenty of ceramic media (small cushioning pieces), or polish by hand instead.",
+   "videos": [
+    {
+     "t": "Rock Tumbling LABRADORITE From Start to Finish!",
+     "u": "https://www.youtube.com/watch?v=FZtSbYgdbGE",
+     "n": "Full tumbling run, rated advanced by its maker"
+    },
+    {
+     "t": "Rock Tumbling Labradorite and Rainbow Moonstone Full Tutorial Start to Finish",
+     "u": "https://www.youtube.com/watch?v=0DcIF5AzvxE",
+     "n": "A first try at a stone known for cracking"
+    }
+   ],
+   "similarQuery": "labradorite blue flash polished stone",
+   "sources": [
+    {
+     "t": "Labradorite care (Skyjems)",
+     "u": "https://skyjems.ca/pages/encyclopedia-labradorite"
+    },
+    {
+     "t": "Labradorite (Geology.com)",
+     "u": "https://geology.com/gemstones/labradorite"
+    },
+    {
+     "t": "Tumbling labradorite (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/74488/tumbling-labradorite"
+    },
+    {
+     "t": "Silica: safe work practices (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/work/"
+    },
+    {
+     "t": "Polishing stones with a rotary tool (Rock Seeker)",
+     "u": "https://rockseeker.com/?p=6450"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Shops often sell white labradorite as rainbow moonstone. The two are cared for the same way.",
+   "made": {
+    "t": "A feldspar made of calcium, sodium, aluminum, silicon and oxygen. Very thin layers inside bend and split light, which makes the flash of blue, green or gold.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It crystallizes from dark, iron-rich magma. As it cools slowly, the feldspar separates into the thin layers that make the color flash.",
+    "u": ""
+   },
+   "found": {
+    "t": "Named for Labrador in Canada. Bright pieces also come from Madagascar and Finland. Finnish stones with the widest range of colors are called spectrolite.",
+    "u": "Plain gray labradorite without a flash is common in dark rocks such as gabbro, but flashy pieces in the Southeast are almost always store-bought."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Labradorite (Geology.com)",
+     "u": "https://geology.com/gemstones/labradorite"
+    },
+    {
+     "t": "Optical effects of phenomenal cabochons (GIA)",
+     "u": "https://gia.edu/gia-news-research/optical-effects-phenomenal-cabochons"
+    },
+    {
+     "t": "Feldspars (UC Berkeley)",
+     "u": "https://nature.berkeley.edu/classes/eps2/wisc/feldspar.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Hornblende",
+  "also": [
+   "amphibole",
+   "hornblend",
+   "horneblende",
+   "hornblende crystal",
+   "black amphibole",
+   "black hornblende",
+   "green hornblende",
+   "amphibole crystal",
+   "amphibole mineral",
+   "ferrohornblende",
+   "magnesiohornblende",
+   "horn blende"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep crystals in a padded box. They split into splinters along two sets of flat planes.",
+    "If it looks hairy, silky or fibrous, seal it in a bag or closed box and do not handle it. It could be a related mineral that forms asbestos.",
+    "Solid black pieces are fine on a shelf. Keep them dry, because the iron inside can leave rusty stains."
+   ],
+   "cleaning": [
+    "Look first with a magnifier. If you see loose, hair-like fibers, stop. Bag it and do not clean it.",
+    "For solid, blocky pieces, wipe with a damp cloth or rinse gently with a soft wet brush.",
+    "Pat it dry with a towel and let it air dry fully."
+   ],
+   "avoid": [
+    "Possible asbestos danger: hornblende belongs to the same mineral group as several kinds of asbestos, and beginners cannot always tell them apart. Never grind, sand, cut, break or dry brush it.",
+    "Watch for sharp splinters on broken edges.",
+    "Do not hit or drop it. It splinters easily.",
+    "Do not use acids or rust removers."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Hornblende splinters under a bit. It is also easy to confuse with related minerals that contain asbestos, so making dust from it is not worth the risk."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check the shape with a magnifier",
+     "steps": [
+      "Hold the stone still under a bright lamp. Do not scratch or break it.",
+      "Look at the end of a crystal. Hornblende has a squashed diamond or six-sided outline.",
+      "Look for two sets of flat, shiny faces that meet at a slant, not a square corner."
+     ]
+    },
+    {
+     "n": "Display it as it is",
+     "steps": [
+      "Wipe a solid piece clean with a damp cloth and dry it.",
+      "Set it in a lidded box or on a stand.",
+      "Pale rock behind it, such as white feldspar, makes the black crystals stand out."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "loupe",
+     "why": "Check for fibers and crystal shape"
+    },
+    {
+     "k": "brush",
+     "why": "Soft, wet cleaning of solid pieces"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects hands from splinters"
+    },
+    {
+     "k": "box",
+     "why": "Keeps splinters and dust in"
+    },
+    {
+     "k": "putty",
+     "why": "Holds a solid piece steady"
+    }
+   ],
+   "tumbleVerdict": "No, splinters and may hold fibers",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Feldspar"
+   ],
+   "tumbleNote": "It breaks into splinters in a barrel, and a look-alike piece could release asbestos fibers.",
+   "videos": [],
+   "similarQuery": "hornblende black amphibole crystal specimen",
+   "sources": [
+    {
+     "t": "Hornblende (Geology.com)",
+     "u": "https://geology.com/minerals/hornblende.shtml"
+    },
+    {
+     "t": "Hornblende, an amphibole (University of Pittsburgh)",
+     "u": "https://sites.pitt.edu/~cejones/GeoImages/1Minerals/1IgneousMineralz/Amphiboles.html"
+    },
+    {
+     "t": "Amphiboles (University of Waterloo)",
+     "u": "https://uwaterloo.ca/earth-sciences-museum/resources/detailed-rocks-and-minerals-articles/amphiboles"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mistaken for black tourmaline. Tourmaline has long grooves and a rounded triangle shape at the end, and it does not split into flat faces.",
+   "made": {
+    "t": "A dark mineral made of calcium, magnesium, iron, aluminum, silicon, oxygen and a little water. The name covers a group of very similar dark amphiboles.",
+    "u": "Telling the exact kind of amphibole apart takes a lab."
+   },
+   "forms": {
+    "t": "It crystallizes from magma that holds some water. It also grows when heat and pressure change dark rocks such as basalt into amphibolite.",
+    "u": ""
+   },
+   "found": {
+    "t": "Very common worldwide. In the Southeast it is found through the Blue Ridge and Piedmont as black crystals or grains in amphibolite, gneiss and dark igneous rocks.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Hornblende (Geology.com)",
+     "u": "https://geology.com/minerals/hornblende.shtml"
+    },
+    {
+     "t": "Amphiboles (University of Waterloo)",
+     "u": "https://uwaterloo.ca/earth-sciences-museum/resources/detailed-rocks-and-minerals-articles/amphiboles"
+    },
+    {
+     "t": "Hornblende, an amphibole (University of Pittsburgh)",
+     "u": "https://sites.pitt.edu/~cejones/GeoImages/1Minerals/1IgneousMineralz/Amphiboles.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Epidote",
+  "also": [
+   "pistacite",
+   "epidote crystal",
+   "pistachio epidote",
+   "green epidote",
+   "epidote cluster",
+   "epidote rock",
+   "epidosite",
+   "epidot",
+   "epidode",
+   "epedote",
+   "epidoite",
+   "epitode"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Pad crystals well. They are brittle and split easily in one direction.",
+    "Keep clusters in a lidded box so the thin crystals do not snap.",
+    "If you see green, hair-like or grassy fibers, seal the piece in a bag or closed box. Epidote can grow with actinolite, which can be a form of asbestos."
+   ],
+   "cleaning": [
+    "Look first with a magnifier. If there are loose, hair-like fibers, stop. Bag it and do not clean it.",
+    "For solid pieces, use lukewarm water, a drop of mild soap and a soft brush. Keep it wet while you brush.",
+    "Rinse gently and let it air dry on a towel."
+   ],
+   "avoid": [
+    "Possible asbestos danger: green fibers in or on epidote may be actinolite. Do not grind, sand, cut, break or dry brush the stone.",
+    "Do not use ultrasonic or steam cleaners. Epidote is sensitive to heat and shaking.",
+    "Do not use acids to remove stains. Hot, strong acids can attack epidote, and they can hurt you.",
+    "Do not press on thin crystals. They snap."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Epidote splits and chips easily. It also grows alongside look-alike green minerals that can hold asbestos, and beginners cannot always tell them apart, so do not make dust from it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Wet clean a solid piece",
+     "steps": [
+      "Check it with a magnifier and make sure there are no fibers.",
+      "Wet it, then brush softly with soapy lukewarm water.",
+      "Nudge out softened dirt with a wet bamboo skewer. Do not pry.",
+      "Rinse and air dry."
+     ]
+    },
+    {
+     "n": "Display the color",
+     "steps": [
+      "Set it near a cool white lamp to bring out the pistachio green.",
+      "Hold a cluster at its base with a little museum putty."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "loupe",
+     "why": "Check for fibers first"
+    },
+    {
+     "k": "brush",
+     "why": "Soft, wet cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Nudges out wet dirt"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects hands from sharp crystals"
+    },
+    {
+     "k": "putty",
+     "why": "Holds a cluster steady"
+    },
+    {
+     "k": "box",
+     "why": "Keeps crystals safe and dust in"
+    }
+   ],
+   "tumbleVerdict": "No, brittle and may hold fibers",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Feldspar"
+   ],
+   "tumbleNote": "Never tumble epidote crystals or clusters, because they split, and green look-alikes may release asbestos fibers. Unakite is the epidote rock that people tumble.",
+   "videos": [],
+   "similarQuery": "epidote green crystal pistachio specimen",
+   "sources": [
+    {
+     "t": "Epidote care (Lang Antiques)",
+     "u": "https://www.langantiques.com/university/epidote/"
+    },
+    {
+     "t": "Epidote (International Gem Society)",
+     "u": "https://www.gemsociety.org/article/Epidote/"
+    },
+    {
+     "t": "Epidote (Minerals.net)",
+     "u": "https://www.minerals.net/Mineral/Epidote.aspx"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like actinolite or green tourmaline. Its usual clue is a yellowish pistachio green color.",
+   "made": {
+    "t": "A mineral made of calcium, aluminum, iron, silicon, oxygen and a little water. The iron helps give it the pistachio green color.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows when heat, pressure or hot water changes older rocks. It often fills cracks or takes the place of feldspar.",
+    "u": ""
+   },
+   "found": {
+    "t": "Common worldwide in changed rocks. In the Southeast it is widespread in the Blue Ridge and Piedmont, often as green streaks and coatings, and as the green part of unakite.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Epidote (Geology.com)",
+     "u": "https://geology.com/minerals/epidote.shtml"
+    },
+    {
+     "t": "Epidote (Minerals.net)",
+     "u": "https://www.minerals.net/Mineral/Epidote.aspx"
+    },
+    {
+     "t": "Unakite (Geology.com)",
+     "u": "https://geology.com/gemstones/unakite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Unakite",
+  "also": [
+   "unakite jasper",
+   "unakyte",
+   "unikite",
+   "unakit",
+   "unikyte",
+   "eunakite",
+   "epidote granite",
+   "epidotized granite",
+   "pink and green granite",
+   "unakite granite",
+   "unakite stone",
+   "tumbled unakite"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "It is a tough, solid rock and easy to look after. A shelf or bowl is fine.",
+    "Keep polished pieces apart from harder stones such as quartz and agate, which can scratch them.",
+    "Wipe off dust now and then with a soft cloth."
+   ],
+   "cleaning": [
+    "Rinse it in lukewarm water.",
+    "Scrub with a soft toothbrush and a drop of dish soap.",
+    "Rinse well and let it dry on a towel."
+   ],
+   "avoid": [
+    "Never grind, cut or sand it dry. It has quartz in it, and quartz dust scars your lungs for good.",
+    "Do not use vinegar, rust remover or other acids. They can dull the polish.",
+    "Do not go quickly from hot to cold water.",
+    "Do not wash tumbler sludge or grinding mud down the sink. It sets hard and blocks pipes."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Pick a solid piece with no crumbly spots. Wear goggles and a P100 mask, and plug the tool into a GFCI safety plug.",
+     "Keep the stone wet the whole time, but keep the tool body and cord dry.",
+     "Use a slow to medium speed and a light touch. The pink and green parts wear faster than the quartz, so pressing hard leaves bumps.",
+     "Work through 120, 220, 400, 600, 1200 and 3000 grit. Rinse between grits.",
+     "Finish with a damp felt wheel and cerium or aluminum oxide. Expect a soft glow, not a glassy shine."
+    ],
+    "bits": [
+     "Diamond burrs, 120 to 220 grit",
+     "Fine wet sanding discs, 400 to 3000 grit",
+     "Soft felt wheel with cerium or aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble polish it",
+     "steps": [
+      "Fill the barrel about two-thirds full with unakite and ceramic media (small cushioning pieces).",
+      "Run coarse grit for about a week, then medium, then fine. Wash everything between steps.",
+      "Use at least a quarter ceramic media in the medium, fine and polish steps.",
+      "Run the polish for about a week."
+     ]
+    },
+    {
+     "n": "Wet sand by hand",
+     "steps": [
+      "Wear goggles and a mask, and keep the paper wet.",
+      "Rub in circles with 120, then 220, 400, 600, 1000 and 2000 grit. Rinse between grits.",
+      "Finish with damp leather and polish."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Stops chips hitting your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps quartz dust out of lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Cuts power if water gets in"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes rough pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Grinds and polishes in stages"
+    },
+    {
+     "k": "paper",
+     "why": "Wet sanding by hand"
+    },
+    {
+     "k": "rotary",
+     "why": "Small smoothing jobs, kept wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping rough spots"
+    },
+    {
+     "k": "felt",
+     "why": "Final polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "alumina",
+     "why": "Another good final polish"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing pad"
+    },
+    {
+     "k": "brush",
+     "why": "Washing off dirt"
+    }
+   ],
+   "tumbleVerdict": "Yes, with cushioning media",
+   "tumbleWith": [
+    "Feldspar",
+    "Amazonite",
+    "Labradorite"
+   ],
+   "dontTumbleWith": [
+    "Quartz",
+    "Agate",
+    "Jasper",
+    "Calcite",
+    "Fluorite"
+   ],
+   "tumbleNote": "It shapes faster than agate or jasper, so check it often and cushion it with ceramic media, because its pink and green minerals chip easily.",
+   "videos": [
+    {
+     "t": "Rock Tumbling UNAKITE From Start to Finish!",
+     "u": "https://www.youtube.com/watch?v=6fOk8akyLmg",
+     "n": "Unakite from rough stone to finished polish"
+    },
+    {
+     "t": "How to Rock Tumble Unakite",
+     "u": "https://www.youtube.com/watch?v=61tSO0J3fhg",
+     "n": "Another start-to-finish unakite tumbling run"
+    }
+   ],
+   "similarQuery": "unakite pink green rock polished",
+   "sources": [
+    {
+     "t": "Unakite for tumbling (RockTumbler.com)",
+     "u": "https://rocktumbler.com/rough/unakite.shtml"
+    },
+    {
+     "t": "Silica: safe work practices (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/silica/work/"
+    },
+    {
+     "t": "Polishing stones with a rotary tool (Rock Seeker)",
+     "u": "https://rockseeker.com/?p=6450"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Shops sometimes call it unakite jasper, but it is not a jasper. It is a changed granite.",
+   "made": {
+    "t": "A rock made of pink feldspar, green epidote and clear, gray or bluish quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It starts as granite or a similar rock. Hot, mineral-rich water moves through it and turns some of the feldspar into green epidote. The pink feldspar and quartz stay mostly as they were.",
+    "u": ""
+   },
+   "found": {
+    "t": "Named for the Unaka Mountains along the border of North Carolina and Tennessee. It is found through the Blue Ridge of Virginia, North Carolina and Tennessee, often as stream cobbles.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Unakite (Geology.com)",
+     "u": "https://geology.com/gemstones/unakite"
+    },
+    {
+     "t": "Formation of unakite in the Blue Ridge (University of Maryland)",
+     "u": "https://www.geol.umd.edu/undergraduate/poster/councell.pdf"
+    },
+    {
+     "t": "Exploring unakite (Rock & Gem)",
+     "u": "https://rockngem.com/exploring-unakite"
+    }
+   ]
+  }
+ }
+]

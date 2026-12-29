@@ -1,0 +1,1581 @@
+[
+ {
+  "name": "Galena",
+  "also": [
+   "lead ore",
+   "lead glance",
+   "galenite",
+   "galena cube",
+   "galena crystal",
+   "galena cluster",
+   "lead sulfide",
+   "silver lead ore",
+   "argentiferous galena",
+   "galina",
+   "gallena",
+   "galeena",
+   "galana"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-3",
+  "guide": {
+   "care": [
+    "Keep it in a closed box with a label that says it contains lead.",
+    "Store it out of reach of children and pets, and away from food.",
+    "Wear nitrile gloves or hold it by the edges, and wash your hands every time you touch it.",
+    "Pad it well and keep it dry. It is heavy but soft, and the corners break off with a small bump."
+   ],
+   "cleaning": [
+    "Do not wash, scrub or brush it. That spreads lead dust and dulls the shine.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall off, wear gloves and pick them up with a damp paper towel. Seal it in a bag and keep it away from children.",
+    "Wash your hands with soap and water when you finish."
+   ],
+   "avoid": [
+    "Danger to people: galena is mostly lead, which is poisonous if you swallow it or breathe its dust. It is worst for children and during pregnancy. Never grind, cut, sand, break or heat it.",
+    "Never lick it, carry it loose in a pocket, or put it in drinking water or a fish tank.",
+    "Do not do scratch or streak tests. They make lead dust.",
+    "Do not melt it for lead. The fumes are poisonous.",
+    "No vinegar, acids or cleaners. They can set free lead and a poisonous gas."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding fills the air with lead dust, which is poisonous to breathe or swallow. Galena is also so soft and brittle that it breaks into little cubes."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Contains lead, wash hands\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Identify it without scratching",
+     "steps": [
+      "Wear gloves and lift the closed box. Galena feels surprisingly heavy for its size.",
+      "Look through the lid for silver-gray color and flat, mirror-like faces.",
+      "Look for little stair steps with square corners. Galena breaks that way.",
+      "If you are still not sure, ask a museum or rock club."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps lead dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps lead off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the square steps"
+    },
+    {
+     "k": "scale",
+     "why": "Shows how heavy it is"
+    },
+    {
+     "k": "silica",
+     "why": "Keeps the box dry"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    }
+   ],
+   "tumbleVerdict": "No, it contains lead",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would turn it into poisonous lead mud that coats the barrel, the other stones and your sink. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "galena silver cube crystals",
+   "sources": [
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    },
+    {
+     "t": "Galena (Geology.com)",
+     "u": "https://geology.com/minerals/galena.shtml"
+    },
+    {
+     "t": "Galena (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/Galena.aspx"
+    },
+    {
+     "t": "Galena identification and health warning (Austin Community College)",
+     "u": "https://sites.google.com/austincc.edu/minerals/index-of-minerals/mineral-6-id"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Shiny hematite and dark sphalerite can look a bit like it, but galena is much heavier and breaks into cubes.",
+   "made": {
+    "t": "Lead and sulfur, and more than four-fifths of its weight is lead. Some pieces also hold a little silver.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it is left behind when hot, salty, metal-rich water moves through cracks and holes in rock. It often grows beside sphalerite, calcite and fluorite.",
+    "u": ""
+   },
+   "found": {
+    "t": "In metal ore veins and in limestone around the world. In the United States the middle states, such as Missouri, are best known for it. Smaller amounts turn up in the southern Appalachians.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Galena (Geology.com)",
+     "u": "https://geology.com/minerals/galena.shtml"
+    },
+    {
+     "t": "Galena (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-g-m/galena"
+    },
+    {
+     "t": "Galena (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Galena"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Sphalerite",
+  "also": [
+   "zinc blende",
+   "blende",
+   "zincblende",
+   "blackjack",
+   "black jack",
+   "ruby jack",
+   "ruby blende",
+   "rosin jack",
+   "zinc ore",
+   "zinc sulfide",
+   "marmatite",
+   "sphalerite crystal",
+   "sphalerite cluster",
+   "sfalerite",
+   "spalerite",
+   "sphaleright",
+   "sphalarite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack.",
+    "Pad it well. It splits easily in six directions, so a small knock can break it.",
+    "Look for silver-gray cubes on the same rock. That may be galena, which contains lead. If you see any, use the galena guide.",
+    "Wash your hands after handling it, and keep it away from small children and pets."
+   ],
+   "cleaning": [
+    "Check for silver-gray galena first. If you see any, do not clean the stone.",
+    "If there is none, puff off loose dust with an air blower bulb.",
+    "Dust it lightly with a clean, dry, very soft brush.",
+    "Lift dirt from corners with a bamboo skewer. Do not pry, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never grind, cut or heat it. The dust and fumes hold zinc and sulfur, and can hold small amounts of cadmium, lead or arsenic, which are poisonous.",
+    "No vinegar or acids. They can set free a poisonous gas that smells like rotten eggs.",
+    "No water, sound-wave cleaners or sudden heat. It can split.",
+    "Do not carry it loose or let harder stones rub it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is soft and splits very easily, so a spinning tool breaks it apart. The dust can hold cadmium and other poisonous metals."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a padded box with a lid that closes well.",
+      "Put a silica gel pack in one corner. It soaks up damp.",
+      "Set the stone on the pad so it does not touch the pack.",
+      "Close the lid and add a label."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Check that there is no silver-gray galena on it.",
+      "Wear gloves and hold the stone over a tray.",
+      "Puff off dust with an air blower bulb.",
+      "Finish with a dry, very soft brush, using almost no pressure."
+     ]
+    },
+    {
+     "n": "Look for fire with a flashlight",
+     "steps": [
+      "Set the closed box in a dim room.",
+      "Shine a small, cool flashlight in from the side.",
+      "Clear yellow, orange or red pieces may glow and flash rainbow colors. Black ones will not."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps metal dust off hands"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Helps spot galena"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    }
+   ],
+   "tumbleVerdict": "No, it splits and must stay dry",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would split into bits, and the mud could hold cadmium or lead. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "sphalerite zinc blende crystals",
+   "sources": [
+    {
+     "t": "Sphalerite (Geology.com)",
+     "u": "https://geology.com/minerals/sphalerite.shtml"
+    },
+    {
+     "t": "Sphalerite (Geology In)",
+     "u": "https://www.geologyin.com/2017/06/interesting-sphalerite-crystal-from.html"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It fools many people, because it can be black, brown, red, yellow or green. It is often taken for galena, garnet or cassiterite.",
+   "made": {
+    "t": "Zinc and sulfur, usually with some iron. More iron makes it darker. It is the main ore of zinc.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Hot, metal-rich water moves through rock and leaves it behind, often in limestone or dolomite. It fills cracks and holes or takes the place of the rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "In metal ore areas around the world, often with galena. In the Southeast, Tennessee is well known for it, and it is also found in Virginia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Sphalerite (Geology.com)",
+     "u": "https://geology.com/minerals/sphalerite.shtml"
+    },
+    {
+     "t": "Sphalerite (Handbook of Mineralogy)",
+     "u": "https://www.handbookofmineralogy.org/pdfs/sphalerite.pdf"
+    },
+    {
+     "t": "Tetrahedral Sulfides (LibreTexts Mineralogy)",
+     "u": "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/14%3A_Mineral_Descriptions/14.03%3A_Sulfide_Minerals/14.3.01%3A_Tetrahedral_Sulfides_and_Arsenides"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Arsenopyrite",
+  "also": [
+   "mispickel",
+   "arsenical pyrite",
+   "arsenic pyrite",
+   "arsenical pyrites",
+   "arsenic ore",
+   "arseno pyrite",
+   "arsenopyrite crystal",
+   "arsenopyrite cluster",
+   "iron arsenic sulfide",
+   "arsenopirite",
+   "arsnopyrite",
+   "arsenapyrite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5.5-6",
+  "guide": {
+   "care": [
+    "Keep it in a closed box with a label that says it contains arsenic, a poison.",
+    "Store it out of reach of children and pets, and away from food.",
+    "Wear nitrile gloves to move it, and wash your hands after.",
+    "Keep it dry with a silica gel pack. Damp air can grow a crust on it that also holds arsenic."
+   ],
+   "cleaning": [
+    "Do not wash, scrub or brush it. Loose dust and crusts can hold arsenic.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall off, wear gloves and pick them up with a damp paper towel. Seal it in a labeled bag.",
+    "Wash your hands with soap and water."
+   ],
+   "avoid": [
+    "Danger to people: it is almost half arsenic, a strong poison. Never grind, cut, break or heat it. The dust and fumes can poison you.",
+    "Never hit it or heat it to test for a garlic smell. That smell is arsenic. If you ever notice it, move to fresh air.",
+    "Never lick it, carry it in a pocket or put it in drinking water.",
+    "Do not touch green, white or yellow crusts on it. Close the box and leave them alone.",
+    "No water, vinegar, acids or cleaners."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes heat, dust and fumes that hold arsenic, a strong poison. No home mask or water setup makes that safe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Contains arsenic, poison\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Enjoy it through the lid",
+     "steps": [
+      "Keep the box closed and set it under a bright lamp that stays cool.",
+      "Look through the lid with a magnifier.",
+      "Look for silvery white, metal-like crystals, often with fine lines on the faces.",
+      "Never do a scratch, streak or hammer test. Ask a museum or geological survey instead."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps poisonous dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps arsenic off your hands"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "loupe",
+     "why": "Looks closely through the lid"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it contains arsenic",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would make arsenic mud and leave poison on the barrel and other stones. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "arsenopyrite silver metallic crystals",
+   "sources": [
+    {
+     "t": "Arsenopyrite (Geology.com)",
+     "u": "https://geology.com/minerals/arsenopyrite.shtml"
+    },
+    {
+     "t": "Minerals of Which to Beware: Arsenopyrite (Rock & Gem)",
+     "u": "https://www.rockngem.com/minerals-of-which-to-beware-arsenopyrite/"
+    },
+    {
+     "t": "Mineral odors (Minerals.net)",
+     "u": "https://minerals.net/resource/property/odor.aspx"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is easily mistaken for pyrite or marcasite, but it is silvery white instead of brassy yellow.",
+   "made": {
+    "t": "Iron, arsenic and sulfur. It is the most common mineral that holds arsenic, and close to half its weight is arsenic.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it grows from very hot, metal-rich water in cracks deep underground, often with quartz. It can also grow when heat and pressure change rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "In quartz veins and metal ore bodies around the world, sometimes with gold or tin ore. In the Southeast it turns up here and there in old gold and metal ore areas.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Arsenopyrite (Geology.com)",
+     "u": "https://geology.com/minerals/arsenopyrite.shtml"
+    },
+    {
+     "t": "Arsenopyrite (Wikipedia)",
+     "u": "https://www.wikipedia.org/wiki/Arsenopyrite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Pyromorphite",
+  "also": [
+   "green lead ore",
+   "brown lead ore",
+   "pyromorphite crystal",
+   "pyromorphite cluster",
+   "campylite",
+   "polysphaerite",
+   "lead phosphate",
+   "pyromorfite",
+   "pyromorphyte",
+   "piromorphite",
+   "pyromorphight"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Keep it in a closed box with a label that says it contains lead.",
+    "Lift it by the rock underneath. The small crystals snap off with a light touch.",
+    "Store it out of reach of children and pets, and away from food.",
+    "Wear nitrile gloves to move it, and wash your hands after."
+   ],
+   "cleaning": [
+    "Do not wash or brush it. The crystals break off, and the dust contains lead.",
+    "Keep the lid on so dust never gets to it.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "Pick up any fallen crystals with gloves and a damp paper towel, seal them in a labeled bag and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: it is mostly lead, which is poisonous if you swallow it or breathe its dust. It is worst for children and during pregnancy. Never grind, cut, sand, break or heat it.",
+    "Never lick it, carry it in a pocket or put it in drinking water.",
+    "Do not use acids to clean it. They dissolve it and set lead free.",
+    "No sound-wave cleaners or water sprays. They shake the crystals loose."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes poisonous lead dust. The crystals are also small, soft and brittle, so a tool would destroy them."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Contains lead, wash hands\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Enjoy it through the lid",
+     "steps": [
+      "Keep the box closed and set it under a bright lamp that stays cool.",
+      "Look through the lid with a magnifier.",
+      "Look for tiny six-sided barrels, sometimes with hollow ends.",
+      "Turn the box slowly to catch the greasy shine."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps lead dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps lead off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the tiny barrel shapes"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it contains lead",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would crush the crystals into poisonous lead mud. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "green pyromorphite crystals on matrix",
+   "sources": [
+    {
+     "t": "Pyromorphite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/Pyromorphite.aspx"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    },
+    {
+     "t": "Pyromorphite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Pyromorphite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look just like mimetite, a close cousin that holds both lead and arsenic. It often takes a lab test to tell them apart.",
+   "made": {
+    "t": "Lead, phosphorus, oxygen and chlorine. It is most often bright green, but it can be yellow, brown, orange or gray.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows near the surface when air and water break down galena and other lead minerals, and the lead joins with phosphorus.",
+    "u": ""
+   },
+   "found": {
+    "t": "In the weathered tops of lead ore bodies. It is an uncommon find in the Southeast, with a few known spots in the Carolinas. Idaho and Pennsylvania are known for fine pieces.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Pyromorphite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/Pyromorphite.aspx"
+    },
+    {
+     "t": "Pyromorphite (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/minerals/pyromorphite/"
+    },
+    {
+     "t": "Pyromorphite in North Carolina (Mindat)",
+     "u": "https://www.mindat.org/locentry-127393.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Monazite",
+  "also": [
+   "monazite sand",
+   "monazite crystal",
+   "monazite-ce",
+   "thorium ore",
+   "rare earth phosphate",
+   "monozite",
+   "monasite",
+   "monazyte",
+   "monazight",
+   "monizite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-5.5",
+  "guide": {
+   "care": [
+    "Keep it in a closed box or a sealed jar with a label that says it is radioactive.",
+    "Keep the box in a room with good fresh air where people do not spend much time. Never use a bedroom, kitchen or closed-up basement.",
+    "Keep it well away from children, pets and anyone who is pregnant. Distance helps, because the rays get much weaker as you step back.",
+    "Uranium and thorium minerals give off radon, a gas you cannot see or smell. Keep only a few small pieces, and put a radon tester in the room.",
+    "Wear nitrile gloves if you must touch it, keep it brief, and wash your hands after."
+   ],
+   "cleaning": [
+    "Do not clean the stone. No washing, brushing or blowing, because loose bits are radioactive.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall out, wear gloves and pick them up with a damp paper towel. Seal it all in a labeled bag and keep it with the stone.",
+    "Never sweep or vacuum crumbs. Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: it is radioactive, because it holds thorium and sometimes uranium. The dust is worst if you breathe or swallow it. Never grind, cut, crush, wash or heat it.",
+    "Never carry it in a pocket, wear it, or keep it by a bed.",
+    "Do not pour or sort dry monazite sand. The dust gets in the air.",
+    "Do not let children play with black sand that you know holds monazite."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes radioactive dust, and breathing it in is the worst way to be exposed. Never use power tools on it."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Radioactive, do not open\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Enjoy it through the lid",
+     "steps": [
+      "Keep the box closed and set it under a bright lamp that stays cool.",
+      "Look through the lid with a magnifier.",
+      "Look for honey-yellow to reddish brown grains with a waxy or greasy shine.",
+      "If you want to be sure, ask a museum or college to check the closed box with a Geiger counter."
+     ]
+    },
+    {
+     "n": "Get help or let it go safely",
+     "steps": [
+      "Leave the stone in its closed, labeled box.",
+      "Call your state radiation control office, or ask a university geology department, what to do with it.",
+      "Follow their steps. Do not put it in the trash, the yard or a creek, and do not mail it."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps grains and dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Looks closely through the lid"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it is radioactive",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would make radioactive mud that gets on the barrel, other stones and your drain.",
+   "videos": [],
+   "similarQuery": "monazite crystal reddish brown",
+   "sources": [
+    {
+     "t": "Radioactive Minerals, Conserve O Gram 11/10 (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-10_508.pdf"
+    },
+    {
+     "t": "Monazite (Geology.com)",
+     "u": "https://geology.com/minerals/monazite.shtml"
+    },
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Small grains look a lot like zircon, garnet or yellow-brown quartz.",
+   "made": {
+    "t": "Phosphorus, oxygen and a group of metals called rare earths, mostly cerium. It also holds some thorium, which makes it radioactive.",
+    "u": "The amount of thorium changes from piece to piece, so some are much more radioactive than others."
+   },
+   "forms": {
+    "t": "Small crystals grow in granite, pegmatite and gneiss. When those rocks wear away, the tough, heavy grains wash into creeks and beaches and collect with black sand.",
+    "u": ""
+   },
+   "found": {
+    "t": "In creek sands of the Piedmont in the Carolinas, which were mined for it over a century ago. It is also in Georgia and Virginia, in some pegmatites, and in Coastal Plain and beach sands.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Monazite (Geology.com)",
+     "u": "https://geology.com/minerals/monazite.shtml"
+    },
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    },
+    {
+     "t": "Monazite Deposits of the Southeastern Atlantic States (USGS)",
+     "u": "https://www.usgs.gov/publications/monazite-deposits-southeastern-atlantic-states"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Autunite",
+  "also": [
+   "meta-autunite",
+   "meta autunite",
+   "metaautunite",
+   "calco-uranite",
+   "lime uranite",
+   "autunite crystal",
+   "autunite cluster",
+   "yellow uranium mica",
+   "autinite",
+   "autonite",
+   "autunight",
+   "otunite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-2.5",
+  "guide": {
+   "care": [
+    "Keep it in a closed, padded box with a label that says it is radioactive. The thin flakes shed easily.",
+    "Keep the box in a room with good fresh air where people do not spend much time. Never use a bedroom, kitchen or closed-up basement.",
+    "Keep it well away from children, pets and anyone who is pregnant. Distance helps, because the rays get much weaker as you step back.",
+    "Uranium and thorium minerals give off radon, a gas you cannot see or smell. Keep only a few small pieces, and put a radon tester in the room.",
+    "Wear nitrile gloves if you must touch it, keep it brief, and wash your hands after."
+   ],
+   "cleaning": [
+    "Do not clean the stone. No washing, brushing or blowing, because loose bits are radioactive.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall out, wear gloves and pick them up with a damp paper towel. Seal it all in a labeled bag and keep it with the stone.",
+    "Never sweep or vacuum crumbs. Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: it is radioactive, because it is about half uranium. Uranium is also a poison if swallowed. Never grind, cut, break, wash or heat it.",
+    "Never carry it in a pocket, wear it, or keep it by a bed.",
+    "Do not keep it near heat or in the sun. It dries out, and the flakes crumble into radioactive dust.",
+    "Do not coat it with lacquer or glue. That means handling it more, and it is a job for a museum."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes radioactive dust, and breathing it in is the worst way to be exposed. The thin flakes would also crumble at a touch."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Radioactive, do not open\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "See it glow through the lid",
+     "steps": [
+      "Keep the box closed and make the room dark.",
+      "Shine a UV flashlight through the clear lid. Never look into the beam or point it at anyone.",
+      "Autunite glows bright yellow-green.",
+      "If the lid blocks the light, leave it closed anyway. Put the box away when you finish."
+     ]
+    },
+    {
+     "n": "Get help or let it go safely",
+     "steps": [
+      "Leave the stone in its closed, labeled box.",
+      "Call your state radiation control office, or ask a university geology department, what to do with it.",
+      "Follow their steps. Do not put it in the trash, the yard or a creek, and do not mail it."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps flakes and dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "uv",
+     "why": "Makes it glow through the lid"
+    },
+    {
+     "k": "loupe",
+     "why": "Looks closely through the lid"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it is radioactive",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would crumble into radioactive mud that gets on the barrel, other stones and your drain. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "autunite yellow green fluorescent crystals",
+   "sources": [
+    {
+     "t": "Radioactive Minerals, Conserve O Gram 11/10 (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-10_508.pdf"
+    },
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "The Mineral Autunite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/phosphat/autunite/autunite.htm"
+    },
+    {
+     "t": "Autunite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Autunite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like yellow mica. Torbernite has the same square plates, but it is deep green and does not glow the same way.",
+   "made": {
+    "t": "Calcium, uranium, phosphorus, oxygen and water. It makes thin, square, yellow to yellow-green plates that look like mica.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows near the surface when water breaks down uraninite and other uranium minerals. In dry air it loses water and slowly turns into meta-autunite.",
+    "u": ""
+   },
+   "found": {
+    "t": "As thin yellow crusts and flakes in cracks of granite and pegmatite. Small amounts are found in the mountains of North Carolina. Washington State is known for fine pieces.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    },
+    {
+     "t": "The Mineral Autunite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/phosphat/autunite/autunite.htm"
+    },
+    {
+     "t": "Autunite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Autunite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Torbernite",
+  "also": [
+   "metatorbernite",
+   "meta-torbernite",
+   "meta torbernite",
+   "copper uranite",
+   "cuprouranite",
+   "cupro-uranite",
+   "torbernite crystal",
+   "torbernite cluster",
+   "green uranium mica",
+   "torbenite",
+   "tobernite",
+   "torbernight",
+   "torburnite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-2.5",
+  "guide": {
+   "care": [
+    "Keep it in a closed, padded box with a label that says it is radioactive. The thin plates are very brittle.",
+    "Keep the box in a room with good fresh air where people do not spend much time. Never use a bedroom, kitchen or closed-up basement.",
+    "Keep it well away from children, pets and anyone who is pregnant. Distance helps, because the rays get much weaker as you step back.",
+    "Uranium and thorium minerals give off radon, a gas you cannot see or smell. Keep only a few small pieces, and put a radon tester in the room.",
+    "Wear nitrile gloves if you must touch it, keep it brief, and wash your hands after."
+   ],
+   "cleaning": [
+    "Do not clean the stone. No washing, brushing or blowing, because loose bits are radioactive.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall out, wear gloves and pick them up with a damp paper towel. Seal it all in a labeled bag and keep it with the stone.",
+    "Never sweep or vacuum crumbs. Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: it is radioactive, because it holds a lot of uranium. Uranium and copper dust are also poisonous if swallowed. Never grind, cut, break, wash or heat it.",
+    "Never carry it in a pocket, wear it, or use it in crystal water.",
+    "Do not keep it near heat or in the sun. It dries out and can fall into radioactive powder.",
+    "Do not pick at green flakes on a rock you find outdoors. Leave it where it lies if you are not sure."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes radioactive, poisonous dust, and breathing it in is the worst way to be exposed. The plates would also shatter."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Radioactive, do not open\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Enjoy it through the lid",
+     "steps": [
+      "Keep the box closed and set it under a bright lamp that stays cool.",
+      "Look through the lid with a magnifier.",
+      "Look for deep green, square, see-through plates stacked like pages.",
+      "Put the box away when you finish. Do not leave it out on a desk."
+     ]
+    },
+    {
+     "n": "Get help or let it go safely",
+     "steps": [
+      "Leave the stone in its closed, labeled box.",
+      "Call your state radiation control office, or ask a university geology department, what to do with it.",
+      "Follow their steps. Do not put it in the trash, the yard or a creek, and do not mail it."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps flakes and dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the square plates"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it is radioactive",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It would crumble into radioactive mud that gets on the barrel, other stones and your drain. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "torbernite green square crystals",
+   "sources": [
+    {
+     "t": "Radioactive Minerals, Conserve O Gram 11/10 (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-10_508.pdf"
+    },
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "Torbernite Collectors Guide (EarthWonders)",
+     "u": "https://earthwonders.com/wiki/torbernite"
+    },
+    {
+     "t": "Torbernite (USGS)",
+     "u": "https://www.usgs.gov/media/images/torbernite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It can look like green mica, which is harmless. Autunite is a close cousin, but it is more yellow and glows bright green under UV light.",
+   "made": {
+    "t": "Copper, uranium, phosphorus, oxygen and water. The copper makes it green.",
+    "u": "Many older pieces labeled torbernite have already dried into metatorbernite. The two look alike and need the same care."
+   },
+   "forms": {
+    "t": "It grows near the surface when water breaks down uranium minerals where there is also copper. As it dries out it turns into metatorbernite.",
+    "u": ""
+   },
+   "found": {
+    "t": "As green flakes and crusts in granite, pegmatite, gneiss and schist. It is found in the mountains of North Carolina, in small amounts.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    },
+    {
+     "t": "Torbernite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Torbernite"
+    },
+    {
+     "t": "The Mineral Torbernite (Amethyst Galleries)",
+     "u": "https://galleries.com/minerals/phosphat/torberni/torberni.htm"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Uraninite and gummite",
+  "also": [
+   "uraninite",
+   "gummite",
+   "pitchblende",
+   "pitch blende",
+   "uranium oxide",
+   "uranium ore",
+   "uraninite crystal",
+   "black uranium ore",
+   "orange uranium ore",
+   "uraninite in pegmatite",
+   "uranite",
+   "uranenite",
+   "gumite",
+   "pitchblend"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-6",
+  "guide": {
+   "care": [
+    "Keep it in a closed, padded box with a label that says it is highly radioactive. This is one of the strongest minerals a collector can own.",
+    "Keep the box in a room with good fresh air where people do not spend much time. Never use a bedroom, kitchen or closed-up basement.",
+    "Keep it well away from children, pets and anyone who is pregnant. Distance helps, because the rays get much weaker as you step back.",
+    "Uranium and thorium minerals give off radon, a gas you cannot see or smell. Keep only a few small pieces, and put a radon tester in the room.",
+    "Wear nitrile gloves if you must touch it, keep it brief, and wash your hands after."
+   ],
+   "cleaning": [
+    "Do not clean the stone. No washing, brushing or blowing, because loose bits are radioactive.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "If crumbs fall out, wear gloves and pick them up with a damp paper towel. Seal it all in a labeled bag and keep it with the stone.",
+    "Never sweep or vacuum crumbs. Wash your hands when you finish."
+   ],
+   "avoid": [
+    "Danger to people: it is highly radioactive, and its dust is poisonous too. Never grind, cut, break, wash or heat it.",
+    "Never carry it in a pocket, wear it, or keep it by a bed, desk or favorite chair.",
+    "Do not take it to a school or let children hold it.",
+    "When you open the box, do it outdoors or by an open window and lean back. Radon gas can build up inside.",
+    "If you find a very heavy black rock with orange or yellow crusts, leave it where it lies."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is highly radioactive. Grinding puts radioactive dust in the air, and breathing it in is the worst way to be exposed."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Highly radioactive, do not open\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Get help or let it go safely",
+     "steps": [
+      "Leave the stone in its closed, labeled box.",
+      "Call your state radiation control office, or ask a university geology department, what to do with it.",
+      "Follow their steps. Do not put it in the trash, the yard or a creek, and do not mail it."
+     ]
+    },
+    {
+     "n": "Enjoy it through the lid",
+     "steps": [
+      "Keep the box closed and set it under a bright lamp that stays cool.",
+      "Look through the lid with a magnifier.",
+      "Look for heavy black grains, often with a bright yellow or orange rim. The rim is gummite.",
+      "Keep the visit short, then put the box away."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps crumbs and dust shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps dust off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the orange rims"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it is highly radioactive",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would make highly radioactive mud and ruin the barrel, the other stones and your drain.",
+   "videos": [],
+   "similarQuery": "uraninite gummite orange black specimen",
+   "sources": [
+    {
+     "t": "Uraninite (Geology.com)",
+     "u": "https://geology.com/minerals/uraninite.shtml"
+    },
+    {
+     "t": "Radioactive Minerals, Conserve O Gram 11/10 (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-10_508.pdf"
+    },
+    {
+     "t": "Fossil Vertebrates as Radon Sources (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/02-05_508.pdf"
+    },
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Black uraninite can be mistaken for magnetite, black tourmaline or cassiterite, but it is far heavier than most black minerals.",
+   "made": {
+    "t": "Uraninite is mostly uranium and oxygen, with some lead and thorium. Gummite is a yellow, orange or reddish mix of minerals that forms as uraninite breaks down.",
+    "u": "Gummite is a loose name, not one single mineral, so its makeup and hardness change from piece to piece."
+   },
+   "forms": {
+    "t": "Uraninite grows in some pegmatites, which are very coarse granite, and from hot water in cracks. Air and water later change the outside into gummite.",
+    "u": ""
+   },
+   "found": {
+    "t": "In a few pegmatites in the mountains of North Carolina, usually as small grains. It is also found in New England, the western states and Canada.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Uraninite (Geology.com)",
+     "u": "https://geology.com/minerals/uraninite.shtml"
+    },
+    {
+     "t": "Radioactive Minerals in North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/radioactive-minerals-north-carolina/open"
+    },
+    {
+     "t": "Uraninite (Minerals.net)",
+     "u": "https://minerals.net/mineral/uraninite.aspx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Cinnabar",
+  "also": [
+   "cinnabarite",
+   "mercury ore",
+   "mercury sulfide",
+   "quicksilver ore",
+   "vermilion ore",
+   "cinnabar crystal",
+   "cinnabar cluster",
+   "red mercury ore",
+   "cinabar",
+   "cinnebar",
+   "cinnibar",
+   "cinnabarr",
+   "sinnabar"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2-2.5",
+  "guide": {
+   "care": [
+    "Keep it in a tightly closed box with a label that says it contains mercury, a poison.",
+    "Keep it cool and dark. Heat sets mercury free, and light can turn the red color dark.",
+    "Store it out of reach of children and pets, and out of bedrooms and kitchens.",
+    "Wear nitrile gloves to move it, hold it only briefly, and wash your hands after. Even the warmth of your hand can free a little mercury."
+   ],
+   "cleaning": [
+    "Do not wash, brush or wipe the stone.",
+    "Look through the lid for tiny silver drops. That is liquid mercury. If you see any, keep the box closed and follow the avoid list.",
+    "Wipe only the outside of the closed box with a damp paper towel.",
+    "Wash your hands with soap and water."
+   ],
+   "avoid": [
+    "Danger to people: it is mostly mercury, a strong poison. Never heat, grind, cut, sand or break it. The fumes and dust can poison you, and you may not smell anything.",
+    "If you see silver drops, do not touch, sweep or vacuum them. Keep people and pets away, open a window and call Poison Control or your health department.",
+    "Never lick it, carry it in a pocket, wear raw pieces, or put it in drinking water.",
+    "Keep it away from sun, lamps, heaters and hot cars.",
+    "No bleach, salt water, acids or cleaners."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes heat and dust, and both can release mercury, a strong poison. There is no safe way to do this at home."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Set up a closed, labeled box",
+     "steps": [
+      "Put on nitrile gloves and lay a damp paper towel on the table.",
+      "Set the stone on a soft pad in a small box with a clear lid. Do not rub or shake it.",
+      "Close the lid and write the name and \"Contains mercury, poison, do not heat\" on it.",
+      "Bag the gloves and towel, throw them away and wash your hands."
+     ]
+    },
+    {
+     "n": "Look at it briefly, then put it away",
+     "steps": [
+      "Keep the box closed and use a small, cool LED light.",
+      "Look through the lid with a magnifier for bright red color and any silver drops.",
+      "Put the box back in its cool, dark place when you finish."
+     ]
+    },
+    {
+     "n": "Let it go safely",
+     "steps": [
+      "Leave the stone in its closed, labeled box.",
+      "Call your local hazardous waste office and say you have a mineral that contains mercury.",
+      "Follow their steps. Never put it in the trash or down a drain."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps mercury shut in"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps mercury off your skin"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots silver drops through the lid"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it in its box"
+    }
+   ],
+   "tumbleVerdict": "No, it contains mercury",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would make poisonous mercury mud and ruin the barrel, the other stones and your drain. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "cinnabar red crystals on dolomite",
+   "sources": [
+    {
+     "t": "Cinnabar (Geology.com)",
+     "u": "https://geology.com/minerals/cinnabar.shtml"
+    },
+    {
+     "t": "Health and Safety Issues with Geological Specimens (National Park Service)",
+     "u": "https://nps.gov/subjects/museums/upload/11-11_508.pdf"
+    },
+    {
+     "t": "Why cinnabar paint darkens in light (Physics Today)",
+     "u": "https://physicstoday.aip.org/news/when-paintings-go-bad"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Carved red \"cinnabar\" beads are usually lacquer or resin, not this stone. Red jasper, red hematite and realgar can also look like it.",
+   "made": {
+    "t": "Mercury and sulfur. It is bright to brick red, soft and very heavy. It is the main ore of mercury.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It is left behind by warm water rising near the surface, often around volcanoes and hot springs.",
+    "u": ""
+   },
+   "found": {
+    "t": "In places with young volcanoes or hot springs. In the United States that is mostly the West, such as California and Nevada. It is not a usual find in the southern Appalachians.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Cinnabar (Geology.com)",
+     "u": "https://geology.com/minerals/cinnabar.shtml"
+    },
+    {
+     "t": "Cinnabar (Calvin University)",
+     "u": "https://calvin.edu/sites/default/files/2024-09/Cinnabar.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Native copper",
+  "also": [
+   "copper",
+   "copper nugget",
+   "raw copper",
+   "natural copper",
+   "float copper",
+   "copper crystal",
+   "copper in basalt",
+   "copper specimen",
+   "michigan copper",
+   "metallic copper",
+   "halfbreed copper",
+   "native coper",
+   "coper",
+   "coppper"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-3",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack. Damp air turns it brown, black or green.",
+    "Hold it by the edges or wear gloves. Finger marks can turn into dark spots.",
+    "Pad thin sheets, wires and branches. Copper bends instead of breaking, and it will not spring back.",
+    "Leave the natural brown or green coat on if you can. Many collectors like it."
+   ],
+   "cleaning": [
+    "Dust it with a soft, dry brush.",
+    "If a solid piece is dirty, rinse it quickly in lukewarm water with a drop of mild dish soap, and use a soft brush.",
+    "Rinse it well, pat it dry right away and let it air dry fully before you box it.",
+    "Do not wash pieces with green powder, thin branches or crumbly rock. Lift dirt off those with a bamboo skewer, and wash your hands after."
+   ],
+   "avoid": [
+    "Danger to people: do not grind, sand or heat it. Copper dust and fumes are harmful to breathe, and green crusts are poisonous if swallowed.",
+    "No acids. Some collectors clean copper with strong acids, but the fumes can poison you. That is a job for a professional.",
+    "No vinegar and salt, ammonia, toilet cleaner or metal polish. They strip the natural surface and can leave stains.",
+    "Do not use it in drinking water or with food.",
+    "Watch for sharp, jagged edges. Wear gloves with rough pieces."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Copper is soft and gummy. It clogs the bits, smears and heats up fast, and the dust is harmful to breathe. Grinding also ruins the natural shape."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Give it a gentle wash",
+     "steps": [
+      "Use this only for solid pieces with no green powder.",
+      "Swish it in lukewarm water with a drop of mild dish soap.",
+      "Brush it lightly with a soft brush, then rinse well.",
+      "Pat it dry at once and leave it in a warm, airy room until fully dry."
+     ]
+    },
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Add a silica gel pack to soak up damp.",
+      "Wear gloves and set the copper on a clean, dry pad.",
+      "Close the lid and add a label."
+     ]
+    },
+    {
+     "n": "Check that it is really copper",
+     "steps": [
+      "Hold a magnet near it. Copper does not pull.",
+      "Look for copper-red color where the coat has worn thin.",
+      "Look at thin edges with a magnifier. Copper is bent or jagged, never flaky or glassy."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Slows down tarnish"
+    },
+    {
+     "k": "gloves",
+     "why": "Stops finger marks and scratches"
+    },
+    {
+     "k": "brush",
+     "why": "Soft dusting and washing"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows color and edges"
+    },
+    {
+     "k": "magnet",
+     "why": "Copper does not pull"
+    },
+    {
+     "k": "scale",
+     "why": "Copper feels very heavy"
+    },
+    {
+     "k": "putty",
+     "why": "Steadies odd shapes"
+    }
+   ],
+   "tumbleVerdict": "No, soft metal that bends",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would dent it, wear it away and leave copper-filled mud. Copper still in rock would come loose. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "native copper specimen branching crystals",
+   "sources": [
+    {
+     "t": "Copper Specimen Cleaning Instructions (Georgia Mineral Society)",
+     "u": "https://gamineral.org/writings/cleancopper-anon.html"
+    },
+    {
+     "t": "Cleaning and Waxing Brass and Copper (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care--brass-copper.html"
+    },
+    {
+     "t": "Copper Collectors Guide (EarthWonders)",
+     "u": "https://earthwonders.com/guides/copper"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Melted scrap copper is often mistaken for natural copper. Scrap usually has smooth drips or bubbles and no rock in it.",
+   "made": {
+    "t": "Almost pure copper metal, sometimes with a little silver or arsenic. A fresh spot is copper-red, and the outside turns brown, black or green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Hot water moving through old lava and gravelly rock left copper in the holes and cracks. Some also forms near the surface as other copper minerals break down.",
+    "u": ""
+   },
+   "found": {
+    "t": "Michigan is the most famous place for it, and glaciers carried pieces into nearby states. In the Southeast, small amounts turn up in old lava rocks and copper areas of the Blue Ridge and Piedmont.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Native copper (James Madison University)",
+     "u": "https://csmgeo.csm.jmu.edu/geollab/kearns/Minerals/Copper.html"
+    },
+    {
+     "t": "Copper (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/copper"
+    },
+    {
+     "t": "Copper mines and prospects in Virginia (Virginia Energy)",
+     "u": "https://energy.virginia.gov/geology/copper.shtml"
+    },
+    {
+     "t": "Copper isotopes of the Keweenaw Peninsula (Minerals journal)",
+     "u": "https://www.mdpi.com/2075-163x/7/10/185"
+    }
+   ]
+  }
+ }
+]

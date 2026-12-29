@@ -1,0 +1,1953 @@
+[
+ {
+  "name": "Basalt",
+  "also": [
+   "diabase",
+   "dolerite",
+   "basalt rock",
+   "black basalt",
+   "basalt stone",
+   "basalt pebble",
+   "basalt cobble",
+   "beach basalt",
+   "columnar basalt",
+   "vesicular basalt",
+   "amygdaloidal basalt",
+   "porphyritic basalt",
+   "olivine basalt",
+   "basalt lava",
+   "trap rock",
+   "traprock",
+   "diabase rock",
+   "black diabase",
+   "dolerite rock",
+   "bassalt",
+   "basolt",
+   "bazalt",
+   "basault",
+   "basalte",
+   "diabaze",
+   "diabass",
+   "dolorite"
+  ],
+  "type": "Rock",
+  "hardness": "5-6.5",
+  "guide": {
+   "care": [
+    "Solid basalt is tough and can sit on an open shelf.",
+    "Basalt with holes catches dust, so keep it in a box or behind glass.",
+    "Pad heavy pieces underneath. They scratch wood and glass.",
+    "Put any piece with hairy or silky threads in a sealed, labeled bag and leave it shut."
+   ],
+   "cleaning": [
+    "Check the holes and cracks for threads first. If you see any, do not clean it.",
+    "Brush off loose dirt with a soft brush.",
+    "Wash it in lukewarm water with a drop of mild dish soap, then rinse well.",
+    "Let it air dry for a day or two. Holes hold water for a long time."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The fine dust harms your lungs.",
+    "Diabase, a close cousin, sometimes has asbestos in its cracks and veins. Never grind, break or tumble a piece with threads, silky veins or green veins.",
+    "Do not hammer it without goggles. Sharp chips fly.",
+    "No vinegar, acids or rust removers. They can eat white minerals in the holes and stain the rock.",
+    "Do not heat it or put it in a campfire. Trapped water can make it burst."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a plain, solid black or gray piece. Skip any with holes, veins, green patches or threads.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low to medium speed and a light touch, and keep moving.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble smooth pebbles",
+     "steps": [
+      "Pick solid, stream-rounded or beach-rounded pebbles with no holes or veins.",
+      "Fill the barrel with basalt only, plus ceramic filler.",
+      "Run every grit stage and rinse very well between them.",
+      "Finish with aluminum oxide polish for a deep black shine."
+     ]
+    },
+    {
+     "n": "Learn what the spots are",
+     "steps": [
+      "Look with a magnifier and a light. Do not scratch or pick at anything.",
+      "Empty round holes are old gas bubbles from the lava.",
+      "White or green dots are often bubbles that filled with minerals later.",
+      "Glassy green grains may be olivine."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for holes, veins and threads"
+    }
+   ],
+   "tumbleVerdict": "Yes, if solid with no holes or veins",
+   "tumbleWith": [
+    "More solid basalt",
+    "Plain, solid gabbro",
+    "Fine-grained rhyolite"
+   ],
+   "dontTumbleWith": [
+    "Any basalt or diabase with holes, veins or threads",
+    "Quartz, agate and jasper, which are harder",
+    "Calcite, marble, limestone and other soft stones"
+   ],
+   "tumbleNote": "Solid basalt takes a fine black polish. Holes trap grit and carry it into the polish stage, so leave those pieces out. Never tumble a piece with threads or veins.",
+   "videos": [
+    {
+     "t": "Rock ID With Willsey, Ep #3: Basalt And Its Many Appearances",
+     "u": "https://www.youtube.com/watch?v=IfzSLNEVa9o",
+     "n": "The many looks of basalt"
+    },
+    {
+     "t": "Gabbro, Diabase, Basalt",
+     "u": "https://www.youtube.com/watch?v=LCLAJUgdaAo",
+     "n": "Three closely related dark rocks compared"
+    }
+   ],
+   "similarQuery": "basalt rock black fine grained",
+   "sources": [
+    {
+     "t": "Polishing Basalt in a Rock Tumbler (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/polishing-basalt-in-a-tumbler"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Gabbro is made of the same minerals but has grains you can see. Slag can look like basalt but is often glassy and full of bubbles.",
+   "made": {
+    "t": "Mostly dark pyroxene and gray feldspar, in grains too small to see. Some pieces have green olivine. Diabase is the same mix with slightly bigger grains.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Runny lava cooled quickly at or near the surface, so the crystals stayed tiny. Diabase cooled a little more slowly in underground cracks.",
+    "u": ""
+   },
+   "found": {
+    "t": "It covers most of the ocean floor and makes up huge lava fields on land. In the Southeast, dark bands of diabase cut through the Piedmont of Virginia and the Carolinas.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Basalt (Geology.com)",
+     "u": "https://geology.com/rocks/basalt.shtml"
+    },
+    {
+     "t": "Diabase (Geology.com)",
+     "u": "https://geology.com/rocks/diabase.shtml"
+    },
+    {
+     "t": "Diabase Dikes of the Eastern Piedmont (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/informationcirculars/diabase-dikes-eastern-piedmont-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Gabbro",
+  "also": [
+   "diorite",
+   "gabbro rock",
+   "black gabbro",
+   "gabbro stone",
+   "gabbro pebble",
+   "green gabbro",
+   "olivine gabbro",
+   "metagabbro",
+   "black granite",
+   "diorite rock",
+   "diorite stone",
+   "diorite pebble",
+   "quartz diorite",
+   "gabro",
+   "gabbroe",
+   "gabrow",
+   "gabbrow",
+   "gabbra",
+   "diorit",
+   "dioryte",
+   "diarite",
+   "dioright"
+  ],
+  "type": "Rock",
+  "hardness": "5-6.5",
+  "guide": {
+   "care": [
+    "A fresh, solid piece can sit on an open shelf.",
+    "It is heavy for its size. Set it low down with felt or a pad underneath.",
+    "Dust it now and then so its shiny flat grains can flash in the light.",
+    "Put any piece with hairy or silky threads in a sealed, labeled bag and leave it shut."
+   ],
+   "cleaning": [
+    "Look for threads first. If you see any, do not clean it.",
+    "Brush off loose dirt with a soft brush.",
+    "Wash it in lukewarm water with a drop of mild dish soap.",
+    "Rinse, pat dry and let it air dry for a day."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The dust harms your lungs, and diorite can hold some quartz.",
+    "Leave pieces with threads, silky veins or splintery green patches alone. Old, changed gabbro can hold fibers that are harmful to breathe.",
+    "Do not hammer it without goggles. It is tough and throws chips.",
+    "No acids or rust removers. They can stain it and dull the grains."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a fresh, solid piece with tight grains. Skip crumbly pieces and any with threads, veins or splintery green patches.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low to medium speed and a light touch. Keep moving, because the grains differ in hardness.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble tight, small-grained pieces",
+     "steps": [
+      "Pick solid pebbles with no crumbly skin, veins or threads.",
+      "Tumble them with their own kind, plus ceramic filler.",
+      "Rinse the stones and the barrel very well at every stage.",
+      "Expect some pieces to stay a little dull. That is normal."
+     ]
+    },
+    {
+     "n": "Tell gabbro from diorite",
+     "steps": [
+      "Wet the stone and look at it in good light.",
+      "Mostly black or dark green points to gabbro.",
+      "An even black and white speckle points to diorite.",
+      "Lots of glassy gray grains means it is closer to granite."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for veins and threads"
+    }
+   ],
+   "tumbleVerdict": "Careful, only solid pieces with no veins",
+   "tumbleWith": [
+    "More solid gabbro or diorite",
+    "Plain, solid basalt"
+   ],
+   "dontTumbleWith": [
+    "Any piece with threads, veins or splintery green patches",
+    "Quartz, agate and jasper, which are harder",
+    "Calcite, marble, limestone and other soft stones"
+   ],
+   "tumbleNote": "Tight, fresh pieces can take a good shine. Coarse or weathered ones drop grains that scratch the batch. Never tumble a piece with threads or silky veins.",
+   "videos": [
+    {
+     "t": "Rock ID With Willsey, Ep #6: Intrusive Igneous Rocks (Granite, Granodiorite, Diorite, Gabbro)",
+     "u": "https://www.youtube.com/watch?v=uyULrDnHzSM",
+     "n": "How to tell gabbro and diorite from granite"
+    },
+    {
+     "t": "Gabbro, Diabase, Basalt",
+     "u": "https://www.youtube.com/watch?v=LCLAJUgdaAo",
+     "n": "Three closely related dark rocks compared"
+    }
+   ],
+   "similarQuery": "gabbro rock dark coarse grained",
+   "sources": [
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Shops often sell it as \"black granite\". True granite has plenty of quartz, and gabbro has little or none.",
+   "made": {
+    "t": "Gabbro is mostly dark pyroxene and gray feldspar, sometimes with olivine. Diorite has more pale feldspar with black hornblende or mica, so it looks speckled.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Molten rock cooled slowly deep underground, which gave the crystals time to grow big enough to see. Gabbro is the deep, slow-cooled match of basalt.",
+    "u": ""
+   },
+   "found": {
+    "t": "Gabbro makes up much of the deep ocean crust. On land, both rocks turn up in old mountain belts, including the Piedmont of Virginia, the Carolinas and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Gabbro (Geology.com)",
+     "u": "https://geology.com/rocks/gabbro.shtml"
+    },
+    {
+     "t": "Diorite (Geology.com)",
+     "u": "https://geology.com/rocks/diorite.shtml"
+    },
+    {
+     "t": "Explanatory Text for the Geologic Map of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/bulletins-ncgs/explanatory-text-1958-geologic-map-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Rhyolite",
+  "also": [
+   "rhyolite rock",
+   "pink rhyolite",
+   "gray rhyolite",
+   "grey rhyolite",
+   "red rhyolite",
+   "green rhyolite",
+   "banded rhyolite",
+   "flow banded rhyolite",
+   "porphyritic rhyolite",
+   "rhyolite porphyry",
+   "spherulitic rhyolite",
+   "orbicular rhyolite",
+   "carolina rhyolite",
+   "metarhyolite",
+   "rhyolite wonderstone",
+   "rainforest rhyolite",
+   "leopardskin rhyolite",
+   "rhyolite stone",
+   "polished rhyolite",
+   "ryolite",
+   "rhyolyte",
+   "riolite",
+   "rhylite",
+   "rhyolight",
+   "ryolyte",
+   "rhiolite"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Solid rhyolite is hard and can sit on an open shelf.",
+    "Watch broken edges. Fine-grained pieces can be as sharp as glass.",
+    "Store it away from soft stones, because it scratches them.",
+    "If a piece looks chipped into a shape on purpose, leave it as it is. People long ago made tools from this rock."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft brush.",
+    "Wash natural pieces in lukewarm water with a drop of mild dish soap.",
+    "Lift dirt from small holes with a bamboo skewer.",
+    "Rinse and let it air dry. If it may be an old tool, use only a soft, dry brush."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. It holds a lot of quartz, and that dust scars the lungs for good.",
+    "Do not hammer or chip it without goggles. It throws razor-sharp flakes.",
+    "Do not grind, tumble or scrub anything that may be a stone tool.",
+    "No strong acids or rust removers. They can change the color.",
+    "Do not heat it. It can crack or burst."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a solid natural piece with no cracks, soft spots or open holes. Never use a possible stone tool.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low to medium speed and light pressure. Let the diamond do the work.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble solid pieces",
+     "steps": [
+      "Pick hard pieces with no holes or chalky skin.",
+      "Tumble rhyolite with rhyolite and add ceramic filler.",
+      "Run every grit stage and rinse very well before the polish.",
+      "Take out any piece that starts to pit or crumble."
+     ]
+    },
+    {
+     "n": "Bring out the pattern",
+     "steps": [
+      "Wet the stone to see bands, spots or swirls.",
+      "Turn it until the best pattern faces up.",
+      "Set it on museum putty and light it from one side."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds holes, cracks and chipped edges"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid natural pieces only",
+   "tumbleWith": [
+    "More solid rhyolite",
+    "Solid, fine-grained granite",
+    "Plain, solid basalt"
+   ],
+   "dontTumbleWith": [
+    "Possible stone tools or flakes. These should never be tumbled",
+    "Any rock with open holes or loose grains",
+    "Calcite, fluorite, limestone and other soft stones"
+   ],
+   "tumbleNote": "Dense pieces can polish well. Pieces with holes or soft, ashy spots trap grit and pit. Check for chipped edges first, because it may be an old stone tool.",
+   "videos": [
+    {
+     "t": "Rock ID With Willsey, Ep #4: Volcanic Rocks (andesite, dacite, rhyolite)",
+     "u": "https://www.youtube.com/watch?v=48AgsaZEkMU",
+     "n": "How to know rhyolite and its close cousins"
+    }
+   ],
+   "similarQuery": "rhyolite rock banded pink gray",
+   "sources": [
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with chert or jasper. Look for tiny pale or glassy crystals scattered through it, which chert does not have.",
+   "made": {
+    "t": "The same minerals as granite, mostly quartz and feldspar, but in grains too small to see. Some pieces have a few bigger crystals, bands or small round spots.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Thick, sticky lava cooled quickly at or near the surface. Bands often show how the lava flowed before it set hard.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old and young volcanic areas around the world. In the Southeast, very old rhyolite is found in the central Carolinas and in parts of the Blue Ridge.",
+    "u": "Most of the rhyolite in this region has been changed a little by heat and pressure, so some geologists call it metarhyolite."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Rhyolite (Geology.com)",
+     "u": "https://geology.com/rocks/rhyolite.shtml"
+    },
+    {
+     "t": "Explanatory Text for the Geologic Map of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/bulletins-ncgs/explanatory-text-1958-geologic-map-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Sandstone",
+  "also": [
+   "sandstone rock",
+   "red sandstone",
+   "brown sandstone",
+   "tan sandstone",
+   "yellow sandstone",
+   "white sandstone",
+   "gray sandstone",
+   "grey sandstone",
+   "pink sandstone",
+   "banded sandstone",
+   "striped sandstone",
+   "picture sandstone",
+   "brownstone",
+   "arkose",
+   "graywacke",
+   "greywacke",
+   "quartz sandstone",
+   "sandstone pebble",
+   "sandstone slab",
+   "sand stone",
+   "sandston",
+   "sanstone",
+   "sandstown",
+   "sandstoen"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Keep it on a tray. Many pieces drop sand.",
+    "Keep it dry. Water weakens softer pieces and can bring white salt to the surface.",
+    "Set it away from polished stones. Loose grains scratch them.",
+    "Lift layered pieces from below so they do not split."
+   ],
+   "cleaning": [
+    "Rub a hidden edge gently with your thumb. If sand comes off, only dust it.",
+    "Brush firm pieces with a soft, dry brush.",
+    "For stuck dirt on a firm piece, dab with a damp cloth and plain water.",
+    "Let it air dry for two days before you put it in a box."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind, carve or break it dry. It is mostly quartz, and that dust scars the lungs for good.",
+    "Do not blow or sweep up the loose sand. Wipe it up with a damp paper towel.",
+    "No vinegar or other acids. They can dissolve the natural glue between the grains.",
+    "Do not soak it, and never leave it wet in freezing weather.",
+    "Do not use a pressure washer. It strips the surface."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It crumbles into loose grains instead of taking a shine, and the dust is very high in quartz. Leave any carving to a professional with dust control."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Show off the layers",
+     "steps": [
+      "Turn the piece until its stripes or ripples face you.",
+      "Hold it steady with a small dab of museum putty. Test a hidden spot first.",
+      "Light it from low on one side with a cool lamp."
+     ]
+    },
+    {
+     "n": "Read the sand",
+     "steps": [
+      "Look at the grains with a magnifier and a light.",
+      "Round grains often traveled far by wind or water. Sharp ones usually did not go far.",
+      "Slanted lines show old dunes or river bars. Red color comes from iron."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Catches loose sand"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows grains, holes and threads"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your skin from grit"
+    }
+   ],
+   "tumbleVerdict": "No, it sheds sand",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The loose grains act like coarse grit. They wear the rock away and scratch everything else in the barrel.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Sandstone, Mudstone, and Shale",
+     "u": "https://www.youtube.com/watch?v=7QE2S6zFJzE",
+     "n": "How to tell sandstone, mudstone and shale apart"
+    }
+   ],
+   "similarQuery": "sandstone rock layers red tan",
+   "sources": [
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Quartzite can look the same but does not feel gritty or drop sand. Sandstone breaks around its grains.",
+   "made": {
+    "t": "Sand grains, mostly quartz with some feldspar or bits of rock. Natural quartz, calcite, clay or iron glues them together.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Sand piled up on beaches, in rivers or in dunes. It was buried and squeezed, and minerals from water cemented the grains.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is one of the most common rocks in the world. In this region it is found across the Appalachians and in the reddish rock basins of the Carolina and Virginia Piedmont.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Sandstone (Geology.com)",
+     "u": "https://geology.com/rocks/sandstone.shtml"
+    },
+    {
+     "t": "Rift Basins of Early Mesozoic Age, Geology of the Carolinas (Columbia University)",
+     "u": "https://www.ldeo.columbia.edu/~polsen/nbcp/olsen_carolinas_91_sm.pdf"
+    },
+    {
+     "t": "Explanatory Text for the Geologic Map of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/bulletins-ncgs/explanatory-text-1958-geologic-map-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Flexible sandstone",
+  "also": [
+   "itacolumite",
+   "bendable sandstone",
+   "bending sandstone",
+   "bending rock",
+   "bendable rock",
+   "bendy rock",
+   "flexible rock",
+   "flexible stone",
+   "limber grit",
+   "limbergrit",
+   "flexible quartzite",
+   "elastic sandstone",
+   "rubber rock",
+   "gumby stone",
+   "itacolumite rock",
+   "itacolumite slab",
+   "itacolomite",
+   "itacolumit",
+   "itacalumite",
+   "itacollumite",
+   "itacolumyte",
+   "flexable sandstone",
+   "flexible sand stone"
+  ],
+  "type": "Rock",
+  "hardness": "6-7",
+  "guide": {
+   "care": [
+    "Lay it flat on a firm, padded board. A slab left hanging can sag from its own weight.",
+    "Lift it with two hands or slide a stiff card under it.",
+    "Keep it at normal room dryness. Some pieces get stiffer if they dry out a lot.",
+    "Nothing should rest on top of it."
+   ],
+   "cleaning": [
+    "Support the whole slab on a flat surface.",
+    "Dust it with a very soft, dry brush and light strokes.",
+    "Lift stuck dirt with a bamboo skewer.",
+    "Do not wash it. The rock is full of tiny gaps, and water can carry dirt in or grains out."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind or break it. It is nearly all quartz, and that dust scars the lungs for good.",
+    "Do not bend it again and again, or bend it far. Each bend can loosen grains, and thin pieces snap.",
+    "No soaking, soap, oils or sealers. They clog the gaps that let it move.",
+    "No acids or rust removers. They can stain it.",
+    "Do not glue it or coat it with varnish. It may never bend again."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Shaking from a tool can loosen the locked grains and snap a thin slab. The dust is nearly all quartz, which scars the lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Show the bend safely",
+     "steps": [
+      "Lay the slab on a table with a soft cloth.",
+      "Hold both ends from below and lift slowly, just an inch or so.",
+      "Watch for a small, smooth sag, then lower it. Do not push it.",
+      "Show it only now and then. A short video saves wear."
+     ]
+    },
+    {
+     "n": "See why it moves",
+     "steps": [
+      "Look at an edge with a magnifier and a light.",
+      "Look for tiny gaps between the sand grains.",
+      "The grains fit together loosely, like puzzle pieces with a little wiggle room."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Supports the slab flat"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows gaps between grains"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your skin from grit"
+    }
+   ],
+   "tumbleVerdict": "No, it would fall apart",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling would shake the grains loose and leave you with a barrel of sand. It would also lose its bend.",
+   "videos": [
+    {
+     "t": "Itacolumite—The World's Most Bendable Rock!",
+     "u": "https://www.youtube.com/watch?v=SYnwOU97EvU",
+     "n": "A slab bending, and why thin things bend"
+    },
+    {
+     "t": "Bendable Rocks Are Weird",
+     "u": "https://www.youtube.com/watch?v=tnw0iu9hMP8",
+     "n": "Pieces of bendable sandstone up close"
+    }
+   ],
+   "similarQuery": "itacolumite flexible sandstone bending slab",
+   "sources": [
+    {
+     "t": "Itacolumite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Itacolumite"
+    },
+    {
+     "t": "Itacolumite, the Gumby Stone (Ohio History Connection)",
+     "u": "https://ohiohistory.org/?p=30926"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Thick pieces look like plain yellow or tan sandstone. Only thin slabs show the bend, and many never bend at all.",
+   "made": {
+    "t": "Almost all quartz sand, with a little pale or greenish mica. Tiny open gaps sit between the grains.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Sandstone was squeezed until its grains locked together in odd, puzzle-like shapes. Later, weathering seems to have opened tiny gaps, so each grain can shift a little.",
+    "u": "Scientists have argued about this. An older idea said the mica let the grains slide, but the loose, locked grains now seem more likely."
+   },
+   "found": {
+    "t": "It is rare. Brazil is the best-known source, and India has some. In the United States it is found in North Carolina and Georgia.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Itacolumite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Itacolumite"
+    },
+    {
+     "t": "Itacolumite, the Gumby Stone (Ohio History Connection)",
+     "u": "https://ohiohistory.org/?p=30926"
+    },
+    {
+     "t": "Flexible Sandstone (Richard Gibson, geologist)",
+     "u": "https://richardigibson.substack.com/p/flexible-sandstone"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Conglomerate",
+  "also": [
+   "breccia",
+   "puddingstone",
+   "pudding stone",
+   "conglomerate rock",
+   "quartz pebble conglomerate",
+   "quartz conglomerate",
+   "pebble conglomerate",
+   "red conglomerate",
+   "jasper conglomerate",
+   "limestone conglomerate",
+   "natural concrete",
+   "breccia rock",
+   "chert breccia",
+   "fault breccia",
+   "volcanic breccia",
+   "limestone breccia",
+   "conglomarate",
+   "conglomerite",
+   "conglomrate",
+   "conglamerate",
+   "breccea",
+   "brecia",
+   "brechia",
+   "breshia"
+  ],
+  "type": "Rock",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Check how firm it is. If pebbles wiggle or drop out, keep it in a box.",
+    "Lift it from below, never by one big pebble.",
+    "Save loose pebbles in a small labeled bag with the rock.",
+    "Keep softer pieces dry so the natural glue does not weaken."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft, dry brush.",
+    "If it is firm, wipe it with a damp cloth and a drop of mild dish soap.",
+    "Lift mud from between pebbles with a bamboo skewer.",
+    "Wipe with clean water and let it air dry for two days. Do not soak it."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The pebbles and sand are often quartz, and that dust scars the lungs for good.",
+    "Do not hammer it without goggles. Hard pebbles shatter or shoot out.",
+    "No vinegar or other acids. Many pieces are held together by calcite, which acid dissolves.",
+    "Do not leave it wet in freezing weather. Ice pushes the pebbles out.",
+    "Leave it alone if you see threads or silky veins. The pebbles can come from any rock, even ones with asbestos."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use only a very solid piece where the pebbles and the filling are both hard. Skip it if a pebble moves, sand rubs off or you see threads.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low speed and a very light touch. Hard pebbles and soft filling wear at different rates.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Stop if a pebble loosens. Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Smooth one face by hand",
+     "steps": [
+      "Pick a very solid piece. Wear goggles and a P100 mask, and keep it wet.",
+      "Lay 220 grit wet/dry paper on a flat board and rub one side until it is even.",
+      "Repeat with 400, 600, 1200 and 3000. Rinse well between papers.",
+      "The pebbles will show up like a mosaic."
+     ]
+    },
+    {
+     "n": "Tell conglomerate from breccia",
+     "steps": [
+      "Look at the shape of the bigger pieces.",
+      "Smooth, round pebbles mean conglomerate. Water rolled them.",
+      "Sharp, broken corners mean breccia. Those pieces did not travel far.",
+      "Old concrete can fool you. Look for even gray cement, tiny air bubbles or wire."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for loose pebbles and threads"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    }
+   ],
+   "tumbleVerdict": "No, the pebbles usually pop out",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Most pieces break up, and the loose sand and pebbles scratch the batch. A few rare, fully quartz-cemented pieces can tumble, but that is a job for an experienced tumbler.",
+   "videos": [
+    {
+     "t": "Rock ID With Willsey, Ep #8: Conglomerate, Breccia, and Diamictite",
+     "u": "https://www.youtube.com/watch?v=ypOAc14N050",
+     "n": "How conglomerate and breccia differ"
+    }
+   ],
+   "similarQuery": "conglomerate rock rounded pebbles puddingstone",
+   "sources": [
+    {
+     "t": "Conglomerate (Geology.com)",
+     "u": "https://geology.com/rocks/conglomerate.shtml"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Care and Cleaning of Natural Stone (Marble Institute of America)",
+     "u": "https://InspectAPedia.com/exterior/Stone-Cleaning-Guide-MIA.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Concrete is the usual look-alike. It often has even gray cement, tiny air bubbles and crushed stone.",
+   "made": {
+    "t": "Pebbles bigger than about a tenth of an inch, with sand or mud between them. Quartz, calcite or iron glues it all together. Conglomerate has round pieces, and breccia has sharp ones.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Fast rivers, beaches or landslides dropped gravel, which was buried and cemented. Some breccia forms where rock is crushed along a fault or blown apart by a volcano.",
+    "u": ""
+   },
+   "found": {
+    "t": "In old river and shore rocks around the world. In this region it is found in the Appalachians and in the reddish rock basins of the Piedmont.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Conglomerate (Geology.com)",
+     "u": "https://geology.com/rocks/conglomerate.shtml"
+    },
+    {
+     "t": "Breccia (Geology.com)",
+     "u": "https://geology.com/rocks/breccia.shtml"
+    },
+    {
+     "t": "Rift Basins of Early Mesozoic Age, Geology of the Carolinas (Columbia University)",
+     "u": "https://www.ldeo.columbia.edu/~polsen/nbcp/olsen_carolinas_91_sm.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Shale",
+  "also": [
+   "mudstone",
+   "siltstone",
+   "shale rock",
+   "black shale",
+   "gray shale",
+   "grey shale",
+   "red shale",
+   "green shale",
+   "brown shale",
+   "oil shale",
+   "carbonaceous shale",
+   "fossil shale",
+   "claystone",
+   "mudrock",
+   "mud rock",
+   "mud stone",
+   "silt stone",
+   "red mudstone",
+   "laminated siltstone",
+   "shale stone",
+   "shail",
+   "shael",
+   "shalle",
+   "shayle",
+   "mudston",
+   "siltston"
+  ],
+  "type": "Rock",
+  "hardness": "2-4",
+  "guide": {
+   "care": [
+    "Lay it flat in a box with a lid. It splits and crumbles easily.",
+    "Keep it at a steady, normal room dryness. Very dry air makes it crack, and damp air makes it soften.",
+    "Keep it out of sun and away from heaters.",
+    "Look for brassy specks or white powder. That can mean pyrite is breaking down, so move the piece away from the others."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb.",
+    "Brush very lightly with a soft, dry brush, along the layers.",
+    "Lift dirt with a bamboo skewer, held almost flat.",
+    "Do not wash it. Many pieces turn to mud or split as they dry."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand, grind or drill it. It holds fine quartz, and that dust scars the lungs for good.",
+    "Watch the edges. Thin splits can cut you.",
+    "No water, soaking or steam. The clay swells and the layers come apart.",
+    "No vinegar, acids or cleaners.",
+    "Do not pry the layers open without goggles. Slivers fly, and you may break a fossil."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It splits and crumbles under a tool, water turns it soft, and the dust holds fine quartz that harms the lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for fossils",
+     "steps": [
+      "Tilt flat faces under a low side light.",
+      "Use a magnifier to look for leaves, shells or thin dark outlines.",
+      "If you find one, leave the rock around it for support.",
+      "Check the rules before you collect. Many public lands do not allow it."
+     ]
+    },
+    {
+     "n": "Tell the mud rocks apart",
+     "steps": [
+      "Look at how it breaks. Shale splits into thin, flat sheets.",
+      "Mudstone is just as fine but breaks into lumps.",
+      "Siltstone feels a little gritty, like very fine sandpaper."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds small fossils"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects hands from sharp edges"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from slivers"
+    }
+   ],
+   "tumbleVerdict": "No, it turns to mud",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Water and rubbing break it down into gray mud and sharp slivers that ruin the other stones.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Sandstone, Mudstone, and Shale",
+     "u": "https://www.youtube.com/watch?v=7QE2S6zFJzE",
+     "n": "How to tell sandstone, mudstone and shale apart"
+    }
+   ],
+   "similarQuery": "shale rock thin layers gray",
+   "sources": [
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://www.icon.org.uk/conservation-hub/caring-for-your-collections/geological-collections.html"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Slate looks close but is harder and often rings when tapped. Shale gives a dull thud and crumbles.",
+   "made": {
+    "t": "Very fine clay with tiny bits of quartz and other minerals. Black shale has carbon from old plants and sea life. Iron makes red, brown or green.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Mud settled in quiet water, such as a lake, a lagoon or deep sea. More layers piled on top and squeezed it into rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is the most common sedimentary rock on Earth. In this region it is widespread in the Appalachians of Virginia, West Virginia, Tennessee and Kentucky, and in the Piedmont basins.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Shale (Geology.com)",
+     "u": "https://geology.com/rocks/shale.shtml"
+    },
+    {
+     "t": "Rift Basins of Early Mesozoic Age, Geology of the Carolinas (Columbia University)",
+     "u": "https://www.ldeo.columbia.edu/~polsen/nbcp/olsen_carolinas_91_sm.pdf"
+    },
+    {
+     "t": "Explanatory Text for the Geologic Map of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/bulletins-ncgs/explanatory-text-1958-geologic-map-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Limestone",
+  "also": [
+   "limestone rock",
+   "gray limestone",
+   "grey limestone",
+   "white limestone",
+   "black limestone",
+   "tan limestone",
+   "blue limestone",
+   "fossil limestone",
+   "fossiliferous limestone",
+   "oolitic limestone",
+   "oolite",
+   "coquina",
+   "chalk",
+   "chalk rock",
+   "micrite",
+   "lithographic limestone",
+   "crystalline limestone",
+   "limestone pebble",
+   "lime stone",
+   "lime rock",
+   "limerock",
+   "limeston",
+   "limstone",
+   "lymestone",
+   "limestome"
+  ],
+  "type": "Rock",
+  "hardness": "3-4",
+  "guide": {
+   "care": [
+    "Keep it by itself or wrapped in soft cloth. Harder stones scratch it.",
+    "Keep it indoors and dry. Rain is slightly acidic and slowly wears it away.",
+    "Do not store it in a new oak box. Oak gives off acid fumes that can mark it.",
+    "If it holds fossils, keep it whole and in a padded box."
+   ],
+   "cleaning": [
+    "Dust it with a soft, dry brush.",
+    "Wipe a firm piece with a soft cloth, lukewarm water and a drop of mild dish soap.",
+    "Wipe again with clean water and pat it dry. Do not soak it.",
+    "Lift dirt from around fossils with a bamboo skewer."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The dust irritates lungs, and many pieces hold some quartz or chert that scars them.",
+    "No vinegar, lemon juice, bathroom cleaner or any other acid. Even weak acid eats limestone.",
+    "No scrub pads or gritty cleaners. They scratch it.",
+    "Do not grind or polish away a fossil.",
+    "Do not heat it. Strong heat turns it into a caustic powder that burns skin."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a plain, dense piece with no fossils, cracks or chalky spots.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low speed and a very light touch. It is soft and cuts fast.",
+     "Smooth with 400 grit, then 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 400 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Sand and polish it by hand",
+     "steps": [
+      "Wear goggles and a P100 mask, and keep it wet.",
+      "Rub a dense piece on 220 grit wet/dry paper until it is even.",
+      "Move to 400, 600, 1200 and 3000. Rinse well between papers.",
+      "Finish on damp leather with a little aluminum oxide. Chalky pieces will stay dull."
+     ]
+    },
+    {
+     "n": "Search it for sea life",
+     "steps": [
+      "Wipe the surface with a damp cloth. Fossils show up better when wet.",
+      "Look with a magnifier for shells, small rings, tubes or lacy patterns.",
+      "Take a photo while it is damp, then let it dry."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds fossils"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    }
+   ],
+   "tumbleVerdict": "No, too soft for tumbling",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit wears it away fast and rubs off any fossils in it. Smooth a dense, plain piece by hand instead, kept wet.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Carbonate Sedimentary Rocks (Limestone and Dolostone)",
+     "u": "https://www.youtube.com/watch?v=K_JRSuxijJ4",
+     "n": "How to know limestone and its close cousin"
+    }
+   ],
+   "similarQuery": "limestone rock gray fossils",
+   "sources": [
+    {
+     "t": "Care and Cleaning of Natural Stone (Marble Institute of America)",
+     "u": "https://InspectAPedia.com/exterior/Stone-Cleaning-Guide-MIA.pdf"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dolomite rock looks nearly the same. Marble is the heat-changed form and sparkles with bigger crystals.",
+   "made": {
+    "t": "Mostly calcite, often from bits of shell, coral and other sea life. Clay, sand, iron or carbon give it gray, tan or black colors.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Shells, coral and limy mud piled up on the floor of warm, shallow seas. Over a long time they were buried and cemented into rock.",
+    "u": ""
+   },
+   "found": {
+    "t": "In places that were once under warm seas. It is common in the valleys of Virginia, West Virginia, Tennessee and Kentucky, and shelly kinds are found on the Carolina coastal plain and in Florida.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Limestone (Geology.com)",
+     "u": "https://geology.com/rocks/limestone.shtml"
+    },
+    {
+     "t": "Limestone: A Crucial and Versatile Commodity (USGS, on Geology.com)",
+     "u": "https://geology.com/usgs/limestone/"
+    },
+    {
+     "t": "Explanatory Text for the Geologic Map of North Carolina (NC Geological Survey)",
+     "u": "https://deq.nc.gov/energy-mineral-and-land-resources/geological-survey/bulletins-ncgs/explanatory-text-1958-geologic-map-north-carolina/open"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Travertine",
+  "also": [
+   "tufa",
+   "banded calcite",
+   "onyx marble",
+   "travertine rock",
+   "travertine stone",
+   "travertine tile",
+   "polished travertine",
+   "raw travertine",
+   "banded travertine",
+   "mexican onyx",
+   "cave onyx",
+   "onyx calcite",
+   "calcareous tufa",
+   "tufa rock",
+   "flowstone",
+   "dripstone",
+   "stalactite",
+   "stalagmite",
+   "cave formation",
+   "travertin",
+   "travatine",
+   "travertene",
+   "travertino",
+   "travitine",
+   "travertyne",
+   "tuffa",
+   "toofa"
+  ],
+  "type": "Rock",
+  "hardness": "3-4",
+  "guide": {
+   "care": [
+    "Keep it by itself, wrapped in soft cloth. It scratches easily.",
+    "Lift it from below. Holes and bands are weak spots.",
+    "Keep it off kitchen and bathroom shelves, where juice and cleaners can splash it.",
+    "Keep banded pieces out of strong heat, which can crack them."
+   ],
+   "cleaning": [
+    "Dust it with a soft, dry brush, and puff out the holes with an air blower bulb.",
+    "Wipe it with a soft cloth, lukewarm water and a drop of mild dish soap.",
+    "Wipe again with clean water and dry it right away. Do not soak it.",
+    "Lift dirt from holes with a bamboo skewer. Tufa crumbles, so only dust it."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it dry. The dust irritates your lungs, and some pieces hold sand or quartz.",
+    "Never break pieces off in a cave. It is often against the law, and they took a very long time to grow.",
+    "No vinegar, lemon juice, bathroom cleaner or any other acid. Even weak acid eats it.",
+    "No scrub pads, gritty cleaners or bleach.",
+    "Do not use it for food or drinks. It is full of tiny holes, and acids in food attack it."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a dense, banded piece with no cracks. Skip crumbly tufa and pieces full of holes.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet and keep the stone wet the whole time.",
+     "Use low speed and a very light touch. It is soft and chips along the bands.",
+     "Smooth with 400 grit, then 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 400 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Polish a banded piece by hand",
+     "steps": [
+      "Wear goggles and a P100 mask, and keep it wet.",
+      "Rub it on 400 grit wet/dry paper until it is even.",
+      "Move to 600, 1200 and 3000. Rinse well between papers.",
+      "Finish on damp leather with a little aluminum oxide, then rinse and dry."
+     ]
+    },
+    {
+     "n": "Light it from behind",
+     "steps": [
+      "Pick a thin, banded piece.",
+      "Put a small, cool LED light behind it.",
+      "Move the light until the bands glow. Never use a hot bulb."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs dust from holes"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds cracks and holes"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and often full of holes",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It is soft, chips along its bands and traps grit in its holes. Polish a dense piece by hand instead.",
+   "videos": [
+    {
+     "t": "Tufa vs Travertine Limestone",
+     "u": "https://www.youtube.com/watch?v=mF7vhn5G-90",
+     "n": "How tufa and travertine differ"
+    }
+   ],
+   "similarQuery": "travertine banded calcite rock",
+   "sources": [
+    {
+     "t": "Care and Cleaning of Natural Stone (Marble Institute of America)",
+     "u": "https://InspectAPedia.com/exterior/Stone-Cleaning-Guide-MIA.pdf"
+    },
+    {
+     "t": "Cleaning Darkened or Discolored Travertine (US General Services Administration)",
+     "u": "https://gsa.gov/real-estate/historic-preservation/historic-preservation-policy-tools/preservation-tools-resources/technical-procedures/cleaning-darkened-or-discolored-travertine"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Sold as \"onyx\", it gets mixed up with true onyx, a much harder quartz stone. A steel nail scratches travertine easily.",
+   "made": {
+    "t": "Mostly calcite, the same mineral as in limestone, laid down in thin layers. Iron adds tan, brown, orange or red. Tufa is a lighter, spongy kind full of holes.",
+    "u": "People use the names travertine and tufa in different ways. Some keep \"travertine\" for hot springs and caves only."
+   },
+   "forms": {
+    "t": "Water full of dissolved limestone reaches the air at springs, waterfalls or caves. As gas escapes or water dries up, a thin skin of calcite is left behind, layer after layer.",
+    "u": ""
+   },
+   "found": {
+    "t": "Around springs and caves in limestone country. In this region that includes the Appalachian valleys of Virginia, Tennessee and Kentucky. Shop pieces often come from Mexico, Turkey, Italy or Pakistan.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Limestone (Geology.com)",
+     "u": "https://geology.com/rocks/limestone.shtml"
+    },
+    {
+     "t": "Limestone: A Crucial and Versatile Commodity (USGS, on Geology.com)",
+     "u": "https://geology.com/usgs/limestone/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Coal",
+  "also": [
+   "anthracite",
+   "bituminous coal",
+   "anthracite coal",
+   "hard coal",
+   "soft coal",
+   "black coal",
+   "coal rock",
+   "coal lump",
+   "lump of coal",
+   "raw coal",
+   "house coal",
+   "lignite",
+   "lignite coal",
+   "brown coal",
+   "subbituminous coal",
+   "cannel coal",
+   "peacock coal",
+   "appalachian coal",
+   "coal chunk",
+   "cole rock",
+   "coal stone",
+   "anthrasite",
+   "anthracyte",
+   "anthricite",
+   "bituminus coal",
+   "bitumous coal",
+   "bituminious coal"
+  ],
+  "type": "Rock",
+  "hardness": "2-4",
+  "guide": {
+   "care": [
+    "Keep it in a closed box, away from flames, heaters, stoves and candles. Coal is a fuel and can burn.",
+    "Set it on a pad or soft paper. It leaves black marks and drops crumbs.",
+    "Keep it in steady, normal room air. Soft coal cracks as it dries out.",
+    "Store it away from pale stones and fabric. The black dust stains."
+   ],
+   "cleaning": [
+    "Put down paper and wear gloves.",
+    "Wipe off loose dust gently with a barely damp paper towel, so it does not get into the air.",
+    "Let it air dry away from heat.",
+    "Bag the paper and towels, throw them away and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: do not cut, sand, grind or crush it. Breathing coal dust over time causes lasting lung disease, and the dust can catch fire.",
+    "Never burn a piece indoors to test it. Burning coal gives off a deadly gas you cannot smell.",
+    "Keep it away from small children. It crumbles and makes a mess they may put in their mouths.",
+    "No soaking, solvents or oils. Soft coal falls apart.",
+    "Look for brassy pyrite, yellow crusts or white powder. Those pieces can make acid when damp, so keep them dry and apart from the rest."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Its dust harms the lungs and can burn, and most coal crumbles under a tool. Carving hard coal is a job for a professional."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Tell hard coal from soft coal",
+     "steps": [
+      "Wear gloves and look at it under a bright light.",
+      "Hard coal, called anthracite, shines like black glass and breaks in smooth curves.",
+      "Soft coal, called bituminous, has dull and shiny stripes and breaks into blocks.",
+      "Touch each to white paper. Soft coal leaves a dark smudge. Hard coal leaves little or none."
+     ]
+    },
+    {
+     "n": "Look for old plants",
+     "steps": [
+      "Use a magnifier and a light from one side. Do not split the piece.",
+      "Look for flat stem marks, bark patterns or bits like charcoal.",
+      "Leaf prints are more often in the shale found next to coal."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Holds in black dust and crumbs"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps your hands clean"
+    },
+    {
+     "k": "putty",
+     "why": "Holds firm pieces still"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds plant marks"
+    },
+    {
+     "k": "silica",
+     "why": "For pieces with pyrite only"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from crumbs"
+    }
+   ],
+   "tumbleVerdict": "No, it makes harmful black mud",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Coal breaks down into black sludge that stains the barrel and every stone in it. The dried sludge is harmful to breathe.",
+   "videos": [
+    {
+     "t": "Rock Identification with Willsey: Sedimentary Rocks (Chert and Coal)",
+     "u": "https://www.youtube.com/watch?v=L6TULcyLMj4",
+     "n": "How to describe and identify coal"
+    },
+    {
+     "t": "Types of Coal",
+     "u": "https://www.youtube.com/watch?v=BoucOB73Tyk",
+     "n": "The main kinds of coal"
+    }
+   ],
+   "similarQuery": "coal rock anthracite bituminous",
+   "sources": [
+    {
+     "t": "Coal Mine Dust (NIOSH)",
+     "u": "https://www.cdc.gov/niosh/mining/topics/respirabledust.html"
+    },
+    {
+     "t": "Geological Collections Care Guide (Institute of Conservation)",
+     "u": "https://www.icon.org.uk/conservation-hub/caring-for-your-collections/geological-collections.html"
+    },
+    {
+     "t": "Coal (Geology.com)",
+     "u": "https://geology.com/rocks/coal.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Obsidian and black glass look like hard coal but feel much heavier. Coal is very light for its size.",
+   "made": {
+    "t": "Mostly carbon from ancient plants, with some water, sulfur and bits of clay. Anthracite has the most carbon, and brown lignite has much less.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Plants died in swampy forests and piled up as peat. Mud and sand buried it, and heat and pressure slowly turned it to coal. More heat and pressure made anthracite.",
+    "u": ""
+   },
+   "found": {
+    "t": "Soft coal is common in the Appalachians, from Pennsylvania through West Virginia, Virginia, Kentucky and Tennessee to Alabama. Most hard coal in the United States comes from Pennsylvania.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Coal (Geology.com)",
+     "u": "https://geology.com/rocks/coal.shtml"
+    },
+    {
+     "t": "Coal Explained (US Energy Information Administration)",
+     "u": "https://www.eia.gov/kids/energy-sources/coal/index.php"
+    },
+    {
+     "t": "Appalachian Coal Map (USGS)",
+     "u": "https://pubs.usgs.gov/pp/1708/d2/pdf/pp1708_d2-figure2.pdf"
+    }
+   ]
+  }
+ }
+]

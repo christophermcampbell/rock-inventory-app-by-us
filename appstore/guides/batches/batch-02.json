@@ -264,8 +264,7 @@
    "scenic agate",
    "landscape agate",
    "dendritic chalcedony",
-   "moss chalcedony",
-   "fern agate"
+   "moss chalcedony"
   ],
   "type": "Mineral / crystal",
   "hardness": "6.5-7",
@@ -481,7 +480,6 @@
    "blue chalcedony",
    "white chalcedony",
    "chalcedony rose",
-   "desert rose chalcedony",
    "chalcedony nodule",
    "chrysoprase",
    "purple chalcedony",
@@ -1607,8 +1605,7 @@
    "black flint",
    "gray chert",
    "white chert",
-   "mozarkite",
-   "fossil chert"
+   "mozarkite"
   ],
   "type": "Rock",
   "hardness": "6.5-7",

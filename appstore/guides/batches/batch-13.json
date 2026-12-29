@@ -1,0 +1,2016 @@
+[
+ {
+  "name": "River pebbles",
+  "also": [
+   "river rock",
+   "creek rock",
+   "river rocks",
+   "creek rocks",
+   "river stone",
+   "river stones",
+   "creek stone",
+   "creek pebble",
+   "creek pebbles",
+   "river pebble",
+   "stream pebble",
+   "stream rock",
+   "stream stone",
+   "river cobble",
+   "creek cobble",
+   "cobblestone",
+   "river gravel",
+   "creek gravel",
+   "pea gravel",
+   "smooth river rock",
+   "round river rock",
+   "tumbled river rock",
+   "skipping stone",
+   "landscaping river rock",
+   "rivver rock",
+   "river roc",
+   "crick rock",
+   "creak rock",
+   "river peble",
+   "river pebbels"
+  ],
+  "type": "Rock",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Solid pebbles are easy to keep. A bowl, jar or tray works well.",
+    "Dry them fully before you put them in a closed jar, or they can smell musty.",
+    "Keep soft pebbles apart from hard ones. Hard ones scratch the others.",
+    "Put any pebble with hairy or silky threads in a sealed, labeled bag and leave it shut."
+   ],
+   "cleaning": [
+    "Look for threads, silky veins or a greasy green feel first. If you see any, do not clean it.",
+    "Rinse off sand and mud in lukewarm water.",
+    "Scrub solid pebbles with a soft brush and a drop of mild dish soap.",
+    "Rinse well and let them air dry for a day or two."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind pebbles dry. Many are full of quartz, and that dust scars the lungs for good.",
+    "Some green, greasy or silky pebbles can hold asbestos. Never scratch, break, drill or tumble those.",
+    "Never put river rocks in or around a campfire. Trapped water can make them burst.",
+    "No vinegar or other acids. They eat limestone and marble pebbles.",
+    "Check the rules before you collect. Many parks do not allow it, and moving rocks can harm creek animals."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Find out what the pebble is first, and follow the guide for that rock. Skip green, silky, crumbly or unknown pebbles.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low to medium speed and a light touch. Keep moving so no spot gets hot.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with aluminum oxide on damp felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with aluminum oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Sort them before you tumble",
+     "steps": [
+      "Wet the pebbles and look at them in good light.",
+      "Set aside any that are green and silky, flaky, crumbly, gritty or full of holes.",
+      "Group the rest by kind. A steel nail scratches soft ones like limestone but not quartz.",
+      "Tumble only hard, smooth, solid pebbles together, and keep the soft group out."
+     ]
+    },
+    {
+     "n": "Show the wet look",
+     "steps": [
+      "Wash and dry your favorite pebbles.",
+      "Put them in a clear glass bowl of clean water. The colors wake up without any polish.",
+      "Use only solid, hard pebbles, and change the water often."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "alumina",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Checks for threads and cracks"
+    },
+    {
+     "k": "nail",
+     "why": "Sorts hard from soft"
+    },
+    {
+     "k": "bucket",
+     "why": "Rinses off sand and mud"
+    }
+   ],
+   "tumbleVerdict": "Careful, only hard, solid pebbles you know",
+   "tumbleWith": [
+    "Other hard quartz-type pebbles of the same kind",
+    "Solid quartzite, jasper and chert"
+   ],
+   "dontTumbleWith": [
+    "Green, silky or unknown pebbles, which may hold asbestos",
+    "Limestone, marble and other soft pebbles",
+    "Sandstone, schist and anything that sheds grains or flakes"
+   ],
+   "tumbleNote": "Rivers mix many kinds of rock, so sort first. Hard, smooth pebbles can polish well. One soft or gritty pebble can spoil the whole barrel.",
+   "videos": [],
+   "similarQuery": "smooth river pebbles mixed colors",
+   "sources": [
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    },
+    {
+     "t": "Polishing Igneous and Metamorphic Rocks (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/polishing-igneous-and-metamorphic-rocks"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    },
+    {
+     "t": "Asbestos (Virginia Energy, Geology)",
+     "u": "https://energy.virginia.gov/geology/Asbestos.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "\"River rock\" is a shape, not one kind of rock. Look at its color, grains and hardness to find out what it really is.",
+   "made": {
+    "t": "Any rock tough enough to survive the trip. In this region that is often quartz, quartzite, granite or gneiss.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Rocks fall or wash into a stream and knock against each other and the stream bed. The sharp corners wear off first, and then the whole pebble slowly gets smaller.",
+    "u": ""
+   },
+   "found": {
+    "t": "In streams, on gravel bars and in old river beds everywhere. Streams that flow out of the Blue Ridge and Piedmont carry a wide mix.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "How River Rocks Round (PLOS ONE)",
+     "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922984"
+    },
+    {
+     "t": "Geophysicist Teams With Mathematicians to Describe How River Rocks Round (University of Pennsylvania, EurekAlert)",
+     "u": "https://www.eurekalert.org/pub_releases/2014-02/uop-pgt021214.php"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Concretion",
+  "also": [
+   "ironstone concretion",
+   "mud ball",
+   "mudball",
+   "concretions",
+   "iron concretion",
+   "ironstone",
+   "ironstone nodule",
+   "iron nodule",
+   "sandstone concretion",
+   "limestone concretion",
+   "clay concretion",
+   "septarian nodule",
+   "septarian",
+   "septarian concretion",
+   "dragon stone nodule",
+   "moqui marble",
+   "moqui marbles",
+   "moki marble",
+   "cannonball concretion",
+   "rattle stone",
+   "rattlestone",
+   "concreation",
+   "concression",
+   "concresion",
+   "concrection",
+   "conkretion",
+   "septarian nodual"
+  ],
+  "type": "Rock",
+  "hardness": "3-5.5",
+  "guide": {
+   "care": [
+    "Keep it dry. Damp makes iron-rich pieces rust and shed brown crumbs.",
+    "Set it on a soft pad so it does not roll. Many are round.",
+    "Look for brassy specks or white powder. That can mean pyrite is breaking down, so move it away from other pieces.",
+    "If it is split, keep both halves together in one box. There may be a fossil inside."
+   ],
+   "cleaning": [
+    "Brush off loose dirt with a soft, dry brush.",
+    "Lift packed mud with a bamboo skewer.",
+    "If it is firm and has no brassy specks, wipe it with a barely damp cloth.",
+    "Let it air dry fully. Do not soak it, because clay-rich pieces fall apart."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand or grind it. Many are full of sand and clay, and that dust scars the lungs for good.",
+    "Do not smash it open without goggles. Chips fly, and you may break a fossil.",
+    "No vinegar or other acids. They eat the natural glue in many pieces.",
+    "No rust removers. They strip the color and can weaken it.",
+    "Check the rules before you collect. Many public lands do not allow it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Layers flake off and hidden hollows break open, and the dust can hold a lot of quartz. A tool could also ruin a fossil inside."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for what is inside, without breaking it",
+     "steps": [
+      "Look at any natural crack or broken edge with a magnifier and a light.",
+      "Look for rings, like an onion. They show how it grew.",
+      "Look for a shell, leaf or bone near the middle.",
+      "If you think there is a fossil, ask a museum before you open it."
+     ]
+    },
+    {
+     "n": "Tell it from a fossil egg or meteorite",
+     "steps": [
+      "Look for layers or sand grains. Those point to a concretion.",
+      "Real fossil eggs have a thin shell with a fine, even texture, and they are very rare.",
+      "Rub a hidden spot gently on a streak plate, which is a rough white tile. Ironstone often leaves a brown, yellow or red mark."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows rings, grains and fossils"
+    },
+    {
+     "k": "streak",
+     "why": "Shows the iron color"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "goggles",
+     "why": "Protects eyes from chips"
+    }
+   ],
+   "tumbleVerdict": "No, layers flake off and sand comes loose",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Most are held together by soft minerals or crumbly iron. They break up, stain the barrel brown and scratch everything else.",
+   "videos": [
+    {
+     "t": "Concretions",
+     "u": "https://www.youtube.com/watch?v=B5IoyLEwkMY",
+     "n": "What concretions are and why people take them for fossils"
+    }
+   ],
+   "similarQuery": "ironstone concretion round layered rock",
+   "sources": [
+    {
+     "t": "Concretions (Paleontological Research Institution)",
+     "u": "https://priweb.org/blog-post/concretions"
+    },
+    {
+     "t": "Concretions, Thunder Eggs and Geodes (Australian Museum)",
+     "u": "https://australian.museum/learn/minerals/shaping-earth/concretions-thunder-eggs-and-geodes/"
+    },
+    {
+     "t": "Storage Concerns for Geological Collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "People often take them for dinosaur eggs, turtle shells, cannonballs or meteorites.",
+   "made": {
+    "t": "Sand, silt or clay glued tightly together by a mineral. The glue is often calcite, iron minerals or quartz. Some have a shell, leaf or bone in the middle.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Water moving through buried sand or mud left minerals behind. They often built up around a small object, layer by layer, and made a lump harder than the rock around it.",
+    "u": "They can form at different times and in different ways, so scientists have to work out each kind on its own."
+   },
+   "found": {
+    "t": "In shale, sandstone, limestone and clay around the world. In this region they turn up in the Appalachians and on the Coastal Plain, often loose in creeks after the softer rock wears away.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Concretions (Paleontological Research Institution)",
+     "u": "https://priweb.org/blog-post/concretions"
+    },
+    {
+     "t": "Ohio Shale Concretions (Ohio Geological Survey)",
+     "u": "https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/geology/GF4_Fakhari_2023.pdf"
+    },
+    {
+     "t": "Concretions, Thunder Eggs and Geodes (Australian Museum)",
+     "u": "https://australian.museum/learn/minerals/shaping-earth/concretions-thunder-eggs-and-geodes/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Slag glass",
+  "also": [
+   "glass slag",
+   "glassy slag",
+   "blue slag",
+   "blue slag glass",
+   "green slag",
+   "green slag glass",
+   "purple slag glass",
+   "leland blue",
+   "leland blue stone",
+   "leland bluestone",
+   "furnace glass",
+   "foundry glass",
+   "smelter glass",
+   "iron furnace glass",
+   "slag glass chunk",
+   "slag glass rock",
+   "swirled slag glass",
+   "cullet",
+   "glass cullet",
+   "slagg glass",
+   "slag glas",
+   "slage glass",
+   "leeland blue",
+   "leland slag"
+  ],
+  "type": "Rock",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Handle raw pieces with gloves. Broken edges are as sharp as a broken bottle.",
+    "Keep it in a padded box or on a high shelf, away from small children.",
+    "Do not stack other stones on it. It chips easily.",
+    "Keep it away from sudden heat or cold, which can crack it."
+   ],
+   "cleaning": [
+    "Put on gloves and rinse off loose dirt with lukewarm water.",
+    "Wash it with a soft brush and a drop of mild dish soap.",
+    "Lift dirt from the bubble holes with a bamboo skewer.",
+    "Rinse, pat dry and let the holes air dry for a day."
+   ],
+   "avoid": [
+    "Danger to people: chips and edges are razor-sharp. Wear goggles and gloves, and never hammer it.",
+    "Never cut, sand or grind it dry. Glass dust harms your lungs, and some slag holds harmful metals.",
+    "If you do not know where it came from, do not cut, grind or tumble it. Slag from lead, zinc or copper works can hold lead or arsenic.",
+    "Never use it in drinking water, for food or in a fish tank.",
+    "Do not heat it. It can burst."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use only solid glass you know came from an old iron furnace. Skip pieces with cracks, rust or bits of metal.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low speed and a very light touch. Glass chips and cracks if it gets hot or is pushed hard.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble solid, crack-free pieces",
+     "steps": [
+      "Use only iron furnace glass. Pick pieces with few holes and no rust.",
+      "Fill about half the barrel with small ceramic pieces to cushion the glass.",
+      "Start with medium grit, because glass is soft. Rinse very well between stages.",
+      "Check the barrel every day. If the end bulges, stop. Open the lid slowly and point it away from your face."
+     ]
+    },
+    {
+     "n": "Show the color with light",
+     "steps": [
+      "Set the piece on museum putty by a window or a cool LED lamp.",
+      "Light thin edges from behind to see blue, green or purple.",
+      "Look for swirls and round bubbles with a magnifier."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds cracks and bubbles"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    }
+   ],
+   "tumbleVerdict": "Careful, solid iron furnace glass only",
+   "tumbleWith": [
+    "More slag glass of the same kind",
+    "Solid obsidian"
+   ],
+   "dontTumbleWith": [
+    "Slag from an unknown place or with metal or rust in it",
+    "Quartz, agate and jasper, which are harder",
+    "Calcite, fluorite and other soft stones"
+   ],
+   "tumbleNote": "Glass can make gas in a closed barrel. Check it every day and open the lid slowly, pointed away from your face. Use plenty of ceramic filler, because glass chips easily.",
+   "videos": [
+    {
+     "t": "How to Tumble Leland Blue Slag Glass",
+     "u": "https://www.youtube.com/watch?v=PeYLeR1y2_k",
+     "n": "Step by step tumbling of blue slag glass"
+    }
+   ],
+   "similarQuery": "blue green slag glass chunk bubbles",
+   "sources": [
+    {
+     "t": "Gas in the Rock Tumbler Barrel? (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/gas-in-the-rock-tumbler-barrel/"
+    },
+    {
+     "t": "Tumbling Glass (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/tumbled-glass/"
+    },
+    {
+     "t": "Characteristics and Environmental Aspects of Slag (USGS)",
+     "u": "https://www.usgs.gov/publications/characteristics-and-environmental-aspects-slag-a-review"
+    },
+    {
+     "t": "Stained Glass Hazards (Washington State Department of Health)",
+     "u": "https://doh.wa.gov/de/node/17083"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often sold or picked up as obsidian or a rare gem. Bright blue or green color with round bubbles is a strong hint of slag.",
+   "made": {
+    "t": "Man-made glass, mostly silica, lime and alumina from melted ore and limestone. Small amounts of metals and tiny bubbles change the color.",
+    "u": "People still argue about what makes some pieces blue."
+   },
+   "forms": {
+    "t": "Workers melted iron ore with limestone in a hot furnace. The waste floated on top, was poured off and cooled fast into glass. \"Slag glass\" is also a name for swirled, colored glass made on purpose for lamps and dishes.",
+    "u": ""
+   },
+   "found": {
+    "t": "Near old iron furnaces and along nearby creeks and shores. In this region that includes the Appalachians, where many small iron furnaces once worked. Michigan is well known for blue pieces.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Slag (Washington University in St. Louis)",
+     "u": "https://sites.wustl.edu/meteoritesite/?p=380"
+    },
+    {
+     "t": "Jeweler Larry Bruno Recycles (Ganoksin)",
+     "u": "https://ganoksin.com/article/jeweler-larry-bruno-recycles"
+    },
+    {
+     "t": "What Is Slag Glass? (Carder Steuben Glass Association)",
+     "u": "https://steubenglass.org/gazelle-gazette/what-is-slag-glass-a-discarded-history/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Iron slag",
+  "also": [
+   "furnace slag",
+   "slag",
+   "slag rock",
+   "iron furnace slag",
+   "blast furnace slag",
+   "bloomery slag",
+   "steel slag",
+   "foundry slag",
+   "smelter slag",
+   "smelting slag",
+   "metal slag",
+   "black slag",
+   "railroad slag",
+   "slag stone",
+   "clinker",
+   "coal clinker",
+   "furnace clinker",
+   "furnace cinder",
+   "slagg",
+   "slage",
+   "iron slagg",
+   "slag iron",
+   "iron clinker"
+  ],
+  "type": "Rock",
+  "hardness": "5-7",
+  "guide": {
+   "care": [
+    "Keep it dry, in a box or on a tray. Bits of iron inside will rust and crumble.",
+    "Handle it with gloves. Bubbles and broken edges are sharp.",
+    "Wash your hands after you touch it, and keep it away from small children.",
+    "Label it \"slag, man-made\" so nobody takes it for a meteorite later."
+   ],
+   "cleaning": [
+    "Put on gloves and work over newspaper.",
+    "Brush off loose dirt with a soft brush. Dampen the dirt first so dust does not fly.",
+    "Wipe it with a damp cloth, then dry it right away.",
+    "Bag the paper and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind or break it. The dust can hold harmful metals, such as manganese and chromium, and it harms your lungs.",
+    "Slag from lead, zinc or copper works can hold lead or arsenic. If you do not know where it came from, treat it as poisonous.",
+    "Watch for glassy edges and sharp bubbles. They cut skin.",
+    "Never use it in a garden bed, a fish tank or drinking water.",
+    "Leave it in place at old furnace sites. Many are protected history, and taking pieces can be against the law."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is a rough mix of glass, metal and hidden bubbles, so it chips and grabs the tool. The dust can hold harmful metals."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check whether it is slag",
+     "steps": [
+      "Look for round bubbles. Slag is usually full of them, and meteorites almost never are.",
+      "Look for glassy spots, drips or a melted, ropy skin.",
+      "Hold a magnet near it. Slag may pull or not, so a magnet alone cannot tell you."
+     ]
+    },
+    {
+     "n": "Make a history display",
+     "steps": [
+      "Put the piece in a lidded box with a label.",
+      "Write what it is and where the iron industry worked in your state.",
+      "Add a silica gel pack to slow down rust."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    },
+    {
+     "k": "box",
+     "why": "Holds rust and crumbs"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows bubbles and glassy spots"
+    },
+    {
+     "k": "magnet",
+     "why": "Quick check for iron"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "scale",
+     "why": "Shows how heavy it is"
+    }
+   ],
+   "tumbleVerdict": "No, metal bits and sharp glass",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The bubbles break open, rust stains the barrel and the mud can hold harmful metals. Leave it as it is.",
+   "videos": [
+    {
+     "t": "Meteorite vs Basalt vs Slag - Real Rock ID Examples!",
+     "u": "https://www.youtube.com/watch?v=yt43Q6f4fq0",
+     "n": "Two mystery rocks compared with slag and meteorites"
+    }
+   ],
+   "similarQuery": "iron furnace slag bubbles rusty black",
+   "sources": [
+    {
+     "t": "Electric Arc Furnace Slag (US EPA)",
+     "u": "https://www.epa.gov/node/269001"
+    },
+    {
+     "t": "Characteristics and Environmental Aspects of Slag (USGS)",
+     "u": "https://www.usgs.gov/publications/characteristics-and-environmental-aspects-slag-a-review"
+    },
+    {
+     "t": "Collecting on Public Lands (Bureau of Land Management)",
+     "u": "https://BLM.gov/sites/default/files/documents/files/collecting_on_publiclands.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is one of the most common things people mistake for a meteorite. It can also look like lava rock or basalt.",
+   "made": {
+    "t": "Man-made waste from making iron or steel. It is a mix of glass and stony minerals, often with rusty bits of iron and lots of bubbles.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Ore was melted in a hot furnace, and limestone was often added to help. The waste parts rose or drained away from the iron, then cooled into dark, bubbly lumps.",
+    "u": ""
+   },
+   "found": {
+    "t": "Around old furnaces and forges, and also along railroads and roads, where it was used as fill. It can turn up almost anywhere, including back yards.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Slag (Washington University in St. Louis)",
+     "u": "https://sites.wustl.edu/meteoritesite/?p=380"
+    },
+    {
+     "t": "Meteorite or Meteor-wrong? (Royal Ontario Museum)",
+     "u": "https://www.rom.on.ca/blogs/meteorite-or-meteor-wrong"
+    },
+    {
+     "t": "How Can I Find a Meteorite? Slag (Arizona State University)",
+     "u": "https://meteorites.asu.edu/meteorites/how-can-i-find-a-meteorite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Sea glass",
+  "also": [
+   "beach glass",
+   "seaglass",
+   "beachglass",
+   "sea glass piece",
+   "ocean glass",
+   "drift glass",
+   "lake glass",
+   "river glass",
+   "mermaid glass",
+   "mermaid tears",
+   "mermaids tears",
+   "frosted beach glass",
+   "frosted sea glass",
+   "blue sea glass",
+   "green sea glass",
+   "white sea glass",
+   "brown sea glass",
+   "tumbled sea glass",
+   "genuine sea glass",
+   "see glass",
+   "sea glas",
+   "sea class",
+   "beech glass",
+   "beach glas"
+  ],
+  "type": "Rock",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep it in a clear jar or a shallow tray. Sunlight shows off the frosted color.",
+    "Dry pieces fully before you put them in a closed jar.",
+    "Keep it apart from hard stones like quartz, which scratch it.",
+    "Put pieces with sharp edges in a separate box, away from small children."
+   ],
+   "cleaning": [
+    "Rinse off sand and salt in lukewarm water.",
+    "Soak it for a few hours in plain, clean water to draw out salt.",
+    "Wash it with a soft brush and a drop of mild dish soap.",
+    "Rinse and let it air dry on a towel."
+   ],
+   "avoid": [
+    "Danger to people: fresh breaks are razor-sharp. Check every edge before you hold it or give it to a child.",
+    "Never cut, drill, sand or grind it dry. Glass dust harms your lungs, and some old glass holds lead or other harmful metals.",
+    "Do not oil or polish it if you like the frost. That hides the natural surface.",
+    "No vinegar, acids or rust removers. They can spoil the surface.",
+    "Check local rules first. Some beaches and parks do not let you take glass."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use this only to smooth a sharp edge or make a small hole. Polishing takes away the frost that makes it special.",
+     "Skip crystal, black, red, orange and bright yellow pieces. They are more likely to hold lead or other harmful metals.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low speed and a very light touch. Let the bit cool often, and lift it out to clear the hole.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Small diamond-coated drill bit, used wet"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Wrap it in wire",
+     "steps": [
+      "Pick a piece with no sharp edges.",
+      "Bend soft craft wire around it and make a loop at the top.",
+      "Tuck in the wire ends so they do not scratch. No drilling needed."
+     ]
+    },
+    {
+     "n": "Check if it is real",
+     "steps": [
+      "Look at the surface with a magnifier.",
+      "Real pieces often have tiny C-shaped marks and small pits.",
+      "Fake pieces have a very even, silky frost, and many match in shape and size.",
+      "Curved bits, letters or a bottle rim are good clues to its past."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Tiny holes or edges, wet"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the C-shaped marks"
+    },
+    {
+     "k": "box",
+     "why": "Shows off your best pieces"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    }
+   ],
+   "tumbleVerdict": "No, it strips the natural frost",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. Tumbling ruins the natural surface"
+   ],
+   "tumbleNote": "The sea already tumbled it. A barrel wears off the frost and tiny marks that show it is real. To make look-alikes, tumble plain craft glass instead.",
+   "videos": [
+    {
+     "t": "Genuine Vs. Artificial Sea Glass",
+     "u": "https://www.youtube.com/watch?v=77bH9J1SsQw",
+     "n": "Wave-worn glass next to machine-tumbled glass"
+    },
+    {
+     "t": "How to tell fake from real Sea Glass",
+     "u": "https://www.youtube.com/watch?v=Ei4mIQ-W6vQ",
+     "n": "A quick lesson on spotting fakes"
+    }
+   ],
+   "similarQuery": "sea glass frosted beach pieces colors",
+   "sources": [
+    {
+     "t": "The Science of Sea Glass (Beachcombing Magazine)",
+     "u": "https://www.beachcombingmagazine.com/blogs/news/the-science-of-sea-glass"
+    },
+    {
+     "t": "Sea Glass and Beach Glass (Science Notes)",
+     "u": "https://sciencenotes.org/sea-glass-and-beach-glass/"
+    },
+    {
+     "t": "Tumbling Glass (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/tumbled-glass/"
+    },
+    {
+     "t": "Basic Care: Glass and Ceramic Objects (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass/basic-care-ceramics-glass.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Much of the \"sea glass\" in craft shops is new glass frosted in a machine or with chemicals.",
+   "made": {
+    "t": "Man-made glass, mostly melted sand, soda and lime. Most of it was once bottles, jars, windows or dishes.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Broken glass rolls in waves and sand until the edges are round. Water also slowly draws some of the soda out of the surface, which leaves it pitted and frosted. It often takes decades.",
+    "u": "How long it takes depends on the waves, the sand and the glass, so any number of years is a guess."
+   },
+   "found": {
+    "t": "On ocean and lake shores, most often near old towns, harbors and dumps. The Great Lakes and the Northeast are well known for it. Some turns up on the Atlantic coast of the Southeast too.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "In Search of Authentic Sea Glass (National Geographic)",
+     "u": "https://www.nationalgeographic.com/magazine/article/in-search-of-authentic-sea-glass"
+    },
+    {
+     "t": "Sea Glass (Wikipedia)",
+     "u": "https://en.wikipedia.com/wiki/Sea_glass"
+    },
+    {
+     "t": "The Science of Sea Glass (Beachcombing Magazine)",
+     "u": "https://www.beachcombingmagazine.com/blogs/news/the-science-of-sea-glass"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Brick and pottery pieces",
+  "also": [
+   "brick",
+   "pottery shard",
+   "old brick",
+   "brick fragment",
+   "river brick",
+   "beach brick",
+   "brick pebble",
+   "handmade brick",
+   "fire brick",
+   "firebrick",
+   "pottery sherd",
+   "potsherd",
+   "pottery piece",
+   "broken pottery",
+   "ceramic shard",
+   "ceramic piece",
+   "china shard",
+   "broken china",
+   "sea pottery",
+   "beach pottery",
+   "terracotta",
+   "terra cotta",
+   "stoneware shard",
+   "porcelain shard",
+   "roof tile piece",
+   "pottry shard",
+   "potery shard",
+   "brik",
+   "bric"
+  ],
+  "type": "Rock",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "Keep pieces dry and padded. Soft, low-fired clay crumbles.",
+    "Write down where and when you found each piece. The story matters more than the piece.",
+    "Store glazed pieces apart, in a box out of reach of small children. Glaze is the glassy coat, and old glaze often holds lead.",
+    "Do not glue pieces together. Museums may need to study the edges."
+   ],
+   "cleaning": [
+    "First ask if it could be old. If it might be, stop and only dust it with a soft, dry brush.",
+    "For a plain, modern brick or tile, brush off loose dirt.",
+    "Wipe it with a damp cloth. Do not soak it, because salt inside can push the surface off.",
+    "Let it air dry for several days, then wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never cut, sand, grind or break it. Brick and pottery dust holds quartz that scars the lungs for good, and glaze dust can hold lead.",
+    "Never eat or drink from old glazed pottery. Lead can get into food.",
+    "Broken edges are sharp. Wear gloves.",
+    "Leave old pieces where they lie on public land. Taking objects over 100 years old is usually against federal law.",
+    "No vinegar, bleach or lime remover. They harm the clay and can draw lead out of glaze."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The dust is dangerous, because baked clay holds quartz and old glaze often holds lead. A tool would also spoil any clue to its age."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Read the clues",
+     "steps": [
+      "Look at the color, curve and edge with a magnifier. Do not scrape it.",
+      "Look for a maker's name, a pattern, finger marks or a thick glassy coat.",
+      "A curved piece may be from a pot. A flat, thick piece is more likely brick or tile.",
+      "Take a photo with a coin for size."
+     ]
+    },
+    {
+     "n": "Ask an expert about an old piece",
+     "steps": [
+      "Leave it where it is if you can, and take photos.",
+      "Note the place on a map.",
+      "Send the photos to your state archaeology office or a museum.",
+      "Do not dig for more. Digging destroys the story in the soil."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "gloves",
+     "why": "Protects from sharp edges and lead"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces padded and labeled"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows marks, patterns and glaze"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "No, harmful dust and lost history",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Brick turns to red mud that stains the barrel, and old glaze can put lead in the water. Pieces worn round by a river are already as smooth as they should be.",
+   "videos": [],
+   "similarQuery": "brick pottery shard worn river pieces",
+   "sources": [
+    {
+     "t": "Care of Ceramics and Glass, CCI Notes 5/1 (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ceramics-glass.html"
+    },
+    {
+     "t": "Conserve O Gram 8/1, Ceramic and Glass Objects (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/08-01_508.pdf"
+    },
+    {
+     "t": "Ceramics Care (Carlos Museum, Emory University)",
+     "u": "https://carlos.emory.edu/ceramics"
+    },
+    {
+     "t": "Collecting on Public Lands (Bureau of Land Management)",
+     "u": "https://BLM.gov/sites/default/files/documents/files/collecting_on_publiclands.pdf"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "A brick worn round by a river looks just like a red stone. Even orange-red color with bits of sand or tiny holes gives it away.",
+   "made": {
+    "t": "Baked clay, often with sand or crushed rock mixed in. Many pottery pieces have a glaze, which is a thin coat of glass.",
+    "u": ""
+   },
+   "forms": {
+    "t": "People shaped wet clay and baked it hard in a fire or kiln. After it broke, streams, waves or plows spread the pieces and rounded the edges.",
+    "u": ""
+   },
+   "found": {
+    "t": "Almost anywhere people have lived, such as yards, fields, creeks and beaches. The Southeast has a long history of pottery, from Native American pots to farm stoneware.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Care of Ceramics and Glass, CCI Notes 5/1 (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-ceramics-glass.html"
+    },
+    {
+     "t": "Ceramics Care (Carlos Museum, Emory University)",
+     "u": "https://carlos.emory.edu/ceramics"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Obsidian",
+  "also": [
+   "volcanic glass",
+   "snowflake obsidian",
+   "black obsidian",
+   "mahogany obsidian",
+   "rainbow obsidian",
+   "gold sheen obsidian",
+   "silver sheen obsidian",
+   "sheen obsidian",
+   "midnight lace obsidian",
+   "apache tears",
+   "apache tear",
+   "obsidian rock",
+   "obsidian stone",
+   "raw obsidian",
+   "rough obsidian",
+   "tumbled obsidian",
+   "polished obsidian",
+   "obsidian nodule",
+   "natural volcanic glass",
+   "lava glass",
+   "obsidion",
+   "obsidean",
+   "obsidien",
+   "obsideon",
+   "obsidan",
+   "obsidiun",
+   "abisidian",
+   "obsidian glass"
+  ],
+  "type": "Rock",
+  "hardness": "5-5.5",
+  "guide": {
+   "care": [
+    "Wrap raw pieces or keep them in a padded box. The edges can be sharper than steel.",
+    "Keep it away from harder stones, which scratch it.",
+    "Do not let pieces knock together. They chip and bruise.",
+    "If a piece looks chipped into a shape on purpose, leave it as it is. It may be an old tool."
+   ],
+   "cleaning": [
+    "Put on gloves and check for sharp edges.",
+    "Wash natural pieces in lukewarm water with a drop of mild dish soap and a soft brush.",
+    "Rinse and pat dry with a soft cloth.",
+    "If it may be an old tool, use only a soft, dry brush."
+   ],
+   "avoid": [
+    "Danger to people: chips are razor-sharp and fly far. Never hammer or break it without goggles, gloves and long sleeves.",
+    "Never cut, sand or grind it dry. The dust is fine glass, and snowflake obsidian also holds a kind of quartz that scars the lungs.",
+    "Do not grind, tumble or scrub anything that may be a stone tool. Taking one from public land is often against the law.",
+    "No sudden heat or cold. It cracks like a drinking glass.",
+    "Keep raw pieces away from small children and pets."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a solid natural piece with no cracks. Never use a possible stone tool.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low speed and a very light touch. Glass chips and cracks if it gets hot or is pushed hard.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble it gently",
+     "steps": [
+      "Skip the coarse grit. Obsidian is soft and shapes fast.",
+      "Fill about half the barrel with small ceramic pieces so the glass does not chip.",
+      "Run medium grit, then fine grit, then polish, about a week or less each. Rinse very well between them.",
+      "Check the barrel every day. If the end bulges, stop. Open the lid slowly and point it away from your face."
+     ]
+    },
+    {
+     "n": "Find the hidden color",
+     "steps": [
+      "Hold it under one bright, cool light.",
+      "Tilt it slowly to look for gold, silver or rainbow sheen.",
+      "Hold thin edges up to the light. Many turn smoky and see-through."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds cracks and bubbles"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    }
+   ],
+   "tumbleVerdict": "Careful, with lots of ceramic filler",
+   "tumbleWith": [
+    "More solid obsidian",
+    "Apache tears, which are small round obsidian"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper, which are harder",
+    "Calcite, fluorite and other soft stones",
+    "Possible stone tools. These should never be tumbled"
+   ],
+   "tumbleNote": "It can make gas in a closed barrel. Check it every day and open the lid slowly, pointed away from your face. Without filler the pieces chip and turn dull.",
+   "videos": [
+    {
+     "t": "How to Tumble Obsidian",
+     "u": "https://www.youtube.com/watch?v=aW5UmiYY89g",
+     "n": "A full tumbling lesson from rough to polish"
+    },
+    {
+     "t": "Rock Tumbling: obsidian from rough to polish in lortone and lot-o tumbler",
+     "u": "https://www.youtube.com/watch?v=NT0fOQ1PpsM",
+     "n": "One collector's steps from rough to shine"
+    }
+   ],
+   "similarQuery": "obsidian black volcanic glass snowflake",
+   "sources": [
+    {
+     "t": "Rock Tumbling Recipe for Obsidian and Apache Tears (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/tumbling-obsidian"
+    },
+    {
+     "t": "Gas in the Rock Tumbler Barrel? (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/gas-in-the-rock-tumbler-barrel/"
+    },
+    {
+     "t": "Obsidian (Geology.com)",
+     "u": "https://geology.com/rocks/obsidian.shtml"
+    },
+    {
+     "t": "Silica Hazard Alert (OSHA and NIOSH)",
+     "u": "https://www.osha.gov/dts/hazardalerts/silica_hazard_alert.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Black slag and black bottle glass look very close. Slag often has many round bubbles, and bottle glass is very even in color.",
+   "made": {
+    "t": "Natural glass, mostly silica, with a little iron that makes it dark. It has almost no crystals. The white \"snowflakes\" are small clusters of a mineral called cristobalite.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Thick, sticky lava with lots of silica cooled so fast that crystals had no time to grow. Over a very long time the glass slowly changes and grows crystals.",
+    "u": ""
+   },
+   "found": {
+    "t": "In places with fairly young volcanoes. In the United States that means the West, such as Oregon, California and Wyoming. It does not form naturally in the Southeast, so pieces here were carried in, sold or traded.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Obsidian (Geology.com)",
+     "u": "https://geology.com/rocks/obsidian.shtml"
+    },
+    {
+     "t": "Obsidian, Volcano Hazards Glossary (USGS)",
+     "u": "https://volcanoes.usgs.gov/vsc/glossary/obsidian.html"
+    },
+    {
+     "t": "Yellowstone's Tool-Making Lava Flows (USGS)",
+     "u": "https://www.usgs.gov/observatories/yvo/news/yellowstones-tool-making-lava-flows"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Goldstone",
+  "also": [
+   "blue goldstone",
+   "red goldstone",
+   "brown goldstone",
+   "green goldstone",
+   "purple goldstone",
+   "gold stone",
+   "goldstone glass",
+   "aventurine glass",
+   "monk's gold",
+   "monkstone",
+   "goldstone bead",
+   "goldstone cabochon",
+   "tumbled goldstone",
+   "raw goldstone",
+   "goldstone rough",
+   "goldstone chunk",
+   "sparkle glass stone",
+   "copper glitter glass",
+   "galaxy goldstone",
+   "goldston",
+   "goldstoan",
+   "goald stone",
+   "blue gold stone",
+   "night sky goldstone"
+  ],
+  "type": "Rock",
+  "hardness": "5.5-6",
+  "guide": {
+   "care": [
+    "Keep it in a soft pouch or its own box. Hard stones like quartz scratch it.",
+    "Take off goldstone jewelry before sports, chores or washing dishes.",
+    "Pad beads and carved shapes. They chip like glass if dropped.",
+    "Rough chunks have sharp edges, so keep them away from small children."
+   ],
+   "cleaning": [
+    "Check for chips and sharp edges first.",
+    "Wipe it with a soft, damp cloth and a drop of mild dish soap.",
+    "Rinse quickly in lukewarm water.",
+    "Dry it right away with a soft cloth."
+   ],
+   "avoid": [
+    "Danger to people: broken goldstone has razor-sharp edges. Never hammer it, and wear goggles and gloves with rough pieces.",
+    "Never cut, sand or grind it dry. The dust is glass with bits of metal, and it harms your lungs.",
+    "No steam, sound-wave cleaners or sudden heat. They can crack glass.",
+    "No bleach, ammonia, vinegar or gritty cleaners. They can dull the polish.",
+    "Do not put it in drinking water."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Use a solid piece with no cracks. A finished, polished piece is best left alone.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low speed and a very light touch. Glass chips and cracks if it gets hot or is pushed hard.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble rough pieces",
+     "steps": [
+      "Pick solid chunks about the same size.",
+      "Fill about half the barrel with small ceramic pieces so the glass does not chip.",
+      "Start with medium grit, then fine grit, then polish. Rinse very well between stages.",
+      "Check the barrel every day. If the end bulges, stop. Open the lid slowly and point it away from your face."
+     ]
+    },
+    {
+     "n": "See the tiny crystals",
+     "steps": [
+      "Use a magnifier and a bright, cool light.",
+      "Tilt the piece slowly. The sparkles are flat little crystals, all shining at once.",
+      "Notice how evenly they are spread. Natural stones are more patchy."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the tiny metal crystals"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    }
+   ],
+   "tumbleVerdict": "Careful, with lots of ceramic filler",
+   "tumbleWith": [
+    "More goldstone",
+    "Solid obsidian"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper, which are harder",
+    "Calcite, fluorite and other soft stones",
+    "Finished beads or carvings, which chip"
+   ],
+   "tumbleNote": "It is glass, so it can make gas in a closed barrel. Check it every day and open the lid slowly, pointed away from your face.",
+   "videos": [
+    {
+     "t": "Goldstone, The Rock That Is Actually Man Made Glass",
+     "u": "https://www.youtube.com/watch?v=Kxoyb2TMUQM",
+     "n": "A look at goldstone and why it is glass"
+    }
+   ],
+   "similarQuery": "goldstone glass copper sparkle blue",
+   "sources": [
+    {
+     "t": "Goldstone (Geology.com)",
+     "u": "https://geology.com/gemstones/goldstone"
+    },
+    {
+     "t": "Gas in the Rock Tumbler Barrel? (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/gas-in-the-rock-tumbler-barrel/"
+    },
+    {
+     "t": "Tumbling Glass (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/tumbled-glass/"
+    },
+    {
+     "t": "Basic Care: Glass and Ceramic Objects (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass/basic-care-ceramics-glass.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mixed up with sunstone or aventurine, which are natural. Goldstone has sparkles spread very evenly through clear, colored glass.",
+   "made": {
+    "t": "Man-made glass full of tiny, flat metal crystals. Red-brown goldstone has copper. Blue, purple and green kinds get their color from other metals in the glass.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Glassmakers melt glass with copper oxide, keep most of the air out and cool it very slowly. The copper gathers into shiny crystals. Glassmakers in Venice, Italy, worked this out about 400 years ago.",
+    "u": "Old stories say monks or a lucky accident made the first batch. There is no firm proof."
+   },
+   "found": {
+    "t": "It is made in factories, never found in the ground. It is sold in shops as beads, carvings and tumbled stones, and it turns up in gem-mining buckets.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Goldstone (Geology.com)",
+     "u": "https://geology.com/gemstones/goldstone"
+    },
+    {
+     "t": "Synthetic (Goldstone) and Natural Aventurine: A Review (Glass Europe)",
+     "u": "https://www.tib-op.org/ojs/index.php/glass-europe/article/view/2629"
+    },
+    {
+     "t": "Goldstone (LibreTexts Geology)",
+     "u": "https://geo.libretexts.org/Bookshelves/Geology/Gemology/16%3A_Gemstones/16.38%3A_Goldstone"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Opalite glass",
+  "also": [
+   "opalite",
+   "opalite stone",
+   "opalite crystal",
+   "tumbled opalite",
+   "opalite tower",
+   "opalite palm stone",
+   "opalite bead",
+   "sea opal glass",
+   "argenon",
+   "opalescent glass",
+   "opalized glass",
+   "man made opalite",
+   "synthetic opalite",
+   "glass opalite",
+   "milky blue glass stone",
+   "opal glass",
+   "opalight",
+   "opalit",
+   "opolite",
+   "oppalite",
+   "opallite",
+   "opalyte"
+  ],
+  "type": "Rock",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep it in a soft pouch or its own box. Hard stones like quartz scratch it.",
+    "Stand towers and tall shapes on museum putty so they do not tip and chip.",
+    "Keep it off sunny window sills if it is a ball or clear shape. Round glass can focus sunlight and start a fire.",
+    "Label it as glass so nobody takes it for real opal or moonstone."
+   ],
+   "cleaning": [
+    "Check for chips and sharp edges first.",
+    "Wipe it with a soft, damp cloth and a drop of mild dish soap.",
+    "Rinse quickly in lukewarm water.",
+    "Dry it right away with a soft cloth to stop water spots."
+   ],
+   "avoid": [
+    "Danger to people: chipped opalite is as sharp as broken glass. Throw away or box up broken pieces.",
+    "Never cut, sand or grind it dry. Glass dust harms your lungs.",
+    "Do not test it with a flame or a hot needle. Some \"opalite\" is plastic, which gives off bad fumes, and glass can shatter.",
+    "No steam, sound-wave cleaners or sudden heat. They can crack glass.",
+    "No gritty cleaners or scrub pads. They scratch the shine."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Make sure it is glass and not plastic. Plastic feels light and warm. Use a solid piece with no cracks.",
+     "Wear goggles and a P100 mask. Plug into a GFCI outlet, which cuts the power if water gets in, and keep the piece wet the whole time.",
+     "Use low speed and a very light touch. Glass chips and cracks if it gets hot or is pushed hard.",
+     "Smooth with 220 grit, then 400, 600, 1200 and 3000. Finish with cerium oxide on wet felt.",
+     "Wipe up the mud while it is wet, bag it and throw it away. Dried mud turns back into dust."
+    ],
+    "bits": [
+     "Diamond burr, used wet",
+     "Fine sanding discs, 220 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Tumble chipped pieces smooth",
+     "steps": [
+      "Use only glass, never plastic.",
+      "Fill about half the barrel with small ceramic pieces so the glass does not chip.",
+      "Start with medium grit, then fine grit, then polish. Rinse very well between stages.",
+      "Check the barrel every day. If the end bulges, stop. Open the lid slowly and point it away from your face."
+     ]
+    },
+    {
+     "n": "See the color change",
+     "steps": [
+      "Set it on something black. It looks blue.",
+      "Hold it up to a light or a white wall. It turns yellow, orange or pink.",
+      "Look inside with a magnifier for round bubbles, which show it is glass."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing"
+    },
+    {
+     "k": "burrs",
+     "why": "Shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "tumbler",
+     "why": "Rounds and polishes solid pieces"
+    },
+    {
+     "k": "grit",
+     "why": "Smooths in stages"
+    },
+    {
+     "k": "gloves",
+     "why": "Protects your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Finds cracks and bubbles"
+    },
+    {
+     "k": "box",
+     "why": "Protects it from knocks"
+    },
+    {
+     "k": "putty",
+     "why": "Holds it still on display"
+    }
+   ],
+   "tumbleVerdict": "Careful, with lots of ceramic filler",
+   "tumbleWith": [
+    "More opalite glass",
+    "Goldstone"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate and jasper, which are harder",
+    "Natural opal, which is softer and can crack",
+    "Calcite, fluorite and other soft stones"
+   ],
+   "tumbleNote": "It is glass, so it can make gas in a closed barrel. Check it every day and open the lid slowly, pointed away from your face. Do not tumble plastic look-alikes.",
+   "videos": [
+    {
+     "t": "Opalite vs Opal and Moonstone",
+     "u": "https://www.youtube.com/watch?v=nvhnf0TtyiQ",
+     "n": "How man-made opalite differs from the natural stones"
+    },
+    {
+     "t": "Opalite Vs Moonstone Vs Synthetic opal Vs Natural Opal",
+     "u": "https://www.youtube.com/watch?v=3Rc-QzfZL3Q",
+     "n": "Four look-alikes shown one after another"
+    }
+   ],
+   "similarQuery": "opalite glass milky blue tumbled",
+   "sources": [
+    {
+     "t": "Opalite (Geology.com)",
+     "u": "https://geology.com/gemstones/opal/opalite.shtml"
+    },
+    {
+     "t": "Imitation Opal (Geology.com)",
+     "u": "https://geology.com/gemstones/opal/imitation-opal.shtml"
+    },
+    {
+     "t": "Gas in the Rock Tumbler Barrel? (RockTumbler.com)",
+     "u": "https://rocktumbler.com/blog/gas-in-the-rock-tumbler-barrel/"
+    },
+    {
+     "t": "Tumbling Glass (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/tumbled-glass/"
+    },
+    {
+     "t": "Basic Care: Glass and Ceramic Objects (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass/basic-care-ceramics-glass.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often sold as opal or moonstone. Round bubbles and an even, milky blue glow mean glass.",
+   "made": {
+    "t": "Man-made glass with a cloudy, milky look. Some pieces sold under this name are plastic.",
+    "u": "\"Opalite\" is also an older name for natural common opal, so a label alone does not tell you which one you have."
+   },
+   "forms": {
+    "t": "Glassmakers melt sand and other ingredients and shape the glass in molds. Tiny specks inside scatter blue light and let orange light through, much like the sky at sunset.",
+    "u": ""
+   },
+   "found": {
+    "t": "It is made in factories, never found in the ground. It is sold in shops and turns up in gem-mining buckets.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Opalite (Geology.com)",
+     "u": "https://geology.com/gemstones/opal/opalite.shtml"
+    },
+    {
+     "t": "Opalite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Opalite"
+    },
+    {
+     "t": "Opalite Jewelry (International Gem Society)",
+     "u": "https://www.gemsociety.org/photo/glass/612310"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Meteorite",
+  "also": [
+   "meteorwrong",
+   "meteor wrong",
+   "meteorites",
+   "meteor",
+   "meteor rock",
+   "space rock",
+   "iron meteorite",
+   "stony meteorite",
+   "stone meteorite",
+   "stony iron meteorite",
+   "stony-iron meteorite",
+   "pallasite",
+   "chondrite",
+   "ordinary chondrite",
+   "achondrite",
+   "lunar meteorite",
+   "martian meteorite",
+   "meteorite slice",
+   "meteorite fragment",
+   "meteorite piece",
+   "shooting star rock",
+   "fallen star",
+   "meterorite",
+   "meteorit",
+   "meterite",
+   "metorite",
+   "meteroite",
+   "meatier rock",
+   "metiorite"
+  ],
+  "type": "Rock",
+  "hardness": "4-6.5",
+  "guide": {
+   "care": [
+    "Keep it very dry, in a closed box with a silica gel pack that does not touch it. Damp air makes the iron inside rust.",
+    "Hold it with clean gloves. Skin oil dulls the crust and helps rust start.",
+    "Look it over once a month for new brown spots.",
+    "Keep a card with the date, the exact place and photos. That record is a big part of its value."
+   ],
+   "cleaning": [
+    "Do not wash it. Water starts rust.",
+    "Dust it lightly with a clean, soft, dry brush.",
+    "Puff dust out of dents with an air blower bulb.",
+    "If you see rust or wet-looking drops, dry the box out and ask a museum or meteorite dealer for help."
+   ],
+   "avoid": [
+    "Danger to people: never cut or grind it. The dust can hold nickel, which is harmful to breathe, and sparks and chips fly.",
+    "No water, vinegar, rust remover or household oil.",
+    "Do not break, file or sand it to look inside. Ask an expert to test it.",
+    "Keep strong magnets away. They can erase a magnetic record that scientists study.",
+    "Check who owns the land first. A meteorite usually belongs to the landowner, and national parks do not let you take one."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding destroys the thin outer crust, heats the metal and starts rust. Cutting one for study is a job for a laboratory."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Check a possible meteorite",
+     "steps": [
+      "Look for a thin, dark skin and a heavy feel for its size.",
+      "Look for bubbles or holes. If it has them, it is probably slag or lava rock.",
+      "Hang a small fridge magnet on a string and bring it close for a moment. Most meteorites pull a little, but so do many Earth rocks.",
+      "Rub a hidden spot gently on a streak plate, a rough white tile. A red or dark gray mark points to an iron ore."
+     ]
+    },
+    {
+     "n": "Get it checked",
+     "steps": [
+      "Take clear photos from every side with a coin for size.",
+      "Look up a university or museum that checks meteorites. Many will not judge from photos alone.",
+      "Wrap the piece in clean kitchen foil and a zip bag while you wait."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oil off it"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle cleaning"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows crust, metal and bubbles"
+    },
+    {
+     "k": "magnet",
+     "why": "Weak fridge magnet, brief check"
+    },
+    {
+     "k": "streak",
+     "why": "Rules out common iron ores"
+    },
+    {
+     "k": "scale",
+     "why": "Shows how heavy it is"
+    }
+   ],
+   "tumbleVerdict": "No, it ruins the crust and starts rust",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Water and grit strip away the outer crust and rust the metal inside. That destroys both the science and the value.",
+   "videos": [
+    {
+     "t": "Meteorite vs Basalt vs Slag - Real Rock ID Examples!",
+     "u": "https://www.youtube.com/watch?v=yt43Q6f4fq0",
+     "n": "Two mystery rocks compared with meteorites"
+    },
+    {
+     "t": "The Streak Test: Exposing \"Meteor-Wrongs\" with Ceramic",
+     "u": "https://www.youtube.com/watch?v=5hq4Vuc3iAg",
+     "n": "How a tile helps rule out iron ores"
+    }
+   ],
+   "similarQuery": "meteorite fusion crust dark iron",
+   "sources": [
+    {
+     "t": "How to Handle Meteorites (NASA)",
+     "u": "https://ares.jsc.nasa.gov/meteorite-falls/how-to-handle-meteorites"
+    },
+    {
+     "t": "Meteorite Care Guide (Aerolite Meteorites)",
+     "u": "https://aerolite.org/?p=31417"
+    },
+    {
+     "t": "Meteorite Testing (TCU Monnig Meteorite Gallery)",
+     "u": "https://monnigmuseum.tcu.edu/meteorite-testing/"
+    },
+    {
+     "t": "Meteorites on Public Land, Questions and Answers (Bureau of Land Management)",
+     "u": "https://www.blm.gov/sites/blm.gov/files/uploads/IM2012-182_att1.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Nearly every rock people hope is a meteorite turns out to be something else, called a \"meteorwrong\". Slag, magnetite, hematite and basalt are the usual ones.",
+   "made": {
+    "t": "Most are stony, with small specks of iron and nickel metal mixed in. Some are nearly solid metal, and a rare few are part metal and part green crystals.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most broke off asteroids, which are rocky bodies left over from when the planets formed. The outside melted on the way down through the air and cooled into a thin, dark crust.",
+    "u": ""
+   },
+   "found": {
+    "t": "They fall anywhere on Earth, but they are very rare finds. Deserts and Antarctica are the best places to spot them. In the damp Southeast they rust away faster and hide among other rocks.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "I Think I Found a Meteorite. How Can I Tell for Sure? (USGS)",
+     "u": "https://www.usgs.gov/faqs/i-think-i-found-meteorite-how-can-i-tell-sure"
+    },
+    {
+     "t": "Meteorite Identification (Geology.com)",
+     "u": "https://geology.com/meteorites/meteorite-identification.shtml"
+    },
+    {
+     "t": "Meteorite or Meteorwrong? (TCU Monnig Meteorite Gallery)",
+     "u": "https://monnigmuseum.tcu.edu/?p=68"
+    }
+   ]
+  }
+ }
+]

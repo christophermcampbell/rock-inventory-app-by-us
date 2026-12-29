@@ -1,0 +1,557 @@
+[
+ {
+  "name": "Arrowhead",
+  "also": [
+   "projectile point",
+   "spear point",
+   "arrow point",
+   "arrow tip",
+   "stone arrowhead",
+   "indian arrowhead",
+   "native american arrowhead",
+   "flint arrowhead",
+   "chert arrowhead",
+   "quartz arrowhead",
+   "rhyolite arrowhead",
+   "jasper arrowhead",
+   "obsidian arrowhead",
+   "spear tip",
+   "dart point",
+   "atlatl point",
+   "bird point",
+   "clovis point",
+   "fluted point",
+   "hardaway point",
+   "kirk point",
+   "palmer point",
+   "morrow mountain point",
+   "guilford point",
+   "savannah river point",
+   "yadkin point",
+   "arrowhed",
+   "arowhead"
+  ],
+  "type": "Rock",
+  "hardness": "5-7",
+  "guide": {
+   "care": [
+    "If it is still on the ground, leave it there unless you are sure you may take it. Take photos, note the spot, and tell the park, the landowner or the state archaeology office.",
+    "Keep each one in its own padded spot in a lidded box. The tips and edges are thin and snap when pieces knock together.",
+    "Write down where it came from and keep that note with it. Keep finds from different places apart. The place tells experts more than the stone does.",
+    "Hold it by the flat faces, over a soft towel. Do not press on the tip or the notches.",
+    "Rest it on foam or in a soft holder. Do not glue it to a board or a frame."
+   ],
+   "cleaning": [
+    "Take a clear photo of both sides before you touch it.",
+    "Brush off loose dirt with a soft, dry brush. Use light strokes, from the middle out toward the edge.",
+    "Stop there. Stuck soil, stains and dark spots can hold clues about age and use.",
+    "If it seems to need more than that, ask a museum or the state archaeology office first."
+   ],
+   "avoid": [
+    "Danger to people: the edges can still cut like broken glass. Keep them away from small children, and never carry one loose in a pocket.",
+    "It is often against the law to take one from public land. That covers national parks and forests and, in many states, state land and river bottoms. On private land, ask the owner first.",
+    "Never dig for them. Never disturb a grave. If you see bones, touch nothing, leave, and call the police.",
+    "No water, soap, vinegar, acid, oil or polish. They can wash away clues and change the old surface.",
+    "Never sharpen, chip, sand, grind or drill one. It ruins the piece, and the dust scars lungs."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "A person shaped every chip on it by hand long ago. A tool wipes out that work for good, and the dust scars lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Record it",
+     "steps": [
+      "Take photos of both sides and one edge, with a ruler beside it.",
+      "Write the date, the place and what was around it. Save a phone map pin.",
+      "Share the record with your state archaeology office. Do not post the exact spot online, because people may come to dig."
+     ]
+    },
+    {
+     "n": "Read the shape",
+     "steps": [
+      "Look at the base. Is it notched at the corners or sides, stemmed, or a plain triangle?",
+      "Measure the length and width.",
+      "Compare it with a state museum or university point guide. The shape of the base is a main clue to age."
+     ]
+    },
+    {
+     "n": "Is it old or a new copy?",
+     "steps": [
+      "Use a magnifier and light from one side.",
+      "Old ones often show worn edges, a dulled surface and mineral specks deep in the chips.",
+      "Many good copies are made today, and some are made to look old. Only an expert can be sure."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Dry, gentle dusting only"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows small chips and wear"
+    },
+    {
+     "k": "box",
+     "why": "Keeps thin tips from snapping"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures length and width"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils off it"
+    }
+   ],
+   "tumbleVerdict": "No, it would destroy the piece",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would round off the edges and rub out the chip marks, and those marks are what make it an arrowhead.",
+   "videos": [],
+   "similarQuery": "stone arrowhead projectile point types",
+   "sources": [
+    {
+     "t": "Stone: Care of Objects (Minnesota Historical Society)",
+     "u": "https://mnhs.gitlab.io/archive/conservation/www.mnhs.org/preserve/conservation/connectingmn/docs_pdfs/repurposedbook-stone_000.pdf"
+    },
+    {
+     "t": "What If I Find an Artifact? (National Park Service)",
+     "u": "https://www.nps.gov/subjects/archeology/upload/RackArtifactsVisitors_508.pdf"
+    },
+    {
+     "t": "Can I Keep This? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/learn/can-i-keep-this"
+    },
+    {
+     "t": "Get Involved (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/getinvolved"
+    },
+    {
+     "t": "Museum Objects in General (University of Illinois Library)",
+     "u": "https://psap.library.illinois.edu/collection-id-guide/museumobjects"
+    },
+    {
+     "t": "Silica Dust Fact Sheet (Ohio State University)",
+     "u": "https://ehs.osu.edu/kb/silica-dust-fact-sheet"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Naturally broken rock can be pointed too. Look for chips taken off both faces, two matching sides, and a base shaped to fit a handle or shaft.",
+   "made": {
+    "t": "Hard stone that breaks with a sharp, smooth edge. Common ones are chert, quartz, quartzite, jasper and rhyolite, which is a fine-grained volcanic rock. Volcanic glass was used more in the West.",
+    "u": ""
+   },
+   "forms": {
+    "t": "People made it, not nature. Native Americans struck and pressed chips off a stone until it had a point, a skill called knapping. The oldest in the region are roughly 12,000 years old or more. Most large ones tipped spears or served as knives. Small triangles for bows came much later.",
+    "u": "One loose piece is hard to date. Experts go by its shape and by what was found with it."
+   },
+   "found": {
+    "t": "In every state. In the Carolinas, Virginia, Georgia and Tennessee they turn up in plowed fields, on stream banks and near old camps. Look, but check the law before you pick one up.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "The Prehistory of North Carolina: A Basic Cultural Sequence (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/articles/prehistory-north-carolina-basic-cultural-sequence"
+    },
+    {
+     "t": "Spear Points, 3000 B.C. to A.D. 500 (University of North Carolina)",
+     "u": "https://ancientnc.web.unc.edu/galleries/3d-gallery/spear-points-3000-bc-ad-500/"
+    },
+    {
+     "t": "Spear Points, 14,000 to 8000 B.C. (University of North Carolina)",
+     "u": "https://ancientnc.web.unc.edu/galleries/3d-gallery/spear-points-14000-6000-bc/"
+    },
+    {
+     "t": "Kirk Serrated (Virginia Department of Historic Resources)",
+     "u": "https://www.dhr.virginia.gov/points/kirk-serrated/"
+    },
+    {
+     "t": "Ancient Arrowheads or Modern Reproductions? (Arrowheads.com)",
+     "u": "https://www.arrowheads.com/ancient-arrowheads-or-modern-reproductions-dont-get-fooled"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Stone axe and scraper",
+  "also": [
+   "scraper",
+   "stone axe",
+   "celt",
+   "hammerstone",
+   "prehistoric tool",
+   "ground stone tool",
+   "chipped stone tool",
+   "indian artifact",
+   "native american artifact",
+   "stone scraper",
+   "hide scraper",
+   "end scraper",
+   "grooved axe",
+   "tomahawk head",
+   "stone hammer",
+   "grinding stone",
+   "mortar and pestle stone",
+   "stone pestle",
+   "mano",
+   "metate",
+   "nutting stone",
+   "cupstone",
+   "chunkey stone",
+   "atlatl weight",
+   "bannerstone",
+   "hand axe",
+   "stone tool"
+  ],
+  "type": "Rock",
+  "hardness": "3-7",
+  "guide": {
+   "care": [
+    "If it is still on the ground, leave it there unless you are sure you may take it. Take photos, note the spot, and tell the park, the landowner or the state archaeology office.",
+    "Set heavy axes and grinding stones low, on thick padding. Lift them with two hands, never by a thin edge.",
+    "Keep small scrapers and drills in their own padded spots in a lidded box.",
+    "Write down where it came from and keep that note with it. Keep finds from different places apart.",
+    "Keep it dry and off damp floors. Damp can bring salts to the surface, and they flake the stone."
+   ],
+   "cleaning": [
+    "Take clear photos of every side first.",
+    "Brush off loose dirt with a soft, dry brush. Skip even this if the stone feels soapy or slick, because it may be soapstone.",
+    "Leave soil in pits, grooves and hollows. It can hold traces of food, paint or wood.",
+    "If it seems to need more than that, ask a museum or the state archaeology office first."
+   ],
+   "avoid": [
+    "Danger to people: if it feels soapy or slick, it may be soapstone, which can hold asbestos. Never scratch, brush, sand or break it. Keep it in a closed bag or box and wash your hands.",
+    "Chipped edges can cut like glass, and a dropped axe can break a toe. Keep them away from small children.",
+    "It is often against the law to take one from public land. On private land, ask the owner first. Never dig or disturb a grave. If you see bones, touch nothing, leave, and call the police.",
+    "No water, soap, vinegar, acid, oil, wax or polish. They can wash away clues and stain the stone.",
+    "Never use it as a tool, sharpen it, or sand, grind, cut or drill it. The dust can scar lungs."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "The chips, tiny peck marks and worn spots show how people made and used it. A tool erases them, and the dust can harm your lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Record it",
+     "steps": [
+      "Take photos of every side, with a ruler beside it.",
+      "Write the date, the place and what was around it. Save a phone map pin.",
+      "Share the record with your state archaeology office. Do not post the exact spot online, because people may come to dig."
+     ]
+    },
+    {
+     "n": "Work out which tool it is",
+     "steps": [
+      "Axe: heavy, with a groove worn around it for a handle.",
+      "Celt: a smooth axe blade with no groove, narrower at one end.",
+      "Scraper: a small flake with one steep, chipped edge. Hammerstone: a round, hard cobble with battered spots."
+     ]
+    },
+    {
+     "n": "Tool or plain rock?",
+     "steps": [
+      "Shine a light from one side and look with a magnifier.",
+      "Look for a neat groove, tiny peck marks, a ground edge, or a row of small, even chips.",
+      "Creek stones are often smooth or oddly shaped by nature. If you are not sure, show photos to an archaeologist."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Dry, gentle dusting only"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows peck marks and chips"
+    },
+    {
+     "k": "box",
+     "why": "Keeps pieces apart and padded"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs it for your notes"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils off it"
+    }
+   ],
+   "tumbleVerdict": "No, it would destroy the piece",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would rub out the marks that prove a person made it, and it would look like any creek rock. A soapstone piece could also put asbestos into the mud.",
+   "videos": [],
+   "similarQuery": "Native American grooved stone axe celt",
+   "sources": [
+    {
+     "t": "Stone: Care of Objects (Minnesota Historical Society)",
+     "u": "https://mnhs.gitlab.io/archive/conservation/www.mnhs.org/preserve/conservation/connectingmn/docs_pdfs/repurposedbook-stone_000.pdf"
+    },
+    {
+     "t": "Caring for Archaeological Collections (Canadian Conservation Institute)",
+     "u": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/archaeological-collections.html"
+    },
+    {
+     "t": "Museum Objects in General (University of Illinois Library)",
+     "u": "https://psap.library.illinois.edu/collection-id-guide/museumobjects"
+    },
+    {
+     "t": "What If I Find an Artifact? (National Park Service)",
+     "u": "https://www.nps.gov/subjects/archeology/upload/RackArtifactsVisitors_508.pdf"
+    },
+    {
+     "t": "Get Involved (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/getinvolved"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Creek rocks, weathered stones and rocks scarred by a plow often look like tools. Look for a clear pattern, such as a groove, peck marks or a row of even chips.",
+   "made": {
+    "t": "It depends on the job. Scrapers and knives are hard, sharp-breaking stone such as chert, quartz or rhyolite. Axes and celts are tough stone such as greenstone, basalt, granite or quartzite. Hammerstones are hard, rounded cobbles.",
+    "u": ""
+   },
+   "forms": {
+    "t": "People made it, not nature. Some tools were chipped to shape. Others were pecked with a harder stone, then ground smooth with sand, which took a very long time. Chipped scrapers go back about 12,000 years here. Ground axes with grooves came later, and celts later still.",
+    "u": "Dates differ from place to place, and a loose tool is hard to date by itself."
+   },
+   "found": {
+    "t": "All over the United States. In the Carolinas, Virginia, Georgia, Tennessee and Kentucky they turn up in plowed fields, along streams and near old villages. Look, but check the law before you pick one up.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Stone Objects (University of North Carolina)",
+     "u": "https://ancientnc.web.unc.edu/galleries/3d-gallery/stone-objects/"
+    },
+    {
+     "t": "Grooved Axes (National Park Service)",
+     "u": "https://www.nps.gov/articles/000/grooved-axes.htm"
+    },
+    {
+     "t": "The Prehistory of North Carolina: A Basic Cultural Sequence (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/articles/prehistory-north-carolina-basic-cultural-sequence"
+    },
+    {
+     "t": "Ground Stone Artifacts, Ancient Life in Kentucky (Kentucky Paleontological Society)",
+     "u": "https://www.uky.edu/OtherOrgs/KPS/books/funkwebb/funkwebbch12.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Stone flakes",
+  "also": [
+   "debitage",
+   "chert flakes",
+   "flint flakes",
+   "stone flake",
+   "chert flake",
+   "flint flake",
+   "quartz flake",
+   "quartz flakes",
+   "rhyolite flake",
+   "jasper flake",
+   "obsidian flake",
+   "flint chips",
+   "arrowhead chips",
+   "arrowhead flakes",
+   "knapping flakes",
+   "lithic flake",
+   "lithic debitage",
+   "waste flakes",
+   "thinning flake",
+   "flake tool",
+   "flint blade",
+   "flint core",
+   "chert core",
+   "indian flint chips"
+  ],
+  "type": "Rock",
+  "hardness": "5-7",
+  "guide": {
+   "care": [
+    "If they are still on the ground, leave them there unless you are sure you may take them. Many flakes in one spot can mark an old camp. Take photos and tell the park, the landowner or the state archaeology office.",
+    "Keep flakes from the same spot together. Keep other places apart, and label every bag or box.",
+    "Do not pour them loose into a jar. They chip each other, and new chips can look like old work.",
+    "Use a padded, lidded box so thin edges do not snap or cut anyone."
+   ],
+   "cleaning": [
+    "Take photos of both sides first.",
+    "Hold a flake by its flat faces and brush off loose dirt with a soft, dry brush.",
+    "Stop there. Dirt and stains on the edge can show how a flake was used.",
+    "Do the brushing over a tray, and check it for tiny sharp bits when you finish."
+   ],
+   "avoid": [
+    "Danger to people: fresh or old, the edges can be razor sharp. Do not run a finger along one. Keep them away from children, pets and bare feet.",
+    "It is often against the law to take them from public land, even tiny ones. On private land, ask the owner first. Never dig or disturb a grave.",
+    "Never strike, chip, sand, grind or cut them. Flying chips can blind you, and the dust scars lungs.",
+    "No water, soap, vinegar, acid, oil or polish. They can wash away clues.",
+    "Do not drop modern chips where old ones lie. It mixes up the story for good."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Flakes are thin, sharp and easy to snap. A tool ruins the marks that show a person made them, can throw chips at your eyes, and makes dust that scars lungs."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the marks of a blow",
+     "steps": [
+      "Find a small flat spot on one end. That is where the stone was hit.",
+      "Just below it, on the smooth side, look for a rounded bump called a bulb.",
+      "Look for faint ripples that spread out from there, like rings on a pond."
+     ]
+    },
+    {
+     "n": "Turn it over",
+     "steps": [
+      "Look at the other side for long, shallow scars. Earlier flakes came off there.",
+      "See if any rough outer skin of the rock is left. Lots of skin often means the work had just begun.",
+      "Look for tiny, even chips along one edge. That flake may have been used as a tool."
+     ]
+    },
+    {
+     "n": "Record the spot",
+     "steps": [
+      "Leave them where they are and take a photo with a ruler beside them.",
+      "Note the place, about how many there are, and the kinds of stone.",
+      "Share it with your state archaeology office. Do not post the exact spot online."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "brush",
+     "why": "Dry, gentle dusting only"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows the bump and ripples"
+    },
+    {
+     "k": "box",
+     "why": "Keeps sharp pieces padded"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils off them"
+    },
+    {
+     "k": "calipers",
+     "why": "Measures the size"
+    }
+   ],
+   "tumbleVerdict": "No, it would destroy them",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. These should never go in a tumbler"
+   ],
+   "tumbleNote": "Thin flakes snap into sharp bits, and grit wipes out the marks that tell their story.",
+   "videos": [],
+   "similarQuery": "debitage stone flakes bulb of percussion",
+   "sources": [
+    {
+     "t": "Stone: Care of Objects (Minnesota Historical Society)",
+     "u": "https://mnhs.gitlab.io/archive/conservation/www.mnhs.org/preserve/conservation/connectingmn/docs_pdfs/repurposedbook-stone_000.pdf"
+    },
+    {
+     "t": "Can I Keep This? (Bureau of Land Management)",
+     "u": "https://www.blm.gov/learn/can-i-keep-this"
+    },
+    {
+     "t": "Get Involved (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/getinvolved"
+    },
+    {
+     "t": "Despite the Dangers, Early Humans Risked Flintknapping Injuries (Kent State University)",
+     "u": "https://www.kent.edu/sh/news/despite-dangers-early-humans-risked-life-threatening-flintknapping-injuries"
+    },
+    {
+     "t": "Silica Dust Fact Sheet (Ohio State University)",
+     "u": "https://ehs.osu.edu/kb/silica-dust-fact-sheet"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Frost, creeks, plows and gravel trucks break rock into sharp chips too. A flat spot where it was hit, a rounded bump and several alike in one place point to people.",
+   "made": {
+    "t": "The same hard stone as the tools: chert, quartz, quartzite, jasper, rhyolite and sometimes volcanic glass.",
+    "u": ""
+   },
+   "forms": {
+    "t": "They are the chips left over when people made or sharpened stone tools. Each blow with a hammerstone or a piece of antler knocked one off. Some sharp flakes were then used as quick knives. In this region they can be up to about 12,000 years old.",
+    "u": "A flake alone almost never shows its age. People still make stone tools as a hobby, so some flakes are new."
+   },
+   "found": {
+    "t": "All over the United States, and far more often than finished tools. They lie near old camps, on stream terraces, in plowed fields and close to places where good stone comes out of the ground.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Flake Morphology (University of California, Santa Barbara)",
+     "u": "https://stsmith.faculty.anth.ucsb.edu/classes/anth3/courseware/LithicTech/4_Flake_Morphology.html"
+    },
+    {
+     "t": "Fort McCoy Artifact: Stone Flake (U.S. Army)",
+     "u": "https://www.army.mil/article-amp/254328/fort_mccoy_artifact_stone_flake"
+    },
+    {
+     "t": "Was It a Stone Tool or Just a Rock? (Live Science)",
+     "u": "https://www.livescience.com/archaeology/was-it-a-stone-tool-or-just-a-rock-an-archaeologist-explains-how-scientists-can-tell-the-difference"
+    },
+    {
+     "t": "The Prehistory of North Carolina: A Basic Cultural Sequence (North Carolina Office of State Archaeology)",
+     "u": "https://archaeology.ncdcr.gov/articles/prehistory-north-carolina-basic-cultural-sequence"
+    }
+   ]
+  }
+ }
+]

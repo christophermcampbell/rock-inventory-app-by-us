@@ -1,0 +1,1685 @@
+[
+ {
+  "name": "Pyrite",
+  "also": [
+   "fool's gold",
+   "fools gold",
+   "iron pyrite",
+   "iron pyrites",
+   "pyrite cube",
+   "pyrite crystal",
+   "pyrite cluster",
+   "pyrite sun",
+   "pyrite dollar",
+   "pirite",
+   "pyrit",
+   "pyright",
+   "fool gold"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep it dry. Damp air can make pyrite slowly rot, which collectors call pyrite decay or pyrite disease.",
+    "Store it in a lidded box with a silica gel pack, not in a bathroom, a damp basement or a garage.",
+    "Hold it by the rock underneath, or wear clean gloves. Skin oils and sweat can dull it.",
+    "Check it now and then for white or yellow powder, cracks or a sulfur smell. Move a rotting piece away from the others, because its acid can harm them."
+   ],
+   "cleaning": [
+    "Clean it dry. Puff off loose dust with an air blower bulb.",
+    "Brush gently with a clean, dry, very soft brush.",
+    "Lift stuck dirt from corners with a bamboo skewer. Leave it if it does not come easily.",
+    "If it ever gets wet, pat it dry right away and leave it in a warm, airy room until it is fully dry. Do not use an oven or a flame."
+   ],
+   "avoid": [
+    "Danger to people: never grind, cut, burn or heat it. The dust is bad to breathe, and heated pyrite gives off harmful sulfur fumes.",
+    "If it has powder on it, wear gloves and do not breathe the powder in. Rotting pyrite makes acid that can sting skin and eat paper labels.",
+    "No soaking, vinegar, bleach or salt water.",
+    "Do not hit it with steel. It can throw sparks, and the crystals chip."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Grinding makes harmful dust and heat, and the water needed to keep dust down can start the stone rotting. Pyrite is also brittle and chips easily."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a fresh silica gel pack inside. These packs soak up damp from the air.",
+      "Set the stone on a clean, dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and swap or recharge the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Hold the stone over a tray and wear gloves.",
+      "Puff off loose dust with an air blower bulb.",
+      "Lift dirt out of corners with a bamboo skewer. Do not pry.",
+      "Finish with a clean, dry, very soft brush, using almost no pressure."
+     ]
+    },
+    {
+     "n": "Give it a rot check twice a year",
+     "steps": [
+      "Look at it under a bright light with a magnifier.",
+      "Watch for white or yellow powder, new cracks, a sulfur smell or a stained label.",
+      "If you see any, put on gloves and move the stone to its own dry box, away from the others.",
+      "Throw out the stained label and write a new one. Wash your hands."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils and powder off"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots powder and cracks early"
+    },
+    {
+     "k": "putty",
+     "why": "Steadies a cube on display"
+    }
+   ],
+   "tumbleVerdict": "No, it must stay dry",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Days in wet grit can start pyrite rotting, and the brittle crystals chip. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "pyrite cube crystals fool's gold",
+   "sources": [
+    {
+     "t": "Conserve O Gram 11/2, storing geology collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Hazards to the Geological Collection (National Museum of Ireland)",
+     "u": "https://www.museum.ie/en-IE/Collections-Research/Registration-Department/Registration-Blog/Hazards-to-the-Geological-Collection-Solid-as-a-Ro"
+    },
+    {
+     "t": "Pyrite disease discussion (natural history collections mailing list)",
+     "u": "https://mailman.yale.edu/pipermail/nhcoll-l/2011-June/004116.html"
+    },
+    {
+     "t": "Pyrite (Geology.com)",
+     "u": "https://geology.com/minerals/pyrite.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is often mistaken for gold, but gold is soft and bends while pyrite is hard and brittle. Chalcopyrite is a deeper yellow and much softer.",
+   "made": {
+    "t": "Iron and sulfur. It is a pale brassy yellow metal-like mineral that often grows as cubes.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows in many ways: from hot water moving through cracks, in cooling melted rock, in rock changed by heat and pressure, and in mud where there is little oxygen.",
+    "u": ""
+   },
+   "found": {
+    "t": "Almost everywhere, in all the main kinds of rock. In the Southeast it shows up in slate, schist, quartz veins and coal.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Pyrite (Geology.com)",
+     "u": "https://geology.com/minerals/pyrite.shtml"
+    },
+    {
+     "t": "Pyrite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-o-s/pyrite"
+    },
+    {
+     "t": "Pyrite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/Pyrite.aspx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Marcasite",
+  "also": [
+   "markasite",
+   "marcacite",
+   "marcassite",
+   "marcasite crystal",
+   "cockscomb marcasite",
+   "cockscomb pyrite",
+   "spear pyrite",
+   "spearhead pyrite",
+   "white iron pyrite",
+   "marcasite nodule"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep it very dry. Marcasite breaks down faster than pyrite does.",
+    "Give it its own lidded box with a silica gel pack, and change the pack on a schedule.",
+    "Keep it apart from your other stones, paper labels and wood drawers. If it rots, its acid can spread to them.",
+    "Look at it every month or two. Some pieces fall apart even with good care, so take a photo while it looks its best."
+   ],
+   "cleaning": [
+    "Dry cleaning only. Water can start it crumbling.",
+    "Puff off dust with an air blower bulb.",
+    "If the surface is solid, brush it very lightly with a dry, soft brush.",
+    "If it is powdery, do not brush it. Put on gloves, seal it in its own box and wash your hands."
+   ],
+   "avoid": [
+    "Danger to people: never grind, cut, burn or heat it. The dust and sulfur fumes can harm your lungs.",
+    "Wear gloves if you see white or yellow powder. The powder is acidic and can sting skin and eyes.",
+    "No water, soap, vinegar or cleaners.",
+    "Do not press on the thin blades or points. They snap."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Marcasite is brittle and falls apart when it gets damp, so wet grinding would ruin it. Dry grinding makes dust and fumes that are harmful to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a fresh silica gel pack inside. These packs soak up damp from the air.",
+      "Set the stone on a clean, dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and swap or recharge the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Give it a rot check every month or two",
+     "steps": [
+      "Look at it under a bright light with a magnifier.",
+      "Watch for white or yellow powder, new cracks, a sulfur smell or a stained label.",
+      "If you see any, put on gloves and move the stone to its own dry box, away from the others.",
+      "Throw out the stained label and write a new one. Wash your hands."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Hold the stone over a tray and wear gloves.",
+      "Puff off loose dust with an air blower bulb.",
+      "Lift dirt out of corners with a bamboo skewer. Do not pry.",
+      "Finish with a clean, dry, very soft brush, using almost no pressure."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils and powder off"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots powder and cracks early"
+    }
+   ],
+   "tumbleVerdict": "No, it falls apart when wet",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Water starts marcasite breaking down into powder and acid, and a tumbler would snap its thin blades. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "marcasite cockscomb crystal specimen",
+   "sources": [
+    {
+     "t": "Conserve O Gram 11/2, storing geology collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    },
+    {
+     "t": "Hazards to the Geological Collection (National Museum of Ireland)",
+     "u": "https://www.museum.ie/en-IE/Collections-Research/Registration-Department/Registration-Blog/Hazards-to-the-Geological-Collection-Solid-as-a-Ro"
+    },
+    {
+     "t": "Pyrite disease discussion (natural history collections mailing list)",
+     "u": "https://mailman.yale.edu/pipermail/nhcoll-l/2011-June/004116.html"
+    },
+    {
+     "t": "Marcasite (Geology.com)",
+     "u": "https://geology.com/minerals/marcasite.shtml"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It is easily confused with pyrite, and the small sparkly stones in \"marcasite\" jewelry are usually pyrite.",
+   "made": {
+    "t": "Iron and sulfur, the same recipe as pyrite. The tiny parts inside are stacked in a different pattern, so it grows as spear points and rooster-comb shapes instead of cubes.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It settles out of cool, acidic water at or near the surface. It can also form when other iron and sulfur minerals change.",
+    "u": ""
+   },
+   "found": {
+    "t": "In limestone, shale, clay and coal beds, often as lumps or rooster-comb clusters. The middle of the United States is well known for it.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Marcasite (Geology.com)",
+     "u": "https://geology.com/minerals/marcasite.shtml"
+    },
+    {
+     "t": "Marcasite (Minerals.net)",
+     "u": "https://minerals.net/mineral/marcasite"
+    },
+    {
+     "t": "Marcasite (University of Waterloo Earth Sciences Museum)",
+     "u": "https://uwaterloo.ca/earth-sciences-museum/node/273"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Chalcopyrite",
+  "also": [
+   "copper pyrite",
+   "copper pyrites",
+   "chalcopyrite crystal",
+   "yellow copper ore",
+   "calcopyrite",
+   "chalcopirite",
+   "chalco pyrite",
+   "chalkopyrite",
+   "copper iron sulfide"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3.5-4",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack.",
+    "Store it apart from harder stones. A steel nail can scratch it.",
+    "Expect some color change. The bright brassy yellow slowly dulls, or turns blue and purple, in air.",
+    "Hold it by the edges or wear gloves, and wash your hands after handling it."
+   ],
+   "cleaning": [
+    "Dry cleaning only. Puff off dust with an air blower bulb.",
+    "Dust it lightly with a clean, dry, very soft brush.",
+    "Lift bits of dirt from corners with a bamboo skewer.",
+    "Do not try to rub off the tarnish. You would scratch the stone and lose the color."
+   ],
+   "avoid": [
+    "Danger to people: never grind, cut or heat it. Copper and sulfur dust and fumes are harmful to breathe.",
+    "Do not put it in drinking water, and keep crumbs away from small children and pets.",
+    "No water, vinegar, bleach or metal polish. Some sellers use acid to color it, but that is not a home project.",
+    "Do not let harder stones or keys rub against it."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is soft and brittle, so a spinning tool gouges it. The dust holds copper and sulfur that you should not breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a fresh silica gel pack inside. These packs soak up damp from the air.",
+      "Set the stone on a clean, dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and swap or recharge the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Hold the stone over a tray and wear gloves.",
+      "Puff off loose dust with an air blower bulb.",
+      "Lift dirt out of corners with a bamboo skewer. Do not pry.",
+      "Finish with a clean, dry, very soft brush, using almost no pressure."
+     ]
+    },
+    {
+     "n": "Show off the colors with light",
+     "steps": [
+      "Set the stone in a lidded clear box on a dark, dry pad.",
+      "Shine a cool LED lamp on it from one side.",
+      "Turn the box, not the stone, until the colors flash."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils and powder off"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots powder and cracks early"
+    },
+    {
+     "k": "putty",
+     "why": "Steadies the rock base"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and must stay dry",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It is soft and brittle, and wet grit would strip its color and leave metal-filled mud.",
+   "videos": [],
+   "similarQuery": "chalcopyrite brassy yellow crystals",
+   "sources": [
+    {
+     "t": "Chalcopyrite (Geology.com)",
+     "u": "https://geology.com/minerals/chalcopyrite.shtml"
+    },
+    {
+     "t": "Chalcopyrite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/chalcopyrite.aspx"
+    },
+    {
+     "t": "Conserve O Gram 11/2, storing geology collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Most bright rainbow stones sold as \"peacock ore\" are chalcopyrite treated with acid. Pyrite is paler and too hard for a nail to scratch.",
+   "made": {
+    "t": "Copper, iron and sulfur. It is one of the main ores of copper.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it is left behind by hot, metal-rich water moving through cracks in rock. Some grows in cooling melted rock, or in rock changed by heat and pressure.",
+    "u": ""
+   },
+   "found": {
+    "t": "In quartz veins and metal ore bodies around the world. In the Southeast it is found in old copper and gold areas of the Blue Ridge and Piedmont.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Chalcopyrite (Geology.com)",
+     "u": "https://geology.com/minerals/chalcopyrite.shtml"
+    },
+    {
+     "t": "Chalcopyrite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/chalcopyrite.aspx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Bornite",
+  "also": [
+   "peacock ore",
+   "peacock copper",
+   "peacock rock",
+   "peacock stone",
+   "purple copper ore",
+   "variegated copper ore",
+   "erubescite",
+   "bornite crystal",
+   "bornight",
+   "bornit",
+   "peacock oar"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "3",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack. Damp air changes its color.",
+    "Store it by itself. It is about as soft as a copper coin and scratches easily.",
+    "Hold it by the edges or wear gloves, so you do not rub off the rainbow layer.",
+    "Wash your hands after handling it."
+   ],
+   "cleaning": [
+    "Dry cleaning only. The colors are a very thin skin on the surface.",
+    "Puff off dust with an air blower bulb.",
+    "If you must brush, use a dry, very soft brush and barely touch it.",
+    "Stop if you see any color on the brush."
+   ],
+   "avoid": [
+    "Danger to people: never grind, cut or heat it. Copper and sulfur dust and fumes are harmful to breathe.",
+    "Do not put it in drinking water, and keep crumbs away from small children and pets.",
+    "No water, soap, vinegar, bleach or metal polish. They can change or strip the colors.",
+    "Do not carry it loose in a pocket."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is very soft and brittle, and grinding strips off the colorful skin. The dust holds copper and sulfur that you should not breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a fresh silica gel pack inside. These packs soak up damp from the air.",
+      "Set the stone on a clean, dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and swap or recharge the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Hold the stone over a tray and wear gloves.",
+      "Puff off loose dust with an air blower bulb.",
+      "Lift dirt out of corners with a bamboo skewer. Do not pry.",
+      "Finish with a clean, dry, very soft brush, using almost no pressure."
+     ]
+    },
+    {
+     "n": "Show off the colors with light",
+     "steps": [
+      "Set the stone in a lidded clear box on a dark, dry pad.",
+      "Shine a cool LED lamp on it from one side.",
+      "Turn the box, not the stone, until the blues and purples flash."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps skin oils and powder off"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "sticks",
+     "why": "Lifts dirt without scratching"
+    },
+    {
+     "k": "loupe",
+     "why": "Spots powder and cracks early"
+    }
+   ],
+   "tumbleVerdict": "No, too soft and must stay dry",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "The rainbow color is only a thin skin. Wet grit would strip it off and wear the soft stone away.",
+   "videos": [],
+   "similarQuery": "bornite peacock ore iridescent",
+   "sources": [
+    {
+     "t": "Bornite (Geology.com)",
+     "u": "https://geology.com/minerals/bornite.shtml"
+    },
+    {
+     "t": "Bornite (University of California, Berkeley)",
+     "u": "https://nature.berkeley.edu/classes/eps2/wisc/bornite.html"
+    },
+    {
+     "t": "Bornite (CAMEO, Museum of Fine Arts Boston)",
+     "u": "https://cameo.mfa.org/wiki/Bornite"
+    },
+    {
+     "t": "Conserve O Gram 11/2, storing geology collections (National Park Service)",
+     "u": "https://www.nps.gov/subjects/museums/upload/11-02_508.pdf"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Most shiny rainbow \"peacock ore\" in shops is really chalcopyrite treated with acid. The same dry care is right for both.",
+   "made": {
+    "t": "Copper, iron and sulfur. A fresh break is brownish bronze, and it soon tarnishes to purple, blue and red.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It forms in copper ore bodies, where hot, metal-rich water moves through rock. Some also forms later, as other copper minerals change.",
+    "u": ""
+   },
+   "found": {
+    "t": "In copper ore areas around the world, often with chalcopyrite. In the United States, the western copper states such as Arizona and Montana are best known for it.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Bornite (Geology.com)",
+     "u": "https://geology.com/minerals/bornite.shtml"
+    },
+    {
+     "t": "Bornite (University of California, Berkeley)",
+     "u": "https://nature.berkeley.edu/classes/eps2/wisc/bornite.html"
+    },
+    {
+     "t": "Chalcopyrite (Minerals.net)",
+     "u": "https://minerals.net/Mineral/chalcopyrite.aspx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Magnetite",
+  "also": [
+   "lodestone",
+   "loadstone",
+   "load stone",
+   "lode stone",
+   "magnetic iron ore",
+   "magnetite crystal",
+   "magnetite octahedron",
+   "magnatite",
+   "magnetight",
+   "natural magnet"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5.5-6.5",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box with a silica gel pack. It can grow a yellow-brown coat of rust.",
+    "Keep lodestone, the kind that is a natural magnet, away from phones, bank cards and watches.",
+    "Do not drop or bang lodestone. Hard knocks and heat can weaken its pull.",
+    "Pad sharp crystals so the points do not chip."
+   ],
+   "cleaning": [
+    "Clean it dry. Puff off dust with an air blower bulb, then use a soft, dry brush.",
+    "For lodestone, press a bit of removable putty on the black fuzz of iron grains and lift it off. Many people leave the fuzz on.",
+    "If it gets wet by accident, pat it dry right away and let it finish drying in a warm, airy room.",
+    "Leave a thin coat of rust alone, or ask an experienced collector about it."
+   ],
+   "avoid": [
+    "Danger to people: do not grind or cut it. The dust is bad to breathe and sharp bits can fly into your eyes.",
+    "If you have a pacemaker or another medical implant, keep lodestone away from your chest and ask your doctor about magnets.",
+    "No soaking, salt water or vinegar. They bring on rust.",
+    "Do not use chemical rust removers at home. Some collectors do, but they are strong and can harm you and the stone."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It needs to stay dry, and safe grinding needs water. It is also brittle, and its grains stick to steel tools and get into motors."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Test it with a magnet",
+     "steps": [
+      "Tie a small magnet to a thread and let it hang still.",
+      "Bring the stone slowly toward it. Magnetite pulls the magnet strongly.",
+      "Now hold the stone near a steel paper clip with no magnet around. If it picks up the clip, you have lodestone."
+     ]
+    },
+    {
+     "n": "Make a dry display box",
+     "steps": [
+      "Pick a box with a lid that closes well.",
+      "Put a fresh silica gel pack inside. These packs soak up damp from the air.",
+      "Set the stone on a clean, dry pad so it does not touch the pack.",
+      "Close the lid, add a label, and swap or recharge the pack when it is used up."
+     ]
+    },
+    {
+     "n": "Clean it without water",
+     "steps": [
+      "Hold the stone over a tray and wear gloves.",
+      "Puff off loose dust with an air blower bulb.",
+      "Lift dirt out of corners with a bamboo skewer. Do not pry.",
+      "Finish with a clean, dry, very soft brush, using almost no pressure."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps out damp air"
+    },
+    {
+     "k": "silica",
+     "why": "Soaks up damp and stops rust"
+    },
+    {
+     "k": "magnet",
+     "why": "Tests how strongly it pulls"
+    },
+    {
+     "k": "streak",
+     "why": "Shows its black powder mark"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "putty",
+     "why": "Lifts iron fuzz off lodestone"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows crystal faces and rust"
+    }
+   ],
+   "tumbleVerdict": "No, it rusts and must stay dry",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Weeks in water would rust it, and its magnetic grit clings to the barrel and to other stones.",
+   "videos": [],
+   "similarQuery": "magnetite octahedron crystal lodestone",
+   "sources": [
+    {
+     "t": "Magnetite (Minerals.net)",
+     "u": "https://minerals.net/mineral/magnetite"
+    },
+    {
+     "t": "Magnetite and Lodestone (Geology.com)",
+     "u": "https://geology.com/minerals/magnetite.shtml"
+    },
+    {
+     "t": "Magnetite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-h-s/magnetite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Hematite and ilmenite can look the same, but they pull weakly or not at all. Shiny magnetic \"hematite\" beads are man-made.",
+   "made": {
+    "t": "Iron and oxygen. It is black, heavy and strongly drawn to a magnet.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows as melted rock cools, and when heat and pressure change rocks that hold iron. Tough grains wash out and gather as black sand.",
+    "u": ""
+   },
+   "found": {
+    "t": "In many dark rocks, in schist and soapstone, and as black sand in creeks and on beaches. It is common in the Blue Ridge and Piedmont.",
+    "u": "Only a little magnetite is lodestone, and how it becomes a natural magnet has long been debated."
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Magnetite and Lodestone (Geology.com)",
+     "u": "https://geology.com/minerals/magnetite.shtml"
+    },
+    {
+     "t": "Magnetite (Minerals.net)",
+     "u": "https://minerals.net/mineral/magnetite"
+    },
+    {
+     "t": "Magnetite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-h-s/magnetite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Hematite",
+  "also": [
+   "iron ore",
+   "specularite",
+   "specular hematite",
+   "kidney ore",
+   "iron rose",
+   "red iron ore",
+   "red ochre",
+   "oolitic hematite",
+   "haematite",
+   "hemitite",
+   "hematight",
+   "hemetite",
+   "hematite crystal",
+   "micaceous hematite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-6.5",
+  "guide": {
+   "care": [
+    "Keep it dry and pad it well. It is heavy but brittle, so a drop can break it.",
+    "Put a pad or dish under red, earthy pieces. They leave red marks on cloth, wood and fingers.",
+    "Keep flaky, glittery specularite in a lidded box. The flakes come off easily.",
+    "Take hematite rings and beads off before you wash up or swim."
+   ],
+   "cleaning": [
+    "For a solid, shiny or polished piece, wipe it with a soft, barely damp cloth.",
+    "Dry it right away with a clean towel.",
+    "For flaky, crumbly or earthy pieces, use only an air blower bulb.",
+    "If the surface has rainbow colors, do not rub it. The color is a very thin skin."
+   ],
+   "avoid": [
+    "Danger to people: do not grind or sand it dry. Many pieces hold quartz, and quartz dust scars the lungs.",
+    "No vinegar, acids or salt water. They can take off the shine.",
+    "Do not wash red, muddy hematite over a light sink, carpet or clothes. It stains.",
+    "Do not scrub specularite or earthy pieces. They shed."
+   ],
+   "rotary": {
+    "verdict": "Careful",
+    "steps": [
+     "Only for solid, heavy, metal-gray pieces. Leave flaky, earthy, crystal and rainbow pieces alone.",
+     "Wear goggles and a P100 mask, plug into a GFCI outlet, and keep the stone wet the whole time. The mud will be blood red, so cover your table.",
+     "Use low speed and a light touch. Stop often so the stone never gets warm.",
+     "Smooth with 600 grit, then 1200, then 3000. Finish with cerium oxide on damp felt, then dry the stone well."
+    ],
+    "bits": [
+     "Fine diamond burr, used wet",
+     "Fine sanding discs, 600 to 3000 grit",
+     "Felt wheel with cerium oxide"
+    ]
+   },
+   "methods": [
+    {
+     "n": "Do a streak test",
+     "steps": [
+      "Set an unglazed white tile, called a streak plate, on a table.",
+      "Rub a hidden corner of the stone across it once, with light pressure.",
+      "A red or red-brown line points to hematite, even if the stone is silver or black.",
+      "Wipe the tile with a damp cloth and wash your hands."
+     ]
+    },
+    {
+     "n": "Hand polish a solid piece",
+     "steps": [
+      "Wear goggles and a P100 mask, and keep everything wet.",
+      "Rub the stone on 600 grit wet/dry paper, then 1200, then 3000. Rinse well between papers.",
+      "Finish on damp leather with a little cerium oxide.",
+      "Rinse and dry it right away."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "goggles",
+     "why": "Protects your eyes"
+    },
+    {
+     "k": "mask",
+     "why": "Keeps dust out of your lungs"
+    },
+    {
+     "k": "gfci",
+     "why": "Prevents shocks near water"
+    },
+    {
+     "k": "rotary",
+     "why": "Light, wet smoothing only"
+    },
+    {
+     "k": "burrs",
+     "why": "Fine shaping, always wet"
+    },
+    {
+     "k": "discs",
+     "why": "Smooths out scratches"
+    },
+    {
+     "k": "felt",
+     "why": "Holds the polish"
+    },
+    {
+     "k": "cerium",
+     "why": "Gives the final shine"
+    },
+    {
+     "k": "paper",
+     "why": "Wet hand sanding"
+    },
+    {
+     "k": "leather",
+     "why": "Hand polishing"
+    },
+    {
+     "k": "streak",
+     "why": "Shows the red mark"
+    },
+    {
+     "k": "blower",
+     "why": "Dusts flaky pieces"
+    },
+    {
+     "k": "box",
+     "why": "Holds in loose flakes"
+    }
+   ],
+   "tumbleVerdict": "Careful, only solid heavy pieces",
+   "tumbleWith": [
+    "Other solid hematite pieces of about the same size"
+   ],
+   "dontTumbleWith": [
+    "Quartz, agate, jasper and other harder stones",
+    "Soft stones such as calcite and fluorite",
+    "Light-colored or cracked stones, which the red mud can stain",
+    "Flaky specularite, earthy red hematite or crystals"
+   ],
+   "tumbleNote": "It is messy and hard to shine. Hematite is very heavy, so check your tumbler's weight limit and fill out the load with ceramic pieces. Never tumble a crystal cluster.",
+   "videos": [],
+   "similarQuery": "hematite specularite kidney ore specimen",
+   "sources": [
+    {
+     "t": "Hematite (Geology.com)",
+     "u": "https://geology.com/minerals/hematite.shtml"
+    },
+    {
+     "t": "Hematite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-g-m/hematite"
+    },
+    {
+     "t": "Hematite polishing help (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/53928/hematite-punishment-polish-help"
+    },
+    {
+     "t": "Info needed on hematite (Rock Tumbling Hobby forum)",
+     "u": "https://forum.rocktumblinghobby.com/thread/36624/info-needed-on-hematite"
+    },
+    {
+     "t": "Rock Tumbler Instructions (RockTumbler.com)",
+     "u": "https://rocktumbler.com/tips/rock-tumbler-instructions"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Magnetite and ilmenite look similar but leave a black streak. Strongly magnetic \"hematite\" beads are man-made.",
+   "made": {
+    "t": "Iron and oxygen, the same things that make up rust. It can be shiny silver, black or dull red, but its powder is always red.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It can settle out of water in layers, form as other iron minerals weather, or grow from hot water and gases in cracks.",
+    "u": ""
+   },
+   "found": {
+    "t": "All over the world. In the South, thick red layers of it run through the Appalachian ridges, and Alabama once had a large iron industry built on it. Glittery specularite turns up in quartz veins and schist.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Hematite (Geology.com)",
+     "u": "https://geology.com/minerals/hematite.shtml"
+    },
+    {
+     "t": "Hematite (University of Minnesota)",
+     "u": "https://commonminerals.esci.umn.edu/minerals-g-m/hematite"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Goethite and limonite",
+  "also": [
+   "limonite",
+   "goethite",
+   "bog iron",
+   "bog iron ore",
+   "bog ore",
+   "brown iron ore",
+   "brown hematite",
+   "yellow ochre",
+   "needle ironstone",
+   "limonite cube",
+   "limonite after pyrite",
+   "goethite after pyrite",
+   "iron cross limonite",
+   "gothite",
+   "geothite",
+   "goethight",
+   "limonight",
+   "lemonite"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "1-5.5",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box. Soft, earthy pieces shed yellow-brown powder.",
+    "Hold it from below. Thin crusts, tubes and velvety needles snap easily.",
+    "Leave rainbow surfaces untouched. The colors are a very thin film.",
+    "Brown cubes that used to be pyrite may still have pyrite inside. Add a silica gel pack and watch for white or yellow powder."
+   ],
+   "cleaning": [
+    "For any piece, start with an air blower bulb and a soft, dry brush.",
+    "If it is hard and solid, rinse it quickly in lukewarm water with a drop of mild dish soap.",
+    "Do not soak it. Rinse, pat dry and let it air dry fully.",
+    "Clean earthy, crumbly, velvety or rainbow pieces with the air blower only."
+   ],
+   "avoid": [
+    "Danger to people: do not grind, sand or cut it. The rusty dust is bad to breathe and may hold quartz, which scars the lungs.",
+    "No vinegar, acids or rust removers. This mineral is close to natural rust, so they eat it away.",
+    "Do not scrub. The outside is often softer than it looks.",
+    "Do not set it on cloth or light wood. It leaves yellow-brown stains."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Hard and soft spots sit side by side, so a spinning tool digs in and the piece crumbles. The rusty dust is also bad to breathe."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Do a streak test",
+     "steps": [
+      "Set an unglazed white tile, called a streak plate, on a table.",
+      "Rub a hidden corner of the stone across it once, with light pressure.",
+      "A yellow-brown line points to goethite or limonite. A red line points to hematite.",
+      "Wipe the tile with a damp cloth and wash your hands."
+     ]
+    },
+    {
+     "n": "Make a padded display box",
+     "steps": [
+      "Choose a box with a clear lid and line it with soft foam.",
+      "Lift the piece from below and lower it in.",
+      "Add a silica gel pack if it is a brown cube that used to be pyrite.",
+      "Close the lid and add a label."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Holds in rusty powder"
+    },
+    {
+     "k": "silica",
+     "why": "Keeps old pyrite cubes dry"
+    },
+    {
+     "k": "streak",
+     "why": "Shows the yellow-brown mark"
+    },
+    {
+     "k": "blower",
+     "why": "Dusts fragile pieces"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle dusting"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps stains off your hands"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows needles and old cube shapes"
+    }
+   ],
+   "tumbleVerdict": "No, it crumbles and stains",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Soft spots wear away to rusty mud, which stains the barrel and any other stones in it.",
+   "videos": [],
+   "similarQuery": "goethite limonite brown iron specimen",
+   "sources": [
+    {
+     "t": "Goethite (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/minerals/goethite/"
+    },
+    {
+     "t": "Limonite (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/minerals/limonite/"
+    },
+    {
+     "t": "Goethite Collectors Guide (EarthWonders)",
+     "u": "https://earthwonders.com/wiki/goethite"
+    },
+    {
+     "t": "Cleaning iridescent hematite coatings (Mindat)",
+     "u": "https://zh.mindat.org/mesg-201789.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dark, shiny goethite looks like hematite, but its streak is yellow-brown instead of red. Limonite can also look like rusty slag.",
+   "made": {
+    "t": "Iron, oxygen and water. Goethite is a true mineral. Limonite is a loose name for a rusty mix that is mostly goethite.",
+    "u": "You usually need a lab test to tell which iron minerals are in a piece of limonite."
+   },
+   "forms": {
+    "t": "It forms when other iron minerals weather, much like rust. It can take the place of pyrite and keep the cube shape. Bog iron builds up where iron-rich water meets air in swamps and springs.",
+    "u": ""
+   },
+   "found": {
+    "t": "Nearly everywhere that iron-rich rock or soil weathers. In the Southeast it is common in Piedmont and mountain soils, and as bog iron in wet places.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Goethite (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/minerals/goethite/"
+    },
+    {
+     "t": "Goethite (Wikipedia)",
+     "u": "https://en.wikipedia.org/wiki/Goethite"
+    },
+    {
+     "t": "Limonite (Wisconsin Geological and Natural History Survey)",
+     "u": "https://home.wgnhs.wisc.edu/minerals/limonite/"
+    },
+    {
+     "t": "Limonite (University of California, Berkeley)",
+     "u": "https://nature.berkeley.edu/classes/eps2/wisc/limonite.html"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Ilmenite",
+  "also": [
+   "titanic iron ore",
+   "menaccanite",
+   "ilmenite crystal",
+   "ilmenite sand",
+   "leucoxene",
+   "titanium ore",
+   "illmenite",
+   "ilmanite",
+   "ilminite",
+   "ilmenight"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "5-6",
+  "guide": {
+   "care": [
+    "Keep it dry, in a lidded box. Ilmenite is fairly tough, but magnetite mixed in with it can rust.",
+    "Pad thin plates and crystals so they do not chip.",
+    "Keep black sand in a small, sealed, labeled jar.",
+    "Wash your hands after handling black sand, and keep it out of bedrooms. Beach and creek sand can hold a little monazite, which is slightly radioactive."
+   ],
+   "cleaning": [
+    "Puff off dust with an air blower bulb.",
+    "Brush a solid piece with a soft, dry brush.",
+    "If it is still dirty, wipe it with a barely damp cloth and dry it at once.",
+    "Do not wash or sort dry black sand where the dust can blow around."
+   ],
+   "avoid": [
+    "Danger to people: do not grind, cut or crush it. The dust is bad to breathe, and black sand can hold quartz and slightly radioactive monazite.",
+    "Do not use acids or rust removers.",
+    "Do not leave it damp. Rusty spots can grow on it.",
+    "Do not pry crystals out of the rock. They are brittle."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "It is brittle and gains nothing from polishing. The metal dust is bad to breathe, and the rock around it often holds quartz."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Tell it from its look-alikes",
+     "steps": [
+      "Hold a magnet near it. Ilmenite pulls weakly or not at all. Magnetite pulls hard.",
+      "Rub a hidden corner once on a streak plate, which is an unglazed white tile.",
+      "A black or brown-black line fits ilmenite. A red line means hematite."
+     ]
+    },
+    {
+     "n": "Show off black sand",
+     "steps": [
+      "Make sure the sand is fully dry.",
+      "Pour it slowly into a small clear jar, outdoors and with no wind.",
+      "Seal the lid and label it.",
+      "Pass a magnet along the outside of the glass. The grains that jump are mostly magnetite."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Keeps it dry and padded"
+    },
+    {
+     "k": "magnet",
+     "why": "Tells it from magnetite"
+    },
+    {
+     "k": "streak",
+     "why": "Shows its black mark"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows grains and thin plates"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Light, dry dusting"
+    },
+    {
+     "k": "silica",
+     "why": "Stops rust on mixed pieces"
+    }
+   ],
+   "tumbleVerdict": "No, brittle and best left natural",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "It chips instead of polishing, and magnetite mixed in with it can rust in the barrel.",
+   "videos": [],
+   "similarQuery": "ilmenite black metallic crystal specimen",
+   "sources": [
+    {
+     "t": "Ilmenite (Geology.com)",
+     "u": "https://geology.com/minerals/ilmenite.shtml"
+    },
+    {
+     "t": "Heavy mineral sands (Virginia Energy)",
+     "u": "https://energy.virginia.gov/geology/heavymineralsands.shtml"
+    },
+    {
+     "t": "Titanium in heavy-mineral sands, southeastern United States (USGS)",
+     "u": "https://pubs.usgs.gov/sir/2018/5045/sir20185045.pdf"
+    },
+    {
+     "t": "Magnetite (Minerals.net)",
+     "u": "https://minerals.net/mineral/magnetite"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "It looks a lot like magnetite and hematite. A magnet and a streak plate usually sort them out.",
+   "made": {
+    "t": "Iron, titanium and oxygen. It is a heavy black mineral and a main source of titanium, which is used to make white paint.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Most of it grows as melted rock cools slowly deep underground. The heavy crystals can sink and pile up in layers. Later, tough grains wash into rivers and beaches.",
+    "u": ""
+   },
+   "found": {
+    "t": "In dark rocks such as gabbro, and in black sand. The Coastal Plain from Virginia to Florida has large deposits of heavy sand that contain it.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Ilmenite (Geology.com)",
+     "u": "https://geology.com/minerals/ilmenite.shtml"
+    },
+    {
+     "t": "Heavy mineral sands (Virginia Energy)",
+     "u": "https://energy.virginia.gov/geology/heavymineralsands.shtml"
+    },
+    {
+     "t": "Titanium in heavy-mineral sands, southeastern United States (USGS)",
+     "u": "https://pubs.usgs.gov/sir/2018/5045/sir20185045.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Rutile",
+  "also": [
+   "rutile crystal",
+   "rutile twin",
+   "sagenite",
+   "titanium dioxide crystal",
+   "red rutile",
+   "black rutile",
+   "nigrine",
+   "rutille",
+   "rutle",
+   "rootile",
+   "rutyle"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "6-6.5",
+  "guide": {
+   "care": [
+    "Keep crystals in a padded, lidded box. They look like metal but chip like glass.",
+    "Lift a specimen by the rock underneath, never by the crystal.",
+    "Keep thin golden needles covered so nobody touches them.",
+    "Leave good crystals natural. Collectors prize the shiny faces, and polishing lowers their value."
+   ],
+   "cleaning": [
+    "Look at what else is in the rock first. If there is soft, flaky or powdery rock on it, clean it dry.",
+    "Puff off dust with an air blower bulb, then use a soft, dry brush.",
+    "A solid crystal can be rinsed in lukewarm water with a drop of mild dish soap.",
+    "Pat it dry and let it air dry. Never brush or wash fine needles."
+   ],
+   "avoid": [
+    "Danger to people: do not grind or cut it. It often sits in quartz rock, and quartz dust scars the lungs.",
+    "No strong acids. Some collectors use them to remove rust stains, but that is a job for a professional.",
+    "No sound-wave cleaners or sudden heat. They can crack the crystals.",
+    "Do not pry a crystal out of its rock. It usually snaps."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Rutile is brittle and splits easily, and a natural crystal is worth more than a polished one. The rock around it often holds quartz, which makes harmful dust."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Look for the red glow",
+     "steps": [
+      "Hold the crystal by its edges in a dark room.",
+      "Shine a small bright light through a thin edge.",
+      "Many dark crystals glow deep red there. That is a good sign of rutile."
+     ]
+    },
+    {
+     "n": "Mount it for display",
+     "steps": [
+      "Choose a box with a clear lid.",
+      "Press a little museum putty under the rock base, not on the crystal.",
+      "Set the base down gently and check that it does not rock.",
+      "Close the lid and light it from one side."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "box",
+     "why": "Protects brittle crystals"
+    },
+    {
+     "k": "putty",
+     "why": "Holds the rock base still"
+    },
+    {
+     "k": "loupe",
+     "why": "Shows red edges and twins"
+    },
+    {
+     "k": "blower",
+     "why": "Puffs off dust"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle dusting of solid crystals"
+    },
+    {
+     "k": "streak",
+     "why": "Shows its pale brown mark"
+    },
+    {
+     "k": "gloves",
+     "why": "Keeps fingerprints off shiny faces"
+    }
+   ],
+   "tumbleVerdict": "No, brittle crystals",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Tumbling chips the crystals and dulls the natural shine that makes them special. Never tumble a cluster.",
+   "videos": [],
+   "similarQuery": "rutile crystal red black metallic",
+   "sources": [
+    {
+     "t": "Rutile (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/rutile"
+    },
+    {
+     "t": "Rutile Collectors Guide (EarthWonders)",
+     "u": "https://earthwonders.com/guides/rutile"
+    },
+    {
+     "t": "Geological Collections (Western Australian Museum)",
+     "u": "https://manual.museum.wa.gov.au/book/export/html/52/index.html"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Dark crystals can be mixed up with black tourmaline, cassiterite or ilmenite. Rutile's streak is white to pale brown.",
+   "made": {
+    "t": "Titanium and oxygen. It can be deep red, black or golden yellow. Golden needles of it are what you see inside rutilated quartz.",
+    "u": ""
+   },
+   "forms": {
+    "t": "It grows when heat and pressure change rock deep underground. It also grows in some melted rocks and from hot water in cracks. Tough grains later collect in sand.",
+    "u": ""
+   },
+   "found": {
+    "t": "In schist, gneiss, quartz veins and kyanite rock. Georgia is world famous for large, shiny crystals, and North Carolina has fine ones too. Small grains are in Coastal Plain sands.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "Rutile (Minerals.net)",
+     "u": "https://www.minerals.net/mineral/rutile"
+    },
+    {
+     "t": "Rutile Collectors Guide (EarthWonders)",
+     "u": "https://earthwonders.com/guides/rutile"
+    },
+    {
+     "t": "Titanium in heavy-mineral sands, southeastern United States (USGS)",
+     "u": "https://pubs.usgs.gov/sir/2018/5045/sir20185045.pdf"
+    }
+   ]
+  }
+ },
+ {
+  "name": "Native gold",
+  "also": [
+   "gold",
+   "gold flakes",
+   "gold flake",
+   "gold nugget",
+   "gold nuggets",
+   "placer gold",
+   "gold dust",
+   "raw gold",
+   "natural gold",
+   "gold in quartz",
+   "gold ore",
+   "flour gold",
+   "pay dirt gold",
+   "gold nuget"
+  ],
+  "type": "Mineral / crystal",
+  "hardness": "2.5-3",
+  "guide": {
+   "care": [
+    "Keep flakes in a small glass vial with a tight lid. They are easy to lose.",
+    "Keep nuggets in a padded box, away from hard stones and other metals that could scratch them.",
+    "Handle thin wires and leaf shapes as little as you can. Gold bends easily.",
+    "Write down the weight, date and general area. A natural nugget can be worth more than its gold alone."
+   ],
+   "cleaning": [
+    "Look for a silver-gray coat first. It may be mercury, which is poisonous. If you see one, do not clean it. See the first item in the avoid list.",
+    "If it is all yellow, soak it in warm water with a drop of dish soap for about 20 minutes.",
+    "Loosen dirt with a very soft brush. Work over a bowl, never an open drain.",
+    "Rinse in the bowl and air dry on a white dish. Leave natural brown stains and any quartz in place."
+   ],
+   "avoid": [
+    "Danger to people: some found gold carries mercury from old mining, and you cannot always see it. Never heat, melt or torch gold you found. The fumes can poison you. Seal silver-coated gold in a jar and call your health department.",
+    "Never use mercury or acid to collect or clean gold. Acid jobs are for professionals only.",
+    "Do not crush or grind gold-bearing quartz. The dust scars the lungs.",
+    "Do not rub, polish or hammer a nugget. That ruins its natural look and value.",
+    "Do not pan or dig without checking the rules and getting the landowner's permission."
+   ],
+   "rotary": {
+    "verdict": "No",
+    "steps": [
+     "Gold is so soft that a spinning tool wears it away and smears it. That destroys the natural surface and throws away gold."
+    ],
+    "bits": []
+   },
+   "methods": [
+    {
+     "n": "Tell it from fool's gold",
+     "steps": [
+      "Look under a magnifier. Gold stays the same rich yellow as you turn it, even in shade.",
+      "Press a spare flake gently with a pin. Gold dents or bends. Pyrite and mica break or flake.",
+      "Do not test a nice nugget this way. Ask a jeweler or your state geological survey."
+     ]
+    },
+    {
+     "n": "Pan it with plain water",
+     "steps": [
+      "Put a few handfuls of gravel in a gold pan under water and break up the clay.",
+      "Shake it side to side so the heavy gold sinks.",
+      "Tip the pan and let water carry off the light sand, a little at a time.",
+      "Pick out the flakes with a damp skewer and drop them in a vial of water."
+     ]
+    },
+    {
+     "n": "Sort out black sand",
+     "steps": [
+      "Dry the last bit of sand in open air, never with heat.",
+      "Put a strong magnet in a plastic bag and pass it just above the sand.",
+      "The magnetite jumps to the bag and the gold stays behind.",
+      "Turn the bag inside out over a dish to drop the black sand."
+     ]
+    }
+   ],
+   "toolkit": [
+    {
+     "k": "loupe",
+     "why": "Checks color and silver coating"
+    },
+    {
+     "k": "scale",
+     "why": "Weighs small finds"
+    },
+    {
+     "k": "magnet",
+     "why": "Pulls black sand away"
+    },
+    {
+     "k": "bucket",
+     "why": "Holds and sifts gravel"
+    },
+    {
+     "k": "brush",
+     "why": "Gentle, soapy cleaning"
+    },
+    {
+     "k": "sticks",
+     "why": "Picks up small flakes"
+    },
+    {
+     "k": "gloves",
+     "why": "For handling uncertain finds"
+    },
+    {
+     "k": "box",
+     "why": "Protects nuggets"
+    }
+   ],
+   "tumbleVerdict": "No, far too soft",
+   "tumbleWith": [],
+   "dontTumbleWith": [
+    "Every other stone. This one should never go in a tumbler"
+   ],
+   "tumbleNote": "Grit would wear the gold away and wipe out its natural shape. Keep gold in quartz out of the tumbler too.",
+   "videos": [],
+   "similarQuery": "natural gold nugget placer flakes",
+   "sources": [
+    {
+     "t": "How to Clean Gold Nuggets (Gold Rush Nuggets)",
+     "u": "https://www.goldrushnuggets.com/howtoclgonu.html"
+    },
+    {
+     "t": "Mercury, Gold Mining, and Health (Alaska Division of Public Health)",
+     "u": "https://health.alaska.gov/dph/Epi/eph/Documents/MercuryGoldMiningFactsheet.pdf"
+    },
+    {
+     "t": "Mercury: Cleaning Up Spills (Wisconsin Department of Health Services)",
+     "u": "https://www.dhs.wisconsin.gov/node/3910"
+    },
+    {
+     "t": "The Gold Era in NC (NC Geological Survey)",
+     "u": "https://www.deq.nc.gov/north-carolina-gold"
+    },
+    {
+     "t": "Gold in Georgia (Georgia Geological Survey)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b1"
+    }
+   ]
+  },
+  "facts": {
+   "idu": "Pyrite, chalcopyrite and golden mica flakes are often mistaken for gold. Gold bends, and the others break or flake.",
+   "made": {
+    "t": "Mostly gold metal, usually with some silver mixed in. It is very heavy, soft and does not rust.",
+    "u": ""
+   },
+   "forms": {
+    "t": "Hot water carries it through cracks in rock and leaves it behind, often with quartz. When the rock wears away, the heavy gold settles in creek beds. That loose gold is called placer gold.",
+    "u": ""
+   },
+   "found": {
+    "t": "In quartz veins and stream gravel. The Piedmont and mountains from Virginia through the Carolinas and Georgia into Alabama had some of the first gold mining in the country.",
+    "u": ""
+   },
+   "age": {
+    "t": "",
+    "u": ""
+   },
+   "critter": {
+    "t": "",
+    "u": ""
+   },
+   "sources": [
+    {
+     "t": "The Gold Era in NC (NC Geological Survey)",
+     "u": "https://www.deq.nc.gov/north-carolina-gold"
+    },
+    {
+     "t": "Gold in Georgia (Georgia Geological Survey)",
+     "u": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bn200-pg3-bs1-bi5-bno-p-b1"
+    },
+    {
+     "t": "How to Clean Gold Nuggets (Gold Rush Nuggets)",
+     "u": "https://www.goldrushnuggets.com/howtoclgonu.html"
+    }
+   ]
+  }
+ }
+]

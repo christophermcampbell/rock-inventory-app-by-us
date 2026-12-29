@@ -2,6 +2,12 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 29, 2026
+
+- **12:51 AM: Pocket of Rocks has all 193 ready-made care guides.**
+  - Micas, metal ores, soft minerals, common rocks, fossils, arrowheads and more. They work offline and use no photo checks.
+  - The app now gives its own red warning for monazite, manganese ores, and rocks that may hold asbestos, such as hornblende and vermiculite. Stone tools and flakes get the same warning as arrowheads. The live app didn't change.
+
 ## December 28, 2026
 
 - **11:31 PM: Pocket of Rocks has 30 more ready-made care guides, for 40 in all.**
