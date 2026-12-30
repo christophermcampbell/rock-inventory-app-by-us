@@ -423,7 +423,7 @@ h4:has(>.spk),h3:has(>.spk){display:flex;flex-wrap:wrap;align-items:center;gap:6
 .sech{display:none}.folds .sech{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;margin-top:10px;font-size:18px;font-weight:700;text-align:left;scroll-margin-top:84px}
 .sech::after,.grp>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
 .sech[aria-expanded=true]::after,.grp[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.folds .secb{padding-top:10px}.folds .secb.shut{display:none}.folds #fcard,.folds #guide,.folds .secb .idbox{margin-top:0}.folds #fcard>h3,.folds #guide>h3{display:none}
+.folds .secb{padding-top:10px}.folds .secb.shut{display:none}.folds #fcard,.folds #guide,.folds .secb .idbox{margin-top:0}.folds #fcard>h3,.folds #guide>h3,.folds #aliveBox>h3{display:none}.folds #aliveBox{margin-top:0}
 .guide .grp{margin:0;border-top:1px solid var(--line);scroll-margin-top:84px}.guide .grp>summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;list-style:none}.guide .grp>summary::-webkit-details-marker{display:none}
 .guide .grp>summary h4{margin:6px 0}.guide .grp[open]{padding-bottom:12px}
 .showcase{display:inline-block;margin-top:10px;color:var(--band-ink);font-size:14px}
@@ -467,6 +467,10 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
     <button type="button" class="sech" data-sec="tests" aria-controls="sec-tests">Home tests</button>
     <div class="secb" id="sec-tests">
     <div class="idbox" id="walk"></div>
+    </div>
+    <button type="button" class="sech" data-sec="alive" aria-controls="sec-alive">What it looked like alive</button>
+    <div class="secb" id="sec-alive">
+    <div class="guide hidden" id="aliveBox"></div>
     </div>
     <button type="button" class="sech" data-sec="facts" aria-controls="sec-facts">Fact card</button>
     <div class="secb" id="sec-facts">
@@ -568,6 +572,7 @@ header .wrap{position:relative}header h1{padding-right:56px;overflow-wrap:anywhe
 <script src="bitguide.js"></script>
 <script src="sayvoice.js" async></script>
 <script src="cheatcard.js"></script>
+<script src="alive.js"></script>
 
 <script>
 {
@@ -1354,8 +1359,9 @@ $('askYes').addEventListener('click',async()=>{
 
 // ---------- sheet sections: open or close each one (this device remembers) ----------
 let openSecs=new Set(['details']);try{const a=JSON.parse(localStorage.getItem('openSecs2'));if(Array.isArray(a))openSecs=new Set(a.map(String))}catch{}
+try{if(!localStorage.getItem('aliveOpen')){localStorage.setItem('aliveOpen','1');openSecs.add('alive');localStorage.setItem('openSecs2',JSON.stringify([...openSecs]))}}catch{openSecs.add('alive')} // starts open the first time
 const keepSecs=()=>{try{localStorage.setItem('openSecs2',JSON.stringify([...openSecs]))}catch{}};
-const secUsed=k=>k==='guess'?!$('idbox').classList.contains('hidden'):k==='facts'?!$('fcard').classList.contains('hidden'):k==='care'?!$('guide').classList.contains('hidden'):true;
+const secUsed=k=>k==='guess'?!$('idbox').classList.contains('hidden'):k==='alive'?!$('aliveBox').classList.contains('hidden'):k==='facts'?!$('fcard').classList.contains('hidden'):k==='care'?!$('guide').classList.contains('hidden'):true;
 function drawSecs(){
   document.querySelectorAll('#form .sech').forEach(b=>{const k=b.dataset.sec,on=openSecs.has(k);b.classList.toggle('hidden',!secUsed(k));b.setAttribute('aria-expanded',on);$('sec-'+k).classList.toggle('shut',!on)});
 }
@@ -1508,7 +1514,7 @@ function openSheet(r,editing){
   $('merge').classList.add('hidden');$('sameBox').classList.add('hidden');$('sameBox').innerHTML='';$('bestBox').classList.add('hidden');$('bestBox').innerHTML='';$('delConfirm').classList.add('hidden');
   $('delRow').classList.toggle('hidden',!r);
   if(r?.facts||r?.guide)loadVoiceOf(r.id);
-  drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
+  drawAlive(r);drawFacts(r);drawGuide(r);edit.tests=cleanTests(r?.testResults);wStep=-1;later=r?.later?'start':null;lMsg='';drawWalk();drawLater();
   drawPhotos();$('ov').classList.remove('hidden');document.body.style.overflow='hidden';
   $('save').disabled=false;$('form').classList.toggle('folds',!!r);{const h=document.querySelector('.sech[data-sec=details]');(r?document.querySelector('.sech[data-sec=photos]'):$('merge')).before(h,$('sec-details'))}$('form').scrollTop=0;drawSecs();setView(!!r&&!editing);if(!r)$('sheetTitle').textContent='Add a find';drawRead();
 }
@@ -2335,6 +2341,27 @@ function queueGuide(r,manual){
   });
 }
 
+// ---------- what it looked like alive (the pictures and the list of kinds are in alive.js) ----------
+const fossilish=r=>r?.type==='Fossil'||/fossil|petrified/i.test(r?.name||'');
+{const s=el('style');s.textContent='.alv{margin:0 0 16px}.alv a.alvp{display:block;border-radius:14px;overflow:hidden;background:rgba(128,128,128,.18)}.alv img{display:block;width:100%;max-height:420px;object-fit:contain}.alv figcaption{margin-top:8px}.alv figcaption b{display:block;font-size:17px}.alv .by{display:block;margin-top:4px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}';document.head.append(s)}
+function drawAlive(r){
+  const box=$('aliveBox');box.innerHTML='';box.classList.toggle('hidden',!fossilish(r));if(!fossilish(r))return;
+  const f=r.facts&&(!r.facts.forName||norm(r.facts.forName)===norm(r.name))?r.facts:{},kinds=window.alive?.find(r.name,f.like)||[];
+  box.append(el('h3',null,'What it looked like alive'));
+  for(const k of kinds){
+    const g=el('figure','alv'),a=el('a','alvp'),i=el('img'),c=el('figcaption');
+    a.href=k.page;a.target='_blank';a.rel='noopener';i.alt=k.alt;i.loading='lazy';i.src=k.src;i.addEventListener('error',()=>a.remove());a.append(i);
+    c.append(el('b',null,k.name),el('span',null,k.look),el('span','by',`${k.what} ${k.by} · ${k.lic}`));g.append(a,c);box.append(g);
+  }
+  if(f.alive?.t&&!kinds.length)box.append(el('p','ft',f.alive.t));
+  if(kinds.length>1)box.append(el('p','why','The name fits more than one animal, so here are both.'));
+  if(kinds.length&&f.critter?.u)box.append(el('p','why','Not sure: '+f.critter.u));
+  else if(kinds.length&&/possibl|likely|maybe|\?/i.test(r.name))box.append(el('p','why','This only fits if the name is right, and yours is still a guess.'));
+  if(!kinds.length&&!f.alive)box.append(el('p','sub',r.name==='Not sure'?'Give this one a name first, then its picture can show up here.':'No drawing in the app for this one yet. '+(sample?'Tap “'+(r.facts?'Look the facts up again':'Fill in the fact card')+'” under Fact card and Claude will find one to match, or links that show it.':'The links below may show it.')));
+  const vids=[...(f.alive?.links||[]),...kinds.flatMap(k=>k.vids)].filter((x,i,a)=>a.findIndex(y=>y.u===x.u)===i),q=kinds[0]?.q||String(r.name||'').replace(/\([^)]*\)/g,' ').trim()+' fossil';
+  if(r.name!=='Not sure')box.append(el('h4',null,'See it move'),linkList([...vids,{t:'More videos on YouTube',u:'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' alive animation'),n:'A search, so some may be games or guesswork'}]));
+}
+
 // ---------- fact card ----------
 const FACT_ROWS=[['made','What it’s made of'],['forms','How it forms'],['found','Where it’s usually found'],['age','How old it is'],['critter','What it was in life']];
 function drawFacts(r){
@@ -2358,8 +2385,8 @@ function factPrompt(r){
 Fact card for: "${r.name}" (type: ${r.type||'unknown'}). Color: "${String(r.color||'').slice(0,200)}". Where she got it: "${String(r.where||'').slice(0,200)}". Her notes: "${String(r.notes||'').slice(0,500)}".${g?` Photo guesses: ${g}.`:''}${t.length?` Home tests: ${[].concat(t).join('; ')}.`:''}
 Search the web for reliable sources (museums, geological surveys, universities) before answering.
 Reply with JSON only, exactly this shape:
-{"idu":"if the identification itself is uncertain, one sentence saying so, else empty","say":"how to say the hard words in the name","made":{"t":"what it is made of","u":""},"forms":{"t":"how it forms","u":""},"found":{"t":"where this kind is usually found","u":""},"age":{"t":"","u":""},"critter":{"t":"","u":""},"sources":[{"t":"page title","u":"https://..."}]}
-Rules: "say" respells only the words in the name that are hard to pronounce, in plain letters with the stressed part in capitals, like "AM-uh-thist"; leave it empty if every word is an everyday one. "t" is one to three short, plain sentences. "u" is empty when the fact is well established for this specimen; otherwise it is one short sentence saying what you are unsure about and why. Anything that depends on an uncertain identification, or that you could not find a source for, must have "u". Fill in "age" and "critter" only for fossils (for petrified wood, say what kind of plant it was); leave their "t" empty for rocks and minerals. A stone from a gem-mining bucket was brought in from elsewhere, so its real source and exact age are unknown: say so in "u" for a fossil's age. Never invent a URL; only list pages from your search results.`;
+{"idu":"if the identification itself is uncertain, one sentence saying so, else empty","say":"how to say the hard words in the name","made":{"t":"what it is made of","u":""},"forms":{"t":"how it forms","u":""},"found":{"t":"where this kind is usually found","u":""},"age":{"t":"","u":""},"critter":{"t":"","u":""},${fossilish(r)?`"like":"","alive":{"t":"","links":[{"t":"page or video title","u":"https://...","n":"what it shows, under 12 words"}]},`:''}"sources":[{"t":"page title","u":"https://..."}]}
+Rules: "say" respells only the words in the name that are hard to pronounce, in plain letters with the stressed part in capitals, like "AM-uh-thist"; leave it empty if every word is an everyday one. "t" is one to three short, plain sentences. "u" is empty when the fact is well established for this specimen; otherwise it is one short sentence saying what you are unsure about and why. Anything that depends on an uncertain identification, or that you could not find a source for, must have "u". Fill in "age" and "critter" only for fossils (for petrified wood, say what kind of plant it was); leave their "t" empty for rocks and minerals. A stone from a gem-mining bucket was brought in from elsewhere, so its real source and exact age are unknown: say so in "u" for a fossil's age. Never invent a URL; only list pages from your search results.${fossilish(r)&&window.alive?` "like" picks the drawing that best shows this animal or plant when it was alive: use exactly one of these keys, or "" if none is the same sort of living thing: ${window.alive.keys()}. "alive": "t" is one or two short sentences on what it looked like and how it lived; "links" is up to 3 pages or YouTube videos from your search results that show it as it looked alive (a museum reconstruction, an animation, or a close living relative), or an empty list.`:''}`;
 }
 function cleanFacts(v,name){
   if(!v||typeof v!=='object')throw new Error('empty');
@@ -2369,6 +2396,8 @@ function cleanFacts(v,name){
   for(const[k]of FACT_ROWS){const x=c(v[k]);if(x)f[k]=x}
   if(!f.made&&!f.forms&&!f.found)throw new Error('empty');
   f.sources=(Array.isArray(v.sources)?v.sources:[]).filter(x=>safeUrl(x?.u)).slice(0,6).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u)}));
+  if(window.alive?.has(v.like))f.like=v.like;
+  {const t=str(v.alive?.t,400),links=(Array.isArray(v.alive?.links)?v.alive.links:[]).filter(x=>safeUrl(x?.u)).slice(0,3).map(x=>({t:String(x.t||'').slice(0,160),u:safeUrl(x.u),n:String(x.n||'').slice(0,120)}));if(t||links.length)f.alive={t,links}}
   f.updated=today();f.by=canSearch&&f.sources.length?'Claude, from web search':'Claude, general knowledge (no web source)';
   return f;
 }
@@ -2376,7 +2405,7 @@ function queueFacts(r){
   if(!sample||!db||!r.name||r.name==='Not sure')return;
   gChain=gChain.then(async()=>{
     toast(`Filling in the fact card for ${r.name}…`);
-    const show=f=>{if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id)||r;drawFacts(f?{...cur,facts:f}:cur)}};
+    const show=f=>{if(edit?.id===r.id){const cur=rocks.find(x=>x.id===r.id)||r;drawFacts(f?{...cur,facts:f}:cur);drawAlive(f?{...cur,facts:f}:cur);drawSecs()}};
     try{
       const f=cleanFacts(await sample.json(factPrompt(r),{modelTier:'default',webSearch:canSearch}),r.name);
       const nowR=rocks.find(x=>x.id===r.id);if(!nowR||norm(nowR.name)!==norm(r.name))return;
