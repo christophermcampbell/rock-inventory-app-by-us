@@ -27,6 +27,10 @@ try{
   await p.waitForTimeout(500);await p.reload().catch(()=>{});await p.waitForFunction(()=>window.store?.list('rock').length===2);ok('app reopens with no signal, nothing lost',true);
   await c.setOffline(false);await p.evaluate(()=>{store.flush();store.pull()});await sent(p);await q.evaluate(()=>store.pull());await q.waitForFunction(()=>store.list('rock').length===2);
   const two=await Promise.all([p,q].map(async x=>{await x.evaluate(()=>store.pull());return x.evaluate(i=>{const r=store.get('rock',i);return r.notes+r.color},id)}));ok('both phones’ edits to one rock survive',two.every(x=>x==='from phone oneDeep pink'),two.join());
+  // photos straight off an iPhone, which this browser can't open by itself
+  if(await p.evaluate(()=>document.getElementById('dlg').open))await p.click('#dlg .close');
+  await p.setInputFiles('.two input[data-f=shot]',new URL('iphone.heic',import.meta.url).pathname);await p.waitForSelector('#dlg img.pic',{timeout:20000});ok('an iPhone HEIC photo opens',await p.evaluate(async()=>{const i=document.querySelector('#dlg img.pic');await i.decode();return i.naturalWidth===1600}));await t(p,'Toss It');
+  await p.setInputFiles('.two input[data-f=shot]',{name:'notes.pdf',mimeType:'application/pdf',buffer:Buffer.from('nope, not a photo')});await p.waitForFunction(()=>/PDF file couldn/.test(document.getElementById('toast').innerText));ok('a file that isn’t a photo gets a clear message',true);
   // remove, bring back, back up
   if(await p.evaluate(()=>document.getElementById('dlg').open))await p.click('#dlg .close');
   await p.click('[data-a=tab][data-v=rocks]');await p.locator('#main .row').last().click();await t(p,'Edit');await p.fill('#eName','<b>Weird</b> "rock"');await p.click('#dlg form button');await p.waitForFunction(()=>document.getElementById('dt').textContent==='<b>Weird</b> "rock"');ok('odd names are safe',true);

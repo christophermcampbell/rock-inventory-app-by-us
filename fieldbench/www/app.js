@@ -97,7 +97,10 @@ const places=()=>[...new Set(rocks().map(r=>r.where).filter(Boolean))].slice(0,8
 function shrink(file,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('photo')),'image/jpeg',q)};
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('photo'))};im.src=u})} // redrawing also drops the location phones hide in photos
-async function two(file){let f=await shrink(file,1600,.82);if(f.size>1_800_000)f=await shrink(file,1200,.75);return[f,await shrink(file,260,.72)]}
+// Chrome and some others can't open iPhone photos (HEIC) by themselves. Then heic.js, a free reader, is loaded to turn it into a JPEG. Nothing leaves the phone
+const isHeic=async f=>/^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/.test(new TextDecoder('latin1').decode(await f.slice(4,12).arrayBuffer()));
+async function readable(file){try{await shrink(file,64,.5);return file}catch(e){if(!await isHeic(file))throw e;toast('That’s an iPhone photo. Converting it, give it a few seconds…');const{heicTo}=await import('/heic.js');return heicTo({blob:file,type:'image/jpeg',quality:.92})}}
+async function two(file){file=await readable(file);let f=await shrink(file,1600,.82);if(f.size>1_800_000)f=await shrink(file,1200,.75);return[f,await shrink(file,260,.72)]}
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
 const WHY={off:'Photo naming isn’t switched on yet.',limit:'The photo budget is used up. Questions still work, and they’re free.',busy:'Claude is busy. Wait a minute and try again.',offline:'No signal right now. Keep it, and name it later.',door:'You’re signed out. Close the app and open it again.'};
 async function askClaude(blobs,closer){
@@ -120,7 +123,8 @@ let shot=null; // the find being looked at: {photos:[{full,small}],ans,pick,busy
 const url=new Map(),blobUrl=b=>{if(!url.has(b))url.set(b,URL.createObjectURL(b));return url.get(b)};
 const keepShot=async()=>store.kv.set('shot',shot&&{...shot,busy:false,photos:await Promise.all(shot.photos.map(async p=>({full:await p.full.arrayBuffer(),small:await p.small.arrayBuffer()})))});
 async function gotFile(what,file){
-  let p;try{p=await two(file)}catch{toast('That photo couldn’t be read. Try another one.');return}
+  let p;try{p=await two(file)}catch(e){console.error(e);const k=(file.name.match(/\.(\w{1,5})$/)||[])[1];toast(`That ${k?esc(k.toUpperCase())+' file':'photo'} couldn’t be read. Try a JPG, PNG or iPhone photo.`);return}
+  $('toast').hidden=true;
   if(what==='shot'||what==='ask'){shot={photos:[{full:p[0],small:p[1]}],pick:-1};await keepShot();hist=[];A.shot();if(what==='ask')A.asknow();return}
   if(what==='shotmore'&&shot){shot.photos.push({full:p[0],small:p[1]});await keepShot();redo();return}
   if(what.startsWith('rock.')){const id=what.slice(5),r=rock(id);if(!r)return;const n=await store.photo(...p);await set(id,{photos:[...(rock(id).photos||[]),n]});redo()}
@@ -259,7 +263,7 @@ const oops=e=>{console.error(e);toast('That didn’t work. Try again.')};
 let going=false;const run=async(a,v)=>{if(going&&a!=='close'&&a!=='back')return;going=true;try{const p=A[a](v);going=a==='asknow'||a==='lookat'||a==='backup'?false:going;await p}catch(e){oops(e)}going=false}; // one tap at a time, so a double tap can't save twice
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;run(f.dataset.go,f.dataset.v)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target===D){shut();return}if(!b)return;$('toast').hidden=true;let{a,v}=b.dataset;if(a.startsWith('pickname.')){const id=a.slice(9).split('.')[0];look[id].pick=+v;const y=D.scrollTop;redo();D.scrollTop=y;return}run(a,v)});
-document.addEventListener('change',e=>{const f=e.target;if(!f.dataset?.f||!f.files?.[0])return;const x=f.files[0];const w=f.dataset.f;f.value='';gotFile(w,x).catch(oops)});
+document.addEventListener('change',e=>{const f=e.target;if(!f.dataset?.f||!f.files?.[0])return;const x=f.files[0];const w=f.dataset.f;gotFile(w,x).catch(oops).finally(()=>{f.value=''})});
 document.addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;$('hits').innerHTML=hits()}});
 document.addEventListener('store',bar);
 document.addEventListener('store-new',()=>{const y=$('main').scrollTop,t=document.activeElement?.id==='find';if(!t){draw();$('main').scrollTop=y}if(D.open&&!D.querySelector('form,#det')&&hist.at(-1)?.act&&!shot?.busy){const z=D.scrollTop;redo();D.scrollTop=z}}); // the other phone changed something

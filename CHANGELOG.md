@@ -4,6 +4,7 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 30, 2026
 
+- **1:20 AM: Field and Bench opens iPhone photos in any browser.** Chrome can't read iPhone HEIC photos, so the app now converts them on the device. If a file still can't be read, the message says what kind it was. The live app didn't change.
 - **1:04 AM: Setup notes for Field and Bench.** How it gets online and which settings live in Cloudflare. The live app didn't change.
 
 ## December 29, 2026
