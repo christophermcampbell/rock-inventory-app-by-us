@@ -1,0 +1,8 @@
+{
+  "name": "field-and-bench",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/server.mjs && node test/app.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

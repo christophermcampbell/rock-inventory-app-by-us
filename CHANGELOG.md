@@ -2,6 +2,14 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 29, 2026
+
+- **11:49 PM: Field and Bench, a new app just for us.**
+  - It's separate from the live app, in the `fieldbench` folder, and starts with no rocks. The live app didn't change.
+  - Field: snap a rock, get a guess at its name, keep it. Bench: pick a job, pick a rock, get the steps, with warnings first.
+  - Rocks and photos are saved online behind a passcode, and wait safely on the phone when there's no signal.
+  - Photo naming stops by itself at a spending limit. Tested only with a pretend Claude and pretend rocks. It isn't online yet.
+
 ## December 26, 2026
 
 - **8:25 PM: Michael reads the facts and care.**
