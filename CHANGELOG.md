@@ -4,6 +4,11 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
 
 ## December 30, 2026
 
+- **6:30 AM: What it looked like alive.**
+  - Every fossil's page has a new section with a picture of the animal or plant when it was alive, a line about how it lived, and links to videos. It covers 33 kinds, picked by the fossil's name.
+  - Each picture says if it's an artist's drawing, a model or a living relative, and who made it. If the name is still a guess, it says so.
+  - New fossils fill in by themselves. If the name isn't one the app knows, Claude picks the closest kind and looks for links when it writes the fact card.
+  - The list of kinds is in the new file `alive.js`. The pictures are free to use, from Wikimedia Commons, and stay in the app.
 - **1:20 AM: Field and Bench opens iPhone photos in any browser.** Chrome can't read iPhone HEIC photos, so the app now converts them on the device. If a file still can't be read, the message says what kind it was. The live app didn't change.
 - **1:04 AM: Setup notes for Field and Bench.** How it gets online and which settings live in Cloudflare. The live app didn't change.
 
