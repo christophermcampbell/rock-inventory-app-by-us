@@ -2,6 +2,10 @@
 
 Newest first. Times are Eastern. Each line matches a commit, so open the commit to see the exact code that changed.
 
+## December 30, 2026
+
+- **1:04 AM: Setup notes for Field and Bench.** How it gets online and which settings live in Cloudflare. The live app didn't change.
+
 ## December 29, 2026
 
 - **11:49 PM: Field and Bench, a new app just for us.**
