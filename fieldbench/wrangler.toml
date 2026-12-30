@@ -1,0 +1,23 @@
+# Field and Bench, just for us. The web address is set in Cloudflare, not here.
+# Secrets are added in Cloudflare too, never here: PASSCODE (6 characters or more) and ANTHROPIC_API_KEY
+name = "field-and-bench"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+MODEL_FIRST = "claude-haiku-5-5"
+MODEL_CLOSER = "claude-sonnet-5-6"
+COST_FIRST = "15"      # hundredths of a cent for each photo, rounded from our own 54-check test
+COST_CLOSER = "230"
+BUDGET = "30000"       # the most all naming can ever cost, in hundredths of a cent. 30000 is $3. Naming stops there
+
+[assets]
+directory = "www"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "field-and-bench"

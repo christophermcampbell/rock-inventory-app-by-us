@@ -9,6 +9,16 @@ Newest first. Times are Eastern. Each line matches a commit, so open the commit 
   - Each picture says if it's an artist's drawing, a model or a living relative, and who made it. If the name is still a guess, it says so.
   - New fossils fill in by themselves. If the name isn't one the app knows, Claude picks the closest kind and looks for links when it writes the fact card.
   - The list of kinds is in the new file `alive.js`. The pictures are free to use, from Wikimedia Commons, and stay in the app.
+- **1:20 AM: Field and Bench opens iPhone photos in any browser.** Chrome can't read iPhone HEIC photos, so the app now converts them on the device. If a file still can't be read, the message says what kind it was. The live app didn't change.
+- **1:04 AM: Setup notes for Field and Bench.** How it gets online and which settings live in Cloudflare. The live app didn't change.
+
+## December 29, 2026
+
+- **11:49 PM: Field and Bench, a new app just for us.**
+  - It's separate from the live app, in the `fieldbench` folder, and starts with no rocks. The live app didn't change.
+  - Field: snap a rock, get a guess at its name, keep it. Bench: pick a job, pick a rock, get the steps, with warnings first.
+  - Rocks and photos are saved online behind a passcode, and wait safely on the phone when there's no signal.
+  - Photo naming stops by itself at a spending limit. Tested only with a pretend Claude and pretend rocks. It isn't online yet.
 
 ## December 26, 2026
 
